@@ -1,0 +1,1491 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 05: Phát triển thang đo và thiết kế bảng hỏi — Research Method Scrapbook</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&family=Patrick+Hand&display=swap" rel="stylesheet" />
+  <style>
+
+:root {
+  --paper: #fbf7ee;
+  --paper-deep: #f2ebdc;
+  --card: #fffdf8;
+  --ink: #2b2723;
+  --ink-soft: #574e45;
+  --ink-muted: #7a6f63;
+  --line: #e2d9c8;
+  --line-ruled: rgba(125, 148, 168, 0.22);
+  --shadow-soft: 0 6px 18px rgba(48, 38, 25, 0.08), 0 1px 3px rgba(48, 38, 25, 0.06);
+  --shadow-lift: 0 12px 26px rgba(48, 38, 25, 0.13), 0 2px 6px rgba(48, 38, 25, 0.08);
+  --sky: #d6edf9;
+  --sky-tape: rgba(135, 198, 232, 0.62);
+  --sky-dark: #256487;
+  --butter: #fcf0b8;
+  --butter-tape: rgba(244, 214, 110, 0.66);
+  --butter-dark: #8a6209;
+  --lavender: #ebe3fb;
+  --lavender-tape: rgba(190, 166, 236, 0.62);
+  --lavender-dark: #573d91;
+  --mint: #d4f1e2;
+  --mint-tape: rgba(135, 210, 173, 0.62);
+  --mint-dark: #1d6b47;
+  --coral: #fde0e3;
+  --coral-tape: rgba(242, 160, 172, 0.62);
+  --coral-dark: #9c3342;
+  --accent: var(--sky-dark);
+  --accent-bg: var(--sky);
+  --accent-tape: var(--sky-tape);
+  --radius-card: 12px;
+  --font-hand: 'Patrick Hand', 'Mali', 'Segoe Print', 'Bradley Hand', cursive, sans-serif;
+  --font-body: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 15.5px;
+  line-height: 1.72;
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(rgba(115, 98, 76, 0.14) 1px, transparent 1px),
+    radial-gradient(circle at 12% 8%, rgba(252, 240, 184, 0.35), transparent 34%),
+    radial-gradient(circle at 88% 92%, rgba(214, 237, 249, 0.35), transparent 36%);
+  background-size: 24px 24px, 100% 100%, 100% 100%;
+  background-attachment: fixed;
+}
+
+/* Progress bar */
+.progress-track {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: rgba(43, 39, 35, 0.08);
+  z-index: 120;
+}
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent-tape), var(--accent));
+  transition: width 0.12s linear;
+}
+
+/* Top sticky ribbon */
+.top-ribbon {
+  position: sticky;
+  top: 4px;
+  z-index: 100;
+  background: rgba(255, 253, 248, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1.5px dashed var(--line);
+  box-shadow: 0 3px 12px rgba(48, 38, 25, 0.05);
+}
+.ribbon-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 10px 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.ribbon-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.home-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  text-decoration: none;
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 13px;
+  background: var(--paper-deep);
+  border: 1.5px solid var(--line);
+  transition: transform 0.18s ease, background 0.18s ease;
+}
+.home-pill:hover { transform: translateY(-1px); background: var(--accent-bg); }
+.chapter-badge-nav {
+  font-family: var(--font-hand);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-bg);
+  padding: 2px 12px;
+  border-radius: 8px;
+  border: 1px dashed var(--accent);
+}
+.toc-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.toc-pills a {
+  text-decoration: none;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink-soft);
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  transition: all 0.18s ease;
+}
+.toc-pills a:hover, .toc-pills a.active {
+  background: var(--accent-bg);
+  color: var(--accent);
+  border-color: var(--accent-tape);
+  font-weight: 600;
+}
+.done-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1.5px solid var(--accent);
+  background: #fff;
+  color: var(--accent);
+  transition: all 0.18s ease;
+}
+.done-btn:hover { background: var(--accent-bg); }
+.done-btn.is-done {
+  background: var(--mint-dark);
+  border-color: var(--mint-dark);
+  color: #fff;
+}
+
+/* Container */
+.page-wrap {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 28px 18px 64px;
+}
+
+/* Hero Polaroid */
+.hero-card {
+  position: relative;
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-card);
+  padding: 36px 32px 28px;
+  box-shadow: var(--shadow-soft);
+  margin: 18px 0 32px;
+  transform: rotate(-0.45deg);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.hero-card:hover { transform: rotate(0deg); box-shadow: var(--shadow-lift); }
+.washi {
+  position: absolute;
+  height: 24px;
+  width: 118px;
+  top: -12px;
+  background: var(--accent-tape);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255,255,255,0.28) 0px,
+    rgba(255,255,255,0.28) 6px,
+    transparent 6px,
+    transparent 12px
+  );
+  border-radius: 2px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.09);
+  pointer-events: none;
+}
+.washi.left { left: 32px; transform: rotate(-4deg); }
+.washi.right { right: 32px; transform: rotate(3.5deg); background-color: var(--butter-tape); }
+.washi.center { left: 50%; transform: translateX(-50%) rotate(-1.5deg); }
+.washi.mint { background-color: var(--mint-tape); }
+.washi.coral { background-color: var(--coral-tape); }
+.washi.lavender { background-color: var(--lavender-tape); }
+.washi.sky { background-color: var(--sky-tape); }
+.washi.butter { background-color: var(--butter-tape); }
+
+.course-kicker {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  margin-bottom: 10px;
+}
+.tag-chip {
+  background: var(--accent-bg);
+  color: var(--accent);
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid rgba(43, 39, 35, 0.08);
+}
+.tag-chip.neutral { background: var(--paper-deep); color: var(--ink-soft); }
+
+h1.hero-title {
+  font-family: var(--font-hand);
+  font-size: clamp(2rem, 4.4vw, 3rem);
+  line-height: 1.15;
+  margin: 4px 0 8px;
+  color: var(--ink);
+  letter-spacing: 0.2px;
+}
+.hero-subtitle {
+  font-size: 16px;
+  color: var(--ink-soft);
+  margin: 0 0 18px;
+}
+.hero-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+.meta-mini {
+  background: var(--paper);
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 13.5px;
+}
+.meta-mini strong { color: var(--accent); display: block; margin-bottom: 3px; font-family: var(--font-hand); font-size: 16px; }
+
+/* Sections & Cards */
+section.chapter-sec {
+  margin: 34px 0;
+  scroll-margin-top: 76px;
+}
+.sec-heading-wrap {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 14px;
+  border-bottom: 2px dashed var(--line);
+  padding-bottom: 6px;
+}
+.sec-num {
+  font-family: var(--font-hand);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-bg);
+  padding: 1px 11px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+h2.sec-title {
+  font-family: var(--font-hand);
+  font-size: clamp(1.55rem, 3vw, 2rem);
+  margin: 0;
+  color: var(--ink);
+  line-height: 1.2;
+}
+h3.sub-title {
+  font-family: var(--font-hand);
+  font-size: 1.38rem;
+  margin: 22px 0 8px;
+  color: var(--accent);
+}
+h4.mini-title {
+  font-size: 15px;
+  font-weight: 700;
+  margin: 12px 0 6px;
+  color: var(--ink);
+}
+
+.paper-card {
+  position: relative;
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-card);
+  padding: 22px 24px;
+  box-shadow: var(--shadow-soft);
+  margin: 18px 0;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.paper-card.tilt-l { transform: rotate(-0.35deg); }
+.paper-card.tilt-r { transform: rotate(0.35deg); }
+.paper-card.tilt-l:hover, .paper-card.tilt-r:hover { transform: rotate(0deg); box-shadow: var(--shadow-lift); }
+
+.paper-card.ruled {
+  background-image: linear-gradient(var(--line-ruled) 1px, transparent 1px);
+  background-size: 100% 30px;
+  background-position: 0 18px;
+}
+
+.polaroid-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 18px;
+  margin: 18px 0;
+}
+.polaroid {
+  position: relative;
+  background: #fffdf9;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 16px 16px 18px;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+.polaroid:nth-child(odd) { transform: rotate(-0.7deg); }
+.polaroid:nth-child(even) { transform: rotate(0.65deg); }
+.polaroid:hover { transform: rotate(0deg) translateY(-2px); box-shadow: var(--shadow-lift); }
+.polaroid-cap {
+  font-family: var(--font-hand);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.polaroid p, .polaroid ul { margin: 6px 0 0; font-size: 14.5px; color: var(--ink-soft); }
+
+/* Sticky notes (Callouts) */
+.sticky {
+  position: relative;
+  border-radius: 4px 12px 12px 12px;
+  padding: 16px 20px 16px 22px;
+  margin: 18px 0;
+  box-shadow: 0 6px 14px rgba(48, 38, 25, 0.08);
+  border: 1px solid rgba(43, 39, 35, 0.1);
+}
+.sticky::before {
+  content: "";
+  position: absolute;
+  top: -7px; left: 22px;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  box-shadow: inset -2px -2px 3px rgba(0,0,0,0.18), 0 2px 4px rgba(0,0,0,0.22);
+}
+.sticky.abstract { background: #e6f4fc; border-left: 5px solid var(--sky-dark); }
+.sticky.abstract::before { background: #3b8db8; }
+.sticky.tip { background: #fdf5cc; border-left: 5px solid var(--butter-dark); }
+.sticky.tip::before { background: #d6a11c; }
+.sticky.warning { background: #fee9eb; border-left: 5px solid var(--coral-dark); }
+.sticky.warning::before { background: #d15666; }
+.sticky.example { background: #e2f6eb; border-left: 5px solid var(--mint-dark); }
+.sticky.example::before { background: #2f9968; }
+.sticky.note { background: #f2ecfd; border-left: 5px solid var(--lavender-dark); }
+.sticky.note::before { background: #8164bd; }
+
+.sticky-title {
+  font-family: var(--font-hand);
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 0 0 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sticky.abstract .sticky-title { color: var(--sky-dark); }
+.sticky.tip .sticky-title { color: var(--butter-dark); }
+.sticky.warning .sticky-title { color: var(--coral-dark); }
+.sticky.example .sticky-title { color: var(--mint-dark); }
+.sticky.note .sticky-title { color: var(--lavender-dark); }
+.sticky p { margin: 6px 0; }
+.sticky ul, .sticky ol { margin: 6px 0 4px; padding-left: 20px; }
+.sticky li { margin: 4px 0; }
+
+/* Highlight marker */
+mark.hl {
+  background: linear-gradient(transparent 55%, rgba(252, 224, 118, 0.72) 55%);
+  color: inherit;
+  padding: 0 2px;
+  border-radius: 2px;
+}
+mark.hl-mint { background: linear-gradient(transparent 55%, rgba(162, 227, 195, 0.72) 55%); padding: 0 2px; }
+mark.hl-sky { background: linear-gradient(transparent 55%, rgba(168, 217, 245, 0.72) 55%); padding: 0 2px; }
+mark.hl-coral { background: linear-gradient(transparent 55%, rgba(248, 184, 193, 0.72) 55%); padding: 0 2px; }
+mark.hl-lav { background: linear-gradient(transparent 55%, rgba(210, 194, 245, 0.75) 55%); padding: 0 2px; }
+
+/* Inline term chips / code */
+.term {
+  font-style: italic;
+  font-weight: 600;
+  color: var(--accent);
+}
+code.inline {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--paper-deep);
+  border: 1px solid var(--line);
+  padding: 1px 6px;
+  border-radius: 5px;
+  color: var(--ink);
+}
+
+/* Tables as ruled notebook cards */
+.table-wrap {
+  overflow-x: auto;
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-soft);
+  margin: 18px 0;
+}
+table.notebook-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 580px;
+  font-size: 14.3px;
+}
+table.notebook-table thead th {
+  font-family: var(--font-hand);
+  font-size: 1.15rem;
+  text-align: left;
+  background: var(--accent-bg);
+  color: var(--accent);
+  padding: 12px 14px;
+  border-bottom: 2px solid var(--accent-tape);
+  font-weight: 700;
+}
+table.notebook-table tbody td {
+  padding: 11px 14px;
+  border-bottom: 1px dashed var(--line);
+  vertical-align: top;
+}
+table.notebook-table tbody tr:last-child td { border-bottom: none; }
+table.notebook-table tbody tr:nth-child(even) { background: rgba(251, 247, 238, 0.55); }
+table.notebook-table tbody tr:hover { background: rgba(252, 240, 184, 0.25); }
+
+/* Diagrams */
+.diagram-box {
+  background: #fffdf9;
+  border: 1.5px dashed var(--line);
+  border-radius: var(--radius-card);
+  padding: 18px 14px 14px;
+  margin: 18px 0;
+  text-align: center;
+  box-shadow: var(--shadow-soft);
+}
+.diagram-box svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+.diagram-cap {
+  font-family: var(--font-hand);
+  font-size: 15.5px;
+  color: var(--ink-muted);
+  margin-top: 8px;
+}
+
+/* Interactive Lab Card */
+.lab-card {
+  position: relative;
+  background: #fffdf6;
+  border: 2px solid var(--accent-tape);
+  border-radius: 14px;
+  padding: 24px 22px 20px;
+  margin: 22px 0;
+  box-shadow: var(--shadow-soft);
+}
+.lab-badge {
+  position: absolute;
+  top: -13px; left: 20px;
+  font-family: var(--font-hand);
+  font-size: 16px;
+  font-weight: 700;
+  background: var(--accent);
+  color: #fff;
+  padding: 2px 14px;
+  border-radius: 999px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.12);
+}
+.lab-title {
+  font-family: var(--font-hand);
+  font-size: 1.45rem;
+  color: var(--ink);
+  margin: 4px 0 8px;
+}
+.lab-desc {
+  font-size: 14.3px;
+  color: var(--ink-soft);
+  margin: 0 0 14px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1.5px solid var(--accent);
+  background: #fff;
+  color: var(--accent);
+  transition: all 0.16s ease;
+}
+.btn:hover { background: var(--accent-bg); transform: translateY(-1px); }
+.btn.primary, .btn.active { background: var(--accent); color: #fff; }
+.btn.soft { background: var(--paper-deep); border-color: var(--line); color: var(--ink); }
+.btn.soft.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn-group { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+
+/* Checklist */
+.checklist { list-style: none; padding: 0; margin: 12px 0; }
+.checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 9px 12px;
+  margin-bottom: 8px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  transition: background 0.16s ease;
+}
+.checklist li.checked { background: var(--mint); border-color: var(--mint-tape); }
+.checklist input[type="checkbox"] {
+  margin-top: 4px;
+  width: 17px; height: 17px;
+  accent-color: var(--mint-dark);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+.checklist label { cursor: pointer; font-size: 14.3px; flex: 1; }
+
+/* Collapsible details */
+details.scrap-fold {
+  background: var(--card);
+  border: 1.5px dashed var(--line);
+  border-radius: 10px;
+  padding: 10px 16px;
+  margin: 12px 0;
+}
+details.scrap-fold summary {
+  font-family: var(--font-hand);
+  font-size: 1.18rem;
+  font-weight: 700;
+  color: var(--accent);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+details.scrap-fold summary::-webkit-details-marker { display: none; }
+details.scrap-fold summary::after { content: "＋"; font-size: 1.1rem; }
+details.scrap-fold[open] summary::after { content: "－"; }
+details.scrap-fold .fold-body { padding-top: 10px; border-top: 1px dashed var(--line); margin-top: 8px; font-size: 14.5px; }
+
+/* Feedback box */
+.feedback-box {
+  background: var(--paper);
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 15px;
+  margin-top: 12px;
+  font-size: 14.2px;
+}
+.feedback-box.ok { background: var(--mint); border-color: var(--mint-dark); }
+.feedback-box.warn { background: var(--butter); border-color: var(--butter-dark); }
+.feedback-box.bad { background: var(--coral); border-color: var(--coral-dark); }
+
+/* Form fields inside labs */
+.lab-input, .lab-select, .lab-textarea {
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: 14px;
+  padding: 8px 11px;
+  border-radius: 8px;
+  border: 1.5px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+}
+.lab-input:focus, .lab-select:focus, .lab-textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-bg);
+}
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+  margin: 10px 0;
+}
+.field-label {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-soft);
+  margin-bottom: 4px;
+}
+
+/* Divider */
+.torn-divider {
+  border: none;
+  height: 2px;
+  background-image: repeating-linear-gradient(90deg, var(--line) 0 10px, transparent 10px 16px);
+  margin: 30px 0;
+}
+
+/* Chapter Footer Nav */
+.chap-nav-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 2px dashed var(--line);
+}
+.chap-nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 18px;
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 14px;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.18s ease, border-color 0.18s ease;
+}
+.chap-nav-link:hover { transform: translateY(-2px); border-color: var(--accent); color: var(--accent); }
+.page-footer {
+  text-align: center;
+  color: var(--ink-muted);
+  font-size: 12.8px;
+  margin-top: 28px;
+  padding-bottom: 16px;
+}
+
+/* Numbered badge list */
+.step-list { list-style: none; padding: 0; margin: 14px 0; counter-reset: st; }
+.step-list li {
+  counter-increment: st;
+  position: relative;
+  padding: 10px 14px 10px 46px;
+  margin: 10px 0;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(48, 38, 25, 0.04);
+}
+.step-list li::before {
+  content: counter(st);
+  position: absolute;
+  left: 11px; top: 11px;
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  background: var(--accent-bg);
+  color: var(--accent);
+  font-family: var(--font-hand);
+  font-weight: 700;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--accent-tape);
+}
+
+.clean-list { padding-left: 20px; margin: 8px 0; }
+.clean-list li { margin: 5px 0; }
+
+/* Progress pill bar */
+.mini-bar-bg {
+  width: 100%;
+  height: 11px;
+  background: var(--paper-deep);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  margin: 8px 0 4px;
+}
+.mini-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent-tape), var(--accent));
+  transition: width 0.25s ease;
+}
+
+
+/* Unified chapter chrome (nav-mini, done-toggle, footer nav) */
+.ribbon-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.nav-mini {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  text-decoration: none;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 4px 11px;
+  border-radius: 999px;
+  color: var(--ink-soft);
+  background: var(--paper-deep);
+  border: 1.5px solid var(--line);
+  white-space: nowrap;
+  transition: all 0.18s ease;
+}
+.nav-mini:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--accent-bg);
+}
+.done-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1.5px solid var(--accent);
+  background: #fff;
+  color: var(--accent);
+  white-space: nowrap;
+  user-select: none;
+  transition: all 0.18s ease;
+}
+.done-toggle:hover { background: var(--accent-bg); }
+.done-toggle input {
+  accent-color: var(--mint-dark);
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  cursor: pointer;
+}
+.done-toggle.is-done {
+  background: var(--mint-dark);
+  border-color: var(--mint-dark);
+  color: #fff;
+}
+.done-toggle.is-done input { accent-color: #fff; }
+.chapter-footer-nav {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 2px dashed var(--line);
+}
+.nav-card {
+  text-decoration: none;
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 16px;
+  color: var(--ink);
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+}
+.nav-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  background: var(--accent-bg);
+}
+.nav-card.center { text-align: center; justify-content: center; }
+.nav-card.right { text-align: right; }
+.nav-card span.label {
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+}
+.nav-card strong {
+  font-family: var(--font-hand);
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+/* Responsive tweaks */
+@media (max-width: 720px) {
+  .hero-card { padding: 28px 18px 20px; transform: none; }
+  .paper-card { padding: 18px 16px; }
+  .paper-card.tilt-l, .paper-card.tilt-r, .polaroid { transform: none !important; }
+  .ribbon-inner { padding: 8px 12px; }
+  .toc-pills { display: none; }
+  body { font-size: 15px; }
+}
+
+@media print {
+  .top-ribbon, .progress-track, .done-btn, .lab-card .btn { display: none !important; }
+  body { background: #fff !important; }
+  .hero-card, .paper-card, .polaroid { box-shadow: none !important; transform: none !important; break-inside: avoid; }
+}
+
+:root {
+  --accent: #9c3342;
+  --accent-bg: #fde0e3;
+  --accent-tape: rgba(242, 160, 172, 0.65);
+}
+  </style>
+</head>
+<body data-chapter-id="ch5">
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+  <nav class="top-ribbon" aria-label="Điều hướng chương">
+    <div class="ribbon-inner">
+      <div class="ribbon-left">
+        <a class="home-pill" href="../index.html">🏠 Trang chủ</a>
+        <span class="chapter-badge-nav">Ch.5</span>
+      </div>
+      <div class="toc-pills">
+        <a href="#big-picture">Tổng thể</a>
+<a href="#scale-dev">Phát triển thang đo</a>
+<a href="#scale-types">4 Cấp độ & 3 Định dạng</a>
+<a href="#questionnaire">Bảng hỏi 8 bước</a>
+<a href="#synthesis">Tổng hợp</a>
+      
+      </div>
+      <div class="ribbon-right">
+        <a class="nav-mini" href="chapter-4-literature-review.html">← Ch 04</a>
+        <label class="done-toggle" id="chapterDoneLabel">
+          <input type="checkbox" id="chapterDoneChk" />
+          <span id="chapterDoneText">Đánh dấu đã đọc</span>
+        </label>
+      </div>
+    </div>
+  </nav>
+
+  <main class="page-wrap" id="top">
+    
+<header class="hero-card">
+  <span class="washi left coral"></span>
+  <span class="washi right butter"></span>
+  <div class="course-kicker">
+    <span class="tag-chip">RMD3001 • Phương pháp nghiên cứu khoa học</span>
+    <span class="tag-chip neutral">DUE – Khoa Quản trị Kinh doanh</span>
+    <span class="tag-chip neutral">37 slides gốc</span>
+  </div>
+  <h1 class="hero-title">Chương 5: Phát triển thang đo và thiết kế bảng hỏi</h1>
+  <p class="hero-subtitle"><em>Scale Development and Questionnaire Design</em> — Biến khái niệm trừu tượng thành con số đáng tin cậy và bảng hỏi chuẩn hóa thu dữ liệu trung thực.</p>
+
+  <div class="sticky abstract" style="margin-bottom:14px;">
+    <div class="sticky-title">📌 Abstract • Tóm tắt chương</div>
+    <p><strong>Câu hỏi trung tâm:</strong> Làm thế nào nhà nghiên cứu chuyển các khái niệm trừu tượng (như sự hài lòng, thái độ hay niềm tin) thành phép đo số học đáng tin cậy và một bảng hỏi (<span class="term">questionnaire</span>) có cấu trúc tốt để thu thập dữ liệu trung thực, dùng được?</p>
+    <p><strong>Kiến thức nền cần có:</strong> Biến số và giả thuyết nghiên cứu (Chương 2) và cách tổng quan tài liệu cung cấp định nghĩa lý thuyết cùng nghiên cứu đi trước (Chương 4).</p>
+  </div>
+
+  <div class="hero-meta-grid">
+    <div class="meta-mini">
+      <strong>🧬 Latent &amp; Constructs</strong>
+      Phân biệt <span class="term">latent variable</span> với <span class="term">observed variable</span>; <span class="term">first-order (unidimensional)</span> với <span class="term">higher-order (multidimensional)</span>.
+    </div>
+    <div class="meta-mini">
+      <strong>📏 Churchill (1979) &amp; 3 Tiêu chí</strong>
+      Theo dõi quy trình 8 bước phát triển thang đo của <strong>Churchill (1979)</strong> và kiểm định theo <strong>dimensionality</strong>, <strong>reliability</strong>, <strong>validity</strong>.
+    </div>
+    <div class="meta-mini">
+      <strong>📝 Scales &amp; Questionnaire</strong>
+      Chọn giữa 4 cấp độ (<strong>nominal, ordinal, interval, ratio</strong>), 3 định dạng thái độ (<strong>Likert, semantic differential, Stapel</strong>) và thiết kế bảng hỏi 8 bước.
+    </div>
+  </div>
+</header>
+
+<section class="chapter-sec" id="big-picture">
+  <div class="sec-heading-wrap">
+    <span class="sec-num">01</span>
+    <h2 class="sec-title">Bức tranh tổng thể (The Big Picture)</h2>
+  </div>
+  <div class="paper-card">
+    <p>Ở Chương 4, bạn đã tổng hợp nghiên cứu trước để định nghĩa khái niệm và dựng mô hình lý thuyết kèm giả thuyết. Tuy vậy, mô hình khái niệm vẫn chỉ nằm trên giấy — bạn không thể chạy thống kê trực tiếp trên những từ trừu tượng như <em>"thái độ khách hàng"</em> hay <em>"động lực nhân viên"</em>. Như <strong>Lord Kelvin (1883)</strong> từng cảnh báo nổi tiếng: khi bạn có thể đo lường điều mình đang nói và diễn đạt nó bằng con số, bạn mới thật sự hiểu về nó; bằng không, tri thức vẫn mơ hồ và thiếu khoa học.</p>
+    <p>Để bắc nhịp cầu đó, Chương 5 gồm <strong>hai nhiệm vụ nối tiếp</strong>: đầu tiên xây dựng <strong>measurement scale</strong> (thang đo) để biến khái niệm trừu tượng thành con số; thứ hai lồng các thang đo vào <strong>questionnaire</strong> (bảng hỏi) để người trả lời thật có thể phản hồi chính xác mà không rối hay mệt mỏi.</p>
+    <p>Ví dụ xuyên suốt lấy trực tiếp từ slide: <strong>đo lường sự hài lòng của khách hàng và lợi ích cảm nhận của dịch vụ giao hàng hoặc bán lẻ</strong> (dùng các mục hỏi như sự hài lòng giao hàng, ưu thích thương hiệu và sự thân thiện của nhân viên).</p>
+  </div>
+
+  <div class="diagram-box">
+    <svg viewBox="0 0 860 132" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sơ đồ 3 khối Chương 5">
+      <defs>
+        <marker id="arr5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M1 1 L9 5 L1 9 z" fill="#9c3342"/>
+        </marker>
+      </defs>
+      <rect x="20" y="18" width="245" height="92" rx="12" fill="#fde0e3" stroke="#9c3342" stroke-width="2"/>
+      <text x="142" y="47" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="16" font-weight="700" fill="#9c3342">Block 1: Scale Development</text>
+      <text x="142" y="70" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="12" fill="#2b2723">Phát triển thang đo</text>
+      <text x="142" y="90" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11.2" fill="#574e45">Biến khái niệm thành chỉ báo hợp lệ</text>
+      <line x1="265" y1="64" x2="300" y2="64" stroke="#9c3342" stroke-width="2.2" marker-end="url(#arr5)"/>
+
+      <rect x="307" y="18" width="245" height="92" rx="12" fill="#fcf0b8" stroke="#8a6209" stroke-width="2"/>
+      <text x="429" y="47" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="16" font-weight="700" fill="#8a6209">Block 2: Measurement Scales</text>
+      <text x="429" y="70" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="12" fill="#2b2723">Các loại thang đo</text>
+      <text x="429" y="90" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11.2" fill="#574e45">Hệ thống số &amp; định dạng chấm điểm</text>
+      <line x1="552" y1="64" x2="587" y2="64" stroke="#9c3342" stroke-width="2.2" marker-end="url(#arr5)"/>
+
+      <rect x="594" y="18" width="246" height="92" rx="12" fill="#d6edf9" stroke="#256487" stroke-width="2"/>
+      <text x="717" y="47" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="16" font-weight="700" fill="#256487">Block 3: Questionnaire Design</text>
+      <text x="717" y="70" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="12" fill="#2b2723">Thiết kế bảng hỏi</text>
+      <text x="717" y="90" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11.2" fill="#574e45">Lắp ráp, câu chữ &amp; điều tra thử</text>
+    </svg>
+    <div class="diagram-cap">Hình 5.1: Ba khối liên hoàn chuyển hóa lý thuyết thành bảng hỏi định lượng sẵn sàng khảo sát.</div>
+  </div>
+</section>
+
+<section class="chapter-sec" id="scale-dev">
+  <div class="sec-heading-wrap">
+    <span class="sec-num">02</span>
+    <h2 class="sec-title">Phát triển thang đo (Scale Development)</h2>
+  </div>
+
+  <h3 class="sub-title">2.1. Measurement, Latent Variables &amp; Indicators</h3>
+  <p><strong>Measurement</strong> (đo lường) là quá trình kết nối khái niệm nghiên cứu với một hoặc nhiều <strong>latent variables</strong> (biến tiềm ẩn), và các biến tiềm ẩn đó tiếp tục được nối với các <strong>observed variables</strong> (biến quan sát — còn gọi là <em>manifest variables</em>, <em>indicators</em> hay <em>items</em>) (Bollen, 1989). Một <strong>scale</strong> (thang đo) là tập hợp các biến quan sát được thiết kế để cùng đo lường một khái niệm duy nhất.</p>
+  <p>Vì sao cần nhiều câu hỏi (items)? Một số biến kinh doanh như <strong>doanh thu, thu nhập hay chi phí</strong> đo thẳng bằng một con số. Tuy nhiên, phần lớn khái niệm hành vi là <strong>latent variables</strong> không nhìn thấy trực tiếp (như <em>thái độ khách hàng với thương hiệu</em>, <em>động lực làm việc</em>, <em>định hướng học hỏi tổ chức</em>). Ta cần nhiều câu hỏi có chủ đích để mô thức tổng hợp của chúng phản ánh khái niệm ẩn bên trong.</p>
+
+  <div class="table-wrap">
+    <table class="notebook-table">
+      <thead>
+        <tr>
+          <th style="width:28%;">Loại khái niệm (Construct Type)</th>
+          <th style="width:32%;">Định nghĩa</th>
+          <th style="width:40%;">Cấu trúc minh họa từ slide</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>First-order (unidimensional) construct</strong><br/><em>(Khái niệm bậc nhất / đơn hướng)</em></td>
+          <td>Đo lường trực tiếp bằng <strong>một tập biến quan sát duy nhất</strong>.</td>
+          <td>Construct → Items<br/>(vd. <code class="inline">INTENTIONS</code> → <code class="inline">P1, P2, P3</code>)</td>
+        </tr>
+        <tr>
+          <td><strong>Higher-order (multidimensional) construct</strong><br/><em>(Khái niệm bậc cao / đa hướng)</em></td>
+          <td>Gồm <strong>nhiều thành phần (dimensions)</strong>; không thể đo bằng một tập phẳng duy nhất mà mỗi thành phần có thang đo riêng (bậc hai, bậc ba...).</td>
+          <td>2nd-order → 1st-order Dimensions → Items:<br/>• <code class="inline">BENEF</code> → <code class="inline">BFUNC, BHED, BSOC</code> → <code class="inline">B1–B8</code><br/>• <code class="inline">COSTS</code> → <code class="inline">CEFF, CPRIV, CDIFF</code> → <code class="inline">C1–C8</code><br/>• <code class="inline">INCENT</code> → <code class="inline">IALTR, IACCES, IENV, IPRED, ITRUST</code> → <code class="inline">I1–I14</code></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="lab-card">
+    <span class="lab-badge">🧬 Explorer 5.1</span>
+    <h3 class="lab-title">Khám phá cấu trúc Construct (First-order vs. Higher-order)</h3>
+    <p class="lab-desc">Bấm chọn từng construct trong slide để nhìn trực quan tầng liên kết xuống các biến quan sát:</p>
+    <div class="btn-group" id="conBtns">
+      <button type="button" class="btn soft active" data-c="INTENTIONS">INTENTIONS (Bậc 1)</button>
+      <button type="button" class="btn soft" data-c="BENEF">BENEF (Bậc 2)</button>
+      <button type="button" class="btn soft" data-c="COSTS">COSTS (Bậc 2)</button>
+      <button type="button" class="btn soft" data-c="INCENT">INCENT (Bậc 2)</button>
+    </div>
+    <div id="conView" class="feedback-box" style="background:#fffdf9;"></div>
+  </div>
+
+  <div class="sticky tip">
+    <div class="sticky-title">🧰 3 cách có được thang đo trong nghiên cứu kinh doanh</div>
+    <ol class="clean-list">
+      <li><strong>Adopt an existing scale:</strong> Kế thừa nguyên bản thang đo đã được các nghiên cứu trước kiểm chứng.</li>
+      <li><strong>Adapt an existing scale:</strong> Hiệu chỉnh thang đo có sẵn cho phù hợp bối cảnh nghiên cứu (thị trường, văn hóa, đối tượng).</li>
+      <li><strong>Develop a brand-new scale:</strong> Xây dựng thang đo hoàn toàn mới từ đầu.</li>
+    </ol>
+  </div>
+
+  <h3 class="sub-title">2.2. Quy trình phát triển thang đo 8 bước của Churchill (1979)</h3>
+  <p>Khi phát triển mới hoặc hiệu chỉnh bài bản một thang đo, nhà nghiên cứu tuân theo mô hình kinh điển của <strong>Churchill (1979)</strong> (<em>Journal of Marketing Research</em>, 16(1), 64–73):</p>
+
+  <div class="diagram-box">
+    <svg viewBox="0 0 860 225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Quy trình 8 bước của Churchill 1979">
+      <defs>
+        <marker id="arrCh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M1 1 L9 5 L1 9 z" fill="#9c3342"/>
+        </marker>
+      </defs>
+      <rect x="16" y="6" width="405" height="22" rx="6" fill="#fde0e3"/>
+      <text x="218" y="21" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="10.5" font-weight="700" fill="#9c3342">GIAI ĐOẠN 1: XÂY DỰNG BIẾN (Item generation)</text>
+      <rect x="438" y="6" width="406" height="22" rx="6" fill="#fcf0b8"/>
+      <text x="641" y="21" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="10.5" font-weight="700" fill="#8a6209">GIAI ĐOẠN 2: ĐÁNH GIÁ SƠ BỘ (Preliminary)</text>
+
+      <rect x="16" y="38" width="186" height="62" rx="10" fill="#fde0e3" stroke="#9c3342" stroke-width="1.8"/>
+      <text x="109" y="63" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="14.5" font-weight="700" fill="#9c3342">1. Specify domain</text>
+      <text x="109" y="83" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="10.8" fill="#2b2723">Xác định miền khái niệm</text>
+      <line x1="202" y1="69" x2="229" y2="69" stroke="#9c3342" stroke-width="2" marker-end="url(#arrCh)"/>
+
+      <rect x="235" y="38" width="186" height="62" rx="10" fill="#fde0e3" stroke="#9c3342" stroke-width="1.8"/>
+      <text x="328" y="63" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="14.5" font-weight="700" fill="#9c3342">2. Generate items</text>
+      <text x="328" y="83" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="10.8" fill="#2b2723">Tài liệu, nhóm &amp; phỏng vấn</text>
+      <line x1="421" y1="69" x2="448" y2="69" stroke="#9c3342" stroke-width="2" marker-end="url(#arrCh)"/>
+
+      <rect x="454" y="38" width="186" height="62" rx="10" fill="#fcf0b8" stroke="#8a6209" stroke-width="1.8"/>
+      <text x="547" y="63" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="14.5" font-weight="700" fill="#8a6209">3. Collect pilot data</text>
+      <text x="547" y="83" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="10.8" fill="#2b2723">Thu thập dữ liệu thử (pilot)</text>
+      <line x1="640" y1="69" x2="667" y2="69" stroke="#9c3342" stroke-width="2" marker-end="url(#arrCh)"/>
+
+      <rect x="673" y="38" width="171" height="62" rx="10" fill="#fcf0b8" stroke="#8a6209" stroke-width="1.8"/>
+      <text x="758" y="63" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="14.5" font-weight="700" fill="#8a6209">4. Purify measure</text>
+      <text x="758" y="83" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="10.8" fill="#2b2723">Cronbach's Alpha &amp; EFA</text>
+
+      <path d="M758 100 L758 118 L109 118 L109 144" fill="none" stroke="#9c3342" stroke-width="2" marker-end="url(#arrCh)"/>
+      <rect x="16" y="124" width="828" height="20" rx="6" fill="#d4f1e2"/>
+      <text x="430" y="138" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="10.5" font-weight="700" fill="#1d6b47">GIAI ĐOẠN 3: ĐÁNH GIÁ CHÍNH THỨC (Formal assessment)</text>
+
+      <rect x="16" y="150" width="186" height="62" rx="10" fill="#d4f1e2" stroke="#1d6b47" stroke-width="1.8"/>
+      <text x="109" y="175" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="14.5" font-weight="700" fill="#1d6b47">5. Main survey data</text>
+      <text x="109" y="195" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="10.8" fill="#2b2723">Thu thập dữ liệu chính thức</text>
+      <line x1="202" y1="181" x2="229" y2="181" stroke="#9c3342" stroke-width="2" marker-end="url(#arrCh)"/>
+
+      <rect x="235" y="150" width="186" height="62" rx="10" fill="#d4f1e2" stroke="#1d6b47" stroke-width="1.8"/>
+      <text x="328" y="175" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="14.5" font-weight="700" fill="#1d6b47">6. Assess reliability</text>
+      <text x="328" y="195" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="10.8" fill="#2b2723">Cronbach's Alpha dữ liệu mới</text>
+      <line x1="421" y1="181" x2="448" y2="181" stroke="#9c3342" stroke-width="2" marker-end="url(#arrCh)"/>
+
+      <rect x="454" y="150" width="186" height="62" rx="10" fill="#d6edf9" stroke="#256487" stroke-width="1.8"/>
+      <text x="547" y="175" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="14.5" font-weight="700" fill="#256487">7. Construct validity</text>
+      <text x="547" y="195" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="10.8" fill="#2b2723">MTMM / CFA / SEM</text>
+      <line x1="640" y1="181" x2="667" y2="181" stroke="#9c3342" stroke-width="2" marker-end="url(#arrCh)"/>
+
+      <rect x="673" y="150" width="171" height="62" rx="10" fill="#ebe3fb" stroke="#573d91" stroke-width="1.8"/>
+      <text x="758" y="175" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="14.5" font-weight="700" fill="#573d91">8. Develop norms</text>
+      <text x="758" y="195" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="10.8" fill="#2b2723">Xây chuẩn cho thang đo chốt</text>
+    </svg>
+    <div class="diagram-cap">Hình 5.2: Mô hình 8 bước Churchill (1979) gom thành 3 giai đoạn thực tiễn (Slide 13).</div>
+  </div>
+
+  <ul class="clean-list">
+    <li><strong>Item generation (Xây dựng biến):</strong> Tổng quan lý thuyết &amp; nghiên cứu thực nghiệm → soạn thang đo nháp → hiệu chỉnh qua <strong>thảo luận nhóm</strong> (<span class="term">group discussions</span>) và <strong>thảo luận tay đôi</strong> (<span class="term">one-on-one interviews</span>) → thang đo nháp cuối.</li>
+    <li><strong>Preliminary assessment (Đánh giá sơ bộ):</strong> Khảo sát thử định lượng → kiểm tra <strong>item-total correlation</strong> (tương quan biến-tổng) và <strong>Cronbach's Alpha</strong> → chạy <strong>Exploratory Factor Analysis (EFA)</strong> xem hệ số tải nhân tố và phương sai trích → thang đo chính thức.</li>
+    <li><strong>Formal assessment (Đánh giá chính thức):</strong> Nghiên cứu định lượng chính thức → kiểm tra lại <strong>Cronbach's Alpha</strong> và <strong>EFA</strong> → chạy <strong>Confirmatory Factor Analysis (CFA)</strong> (hệ số tải, độ tin cậy tổng hợp, phương sai trích) và <strong>Structural Equation Modeling (SEM)</strong> (kiểm định quan hệ lý thuyết).</li>
+  </ul>
+
+  <h3 class="sub-title">2.3. Ba tiêu chí đánh giá chất lượng thang đo</h3>
+  <div class="polaroid-grid">
+    <div class="polaroid">
+      <div class="polaroid-cap">🧭 1. Dimensionality (Hướng)</div>
+      <p>Làm rõ thang đo là <strong>unidimensional</strong> (đơn hướng — đo một khía cạnh duy nhất) hay <strong>multidimensional</strong> (đa hướng — nhiều thành phần tách biệt).</p>
+    </div>
+    <div class="polaroid">
+      <div class="polaroid-cap">🔁 2. Reliability (Độ tin cậy)</div>
+      <p>Phản ánh tính <strong>nhất quán (<span class="term">consistency</span>)</strong> khi lặp lại phép đo. Chỉ số phổ biến nhất là <span class="term">internal consistency</span> đo bằng <strong>Cronbach's Alpha</strong>, cho thấy mức độ gắn kết giữa các item trong cùng thang đo.</p>
+    </div>
+    <div class="polaroid" style="grid-column: 1 / -1;">
+      <div class="polaroid-cap">🎯 3. Validity (Độ giá trị — 5 khía cạnh)</div>
+      <p>Đảm bảo thang đo <em>thực sự</em> đo đúng khái niệm nó tuyên bố đo:</p>
+      <ul class="clean-list">
+        <li><strong>Content validity</strong> (<em>Giá trị nội dung</em>): Kiểm tra định tính xem các item có bao phủ đầy đủ ý nghĩa khái niệm hay không.</li>
+        <li><strong>Convergent validity</strong> (<em>Giá trị hội tụ</em>): Mức độ đồng thuận (hội tụ) giữa nhiều chỉ báo / phép đo lặp lại của <em>cùng một</em> khái niệm.</li>
+        <li><strong>Discriminant validity</strong> (<em>Giá trị phân biệt</em>): Mức độ tách biệt rõ ràng giữa hai thang đo đo lường hai khái niệm <em>khác nhau</em>.</li>
+        <li><strong>Nomological validity</strong> (<em>Giá trị liên hệ lý thuyết</em>): Khái niệm có vận hành đúng như lý thuyết dự đoán khi nối với các biến khác trong mô hình không.</li>
+        <li><strong>Criterion validity</strong> (<em>Giá trị tiêu chuẩn</em>): Mức độ tương quan của thang đo với một thước đo / kết quả chuẩn bên ngoài.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="chapter-sec" id="scale-types">
+  <div class="sec-heading-wrap">
+    <span class="sec-num">03</span>
+    <h2 class="sec-title">Các loại thang đo (Types of Measurement Scales)</h2>
+  </div>
+
+  <h3 class="sub-title">3.1. Bốn cấp độ đo lường (Nominal, Ordinal, Interval, Ratio)</h3>
+  <div class="table-wrap">
+    <table class="notebook-table">
+      <thead>
+        <tr>
+          <th style="width:22%;">Cấp độ (Level)</th>
+          <th style="width:27%;">Thuộc tính cốt lõi</th>
+          <th style="width:28%;">Ý nghĩa toán học</th>
+          <th style="width:23%;">Ví dụ từ slide</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Nominal scale</strong><br/><em>(Thang định danh)</em></td><td>Phân loại đối tượng vào các nhóm có tên.</td><td>Con số chỉ là mã nhãn; <strong>không có thứ tự</strong>, không tính toán được.</td><td>Giới tính: <code class="inline">1 = Nữ</code>, <code class="inline">2 = Nam</code>.</td></tr>
+        <tr><td><strong>Ordinal scale</strong><br/><em>(Thang thứ bậc)</em></td><td>Các nhóm xếp thứ tự tăng hoặc giảm dần.</td><td>Cho biết <strong>lớn/nhỏ hơn</strong>, nhưng khoảng cách giữa các bậc không đảm bảo bằng nhau.</td><td>Học lực: <code class="inline">1 = Kém</code>, <code class="inline">2 = Trung bình</code>, <code class="inline">3 = Khá</code>, <code class="inline">4 = Giỏi</code>, <code class="inline">5 = Xuất sắc</code>.</td></tr>
+        <tr><td><strong>Interval scale</strong><br/><em>(Thang khoảng)</em></td><td>Xếp hạng với <strong>khoảng cách liên tục, bằng nhau</strong> và hai cực đối lập.</td><td>Hiệu số có ý nghĩa → tính được trung bình và chạy kiểm định tham số.</td><td><code class="inline">1 = Hoàn toàn không đồng ý</code> đến <code class="inline">5 = Hoàn toàn đồng ý</code>.</td></tr>
+        <tr><td><strong>Ratio scale</strong><br/><em>(Thang tỉ lệ)</em></td><td>Đo định lượng có khoảng bằng nhau <strong>và điểm 0 tuyệt đối (<span class="term">true zero</span>)</strong>.</td><td>Mọi phép toán số học và tỉ số đều có ý nghĩa.</td><td>Tuổi của người trả lời (tính bằng năm).</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="sub-title">3.2. Ba định dạng thang đo thái độ phổ biến (Thử tương tác trực tiếp!)</h3>
+  <div class="lab-card">
+    <span class="lab-badge">🎚️ Interactive Sandbox 5.2</span>
+    <h3 class="lab-title">Trải nghiệm Likert, Semantic Differential &amp; Stapel Scale</h3>
+    <p class="lab-desc">Bấm chọn điểm trực tiếp trên cả 3 định dạng từ slide để cảm nhận khác biệt thị giác và mã hóa số học:</p>
+
+    <div class="paper-card" style="margin:12px 0;padding:16px;">
+      <strong>1. Likert scale (5 mức — đối xứng):</strong>
+      <p style="margin:4px 0 8px;font-size:14px;"><em>"Tôi hài lòng với dịch vụ của công ty giao hàng:"</em></p>
+      <div class="btn-group" id="likertGrp"></div>
+      <div id="likertOut" style="font-size:13.5px;color:var(--accent);font-weight:600;margin-top:4px;"></div>
+    </div>
+
+    <div class="paper-card" style="margin:12px 0;padding:16px;">
+      <strong>2. Semantic differential scale (7 mức — 2 cực đối nghĩa):</strong>
+      <p style="margin:4px 0 8px;font-size:14px;"><em>"Đánh giá của bạn về thương hiệu thời trang Hoa Tho:"</em></p>
+      <div style="display:flex;align-items:center;flex-wrap:wrap;gap:6px;">
+        <span style="font-size:13px;font-weight:600;color:var(--coral-dark);">Rất không thích</span>
+        <div class="btn-group" id="semGrp" style="margin:0;"></div>
+        <span style="font-size:13px;font-weight:600;color:var(--mint-dark);">Rất thích</span>
+      </div>
+      <div id="semOut" style="font-size:13.5px;color:var(--accent);font-weight:600;margin-top:6px;"></div>
+    </div>
+
+    <div class="paper-card" style="margin:12px 0;padding:16px;">
+      <strong>3. Stapel scale (-5 đến +5 — 1 tính từ ở giữa):</strong>
+      <p style="margin:4px 0 8px;font-size:14px;"><em>"Bạn đánh giá thái độ phục vụ của nhân viên thế nào?"</em> — Từ khóa trung tâm: <mark class="hl-mint"><strong>Friendly (Thân thiện)</strong></mark></p>
+      <div class="btn-group" id="stapelGrp"></div>
+      <div id="stapelOut" style="font-size:13.5px;color:var(--accent);font-weight:600;margin-top:4px;"></div>
+    </div>
+  </div>
+</section>
+
+<section class="chapter-sec" id="questionnaire">
+  <div class="sec-heading-wrap">
+    <span class="sec-num">04</span>
+    <h2 class="sec-title">Thiết kế bảng hỏi (Designing the Questionnaire)</h2>
+  </div>
+
+  <div class="polaroid-grid">
+    <div class="polaroid">
+      <div class="polaroid-cap">📄 Structured questionnaire</div>
+      <p><em>Bảng hỏi cấu trúc / chi tiết</em> — dùng cho thu thập dữ liệu <strong>định lượng (<span class="term">quantitative</span>)</strong> với câu hỏi và phương án trả lời chuẩn hóa.</p>
+    </div>
+    <div class="polaroid">
+      <div class="polaroid-cap">💬 Unstructured / Discussion guideline</div>
+      <p><em>Dàn bài hướng dẫn thảo luận</em> — dùng cho thu thập dữ liệu <strong>định tính (<span class="term">qualitative</span>)</strong> (phỏng vấn sâu, thảo luận nhóm).</p>
+    </div>
+  </div>
+  <p>Một bảng hỏi tốt phải đáp ứng <strong>2 yêu cầu cơ bản</strong>: (1) chứa <strong>đủ mọi câu hỏi</strong> cần thiết để thu dữ liệu nghiên cứu; (2) <strong>khuyến khích người trả lời hợp tác</strong> và phản hồi trung thực.</p>
+
+  <h3 class="sub-title">4.2. Quy trình 8 bước thiết kế bảng hỏi</h3>
+  <div class="diagram-box">
+    <svg viewBox="0 0 860 198" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Quy trình 8 bước thiết kế bảng hỏi">
+      <defs>
+        <marker id="arrQ5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M1 1 L9 5 L1 9 z" fill="#256487"/>
+        </marker>
+      </defs>
+      <rect x="16" y="16" width="186" height="64" rx="10" fill="#d6edf9" stroke="#256487" stroke-width="1.8"/>
+      <text x="109" y="42" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="14.5" font-weight="700" fill="#256487">1. Specify data</text>
+      <text x="109" y="62" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="10.8" fill="#2b2723">Ý kiến / hành vi / thuộc tính</text>
+      <line x1="202" y1="48" x2="229" y2="48" stroke="#256487" stroke-width="2" marker-end="url(#arrQ5)"/>
+
+      <rect x="235" y="16" width="186" height="64" rx="10" fill="#d6edf9" stroke="#256487" stroke-width="1.8"/>
+      <text x="328" y="42" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="14.5" font-weight="700" fill="#256487">2. Interview mode</text>
+      <text x="328" y="62" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="10.8" fill="#2b2723">Trực tiếp / ĐT / thư / Internet</text>
+      <line x1="421" y1="48" x2="448" y2="48" stroke="#256487" stroke-width="2" marker-end="url(#arrQ5)"/>
+
+      <rect x="454" y="16" width="186" height="64" rx="10" fill="#fcf0b8" stroke="#8a6209" stroke-width="1.8"/>
+      <text x="547" y="42" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="14.5" font-weight="700" fill="#8a6209">3. Evaluate content</text>
+      <text x="547" y="62" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="10.8" fill="#2b2723">4 bộ lọc nội dung câu hỏi</text>
+      <line x1="640" y1="48" x2="667" y2="48" stroke="#256487" stroke-width="2" marker-end="url(#arrQ5)"/>
+
+      <rect x="673" y="16" width="171" height="64" rx="10" fill="#fcf0b8" stroke="#8a6209" stroke-width="1.8"/>
+      <text x="758" y="42" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="14.5" font-weight="700" fill="#8a6209">4. Response format</text>
+      <text x="758" y="62" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="10.8" fill="#2b2723">Câu đóng vs. câu mở</text>
+
+      <path d="M758 80 L758 98 L109 98 L109 114" fill="none" stroke="#256487" stroke-width="2" marker-end="url(#arrQ5)"/>
+
+      <rect x="16" y="118" width="186" height="64" rx="10" fill="#fde0e3" stroke="#9c3342" stroke-width="1.8"/>
+      <text x="109" y="144" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="14.5" font-weight="700" fill="#9c3342">5. Question wording</text>
+      <text x="109" y="164" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="10.8" fill="#2b2723">Tránh double-barreled</text>
+      <line x1="202" y1="150" x2="229" y2="150" stroke="#256487" stroke-width="2" marker-end="url(#arrQ5)"/>
+
+      <rect x="235" y="118" width="186" height="64" rx="10" fill="#ebe3fb" stroke="#573d91" stroke-width="1.8"/>
+      <text x="328" y="144" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="14.5" font-weight="700" fill="#573d91">6. Structure</text>
+      <text x="328" y="164" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="10.8" fill="#2b2723">Mở đầu → Chính → Kết thúc</text>
+      <line x1="421" y1="150" x2="448" y2="150" stroke="#256487" stroke-width="2" marker-end="url(#arrQ5)"/>
+
+      <rect x="454" y="118" width="186" height="64" rx="10" fill="#d4f1e2" stroke="#1d6b47" stroke-width="1.8"/>
+      <text x="547" y="144" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="14.5" font-weight="700" fill="#1d6b47">7. Physical layout</text>
+      <text x="547" y="164" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="10.8" fill="#2b2723">Bố cục, phông chữ, nhất quán</text>
+      <line x1="640" y1="150" x2="667" y2="150" stroke="#256487" stroke-width="2" marker-end="url(#arrQ5)"/>
+
+      <rect x="673" y="118" width="171" height="64" rx="10" fill="#d4f1e2" stroke="#1d6b47" stroke-width="1.8"/>
+      <text x="758" y="144" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="14.5" font-weight="700" fill="#1d6b47">8. Pilot → Final</text>
+      <text x="758" y="164" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="10.8" fill="#2b2723">Điều tra thử → Sửa → Chốt</text>
+    </svg>
+    <div class="diagram-cap">Hình 5.3: Quy trình 8 bước biến thang đo đã kiểm chứng thành bảng hỏi chính thức.</div>
+  </div>
+
+  <ol class="step-list">
+    <li><strong>Specify the data to collect:</strong> Liệt kê mọi dữ liệu cần dựa trên vấn đề nghiên cứu; phân rõ từng mục là <strong>opinion</strong> (ý kiến), <strong>behavior</strong> (hành vi) hay <strong>attribute</strong> (thuộc tính).</li>
+    <li><strong>Choose the interview mode:</strong> Chọn phương thức phù hợp bối cảnh — <strong>face-to-face</strong> (trực tiếp), <strong>telephone</strong> (điện thoại), <strong>mail</strong> (thư bưu điện) hoặc <strong>Internet (gồm email)</strong>.</li>
+    <li><strong>Evaluate question content (4 bộ lọc):</strong> Với từng câu hỏi, tự kiểm: (a) Người trả lời có <strong>hiểu</strong> không? (b) Họ có <strong>đủ thông tin</strong> để trả lời không? (c) Họ có <strong>sẵn lòng chia sẻ</strong> không? (d) Câu trả lời có <strong>thật sự là dữ liệu</strong> bạn cần không?</li>
+    <li><strong>Choose the response format:</strong> Chọn giữa <strong>closed-ended questions</strong> (câu hỏi đóng: Có/Không nhị phân, xếp hạng, chọn 1, chọn nhiều) và <strong>open-ended questions</strong> (câu hỏi mở: trả lời tự do).</li>
+    <li><strong>Determine question wording:</strong> Từ ngữ đơn giản, quen thuộc, ngắn gọn, cụ thể, <strong>không bắt người trả lời đoán</strong> — đặc biệt tránh câu hỏi kép (<strong>double-barreled questions</strong>).</li>
+    <li><strong>Organize the questionnaire structure (3 phần):</strong>
+      <ul class="clean-list">
+        <li><em>Opening (Phần mở đầu):</em> Giới thiệu người/tổ chức nghiên cứu, mục đích khảo sát, tầm quan trọng của người trả lời, cam kết bảo mật (chỉ dùng cho nghiên cứu) và lời cảm ơn.</li>
+        <li><em>Main body (Phần chính):</em> (1) <strong>Screening questions</strong> (<em>câu sàng lọc</em>) đúng đối tượng; (2) <strong>Core content questions</strong> (<em>nội dung chính</em> — thang đo); (3) <strong>Demographic/personal data</strong> (<em>dữ liệu cá nhân</em>: giới tính, tuổi, học vấn, thu nhập, chức danh).</li>
+        <li><em>Closing (Phần kết thúc):</em> Lời cảm ơn chân thành (<em>"Xin chân thành cảm ơn sự hợp tác của Anh/Chị!"</em>), và với khảo sát qua thư/online thì nêu rõ <strong>hạn chót phản hồi (<span class="term">response deadline</span>)</strong>.</li>
+      </ul>
+    </li>
+    <li><strong>Design the layout (Hình thức bảng hỏi):</strong> Tiêu đề ngắn gọn, rõ ràng; có hướng dẫn, lời cảm ơn, thông tin liên hệ gửi lại; đưa câu quan trọng/hấp dẫn lên gần đầu; dùng <strong>thang đo nhất quán</strong> xuyên suốt; nhấn mạnh từ khóa bằng <strong>in đậm</strong>, <em>in nghiêng</em> hoặc gạch chân; phông chữ, cỡ chữ và giãn dòng sạch sẽ, dễ điền.</li>
+    <li><strong>Pilot test → Revise → Finalize (Điều tra thử):</strong> Chạy khảo sát thử mẫu nhỏ để kiểm 5 câu hỏi: (1) Mất bao lâu để hoàn thành? (2) Hướng dẫn rõ hết chưa? (3) Câu nào mơ hồ/đa nghĩa? (4) Câu nào khó trả lời? (5) Còn sót nội dung quan trọng nào không?</li>
+  </ol>
+
+  <div class="lab-card">
+    <span class="lab-badge">✂️ Fixer 5.3</span>
+    <h3 class="lab-title">Tách câu hỏi kép (Double-Barreled Question Fixer)</h3>
+    <div class="sticky warning" style="margin:10px 0;">
+      <div class="sticky-title">⚠️ Câu hỏi yếu (từ slide)</div>
+      <p><em>"Nhân viên chăm sóc khách hàng nhiệt tình <strong>và</strong> phản hồi nhanh chóng."</em><br/>Nếu khách thấy nhân viên rất nhiệt tình (5) nhưng trả lời chậm (2), họ không thể cho một con điểm trung thực!</p>
+    </div>
+    <button type="button" class="btn primary" id="splitBtn">✂️ Tách thành 2 câu đơn chuẩn mực</button>
+    <div id="splitOut" class="feedback-box ok" style="display:none;margin-top:10px;">
+      <strong>✅ Sau khi tách (single-idea statements):</strong>
+      <ul class="clean-list">
+        <li><strong>Câu 1:</strong> <em>"Nhân viên chăm sóc khách hàng nhiệt tình hỗ trợ."</em> (Thang Likert 1–5)</li>
+        <li><strong>Câu 2:</strong> <em>"Nhân viên chăm sóc khách hàng phản hồi nhanh chóng."</em> (Thang Likert 1–5)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="lab-card">
+    <span class="lab-badge">🛫 Pilot Checklist 5.4</span>
+    <h3 class="lab-title">Bảng kiểm trước khi phát bảng hỏi chính thức</h3>
+    <div class="mini-bar-bg"><div class="mini-bar-fill" id="ch5Bar"></div></div>
+    <div id="ch5Txt" style="font-size:13px;font-weight:600;color:var(--accent);margin-bottom:8px;">0/5 mục đã hoàn thành (0%)</div>
+    <ul class="checklist" data-store-key="ch5_pilot" data-bar="ch5Bar" data-txt="ch5Txt">
+      <li><input type="checkbox" id="pl_1"><label for="pl_1">Đã đo thời gian hoàn thành bảng hỏi (tránh quá dài gây mệt mỏi).</label></li>
+      <li><input type="checkbox" id="pl_2"><label for="pl_2">Mọi hướng dẫn điền phiếu đều rõ ràng, dễ hiểu.</label></li>
+      <li><input type="checkbox" id="pl_3"><label for="pl_3">Đã loại hết câu hỏi mơ hồ hoặc <em>double-barreled</em>.</label></li>
+      <li><input type="checkbox" id="pl_4"><label for="pl_4">Đã phát hiện &amp; chỉnh các câu khó trả lời với người tham gia.</label></li>
+      <li><input type="checkbox" id="pl_5"><label for="pl_5">Không bỏ sót nội dung quan trọng (kể cả câu sàng lọc &amp; deadline online).</label></li>
+    </ul>
+  </div>
+</section>
+
+<section class="chapter-sec" id="synthesis">
+  <div class="sec-heading-wrap">
+    <span class="sec-num">05</span>
+    <h2 class="sec-title">Kết nối toàn bộ (Putting It All Together)</h2>
+  </div>
+  <div class="sticky example">
+    <div class="sticky-title">📦 Hành trình biến "Sự hài lòng dịch vụ giao hàng" thành dữ liệu phân tích</div>
+    <ol class="clean-list">
+      <li><strong>Construct &amp; Scale:</strong> Định nghĩa <em>service satisfaction</em> là <strong>latent variable</strong>, kế thừa/hiệu chỉnh item đã kiểm chứng (Churchill Bước 1–2) và rà soát <strong>content validity</strong> qua chuyên gia / thảo luận nhóm.</li>
+      <li><strong>Level &amp; Format:</strong> Chọn <strong>interval-level 5-point Likert scale</strong> (<code class="inline">1 = Hoàn toàn không đồng ý</code> đến <code class="inline">5 = Hoàn toàn đồng ý</code>) cho thái độ cốt lõi, cộng câu <strong>nominal</strong> (<em>Giới tính</em>) và <strong>ratio</strong> (<em>Tuổi</em>) cho nhân khẩu học.</li>
+      <li><strong>Questionnaire Design:</strong> Đặt câu <strong>screening</strong> trước (vd. <em>"Anh/Chị có dùng dịch vụ giao hàng trong 30 ngày qua không?"</em>), nối tiếp các phát biểu đơn ý (tránh <em>double-barreled</em>), dữ liệu cá nhân và lời cảm ơn cuối phiếu.</li>
+      <li><strong>Pilot &amp; Validation:</strong> Điều tra thử (<span class="term">pilot test</span>) độ rõ và thời lượng, làm sạch thang đo bằng <strong>Cronbach's Alpha</strong> &amp; <strong>EFA</strong>, rồi phát bảng hỏi chính thức sẵn sàng cho kiểm định <strong>CFA/SEM</strong>.</li>
+    </ol>
+  </div>
+
+  <details class="scrap-fold">
+    <summary>📚 Nguồn gốc, trích dẫn học thuật &amp; phạm vi giới hạn</summary>
+    <div class="fold-body">
+      <ul class="clean-list">
+        <li><strong>Nguồn chính:</strong> <em>Chương 5 – Phát triển thang đo và thiết kế bảng hỏi</em> (<code>RMD3001 – Phương pháp nghiên cứu khoa học</code>), Khoa Quản trị Kinh doanh, DUE, 37 slides.</li>
+        <li><strong>Tài liệu trích dẫn chính trong slide:</strong> William Thomson (Lord Kelvin, 1883) về đo lường; Bollen, K. A. (1989) định nghĩa phép đo kết nối khái niệm, biến tiềm ẩn và biến quan sát; Churchill, G. A. (1979), <em>A Paradigm for Developing Better Measures of Marketing Constructs</em>, <em>Journal of Marketing Research</em>, 16(1), 64–73 (<code>https://doi.org/10.2307/3150876</code>).</li>
+        <li><strong>Giới hạn tài liệu:</strong> Các ngưỡng cắt số học (<span class="term">cutoff thresholds</span>) cụ thể cho Cronbach's Alpha, hệ số tải EFA, AVE và chỉ số độ phù hợp mô hình CFA không được nêu trong slide Chương 5 mà thuộc các chương phân tích dữ liệu của RMD3001.</li>
+      </ul>
+    </div>
+  </details>
+</section>
+
+
+    <nav class="chapter-footer-nav" aria-label="Điều hướng chương">
+      <a class="nav-card" href="chapter-4-literature-review.html"><span class="label">← Chương trước</span><strong>Chapter 04: Tổng quan tài liệu nghiên cứu</strong></a>
+      <a class="nav-card center" href="../index.html"><span class="label">Mục lục</span><strong>← Trang chủ (index.html)</strong></a>
+      <a class="nav-card right" href="../index.html"><span class="label">Hoàn tất 5 chương 🎉</span><strong>Xem tiến độ tại trang chủ →</strong></a>
+    </nav>
+
+    <footer class="page-footer">
+      Sổ tay học tập tương tác • <strong>RMD3001 – Phương pháp nghiên cứu khoa học</strong> (Faculty of Business Administration, DUE)<br/>
+      Phiên bản Việt hóa (giữ nguyên thuật ngữ chuyên ngành tiếng Anh) • Self-contained HTML Scrapbook
+    </footer>
+  </main>
+
+  <script>
+
+(function(){
+  // Progress bar
+  const fill = document.getElementById('progressFill');
+  function updateProgress() {
+    if (!fill) return;
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = h > 0 ? Math.min(100, Math.max(0, (window.scrollY / h) * 100)) : 0;
+    fill.style.width = pct.toFixed(1) + '%';
+  }
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  updateProgress();
+
+  // Active TOC highlighting
+  const tocLinks = Array.from(document.querySelectorAll('.toc-pills a[href^="#"]'));
+  if (tocLinks.length && 'IntersectionObserver' in window) {
+    const map = {};
+    tocLinks.forEach(a => {
+      const id = a.getAttribute('href').slice(1);
+      if (id) map[id] = a;
+    });
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(en => {
+        if (en.isIntersecting && map[en.target.id]) {
+          tocLinks.forEach(l => l.classList.remove('active'));
+          map[en.target.id].classList.add('active');
+        }
+      });
+    }, { rootMargin: '-25% 0px -65% 0px' });
+    Object.keys(map).forEach(id => {
+      const el = document.getElementById(id);
+      if (el) obs.observe(el);
+    });
+  }
+
+  // Chapter completion state synced with index.html
+  const STORAGE_KEY = "scrapbook_research_method_5ch_progress_v1";
+  const CHAPTER_ID = "ch5";
+  function loadChapterProgress() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); }
+    catch { return {}; }
+  }
+  function saveChapterProgress(obj) {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(obj)); }
+    catch {}
+  }
+  const doneChk = document.getElementById("chapterDoneChk");
+  const doneLabel = document.getElementById("chapterDoneLabel");
+  const doneText = document.getElementById("chapterDoneText");
+  function syncDoneUI(isDone) {
+    if (!doneChk || !doneLabel || !doneText) return;
+    doneChk.checked = isDone;
+    doneLabel.classList.toggle("is-done", isDone);
+    doneText.textContent = isDone ? "Đã đọc xong" : "Đánh dấu đã đọc";
+  }
+  syncDoneUI(Boolean(loadChapterProgress()[CHAPTER_ID]));
+  if (doneChk) {
+    doneChk.addEventListener("change", () => {
+      const p = loadChapterProgress();
+      p[CHAPTER_ID] = doneChk.checked;
+      saveChapterProgress(p);
+      syncDoneUI(doneChk.checked);
+    });
+  }
+
+  // Persistent checklists with data-store-key
+  document.querySelectorAll('.checklist[data-store-key]').forEach(list => {
+    const storeKey = 'rmd3001_chk_' + list.dataset.storeKey;
+    const saved = JSON.parse(localStorage.getItem(storeKey) || '{}');
+    const boxes = Array.from(list.querySelectorAll('input[type="checkbox"]'));
+    const barId = list.dataset.bar;
+    const txtId = list.dataset.txt;
+
+    function updateChkUI() {
+      let count = 0;
+      const state = {};
+      boxes.forEach((b, i) => {
+        const id = b.id || ('idx_' + i);
+        state[id] = b.checked;
+        if (b.checked) count++;
+        const li = b.closest('li');
+        if (li) li.classList.toggle('checked', b.checked);
+      });
+      localStorage.setItem(storeKey, JSON.stringify(state));
+      const pct = boxes.length ? Math.round((count / boxes.length) * 100) : 0;
+      if (barId) {
+        const bar = document.getElementById(barId);
+        if (bar) bar.style.width = pct + '%';
+      }
+      if (txtId) {
+        const txt = document.getElementById(txtId);
+        if (txt) txt.textContent = count + '/' + boxes.length + ' mục đã hoàn thành (' + pct + '%)';
+      }
+    }
+
+    boxes.forEach((b, i) => {
+      const id = b.id || ('idx_' + i);
+      if (saved[id]) b.checked = true;
+      b.addEventListener('change', updateChkUI);
+    });
+    updateChkUI();
+  });
+})();
+
+
+(function(){
+  const data = {
+    INTENTIONS: { type: "First-order (Unidimensional)", desc: "Đo trực tiếp bằng 1 tập biến quan sát duy nhất:", html: `<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;"><span class="tag-chip">INTENTIONS</span><span>→</span><span class="tag-chip neutral">P1</span><span class="tag-chip neutral">P2</span><span class="tag-chip neutral">P3</span></div>` },
+    BENEF: { type: "Higher-order (2nd-order, Multidimensional)", desc: "Gồm 3 thành phần bậc nhất → tổng 8 items (B1–B8):", html: `<div><span class="tag-chip">BENEF</span> → <strong>3 Dimensions:</strong> <code class="inline">BFUNC</code>, <code class="inline">BHED</code>, <code class="inline">BSOC</code> → <span class="tag-chip neutral">B1–B8</span></div>` },
+    COSTS: { type: "Higher-order (2nd-order, Multidimensional)", desc: "Gồm 3 thành phần bậc nhất → tổng 8 items (C1–C8):", html: `<div><span class="tag-chip">COSTS</span> → <strong>3 Dimensions:</strong> <code class="inline">CEFF</code>, <code class="inline">CPRIV</code>, <code class="inline">CDIFF</code> → <span class="tag-chip neutral">C1–C8</span></div>` },
+    INCENT: { type: "Higher-order (2nd-order, Multidimensional)", desc: "Gồm 5 thành phần bậc nhất → tổng 14 items (I1–I14):", html: `<div><span class="tag-chip">INCENT</span> → <strong>5 Dimensions:</strong> <code class="inline">IALTR</code>, <code class="inline">IACCES</code>, <code class="inline">IENV</code>, <code class="inline">IPRED</code>, <code class="inline">ITRUST</code> → <span class="tag-chip neutral">I1–I14</span></div>` }
+  };
+  const cView = document.getElementById('conView');
+  function showCon(k){
+    const d = data[k];
+    cView.innerHTML = `<strong>${k}</strong> — <em>${d.type}</em><p style="margin:6px 0 8px;">${d.desc}</p>${d.html}`;
+  }
+  document.querySelectorAll('#conBtns button').forEach(b=>{
+    b.addEventListener('click',()=>{
+      document.querySelectorAll('#conBtns button').forEach(x=>x.classList.remove('active'));
+      b.classList.add('active');
+      showCon(b.dataset.c);
+    });
+  });
+  showCon('INTENTIONS');
+
+  const lLabels = ["1 – Rất không đồng ý","2 – Không đồng ý","3 – Trung lập","4 – Đồng ý","5 – Rất đồng ý"];
+  const lGrp = document.getElementById('likertGrp');
+  const lOut = document.getElementById('likertOut');
+  lLabels.forEach((lbl, i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'btn soft' + (i===3?' active':''); b.textContent = lbl;
+    b.addEventListener('click',()=>{
+      lGrp.querySelectorAll('button').forEach(x=>x.classList.remove('active'));
+      b.classList.add('active');
+      lOut.textContent = `Mã hóa interval: ${i+1}/5 (${lbl.split('–')[1].trim()})`;
+    });
+    lGrp.appendChild(b);
+  });
+  lOut.textContent = 'Mã hóa interval: 4/5 (Đồng ý)';
+
+  const sGrp = document.getElementById('semGrp');
+  const sOut = document.getElementById('semOut');
+  for(let i=1;i<=7;i++){
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'btn soft' + (i===5?' active':''); b.textContent = String(i);
+    b.style.padding = '6px 12px';
+    b.addEventListener('click',()=>{
+      sGrp.querySelectorAll('button').forEach(x=>x.classList.remove('active'));
+      b.classList.add('active');
+      sOut.textContent = `Điểm Hoa Tho: ${i}/7 (${i<4?'Nghiêng về cực Không thích':i===4?'Trung tính':'Nghiêng về cực Thích'})`;
+    });
+    sGrp.appendChild(b);
+  }
+  sOut.textContent = 'Điểm Hoa Tho: 5/7 (Nghiêng về cực Thích)';
+
+  const stGrp = document.getElementById('stapelGrp');
+  const stOut = document.getElementById('stapelOut');
+  for(let i=-5;i<=5;i++){
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'btn soft' + (i===3?' active':''); b.textContent = (i>0?'+':'')+i;
+    b.style.padding = '5px 10px';
+    b.addEventListener('click',()=>{
+      stGrp.querySelectorAll('button').forEach(x=>x.classList.remove('active'));
+      b.classList.add('active');
+      stOut.textContent = `Điểm Stapel ("Friendly"): ${i>0?'+':''}${i} (${i>0?'Đánh giá tích cực về sự thân thiện':i===0?'Trung tính':'Đánh giá kém thân thiện'})`;
+    });
+    stGrp.appendChild(b);
+  }
+  stOut.textContent = 'Điểm Stapel ("Friendly"): +3 (Đánh giá tích cực về sự thân thiện)';
+
+  document.getElementById('splitBtn').addEventListener('click', ()=>{
+    document.getElementById('splitOut').style.display = 'block';
+  });
+})();
+
+  </script>
+</body>
+</html>

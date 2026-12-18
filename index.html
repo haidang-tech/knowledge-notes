@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Study Scrapbook — 3 Môn học • 19 Chapters</title>
+    <title>Study Scrapbook — 4 Môn học • 24 Chapters</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -213,9 +213,9 @@
 
       .subject-progress {
         display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-columns: repeat(4, minmax(0, 1fr));
         gap: 0.85rem;
-        max-width: 820px;
+        max-width: 980px;
         margin: 0 auto 1.4rem;
         text-align: left;
       }
@@ -265,6 +265,9 @@
       }
       .sp-item[data-subject="da"] .sp-fill {
         background: #5b9bd5;
+      }
+      .sp-item[data-subject="rm"] .sp-fill {
+        background: #b07cc6;
       }
 
       .controls {
@@ -626,15 +629,15 @@
       <div class="ribbon-inner">
         <div class="ribbon-brand">
           <span class="dot-badge" aria-hidden="true"></span>
-          <span>Study Scrapbook • 3 Môn</span>
+          <span>Study Scrapbook • 4 Môn</span>
         </div>
         <div class="progress-wrap">
-          <span id="progressText">Đã xem 0 / 19 chapters</span>
+          <span id="progressText">Đã xem 0 / 24 chapters</span>
           <div
             class="progress-track"
             role="progressbar"
             aria-valuemin="0"
-            aria-valuemax="19"
+            aria-valuemax="24"
             aria-valuenow="0"
             id="progressBar"
           >
@@ -646,7 +649,7 @@
 
     <main class="container">
       <header class="hero">
-        <span class="hero-tag">Sổ tay học tập • 3 môn học • 19 Chapters</span>
+        <span class="hero-tag">Sổ tay học tập • 4 môn học • 24 Chapters</span>
         <h1>Study Scrapbook</h1>
 
         <div class="subject-progress" aria-label="Tiến độ theo môn">
@@ -673,6 +676,13 @@
             </div>
             <div class="sp-bar"><div class="sp-fill" id="spFill-da"></div></div>
           </div>
+          <div class="sp-item" data-subject="rm">
+            <div class="sp-top">
+              <span class="sp-name">RMD3001 • Research Method</span
+              ><span id="spCount-rm">0 / 5</span>
+            </div>
+            <div class="sp-bar"><div class="sp-fill" id="spFill-rm"></div></div>
+          </div>
         </div>
 
         <div class="controls">
@@ -694,14 +704,14 @@
               id="searchInput"
               class="search-input"
               type="search"
-              placeholder="Tìm chapter (ví dụ: Star Schema, MDX, K-Means, Apriori, ARIMA)..."
+              placeholder="Tìm chapter (ví dụ: Star Schema, MDX, K-Means, Apriori, APA, Likert)..."
               aria-label="Tìm chapter"
             />
           </div>
 
           <div class="filter-row" role="group" aria-label="Lọc chapters">
             <button class="filter-btn active" data-filter="all" type="button">
-              Tất cả (19)
+              Tất cả (24)
             </button>
             <button class="filter-btn" data-filter="dwdm" type="button">
               DW &amp; DM (7)
@@ -711,6 +721,9 @@
             </button>
             <button class="filter-btn" data-filter="da" type="button">
               Python DA (7)
+            </button>
+            <button class="filter-btn" data-filter="rm" type="button">
+              Research Method (5)
             </button>
             <button class="filter-btn" data-filter="todo" type="button">
               Chưa đọc
@@ -722,12 +735,12 @@
         </div>
       </header>
 
-      <div class="divider">Danh sách 19 chương học</div>
+      <div class="divider">Danh sách 24 chương học</div>
 
       <section
         id="chapterGrid"
         class="grid"
-        aria-label="Danh sách 19 chapters"
+        aria-label="Danh sách 24 chapters"
       ></section>
       <div id="emptyState" class="empty-state">
         Không tìm thấy chapter nào khớp với bộ lọc hiện tại.
@@ -744,7 +757,8 @@
 
     <footer>
       Study Scrapbook • MIS3009 — Kho và Khai phá Dữ liệu (DUE) • Chuyển đổi số
-      • Phân tích dữ liệu bằng Python • GitHub Pages
+      • Phân tích dữ liệu bằng Python • Phương pháp nghiên cứu khoa học (RMD3001)
+      • GitHub Pages
     </footer>
 
     <script>
@@ -752,12 +766,14 @@
         dwdm: "scrapbook_dwdm_7chapters_progress_v1",
         dt: "scrapbook_digital_transformation_5ch_progress_v1",
         da: "scrapbook_da_python_7ch_progress_v1",
+        rm: "scrapbook_research_method_5ch_progress_v1",
       };
 
       const SUBJECTS = {
         dwdm: { label: "MIS3009 • DW & DM", total: 7 },
         dt: { label: "Chuyển đổi số", total: 5 },
         da: { label: "Python for Data Analysis", total: 7 },
+        rm: { label: "RMD3001 • Research Method", total: 5 },
       };
 
       const chapters = [
@@ -1051,6 +1067,83 @@
           tilt: "-0.9deg",
           tapeTilt: "-2.4deg",
         },
+
+        // ---------- Research Method (RMD3001) ----------
+        {
+          id: "ch1",
+          subject: "rm",
+          number: "Chapter 01",
+          partLabel: "RM • Ch 1",
+          title: "Tổng quan về nghiên cứu khoa học",
+          description:
+            "Từ trực giác đến tri thức hệ thống: khái niệm scientific research, phân loại nghiên cứu theo object / function / nature, quy trình 8 bước, 9 tiêu chí nghiên cứu tốt, đạo đức nghiên cứu và 4 xu hướng mới.",
+          lab: "Lab: Phân loại đề tài • Self-Audit 9 tiêu chí",
+          href: "./Research-method/chapter-1-overview-of-scientific-research.html",
+          color: "#d6edf9",
+          tapeColor: "#fcf0b8",
+          tilt: "0.9deg",
+          tapeTilt: "2.4deg",
+        },
+        {
+          id: "ch2",
+          subject: "rm",
+          number: "Chapter 02",
+          partLabel: "RM • Ch 2",
+          title: "Xác định tính cấp thiết và vấn đề nghiên cứu",
+          description:
+            "Chứng minh research urgency bằng 4 tiêu chí, đặt tên đề tài tránh 7 lỗi, phân tầng mục tiêu, phân biệt 6 loại biến (IV, DV, IVV, MV, CV, CFV), cặp giả thuyết H₀/H₁ và research proposal 8 phần.",
+          lab: "Lab: Title Mistake Detector • 6 Variables Mapper • H₀/H₁ Simulator",
+          href: "./Research-method/chapter-2-identifying-research-urgency-and-the-research-problem.html",
+          color: "#fcf0b8",
+          tapeColor: "#fde0e3",
+          tilt: "-0.9deg",
+          tapeTilt: "-2.2deg",
+        },
+        {
+          id: "ch3",
+          subject: "rm",
+          number: "Chapter 03",
+          partLabel: "RM • Ch 3",
+          title: "Phương pháp trích dẫn",
+          description:
+            "In-text citations (parenthetical, narrative, direct quote), nguyên tắc Reference List A–Z, 3 nhóm nguồn và cú pháp APA cho sách, bài báo tạp chí, chương trong sách biên tập và website.",
+          lab: "Lab: In-Text Switcher • APA Citation Builder",
+          href: "./Research-method/chapter-3-citation-methods.html",
+          color: "#ebe3fb",
+          tapeColor: "#d4f1e2",
+          tilt: "0.7deg",
+          tapeTilt: "1.8deg",
+        },
+        {
+          id: "ch4",
+          subject: "rm",
+          number: "Chapter 04",
+          partLabel: "RM • Ch 4",
+          title: "Tổng quan tài liệu nghiên cứu",
+          description:
+            "Vai trò và phân loại literature review (narrative vs. systematic), quy trình 5 bước cùng Google Scholar/Elicit, sơ đồ sàng lọc PRISMA và cấu trúc viết 3 phần: core concepts → foundational theories → research hypotheses.",
+          lab: "Lab: PRISMA Funnel • 4W Keyword Builder",
+          href: "./Research-method/chapter-4-literature-review.html",
+          color: "#d4f1e2",
+          tapeColor: "#d6edf9",
+          tilt: "-0.8deg",
+          tapeTilt: "-2.4deg",
+        },
+        {
+          id: "ch5",
+          subject: "rm",
+          number: "Chapter 05",
+          partLabel: "RM • Ch 5",
+          title: "Phát triển thang đo và thiết kế bảng hỏi",
+          description:
+            "Từ latent construct đến thang đo tin cậy: quy trình Churchill 8 bước, 4 cấp độ đo (nominal, ordinal, interval, ratio), Likert / Semantic Differential / Stapel, thiết kế bảng hỏi 8 bước và pilot test.",
+          lab: "Lab: Construct Explorer • Scale Sandbox • Double-Barreled Fixer • Pilot Checklist",
+          href: "./Research-method/chapter-5-scale-development-and-questionnaire-design.html",
+          color: "#fde0e3",
+          tapeColor: "#fcf0b8",
+          tilt: "1deg",
+          tapeTilt: "2.6deg",
+        },
       ];
 
       const grid = document.getElementById("chapterGrid");
@@ -1066,6 +1159,7 @@
         dwdm: loadProgress("dwdm"),
         dt: loadProgress("dt"),
         da: loadProgress("da"),
+        rm: loadProgress("rm"),
       };
 
       function loadProgress(subject) {
@@ -1119,6 +1213,7 @@
           if (currentFilter === "dwdm" && ch.subject !== "dwdm") return false;
           if (currentFilter === "dt" && ch.subject !== "dt") return false;
           if (currentFilter === "da" && ch.subject !== "da") return false;
+          if (currentFilter === "rm" && ch.subject !== "rm") return false;
           if (!keyword) return true;
           return (
             ch.number.toLowerCase().includes(keyword) ||

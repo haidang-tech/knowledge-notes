@@ -1,0 +1,1420 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 04: Tổng quan tài liệu nghiên cứu — Research Method Scrapbook</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&family=Patrick+Hand&display=swap" rel="stylesheet" />
+  <style>
+
+:root {
+  --paper: #fbf7ee;
+  --paper-deep: #f2ebdc;
+  --card: #fffdf8;
+  --ink: #2b2723;
+  --ink-soft: #574e45;
+  --ink-muted: #7a6f63;
+  --line: #e2d9c8;
+  --line-ruled: rgba(125, 148, 168, 0.22);
+  --shadow-soft: 0 6px 18px rgba(48, 38, 25, 0.08), 0 1px 3px rgba(48, 38, 25, 0.06);
+  --shadow-lift: 0 12px 26px rgba(48, 38, 25, 0.13), 0 2px 6px rgba(48, 38, 25, 0.08);
+  --sky: #d6edf9;
+  --sky-tape: rgba(135, 198, 232, 0.62);
+  --sky-dark: #256487;
+  --butter: #fcf0b8;
+  --butter-tape: rgba(244, 214, 110, 0.66);
+  --butter-dark: #8a6209;
+  --lavender: #ebe3fb;
+  --lavender-tape: rgba(190, 166, 236, 0.62);
+  --lavender-dark: #573d91;
+  --mint: #d4f1e2;
+  --mint-tape: rgba(135, 210, 173, 0.62);
+  --mint-dark: #1d6b47;
+  --coral: #fde0e3;
+  --coral-tape: rgba(242, 160, 172, 0.62);
+  --coral-dark: #9c3342;
+  --accent: var(--sky-dark);
+  --accent-bg: var(--sky);
+  --accent-tape: var(--sky-tape);
+  --radius-card: 12px;
+  --font-hand: 'Patrick Hand', 'Mali', 'Segoe Print', 'Bradley Hand', cursive, sans-serif;
+  --font-body: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 15.5px;
+  line-height: 1.72;
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(rgba(115, 98, 76, 0.14) 1px, transparent 1px),
+    radial-gradient(circle at 12% 8%, rgba(252, 240, 184, 0.35), transparent 34%),
+    radial-gradient(circle at 88% 92%, rgba(214, 237, 249, 0.35), transparent 36%);
+  background-size: 24px 24px, 100% 100%, 100% 100%;
+  background-attachment: fixed;
+}
+
+/* Progress bar */
+.progress-track {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: rgba(43, 39, 35, 0.08);
+  z-index: 120;
+}
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent-tape), var(--accent));
+  transition: width 0.12s linear;
+}
+
+/* Top sticky ribbon */
+.top-ribbon {
+  position: sticky;
+  top: 4px;
+  z-index: 100;
+  background: rgba(255, 253, 248, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1.5px dashed var(--line);
+  box-shadow: 0 3px 12px rgba(48, 38, 25, 0.05);
+}
+.ribbon-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 10px 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.ribbon-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.home-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  text-decoration: none;
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 13px;
+  background: var(--paper-deep);
+  border: 1.5px solid var(--line);
+  transition: transform 0.18s ease, background 0.18s ease;
+}
+.home-pill:hover { transform: translateY(-1px); background: var(--accent-bg); }
+.chapter-badge-nav {
+  font-family: var(--font-hand);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-bg);
+  padding: 2px 12px;
+  border-radius: 8px;
+  border: 1px dashed var(--accent);
+}
+.toc-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.toc-pills a {
+  text-decoration: none;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink-soft);
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  transition: all 0.18s ease;
+}
+.toc-pills a:hover, .toc-pills a.active {
+  background: var(--accent-bg);
+  color: var(--accent);
+  border-color: var(--accent-tape);
+  font-weight: 600;
+}
+.done-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1.5px solid var(--accent);
+  background: #fff;
+  color: var(--accent);
+  transition: all 0.18s ease;
+}
+.done-btn:hover { background: var(--accent-bg); }
+.done-btn.is-done {
+  background: var(--mint-dark);
+  border-color: var(--mint-dark);
+  color: #fff;
+}
+
+/* Container */
+.page-wrap {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 28px 18px 64px;
+}
+
+/* Hero Polaroid */
+.hero-card {
+  position: relative;
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-card);
+  padding: 36px 32px 28px;
+  box-shadow: var(--shadow-soft);
+  margin: 18px 0 32px;
+  transform: rotate(-0.45deg);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.hero-card:hover { transform: rotate(0deg); box-shadow: var(--shadow-lift); }
+.washi {
+  position: absolute;
+  height: 24px;
+  width: 118px;
+  top: -12px;
+  background: var(--accent-tape);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255,255,255,0.28) 0px,
+    rgba(255,255,255,0.28) 6px,
+    transparent 6px,
+    transparent 12px
+  );
+  border-radius: 2px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.09);
+  pointer-events: none;
+}
+.washi.left { left: 32px; transform: rotate(-4deg); }
+.washi.right { right: 32px; transform: rotate(3.5deg); background-color: var(--butter-tape); }
+.washi.center { left: 50%; transform: translateX(-50%) rotate(-1.5deg); }
+.washi.mint { background-color: var(--mint-tape); }
+.washi.coral { background-color: var(--coral-tape); }
+.washi.lavender { background-color: var(--lavender-tape); }
+.washi.sky { background-color: var(--sky-tape); }
+.washi.butter { background-color: var(--butter-tape); }
+
+.course-kicker {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  margin-bottom: 10px;
+}
+.tag-chip {
+  background: var(--accent-bg);
+  color: var(--accent);
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid rgba(43, 39, 35, 0.08);
+}
+.tag-chip.neutral { background: var(--paper-deep); color: var(--ink-soft); }
+
+h1.hero-title {
+  font-family: var(--font-hand);
+  font-size: clamp(2rem, 4.4vw, 3rem);
+  line-height: 1.15;
+  margin: 4px 0 8px;
+  color: var(--ink);
+  letter-spacing: 0.2px;
+}
+.hero-subtitle {
+  font-size: 16px;
+  color: var(--ink-soft);
+  margin: 0 0 18px;
+}
+.hero-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+.meta-mini {
+  background: var(--paper);
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 13.5px;
+}
+.meta-mini strong { color: var(--accent); display: block; margin-bottom: 3px; font-family: var(--font-hand); font-size: 16px; }
+
+/* Sections & Cards */
+section.chapter-sec {
+  margin: 34px 0;
+  scroll-margin-top: 76px;
+}
+.sec-heading-wrap {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 14px;
+  border-bottom: 2px dashed var(--line);
+  padding-bottom: 6px;
+}
+.sec-num {
+  font-family: var(--font-hand);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-bg);
+  padding: 1px 11px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+h2.sec-title {
+  font-family: var(--font-hand);
+  font-size: clamp(1.55rem, 3vw, 2rem);
+  margin: 0;
+  color: var(--ink);
+  line-height: 1.2;
+}
+h3.sub-title {
+  font-family: var(--font-hand);
+  font-size: 1.38rem;
+  margin: 22px 0 8px;
+  color: var(--accent);
+}
+h4.mini-title {
+  font-size: 15px;
+  font-weight: 700;
+  margin: 12px 0 6px;
+  color: var(--ink);
+}
+
+.paper-card {
+  position: relative;
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-card);
+  padding: 22px 24px;
+  box-shadow: var(--shadow-soft);
+  margin: 18px 0;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.paper-card.tilt-l { transform: rotate(-0.35deg); }
+.paper-card.tilt-r { transform: rotate(0.35deg); }
+.paper-card.tilt-l:hover, .paper-card.tilt-r:hover { transform: rotate(0deg); box-shadow: var(--shadow-lift); }
+
+.paper-card.ruled {
+  background-image: linear-gradient(var(--line-ruled) 1px, transparent 1px);
+  background-size: 100% 30px;
+  background-position: 0 18px;
+}
+
+.polaroid-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 18px;
+  margin: 18px 0;
+}
+.polaroid {
+  position: relative;
+  background: #fffdf9;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 16px 16px 18px;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+.polaroid:nth-child(odd) { transform: rotate(-0.7deg); }
+.polaroid:nth-child(even) { transform: rotate(0.65deg); }
+.polaroid:hover { transform: rotate(0deg) translateY(-2px); box-shadow: var(--shadow-lift); }
+.polaroid-cap {
+  font-family: var(--font-hand);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.polaroid p, .polaroid ul { margin: 6px 0 0; font-size: 14.5px; color: var(--ink-soft); }
+
+/* Sticky notes (Callouts) */
+.sticky {
+  position: relative;
+  border-radius: 4px 12px 12px 12px;
+  padding: 16px 20px 16px 22px;
+  margin: 18px 0;
+  box-shadow: 0 6px 14px rgba(48, 38, 25, 0.08);
+  border: 1px solid rgba(43, 39, 35, 0.1);
+}
+.sticky::before {
+  content: "";
+  position: absolute;
+  top: -7px; left: 22px;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  box-shadow: inset -2px -2px 3px rgba(0,0,0,0.18), 0 2px 4px rgba(0,0,0,0.22);
+}
+.sticky.abstract { background: #e6f4fc; border-left: 5px solid var(--sky-dark); }
+.sticky.abstract::before { background: #3b8db8; }
+.sticky.tip { background: #fdf5cc; border-left: 5px solid var(--butter-dark); }
+.sticky.tip::before { background: #d6a11c; }
+.sticky.warning { background: #fee9eb; border-left: 5px solid var(--coral-dark); }
+.sticky.warning::before { background: #d15666; }
+.sticky.example { background: #e2f6eb; border-left: 5px solid var(--mint-dark); }
+.sticky.example::before { background: #2f9968; }
+.sticky.note { background: #f2ecfd; border-left: 5px solid var(--lavender-dark); }
+.sticky.note::before { background: #8164bd; }
+
+.sticky-title {
+  font-family: var(--font-hand);
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 0 0 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sticky.abstract .sticky-title { color: var(--sky-dark); }
+.sticky.tip .sticky-title { color: var(--butter-dark); }
+.sticky.warning .sticky-title { color: var(--coral-dark); }
+.sticky.example .sticky-title { color: var(--mint-dark); }
+.sticky.note .sticky-title { color: var(--lavender-dark); }
+.sticky p { margin: 6px 0; }
+.sticky ul, .sticky ol { margin: 6px 0 4px; padding-left: 20px; }
+.sticky li { margin: 4px 0; }
+
+/* Highlight marker */
+mark.hl {
+  background: linear-gradient(transparent 55%, rgba(252, 224, 118, 0.72) 55%);
+  color: inherit;
+  padding: 0 2px;
+  border-radius: 2px;
+}
+mark.hl-mint { background: linear-gradient(transparent 55%, rgba(162, 227, 195, 0.72) 55%); padding: 0 2px; }
+mark.hl-sky { background: linear-gradient(transparent 55%, rgba(168, 217, 245, 0.72) 55%); padding: 0 2px; }
+mark.hl-coral { background: linear-gradient(transparent 55%, rgba(248, 184, 193, 0.72) 55%); padding: 0 2px; }
+mark.hl-lav { background: linear-gradient(transparent 55%, rgba(210, 194, 245, 0.75) 55%); padding: 0 2px; }
+
+/* Inline term chips / code */
+.term {
+  font-style: italic;
+  font-weight: 600;
+  color: var(--accent);
+}
+code.inline {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--paper-deep);
+  border: 1px solid var(--line);
+  padding: 1px 6px;
+  border-radius: 5px;
+  color: var(--ink);
+}
+
+/* Tables as ruled notebook cards */
+.table-wrap {
+  overflow-x: auto;
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-soft);
+  margin: 18px 0;
+}
+table.notebook-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 580px;
+  font-size: 14.3px;
+}
+table.notebook-table thead th {
+  font-family: var(--font-hand);
+  font-size: 1.15rem;
+  text-align: left;
+  background: var(--accent-bg);
+  color: var(--accent);
+  padding: 12px 14px;
+  border-bottom: 2px solid var(--accent-tape);
+  font-weight: 700;
+}
+table.notebook-table tbody td {
+  padding: 11px 14px;
+  border-bottom: 1px dashed var(--line);
+  vertical-align: top;
+}
+table.notebook-table tbody tr:last-child td { border-bottom: none; }
+table.notebook-table tbody tr:nth-child(even) { background: rgba(251, 247, 238, 0.55); }
+table.notebook-table tbody tr:hover { background: rgba(252, 240, 184, 0.25); }
+
+/* Diagrams */
+.diagram-box {
+  background: #fffdf9;
+  border: 1.5px dashed var(--line);
+  border-radius: var(--radius-card);
+  padding: 18px 14px 14px;
+  margin: 18px 0;
+  text-align: center;
+  box-shadow: var(--shadow-soft);
+}
+.diagram-box svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+.diagram-cap {
+  font-family: var(--font-hand);
+  font-size: 15.5px;
+  color: var(--ink-muted);
+  margin-top: 8px;
+}
+
+/* Interactive Lab Card */
+.lab-card {
+  position: relative;
+  background: #fffdf6;
+  border: 2px solid var(--accent-tape);
+  border-radius: 14px;
+  padding: 24px 22px 20px;
+  margin: 22px 0;
+  box-shadow: var(--shadow-soft);
+}
+.lab-badge {
+  position: absolute;
+  top: -13px; left: 20px;
+  font-family: var(--font-hand);
+  font-size: 16px;
+  font-weight: 700;
+  background: var(--accent);
+  color: #fff;
+  padding: 2px 14px;
+  border-radius: 999px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.12);
+}
+.lab-title {
+  font-family: var(--font-hand);
+  font-size: 1.45rem;
+  color: var(--ink);
+  margin: 4px 0 8px;
+}
+.lab-desc {
+  font-size: 14.3px;
+  color: var(--ink-soft);
+  margin: 0 0 14px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1.5px solid var(--accent);
+  background: #fff;
+  color: var(--accent);
+  transition: all 0.16s ease;
+}
+.btn:hover { background: var(--accent-bg); transform: translateY(-1px); }
+.btn.primary, .btn.active { background: var(--accent); color: #fff; }
+.btn.soft { background: var(--paper-deep); border-color: var(--line); color: var(--ink); }
+.btn.soft.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn-group { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+
+/* Checklist */
+.checklist { list-style: none; padding: 0; margin: 12px 0; }
+.checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 9px 12px;
+  margin-bottom: 8px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  transition: background 0.16s ease;
+}
+.checklist li.checked { background: var(--mint); border-color: var(--mint-tape); }
+.checklist input[type="checkbox"] {
+  margin-top: 4px;
+  width: 17px; height: 17px;
+  accent-color: var(--mint-dark);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+.checklist label { cursor: pointer; font-size: 14.3px; flex: 1; }
+
+/* Collapsible details */
+details.scrap-fold {
+  background: var(--card);
+  border: 1.5px dashed var(--line);
+  border-radius: 10px;
+  padding: 10px 16px;
+  margin: 12px 0;
+}
+details.scrap-fold summary {
+  font-family: var(--font-hand);
+  font-size: 1.18rem;
+  font-weight: 700;
+  color: var(--accent);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+details.scrap-fold summary::-webkit-details-marker { display: none; }
+details.scrap-fold summary::after { content: "＋"; font-size: 1.1rem; }
+details.scrap-fold[open] summary::after { content: "－"; }
+details.scrap-fold .fold-body { padding-top: 10px; border-top: 1px dashed var(--line); margin-top: 8px; font-size: 14.5px; }
+
+/* Feedback box */
+.feedback-box {
+  background: var(--paper);
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 15px;
+  margin-top: 12px;
+  font-size: 14.2px;
+}
+.feedback-box.ok { background: var(--mint); border-color: var(--mint-dark); }
+.feedback-box.warn { background: var(--butter); border-color: var(--butter-dark); }
+.feedback-box.bad { background: var(--coral); border-color: var(--coral-dark); }
+
+/* Form fields inside labs */
+.lab-input, .lab-select, .lab-textarea {
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: 14px;
+  padding: 8px 11px;
+  border-radius: 8px;
+  border: 1.5px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+}
+.lab-input:focus, .lab-select:focus, .lab-textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-bg);
+}
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+  margin: 10px 0;
+}
+.field-label {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-soft);
+  margin-bottom: 4px;
+}
+
+/* Divider */
+.torn-divider {
+  border: none;
+  height: 2px;
+  background-image: repeating-linear-gradient(90deg, var(--line) 0 10px, transparent 10px 16px);
+  margin: 30px 0;
+}
+
+/* Chapter Footer Nav */
+.chap-nav-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 2px dashed var(--line);
+}
+.chap-nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 18px;
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 14px;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.18s ease, border-color 0.18s ease;
+}
+.chap-nav-link:hover { transform: translateY(-2px); border-color: var(--accent); color: var(--accent); }
+.page-footer {
+  text-align: center;
+  color: var(--ink-muted);
+  font-size: 12.8px;
+  margin-top: 28px;
+  padding-bottom: 16px;
+}
+
+/* Numbered badge list */
+.step-list { list-style: none; padding: 0; margin: 14px 0; counter-reset: st; }
+.step-list li {
+  counter-increment: st;
+  position: relative;
+  padding: 10px 14px 10px 46px;
+  margin: 10px 0;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(48, 38, 25, 0.04);
+}
+.step-list li::before {
+  content: counter(st);
+  position: absolute;
+  left: 11px; top: 11px;
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  background: var(--accent-bg);
+  color: var(--accent);
+  font-family: var(--font-hand);
+  font-weight: 700;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--accent-tape);
+}
+
+.clean-list { padding-left: 20px; margin: 8px 0; }
+.clean-list li { margin: 5px 0; }
+
+/* Progress pill bar */
+.mini-bar-bg {
+  width: 100%;
+  height: 11px;
+  background: var(--paper-deep);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  margin: 8px 0 4px;
+}
+.mini-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent-tape), var(--accent));
+  transition: width 0.25s ease;
+}
+
+
+/* Unified chapter chrome (nav-mini, done-toggle, footer nav) */
+.ribbon-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.nav-mini {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  text-decoration: none;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 4px 11px;
+  border-radius: 999px;
+  color: var(--ink-soft);
+  background: var(--paper-deep);
+  border: 1.5px solid var(--line);
+  white-space: nowrap;
+  transition: all 0.18s ease;
+}
+.nav-mini:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--accent-bg);
+}
+.done-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1.5px solid var(--accent);
+  background: #fff;
+  color: var(--accent);
+  white-space: nowrap;
+  user-select: none;
+  transition: all 0.18s ease;
+}
+.done-toggle:hover { background: var(--accent-bg); }
+.done-toggle input {
+  accent-color: var(--mint-dark);
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  cursor: pointer;
+}
+.done-toggle.is-done {
+  background: var(--mint-dark);
+  border-color: var(--mint-dark);
+  color: #fff;
+}
+.done-toggle.is-done input { accent-color: #fff; }
+.chapter-footer-nav {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 2px dashed var(--line);
+}
+.nav-card {
+  text-decoration: none;
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 16px;
+  color: var(--ink);
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+}
+.nav-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  background: var(--accent-bg);
+}
+.nav-card.center { text-align: center; justify-content: center; }
+.nav-card.right { text-align: right; }
+.nav-card span.label {
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+}
+.nav-card strong {
+  font-family: var(--font-hand);
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+/* Responsive tweaks */
+@media (max-width: 720px) {
+  .hero-card { padding: 28px 18px 20px; transform: none; }
+  .paper-card { padding: 18px 16px; }
+  .paper-card.tilt-l, .paper-card.tilt-r, .polaroid { transform: none !important; }
+  .ribbon-inner { padding: 8px 12px; }
+  .toc-pills { display: none; }
+  body { font-size: 15px; }
+}
+
+@media print {
+  .top-ribbon, .progress-track, .done-btn, .lab-card .btn { display: none !important; }
+  body { background: #fff !important; }
+  .hero-card, .paper-card, .polaroid { box-shadow: none !important; transform: none !important; break-inside: avoid; }
+}
+
+:root {
+  --accent: #1d6b47;
+  --accent-bg: #d4f1e2;
+  --accent-tape: rgba(135, 210, 173, 0.65);
+}
+  </style>
+</head>
+<body data-chapter-id="ch4">
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+  <nav class="top-ribbon" aria-label="Điều hướng chương">
+    <div class="ribbon-inner">
+      <div class="ribbon-left">
+        <a class="home-pill" href="../index.html">🏠 Trang chủ</a>
+        <span class="chapter-badge-nav">Ch.4</span>
+      </div>
+      <div class="toc-pills">
+        <a href="#big-picture">Tổng thể</a>
+<a href="#types">Phân loại</a>
+<a href="#workflow">Quy trình 5 bước</a>
+<a href="#writing">Cấu trúc viết</a>
+<a href="#synthesis">Tổng hợp</a>
+      
+      </div>
+      <div class="ribbon-right">
+        <a class="nav-mini" href="chapter-3-citation-methods.html">← Ch 03</a>
+        <a class="nav-mini" href="chapter-5-scale-development-and-questionnaire-design.html">Ch 05 →</a>
+        <label class="done-toggle" id="chapterDoneLabel">
+          <input type="checkbox" id="chapterDoneChk" />
+          <span id="chapterDoneText">Đánh dấu đã đọc</span>
+        </label>
+      </div>
+    </div>
+  </nav>
+
+  <main class="page-wrap" id="top">
+    
+<header class="hero-card">
+  <span class="washi left mint"></span>
+  <span class="washi right sky"></span>
+  <div class="course-kicker">
+    <span class="tag-chip">RMD3001 • Phương pháp nghiên cứu khoa học</span>
+    <span class="tag-chip neutral">DUE – Khoa Quản trị Kinh doanh</span>
+    <span class="tag-chip neutral">27 slides gốc</span>
+  </div>
+  <h1 class="hero-title">Chương 4: Tổng quan tài liệu nghiên cứu</h1>
+  <p class="hero-subtitle"><em>Literature Review</em> — Tìm kiếm, sàng lọc, đánh giá và tổng hợp công trình đi trước một cách hệ thống để phát hiện <span class="term">research gap</span> thật sự.</p>
+
+  <div class="sticky abstract" style="margin-bottom:14px;">
+    <div class="sticky-title">📌 Abstract • Tóm tắt chương</div>
+    <p><strong>Câu hỏi trung tâm:</strong> Làm thế nào nhà nghiên cứu tìm, lọc, thẩm định và tổng hợp có hệ thống các nghiên cứu trước để khám phá khoảng trống nghiên cứu (<span class="term">research gaps</span>) thay vì lặp lại những điều đã biết?</p>
+    <p><strong>Kiến thức nền cần có:</strong> Cách xác định vấn đề, tên đề tài, mục tiêu, biến số (Chương 2) và quy tắc trích dẫn APA (Chương 3).</p>
+  </div>
+
+  <div class="hero-meta-grid">
+    <div class="meta-mini">
+      <strong>⚖️ Narrative vs. Systematic</strong>
+      Hiểu rõ mục đích <span class="term">literature review</span> và so sánh tổng quan truyền thống với tổng quan hệ thống.
+    </div>
+    <div class="meta-mini">
+      <strong>🧭 Quy trình 5 bước</strong>
+      Từ từ khóa, thứ tự ưu tiên nguồn, tiêu chí lựa chọn (<span class="term">inclusion criteria</span>), <strong>Google Scholar</strong> &amp; <strong>Elicit</strong> đến sơ đồ sàng lọc kiểu PRISMA.
+    </div>
+    <div class="meta-mini">
+      <strong>🧱 Cấu trúc viết 3 phần</strong>
+      <strong>Core concepts → Foundational theories → Research hypotheses</strong> (áp dụng thực tế trên PT, xe đạp chia sẻ và GOC).
+    </div>
+  </div>
+</header>
+
+<!-- SECTION 1 -->
+<section class="chapter-sec" id="big-picture">
+  <div class="sec-heading-wrap">
+    <span class="sec-num">01</span>
+    <h2 class="sec-title">Bức tranh tổng thể (The Big Picture)</h2>
+  </div>
+  <div class="paper-card">
+    <p>Ở Chương 2, bạn đã học cách chọn đề tài cấp thiết và phác thảo mục tiêu, giả thuyết. Tuy nhiên, nếu bỏ qua bước đọc những gì giới nghiên cứu đã xuất bản, bạn sẽ rơi vào 2 sai lầm nặng: vô tình <strong>trùng lặp (<span class="term">duplicate</span>)</strong> nghiên cứu đã có, hoặc xây giả thuyết trên giả định yếu mà bằng chứng trước đã bác bỏ.</p>
+    <p>Ví dụ xuyên suốt chương này lấy trực tiếp từ slide: <strong>nhận diện các yếu tố thúc đẩy chuyển dịch từ xe máy sang giao thông công cộng (<span class="term">public transport – PT</span>) tại Đông Nam Á</strong> (<em>Nguyen et al., 2024</em>), kèm hai ví dụ ứng dụng khác: <strong>dockless bike sharing</strong> (xe đạp chia sẻ không trạm khóa) và <strong>Green Organizational Culture (GOC)</strong> (văn hóa tổ chức xanh).</p>
+  </div>
+
+  <div class="diagram-box">
+    <svg viewBox="0 0 860 132" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sơ đồ 3 khối Chương 4">
+      <defs>
+        <marker id="arr4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M1 1 L9 5 L1 9 z" fill="#1d6b47"/>
+        </marker>
+      </defs>
+      <rect x="20" y="18" width="245" height="92" rx="12" fill="#d4f1e2" stroke="#1d6b47" stroke-width="2"/>
+      <text x="142" y="47" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="16" font-weight="700" fill="#1d6b47">Block 1: Foundations &amp; Types</text>
+      <text x="142" y="70" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="12" fill="#2b2723">Nền tảng &amp; Phân loại</text>
+      <text x="142" y="90" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11.2" fill="#574e45">Vì sao systematic vượt trội đọc ngẫu nhiên?</text>
+      <line x1="265" y1="64" x2="300" y2="64" stroke="#1d6b47" stroke-width="2.2" marker-end="url(#arr4)"/>
+
+      <rect x="307" y="18" width="245" height="92" rx="12" fill="#d6edf9" stroke="#256487" stroke-width="2"/>
+      <text x="429" y="47" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="16" font-weight="700" fill="#256487">Block 2: 5-Step Process</text>
+      <text x="429" y="70" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="12" fill="#2b2723">Quy trình 5 bước</text>
+      <text x="429" y="90" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11.2" fill="#574e45">Tìm, lọc, đánh giá &amp; tổng hợp bài báo</text>
+      <line x1="552" y1="64" x2="587" y2="64" stroke="#1d6b47" stroke-width="2.2" marker-end="url(#arr4)"/>
+
+      <rect x="594" y="18" width="246" height="92" rx="12" fill="#fcf0b8" stroke="#8a6209" stroke-width="2"/>
+      <text x="717" y="47" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="16" font-weight="700" fill="#8a6209">Block 3: Writing Structure</text>
+      <text x="717" y="70" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="12" fill="#2b2723">Cấu trúc viết tổng quan</text>
+      <text x="717" y="90" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11.2" fill="#574e45">Concepts → Theories → Hypotheses</text>
+    </svg>
+    <div class="diagram-cap">Hình 4.1: Ba khối nội dung dẫn từ việc đọc đúng cách đến viết chương tổng quan tài liệu thuyết phục.</div>
+  </div>
+</section>
+
+<!-- SECTION 2 -->
+<section class="chapter-sec" id="types">
+  <div class="sec-heading-wrap">
+    <span class="sec-num">02</span>
+    <h2 class="sec-title">Nền tảng &amp; Phân loại tổng quan (Foundations &amp; Types)</h2>
+  </div>
+
+  <div class="paper-card">
+    <h3 class="sub-title" style="margin-top:0;">2.1. Tám chức năng thực tiễn của Literature Review</h3>
+    <p><strong>Literature review</strong> (tổng quan tài liệu) là sự tổng hợp toàn diện các tư liệu liên quan — thông tin, dữ liệu, khái niệm, học thuyết, lý thuyết, kết quả và kết luận — xoay quanh đề tài. Thay vì chỉ liệt kê tóm tắt từng bài, nó phục vụ <strong>8 chức năng</strong>:</p>
+    <div class="polaroid-grid" style="grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:12px;">
+      <div class="polaroid"><p><strong>1.</strong> Phát hiện <span class="term">research gaps</span> để gợi ý tưởng mới &amp; chứng minh tính cần thiết.</p></div>
+      <div class="polaroid"><p><strong>2.</strong> Rà soát sơ bộ (<span class="term">preliminary search</span>) các tài liệu hiện có.</p></div>
+      <div class="polaroid"><p><strong>3.</strong> Phát hiện các nghiên cứu tương tự đang làm để tránh trùng lặp.</p></div>
+      <div class="polaroid"><p><strong>4.</strong> Tìm quan điểm đối lập để kiểm tra lại giả định một cách phản biện.</p></div>
+      <div class="polaroid"><p><strong>5.</strong> Thu thập thông tin, ý tưởng và phương pháp nghiên cứu hữu ích cho thiết kế.</p></div>
+      <div class="polaroid"><p><strong>6.</strong> Trình bày vấn đề kèm những giải pháp người khác đã đề xuất &amp; kiểm nghiệm.</p></div>
+      <div class="polaroid"><p><strong>7.</strong> Tổng hợp quy luật chung xuyên suốt các công trình đã hoàn tất.</p></div>
+      <div class="polaroid"><p><strong>8.</strong> Xây dựng kho tri thức hợp nhất về một chủ đề đang được quan tâm.</p></div>
+    </div>
+  </div>
+
+  <h3 class="sub-title">2.2. Narrative (Traditional) Review vs. Systematic Review</h3>
+  <div class="table-wrap">
+    <table class="notebook-table">
+      <thead>
+        <tr>
+          <th style="width:20%;">Tiêu chí</th>
+          <th style="width:40%;">Narrative (Traditional) Review<br/><em>(Tổng quan truyền thống)</em></th>
+          <th style="width:40%;">Systematic Review<br/><em>(Tổng quan hệ thống)</em></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Cách tiếp cận</strong></td><td>Tóm tắt và bàn luận mô tả các lập luận, quan điểm và phát hiện liên quan đến chủ đề.</td><td>Tổng hợp dữ liệu &amp; bằng chứng quanh câu hỏi rõ ràng nhờ quy tắc hệ thống để tìm, chọn, thẩm định và phân tích nghiên cứu.</td></tr>
+        <tr><td><strong>Phạm vi câu hỏi</strong></td><td>Thường <strong>rộng</strong>.</td><td>Thường <strong>hẹp và tập trung hơn</strong>.</td></tr>
+        <tr><td><strong>Điểm mạnh</strong></td><td>Hữu ích để đọc nền rộng và khám phá lý thuyết kinh điển.</td><td><strong>Tính hệ thống</strong> giảm thiên lệch &amp; sai số ngẫu nhiên; <strong>phương pháp luôn rõ ràng, minh bạch</strong>.</td></tr>
+        <tr><td><strong>Điểm yếu</strong></td><td><strong>Chủ quan</strong>; phương pháp thiếu rõ ràng; kết quả <strong>không tái lập được / kém tin cậy</strong>; không có tổng hợp định lượng; kết luận còn <strong>bất định</strong>.</td><td>Đòi hỏi tiêu chí lựa chọn chặt chẽ, sàng lọc cẩn trọng và công sức ghi chép minh bạch mọi bước.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="sticky tip">
+    <div class="sticky-title">💡 Vì sao tạp chí hiện đại ưa chuộng Systematic Review?</div>
+    <p>Bởi vì <strong>kết quả của bất kỳ một nghiên cứu đơn lẻ nào cũng không thể diễn giải đáng tin cậy nếu không được tổng hợp có hệ thống cùng các nghiên cứu liên quan khác</strong>.</p>
+  </div>
+</section>
+
+<!-- SECTION 3 -->
+<section class="chapter-sec" id="workflow">
+  <div class="sec-heading-wrap">
+    <span class="sec-num">03</span>
+    <h2 class="sec-title">Quy trình tổng quan tài liệu 5 bước</h2>
+  </div>
+
+  <div class="diagram-box">
+    <svg viewBox="0 0 880 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Quy trình tổng quan tài liệu 5 bước">
+      <defs>
+        <marker id="arrW4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M1 1 L9 5 L1 9 z" fill="#1d6b47"/>
+        </marker>
+      </defs>
+      <rect x="10" y="18" width="154" height="80" rx="10" fill="#d4f1e2" stroke="#1d6b47" stroke-width="1.8"/>
+      <text x="87" y="42" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="14.5" font-weight="700" fill="#1d6b47">Step 1: Define</text>
+      <text x="87" y="62" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="10.8" fill="#2b2723">Xác định thông tin cần</text>
+      <text x="87" y="79" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="10.2" fill="#574e45">Who? What? Where? When?</text>
+      <line x1="164" y1="58" x2="184" y2="58" stroke="#1d6b47" stroke-width="1.9" marker-end="url(#arrW4)"/>
+
+      <rect x="188" y="18" width="154" height="80" rx="10" fill="#d6edf9" stroke="#256487" stroke-width="1.8"/>
+      <text x="265" y="42" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="14.5" font-weight="700" fill="#256487">Step 2: Sources</text>
+      <text x="265" y="62" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="10.8" fill="#2b2723">Chọn nguồn &amp; ưu tiên</text>
+      <text x="265" y="79" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="10.2" fill="#574e45">CSDL &amp; thứ tự tìm</text>
+      <line x1="342" y1="58" x2="362" y2="58" stroke="#1d6b47" stroke-width="1.9" marker-end="url(#arrW4)"/>
+
+      <rect x="366" y="18" width="154" height="80" rx="10" fill="#fcf0b8" stroke="#8a6209" stroke-width="1.8"/>
+      <text x="443" y="42" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="14.5" font-weight="700" fill="#8a6209">Step 3: Search</text>
+      <text x="443" y="62" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="10.8" fill="#2b2723">Tiến hành tìm kiếm</text>
+      <text x="443" y="79" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="10.2" fill="#574e45">Inclusion, Scholar, Elicit</text>
+      <line x1="520" y1="58" x2="540" y2="58" stroke="#1d6b47" stroke-width="1.9" marker-end="url(#arrW4)"/>
+
+      <rect x="544" y="18" width="154" height="80" rx="10" fill="#fde0e3" stroke="#9c3342" stroke-width="1.8"/>
+      <text x="621" y="42" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="14.5" font-weight="700" fill="#9c3342">Step 4: Evaluate</text>
+      <text x="621" y="62" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="10.8" fill="#2b2723">Thẩm định tài liệu</text>
+      <text x="621" y="79" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="10.2" fill="#574e45">Phễu sàng lọc (PRISMA)</text>
+      <line x1="698" y1="58" x2="718" y2="58" stroke="#1d6b47" stroke-width="1.9" marker-end="url(#arrW4)"/>
+
+      <rect x="722" y="18" width="148" height="80" rx="10" fill="#ebe3fb" stroke="#573d91" stroke-width="1.8"/>
+      <text x="796" y="42" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="14.5" font-weight="700" fill="#573d91">Step 5: Synthesize</text>
+      <text x="796" y="62" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="10.8" fill="#2b2723">Tổng hợp &amp; Diễn giải</text>
+      <text x="796" y="79" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="10.2" fill="#574e45">Bảng, DAG, khung giai đoạn</text>
+    </svg>
+    <div class="diagram-cap">Hình 4.2: Quy trình 5 bước biến hàng nghìn bài báo thô thành khung tổng hợp khoa học đáng tin cậy.</div>
+  </div>
+
+  <div class="paper-card">
+    <h3 class="sub-title" style="margin-top:0;">Step 1 — Xác định thông tin cần tìm (Who? What? Where? When?)</h3>
+    <p>Hầu hết từ khóa cốt lõi nằm ngay trong <strong>tên đề tài (<span class="term">research title</span>)</strong>. Hãy bóc tách bằng 4 câu hỏi nhanh: <strong>Who?</strong> (vd. người đi xe máy VN), <strong>What?</strong> (yếu tố chuyển sang giao thông công cộng), <strong>Where?</strong> (Việt Nam / Đông Nam Á), <strong>When?</strong> (các bài xuất bản 1990–2020).</p>
+
+    <h3 class="sub-title">Step 2 — Nguồn thông tin &amp; thứ tự ưu tiên tìm kiếm</h3>
+    <p>Nguồn trong và ngoài nước gồm thư viện đại học &amp; quốc gia (và tổ chức quốc tế như <strong>WHO</strong>, <strong>World Bank</strong>), tạp chí khoa học trong nước, báo cáo nghiên cứu quốc gia, kỷ yếu hội thảo trong nước/quốc tế và báo cáo chính phủ. Thứ tự ưu tiên đọc:</p>
+    <ol class="step-list">
+      <li><strong>Review articles</strong> (Bài tổng quan) — cho góc nhìn toàn cảnh nhanh nhất về lĩnh vực.</li>
+      <li><strong>Domestic &amp; international journal articles</strong> (Bài báo tạp chí) — bắt đầu trong nước rồi mở rộng quốc tế, đọc <strong>bài mới nhất trước</strong> rồi lùi dần về trước.</li>
+      <li><strong>Classic books</strong> (Sách kinh điển) — cập nhật chậm hơn tạp chí nên chủ yếu dùng để tìm <strong>lý thuyết nền (<span class="term">foundational theories</span>)</strong>.</li>
+      <li><strong>Conference papers &amp; presentations</strong> (Bài kỷ yếu &amp; báo cáo hội thảo).</li>
+      <li><strong>Thesis &amp; dissertation abstracts</strong> (Tóm tắt luận văn, luận án tại các trường đại học).</li>
+    </ol>
+
+    <h3 class="sub-title">Step 3 — Tiến hành tìm kiếm (Inclusion Criteria, Google Scholar &amp; Elicit)</h3>
+    <div class="sticky example">
+      <div class="sticky-title">✅ Inclusion Criteria thực tế (Nguyen et al., 2024)</div>
+      <ul class="clean-list">
+        <li><strong>Document type:</strong> Reviews, research articles.</li>
+        <li><strong>Subject area:</strong> Social sciences, engineering, environmental science, decision sciences, psychology.</li>
+        <li><strong>Source type:</strong> Peer-reviewed journal (tạp chí có bình duyệt).</li>
+        <li><strong>Language of publication:</strong> English.</li>
+        <li><strong>Time frame:</strong> 1990 to 2020.</li>
+      </ul>
+    </div>
+    <ul class="clean-list">
+      <li><strong>Google Scholar:</strong> Nhập truy vấn tập trung như <code class="inline">"The factor that affecting the shift from motorcycle to public transport"</code>, lọc theo năm, xếp theo độ liên quan/ngày, xem số trích dẫn (<span class="term">citation count</span>) và lần theo bài liên quan.</li>
+      <li><strong>Elicit</strong> (<code class="inline">https://elicit.com/</code>): Công cụ hỗ trợ nghiên cứu bằng AI giúp gom bài báo, sàng lọc tóm tắt, trích xuất cột cấu trúc (<em>Paper, Summary, Answer</em>) và đánh dấu bài liên quan hay lạc đề (ví dụ loại bỏ bài nghiên cứu chuyển đổi từ <em>ô tô riêng</em> thay vì <em>xe máy</em>).</li>
+    </ul>
+
+    <h3 class="sub-title">Step 4 — Thẩm định &amp; Phễu sàng lọc (PRISMA-style Flowchart)</h3>
+    <p>Kiểm tra 4 yếu tố tin cậy &amp; liên quan: <strong>content</strong> (nội dung), <strong>source origin</strong> (uy tín tạp chí), <strong>author credibility</strong> (tác giả) và <strong>publication date</strong> (năm xuất bản). Dưới đây là cả <strong>hai phiên bản sơ đồ Slide 21</strong> (tiếng Việt và tiếng Anh):</p>
+
+    <div class="table-wrap">
+      <table class="notebook-table">
+        <thead>
+          <tr>
+            <th style="width:42%;">Giai đoạn sàng lọc (Stage)</th>
+            <th style="width:29%;">Sơ đồ tiếng Việt (Slide 21)</th>
+            <th style="width:29%;">Sơ đồ tiếng Anh (Slide 21)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Database hits</strong> (Kết quả thô)</td><td>ScienceDirect (<em>n</em> = 386) + Scopus (<em>n</em> = 759)</td><td>ScienceDirect (<em>n</em> = 14.221) + Scopus (<em>n</em> = 4.605)</td></tr>
+          <tr><td><strong>Abstracts screened</strong> (lọc trùng qua EndNote X9)</td><td><em>n</em> = 946</td><td><em>n</em> = 520</td></tr>
+          <tr><td><strong>Full-text articles assessed</strong> (đọc toàn văn)</td><td><em>n</em> = 129</td><td><em>n</em> = 154</td></tr>
+          <tr><td><strong>Excluded</strong> (tạp chí hạng thấp, trùng nội dung, ngoài phạm vi)</td><td><em>n</em> = 57</td><td><em>n</em> = 56</td></tr>
+          <tr><td><strong>Final articles included</strong> (bài giữ lại cuối cùng)</td><td><strong><em>n</em> = 72</strong></td><td><strong><em>n</em> = 98</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE LAB 4.1: SCREENING FUNNEL -->
+  <div class="lab-card">
+    <span class="lab-badge">📊 Interactive Lab 4.1</span>
+    <h3 class="lab-title">Phễu sàng lọc PRISMA &amp; Trình tính tỷ lệ lọc bài</h3>
+    <p class="lab-desc">Chuyển nhanh giữa 2 phiên bản số liệu <strong>Slide 21</strong> hoặc tự nhập con số của riêng bạn để xem tỷ lệ giữ lại từng vòng:</p>
+    <div class="btn-group">
+      <button type="button" class="btn soft active" id="fnVi">🇻🇳 Slide 21 – Bản Việt (72 bài)</button>
+      <button type="button" class="btn soft" id="fnEn">🇬🇧 Slide 21 – Bản Anh (98 bài)</button>
+      <button type="button" class="btn soft" id="fnCustom">✏️ Tự nhập số của tôi</button>
+    </div>
+    <div id="fnCustomInputs" class="form-grid" style="display:none;margin-top:10px;">
+      <div><label class="field-label" for="fnInDb1">ScienceDirect hits</label><input id="fnInDb1" class="lab-input" type="number" min="0" value="386"/></div>
+      <div><label class="field-label" for="fnInDb2">Scopus hits</label><input id="fnInDb2" class="lab-input" type="number" min="0" value="759"/></div>
+      <div><label class="field-label" for="fnInAbs">Abstracts screened</label><input id="fnInAbs" class="lab-input" type="number" min="0" value="946"/></div>
+      <div><label class="field-label" for="fnInFull">Full-text assessed</label><input id="fnInFull" class="lab-input" type="number" min="0" value="129"/></div>
+      <div><label class="field-label" for="fnInExcl">Excluded</label><input id="fnInExcl" class="lab-input" type="number" min="0" value="57"/></div>
+    </div>
+    <div id="fnBars" style="margin-top:14px;"></div>
+  </div>
+
+  <!-- INTERACTIVE LAB 4.2: QUERY BUILDER -->
+  <div class="lab-card">
+    <span class="lab-badge">🔍 Builder 4.2</span>
+    <h3 class="lab-title">Lập kế hoạch từ khóa 4W &amp; Inclusion Criteria</h3>
+    <p class="lab-desc">Điền 4 yếu tố từ tên đề tài của bạn để xuất nhanh truy vấn Google Scholar và khung tiêu chí lọc:</p>
+    <div class="form-grid">
+      <div><label class="field-label" for="kwWho">Who? (Ai?)</label><input id="kwWho" class="lab-input" value="Vietnamese motorcyclists"/></div>
+      <div><label class="field-label" for="kwWhat">What? (Cái gì?)</label><input id="kwWhat" class="lab-input" value="shift from motorcycle to public transport"/></div>
+      <div><label class="field-label" for="kwWhere">Where? (Ở đâu?)</label><input id="kwWhere" class="lab-input" value="Southeast Asia"/></div>
+      <div><label class="field-label" for="kwWhen">When? (Khi nào?)</label><input id="kwWhen" class="lab-input" value="1990-2020"/></div>
+    </div>
+    <div class="feedback-box" id="kwOut" style="background:var(--sky);border-color:var(--sky-dark);"></div>
+  </div>
+
+  <div class="paper-card">
+    <h3 class="sub-title" style="margin-top:0;">Step 5 — Tổng hợp &amp; Diễn giải (3 công cụ trực quan từ slide)</h3>
+    <p>Thay vì viết rời rạc mỗi bài một đoạn, hãy dùng 3 công cụ tổng hợp:</p>
+    <ol class="step-list">
+      <li><strong>Synthesis matrix (Bảng ma trận tổng hợp yếu tố):</strong> Gom các yếu tố thành cụm (<em>Psychological characteristics</em>, <em>Mode characteristics</em>, <em>Built environment</em>, <em>Demographic &amp; socioeconomic characteristics</em>) kèm nguồn và địa bàn nghiên cứu. (Áp dụng tương tự cho chủ đề khác, vd. bảng <em>Policy / Service quality / Chatbot experience</em> trong nghiên cứu chia sẻ dữ liệu cá nhân cho chatbot ngân hàng.)</li>
+      <li><strong>Directed Acyclic Graph (DAG):</strong> Vẽ sơ đồ nhân-quả giả định, biến tiềm ẩn, yếu tố phơi nhiễm, kết quả và đường gây nhiễu (<span class="term">biasing paths</span>) — thể hiện cách tuổi, thu nhập, môi trường xây dựng, chuẩn mực, thái độ và PBC nối tới <em>Intention to PT Modal Shift</em> và <em>PT Use</em>.</li>
+      <li><strong>Stage-based conceptual framework (Khung khái niệm theo giai đoạn):</strong> Tổ chức yếu tố nội tại (<em>personal norms, social norms, attitudes, PBC, habits</em>) và ngoại tại (<em>demographics, built environment, mode characteristics</em>) qua 4 giai đoạn quyết định:</li>
+    </ol>
+    <div class="diagram-box" style="margin-top:12px;">
+      <svg viewBox="0 0 820 96" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Khung 4 giai đoạn quyết định">
+        <defs>
+          <marker id="arrSt" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+            <path d="M1 1 L9 5 L1 9 z" fill="#573d91"/>
+          </marker>
+        </defs>
+        <rect x="20" y="20" width="168" height="54" rx="10" fill="#d6edf9" stroke="#256487" stroke-width="1.8"/>
+        <text x="104" y="52" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="16" font-weight="700" fill="#256487">1. Pre-Decision</text>
+        <line x1="188" y1="47" x2="218" y2="47" stroke="#573d91" stroke-width="2" marker-end="url(#arrSt)"/>
+
+        <rect x="224" y="20" width="168" height="54" rx="10" fill="#fcf0b8" stroke="#8a6209" stroke-width="1.8"/>
+        <text x="308" y="52" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="16" font-weight="700" fill="#8a6209">2. Pre-Action</text>
+        <line x1="392" y1="47" x2="422" y2="47" stroke="#573d91" stroke-width="2" marker-end="url(#arrSt)"/>
+
+        <rect x="428" y="20" width="168" height="54" rx="10" fill="#d4f1e2" stroke="#1d6b47" stroke-width="1.8"/>
+        <text x="512" y="52" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="16" font-weight="700" fill="#1d6b47">3. Action</text>
+        <line x1="596" y1="47" x2="626" y2="47" stroke="#573d91" stroke-width="2" marker-end="url(#arrSt)"/>
+
+        <rect x="632" y="20" width="168" height="54" rx="10" fill="#ebe3fb" stroke="#573d91" stroke-width="1.8"/>
+        <text x="716" y="52" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="16" font-weight="700" fill="#573d91">4. Post-Action</text>
+      </svg>
+      <div class="diagram-cap">Hình 4.3: Khung khái niệm 4 giai đoạn kết nối yếu tố nội tại và ngoại tại trong chuyển đổi phương thức giao thông.</div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 4 -->
+<section class="chapter-sec" id="writing">
+  <div class="sec-heading-wrap">
+    <span class="sec-num">04</span>
+    <h2 class="sec-title">Cấu trúc viết chương tổng quan tài liệu (3 phần)</h2>
+  </div>
+  <div class="polaroid-grid">
+    <div class="polaroid">
+      <div class="polaroid-cap">1️⃣ Core Concepts (Khái niệm nền tảng)</div>
+      <p>Định nghĩa rõ đối tượng trung tâm dựa trên nghiên cứu trước: vd. <strong>dockless bike sharing</strong> (khóa thông minh, GPS, đỗ xe qua app) hoặc <strong>Green Organizational Culture (GOC)</strong> gồm 3 thành phần (giá trị môi trường, niềm tin tổ chức, chính sách hỗ trợ).</p>
+    </div>
+    <div class="polaroid">
+      <div class="polaroid-cap">2️⃣ Foundational Theories (Lý thuyết nền)</div>
+      <p>Giải thích ống kính lý thuyết nối các biến. Hai ví dụ trong slide:</p>
+      <ul class="clean-list">
+        <li><em>Chọn phương tiện:</em> <strong>TPB</strong> (attitude, personal norms, PBC → intention).</li>
+        <li><em>Quản trị xanh:</em> Kết hợp <strong>RBV</strong>, <strong>Dynamic Capabilities Theory</strong>, <strong>Institutional Theory</strong> &amp; <strong>Stakeholder Theory</strong> lý giải GOC → BP qua GI, điều tiết bởi CP.</li>
+      </ul>
+    </div>
+    <div class="polaroid">
+      <div class="polaroid-cap">3️⃣ Research Hypotheses (Giả thuyết nghiên cứu)</div>
+      <p>Khép lại mỗi tiểu mục lý thuyết bằng việc suy diễn các giả thuyết cụ thể, kiểm định được từ bằng chứng vừa tổng hợp.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 5 -->
+<section class="chapter-sec" id="synthesis">
+  <div class="sec-heading-wrap">
+    <span class="sec-num">05</span>
+    <h2 class="sec-title">Kết nối toàn bộ (Putting It All Together)</h2>
+  </div>
+  <div class="sticky example">
+    <div class="sticky-title">🔗 Đường ống liền mạch trong Nguyen et al. (2024)</div>
+    <ul class="clean-list">
+      <li><strong>Define &amp; Search:</strong> Xuất phát từ đề tài xe máy → giao thông công cộng ở Đông Nam Á, đặt tiêu chí (bài báo tiếng Anh, 1990–2020), truy vấn <strong>ScienceDirect</strong> và <strong>Scopus</strong>.</li>
+      <li><strong>Screen &amp; Evaluate:</strong> Khử trùng bằng <strong>EndNote X9</strong>, loại bài kém uy tín/lạc đề → còn tập bài xác thực (<em>n</em> = 72 / <em>n</em> = 98).</li>
+      <li><strong>Synthesize &amp; Model:</strong> Đưa vào bảng ma trận tổng hợp, sơ đồ nhân-quả <strong>DAG</strong> và khung 4 giai đoạn (<strong>Pre-Decision → Post-Action</strong>).</li>
+      <li><strong>Write:</strong> Trình bày mạch lạc <strong>core concepts → foundational theories → testable hypotheses</strong> để tạo nền vững chắc cho thiết kế bảng hỏi ở Chương 5.</li>
+    </ul>
+  </div>
+
+  <details class="scrap-fold">
+    <summary>📚 Nguồn gốc, công cụ &amp; lưu ý sai khác số liệu Slide 21</summary>
+    <div class="fold-body">
+      <ul class="clean-list">
+        <li><strong>Nguồn chính:</strong> <em>Chương 4 – Tổng quan tài liệu nghiên cứu</em> (<code>RMD3001 – Phương pháp nghiên cứu khoa học</code>), Khoa Quản trị Kinh doanh, DUE, 27 slides.</li>
+        <li><strong>Công cụ &amp; nghiên cứu mẫu:</strong> Google Scholar; Elicit (<code>https://elicit.com/</code>); EndNote X9; <em>Nguyen et al. (2024)</em> (<em>Transportation Research Part A &amp; Part F</em>); các đoạn trích <em>dockless bike sharing</em>, <em>Green Organizational Culture (GOC)</em> và phụ lục chia sẻ dữ liệu cá nhân với chatbot ngân hàng.</li>
+        <li><strong>Giới hạn tài liệu:</strong> Slide 21 hiển thị hai bộ số liệu sơ đồ khác nhau (bản Việt <em>n</em> = 72 so với bản Anh <em>n</em> = 98), có thể là hai vòng rà soát hoặc hai lần cập nhật slide liên quan; cả hai đều được giữ nguyên đầy đủ ở trên để bảo đảm chính xác.</li>
+      </ul>
+    </div>
+  </details>
+</section>
+
+
+    <nav class="chapter-footer-nav" aria-label="Điều hướng chương">
+      <a class="nav-card" href="chapter-3-citation-methods.html"><span class="label">← Chương trước</span><strong>Chapter 03: Phương pháp trích dẫn</strong></a>
+      <a class="nav-card center" href="../index.html"><span class="label">Mục lục</span><strong>← Trang chủ (index.html)</strong></a>
+      <a class="nav-card right" href="chapter-5-scale-development-and-questionnaire-design.html"><span class="label">Chương tiếp theo →</span><strong>Chapter 05: Phát triển thang đo và thiết kế bảng hỏi</strong></a>
+    </nav>
+
+    <footer class="page-footer">
+      Sổ tay học tập tương tác • <strong>RMD3001 – Phương pháp nghiên cứu khoa học</strong> (Faculty of Business Administration, DUE)<br/>
+      Phiên bản Việt hóa (giữ nguyên thuật ngữ chuyên ngành tiếng Anh) • Self-contained HTML Scrapbook
+    </footer>
+  </main>
+
+  <script>
+
+(function(){
+  // Progress bar
+  const fill = document.getElementById('progressFill');
+  function updateProgress() {
+    if (!fill) return;
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = h > 0 ? Math.min(100, Math.max(0, (window.scrollY / h) * 100)) : 0;
+    fill.style.width = pct.toFixed(1) + '%';
+  }
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  updateProgress();
+
+  // Active TOC highlighting
+  const tocLinks = Array.from(document.querySelectorAll('.toc-pills a[href^="#"]'));
+  if (tocLinks.length && 'IntersectionObserver' in window) {
+    const map = {};
+    tocLinks.forEach(a => {
+      const id = a.getAttribute('href').slice(1);
+      if (id) map[id] = a;
+    });
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(en => {
+        if (en.isIntersecting && map[en.target.id]) {
+          tocLinks.forEach(l => l.classList.remove('active'));
+          map[en.target.id].classList.add('active');
+        }
+      });
+    }, { rootMargin: '-25% 0px -65% 0px' });
+    Object.keys(map).forEach(id => {
+      const el = document.getElementById(id);
+      if (el) obs.observe(el);
+    });
+  }
+
+  // Chapter completion state synced with index.html
+  const STORAGE_KEY = "scrapbook_research_method_5ch_progress_v1";
+  const CHAPTER_ID = "ch4";
+  function loadChapterProgress() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); }
+    catch { return {}; }
+  }
+  function saveChapterProgress(obj) {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(obj)); }
+    catch {}
+  }
+  const doneChk = document.getElementById("chapterDoneChk");
+  const doneLabel = document.getElementById("chapterDoneLabel");
+  const doneText = document.getElementById("chapterDoneText");
+  function syncDoneUI(isDone) {
+    if (!doneChk || !doneLabel || !doneText) return;
+    doneChk.checked = isDone;
+    doneLabel.classList.toggle("is-done", isDone);
+    doneText.textContent = isDone ? "Đã đọc xong" : "Đánh dấu đã đọc";
+  }
+  syncDoneUI(Boolean(loadChapterProgress()[CHAPTER_ID]));
+  if (doneChk) {
+    doneChk.addEventListener("change", () => {
+      const p = loadChapterProgress();
+      p[CHAPTER_ID] = doneChk.checked;
+      saveChapterProgress(p);
+      syncDoneUI(doneChk.checked);
+    });
+  }
+
+  // Persistent checklists with data-store-key
+  document.querySelectorAll('.checklist[data-store-key]').forEach(list => {
+    const storeKey = 'rmd3001_chk_' + list.dataset.storeKey;
+    const saved = JSON.parse(localStorage.getItem(storeKey) || '{}');
+    const boxes = Array.from(list.querySelectorAll('input[type="checkbox"]'));
+    const barId = list.dataset.bar;
+    const txtId = list.dataset.txt;
+
+    function updateChkUI() {
+      let count = 0;
+      const state = {};
+      boxes.forEach((b, i) => {
+        const id = b.id || ('idx_' + i);
+        state[id] = b.checked;
+        if (b.checked) count++;
+        const li = b.closest('li');
+        if (li) li.classList.toggle('checked', b.checked);
+      });
+      localStorage.setItem(storeKey, JSON.stringify(state));
+      const pct = boxes.length ? Math.round((count / boxes.length) * 100) : 0;
+      if (barId) {
+        const bar = document.getElementById(barId);
+        if (bar) bar.style.width = pct + '%';
+      }
+      if (txtId) {
+        const txt = document.getElementById(txtId);
+        if (txt) txt.textContent = count + '/' + boxes.length + ' mục đã hoàn thành (' + pct + '%)';
+      }
+    }
+
+    boxes.forEach((b, i) => {
+      const id = b.id || ('idx_' + i);
+      if (saved[id]) b.checked = true;
+      b.addEventListener('change', updateChkUI);
+    });
+    updateChkUI();
+  });
+})();
+
+
+(function(){
+  const presets = {
+    vi: { db1: 386, db2: 759, abs: 946, full: 129, excl: 57, label: 'Slide 21 – Bản Việt' },
+    en: { db1: 14221, db2: 4605, abs: 520, full: 154, excl: 56, label: 'Slide 21 – Bản Anh' }
+  };
+  let mode = 'vi';
+  const bVi = document.getElementById('fnVi');
+  const bEn = document.getElementById('fnEn');
+  const bCu = document.getElementById('fnCustom');
+  const boxIn = document.getElementById('fnCustomInputs');
+  const bars = document.getElementById('fnBars');
+
+  function renderFunnel(d){
+    const total = Math.max(0, d.db1 + d.db2);
+    const fin = Math.max(0, d.full - d.excl);
+    const rows = [
+      { name: `Database hits (ScienceDirect ${d.db1.toLocaleString()} + Scopus ${d.db2.toLocaleString()})`, val: total, max: Math.max(total, 1), col: '#256487' },
+      { name: `Abstracts screened (sau lọc trùng)`, val: d.abs, max: Math.max(total, 1), col: '#8a6209' },
+      { name: `Full-text articles assessed`, val: d.full, max: Math.max(total, 1), col: '#573d91' },
+      { name: `Excluded (loại sau đánh giá toàn văn)`, val: d.excl, max: Math.max(total, 1), col: '#9c3342' },
+      { name: `Final articles included (giữ lại cuối)`, val: fin, max: Math.max(total, 1), col: '#1d6b47' }
+    ];
+    const keepPct = total > 0 ? ((fin / total) * 100).toFixed(2) : '0.00';
+    const fullKeep = d.full > 0 ? ((fin / d.full) * 100).toFixed(1) : '0.0';
+    bars.innerHTML = rows.map(r => {
+      const w = Math.max(3, Math.min(100, (r.val / r.max) * 100));
+      return `<div style="margin-bottom:10px;">
+        <div style="display:flex;justify-content:space-between;font-size:13.2px;font-weight:600;margin-bottom:3px;">
+          <span>${r.name}</span><span style="color:${r.col};">${r.val.toLocaleString()}</span>
+        </div>
+        <div style="height:14px;background:var(--paper-deep);border-radius:999px;overflow:hidden;border:1px solid var(--line);">
+          <div style="height:100%;width:${w}%;background:${r.col};border-radius:999px;transition:width 0.3s ease;"></div>
+        </div>
+      </div>`;
+    }).join('') + `<div class="feedback-box ok" style="margin-top:10px;"><strong>Tỷ lệ giữ lại:</strong> <strong>${fin.toLocaleString()} / ${total.toLocaleString()}</strong> bài (${keepPct}% so với tổng hits thô; ${fullKeep}% so với số bài đọc toàn văn).</div>`;
+  }
+
+  function setMode(m, btn){
+    mode = m;
+    [bVi,bEn,bCu].forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    if (m === 'custom') {
+      boxIn.style.display = 'grid';
+      updateCustom();
+    } else {
+      boxIn.style.display = 'none';
+      renderFunnel(presets[m]);
+    }
+  }
+  function updateCustom(){
+    renderFunnel({
+      db1: +document.getElementById('fnInDb1').value || 0,
+      db2: +document.getElementById('fnInDb2').value || 0,
+      abs: +document.getElementById('fnInAbs').value || 0,
+      full: +document.getElementById('fnInFull').value || 0,
+      excl: +document.getElementById('fnInExcl').value || 0
+    });
+  }
+  bVi.addEventListener('click', ()=>setMode('vi', bVi));
+  bEn.addEventListener('click', ()=>setMode('en', bEn));
+  bCu.addEventListener('click', ()=>setMode('custom', bCu));
+  ['fnInDb1','fnInDb2','fnInAbs','fnInFull','fnInExcl'].forEach(id => {
+    document.getElementById(id).addEventListener('input', updateCustom);
+  });
+  setMode('vi', bVi);
+
+  // Query Builder
+  const kwIds = ['kwWho','kwWhat','kwWhere','kwWhen'];
+  const kwOut = document.getElementById('kwOut');
+  function updateKw(){
+    const who = document.getElementById('kwWho').value.trim();
+    const what = document.getElementById('kwWhat').value.trim();
+    const where = document.getElementById('kwWhere').value.trim();
+    const when = document.getElementById('kwWhen').value.trim();
+    const q = [what, who, where].filter(Boolean).map(x => `"${x}"`).join(' AND ');
+    kwOut.innerHTML = `<strong>Truy vấn gợi ý (Google Scholar / Scopus):</strong><br/><code class="inline" style="display:inline-block;margin:5px 0;padding:4px 8px;">${q || 'Nhập từ khóa ở trên'}</code><br/><span style="font-size:13px;">Bộ lọc thời gian: <strong>${when || 'Tùy chọn'}</strong> • Nguồn ưu tiên: <em>Review articles → Peer-reviewed journal articles (mới nhất trước) → Classic books → Conference papers → Thesis abstracts</em>.</span>`;
+  }
+  kwIds.forEach(id => document.getElementById(id).addEventListener('input', updateKw));
+  updateKw();
+})();
+
+  </script>
+</body>
+</html>

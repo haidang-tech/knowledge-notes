@@ -1,0 +1,1475 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 02: Xác định tính cấp thiết và vấn đề nghiên cứu — Research Method Scrapbook</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&family=Patrick+Hand&display=swap" rel="stylesheet" />
+  <style>
+
+:root {
+  --paper: #fbf7ee;
+  --paper-deep: #f2ebdc;
+  --card: #fffdf8;
+  --ink: #2b2723;
+  --ink-soft: #574e45;
+  --ink-muted: #7a6f63;
+  --line: #e2d9c8;
+  --line-ruled: rgba(125, 148, 168, 0.22);
+  --shadow-soft: 0 6px 18px rgba(48, 38, 25, 0.08), 0 1px 3px rgba(48, 38, 25, 0.06);
+  --shadow-lift: 0 12px 26px rgba(48, 38, 25, 0.13), 0 2px 6px rgba(48, 38, 25, 0.08);
+  --sky: #d6edf9;
+  --sky-tape: rgba(135, 198, 232, 0.62);
+  --sky-dark: #256487;
+  --butter: #fcf0b8;
+  --butter-tape: rgba(244, 214, 110, 0.66);
+  --butter-dark: #8a6209;
+  --lavender: #ebe3fb;
+  --lavender-tape: rgba(190, 166, 236, 0.62);
+  --lavender-dark: #573d91;
+  --mint: #d4f1e2;
+  --mint-tape: rgba(135, 210, 173, 0.62);
+  --mint-dark: #1d6b47;
+  --coral: #fde0e3;
+  --coral-tape: rgba(242, 160, 172, 0.62);
+  --coral-dark: #9c3342;
+  --accent: var(--sky-dark);
+  --accent-bg: var(--sky);
+  --accent-tape: var(--sky-tape);
+  --radius-card: 12px;
+  --font-hand: 'Patrick Hand', 'Mali', 'Segoe Print', 'Bradley Hand', cursive, sans-serif;
+  --font-body: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 15.5px;
+  line-height: 1.72;
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(rgba(115, 98, 76, 0.14) 1px, transparent 1px),
+    radial-gradient(circle at 12% 8%, rgba(252, 240, 184, 0.35), transparent 34%),
+    radial-gradient(circle at 88% 92%, rgba(214, 237, 249, 0.35), transparent 36%);
+  background-size: 24px 24px, 100% 100%, 100% 100%;
+  background-attachment: fixed;
+}
+
+/* Progress bar */
+.progress-track {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: rgba(43, 39, 35, 0.08);
+  z-index: 120;
+}
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent-tape), var(--accent));
+  transition: width 0.12s linear;
+}
+
+/* Top sticky ribbon */
+.top-ribbon {
+  position: sticky;
+  top: 4px;
+  z-index: 100;
+  background: rgba(255, 253, 248, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1.5px dashed var(--line);
+  box-shadow: 0 3px 12px rgba(48, 38, 25, 0.05);
+}
+.ribbon-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 10px 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.ribbon-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.home-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  text-decoration: none;
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 13px;
+  background: var(--paper-deep);
+  border: 1.5px solid var(--line);
+  transition: transform 0.18s ease, background 0.18s ease;
+}
+.home-pill:hover { transform: translateY(-1px); background: var(--accent-bg); }
+.chapter-badge-nav {
+  font-family: var(--font-hand);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-bg);
+  padding: 2px 12px;
+  border-radius: 8px;
+  border: 1px dashed var(--accent);
+}
+.toc-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.toc-pills a {
+  text-decoration: none;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink-soft);
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  transition: all 0.18s ease;
+}
+.toc-pills a:hover, .toc-pills a.active {
+  background: var(--accent-bg);
+  color: var(--accent);
+  border-color: var(--accent-tape);
+  font-weight: 600;
+}
+.done-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1.5px solid var(--accent);
+  background: #fff;
+  color: var(--accent);
+  transition: all 0.18s ease;
+}
+.done-btn:hover { background: var(--accent-bg); }
+.done-btn.is-done {
+  background: var(--mint-dark);
+  border-color: var(--mint-dark);
+  color: #fff;
+}
+
+/* Container */
+.page-wrap {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 28px 18px 64px;
+}
+
+/* Hero Polaroid */
+.hero-card {
+  position: relative;
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-card);
+  padding: 36px 32px 28px;
+  box-shadow: var(--shadow-soft);
+  margin: 18px 0 32px;
+  transform: rotate(-0.45deg);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.hero-card:hover { transform: rotate(0deg); box-shadow: var(--shadow-lift); }
+.washi {
+  position: absolute;
+  height: 24px;
+  width: 118px;
+  top: -12px;
+  background: var(--accent-tape);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255,255,255,0.28) 0px,
+    rgba(255,255,255,0.28) 6px,
+    transparent 6px,
+    transparent 12px
+  );
+  border-radius: 2px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.09);
+  pointer-events: none;
+}
+.washi.left { left: 32px; transform: rotate(-4deg); }
+.washi.right { right: 32px; transform: rotate(3.5deg); background-color: var(--butter-tape); }
+.washi.center { left: 50%; transform: translateX(-50%) rotate(-1.5deg); }
+.washi.mint { background-color: var(--mint-tape); }
+.washi.coral { background-color: var(--coral-tape); }
+.washi.lavender { background-color: var(--lavender-tape); }
+.washi.sky { background-color: var(--sky-tape); }
+.washi.butter { background-color: var(--butter-tape); }
+
+.course-kicker {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  margin-bottom: 10px;
+}
+.tag-chip {
+  background: var(--accent-bg);
+  color: var(--accent);
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid rgba(43, 39, 35, 0.08);
+}
+.tag-chip.neutral { background: var(--paper-deep); color: var(--ink-soft); }
+
+h1.hero-title {
+  font-family: var(--font-hand);
+  font-size: clamp(2rem, 4.4vw, 3rem);
+  line-height: 1.15;
+  margin: 4px 0 8px;
+  color: var(--ink);
+  letter-spacing: 0.2px;
+}
+.hero-subtitle {
+  font-size: 16px;
+  color: var(--ink-soft);
+  margin: 0 0 18px;
+}
+.hero-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+.meta-mini {
+  background: var(--paper);
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 13.5px;
+}
+.meta-mini strong { color: var(--accent); display: block; margin-bottom: 3px; font-family: var(--font-hand); font-size: 16px; }
+
+/* Sections & Cards */
+section.chapter-sec {
+  margin: 34px 0;
+  scroll-margin-top: 76px;
+}
+.sec-heading-wrap {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 14px;
+  border-bottom: 2px dashed var(--line);
+  padding-bottom: 6px;
+}
+.sec-num {
+  font-family: var(--font-hand);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-bg);
+  padding: 1px 11px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+h2.sec-title {
+  font-family: var(--font-hand);
+  font-size: clamp(1.55rem, 3vw, 2rem);
+  margin: 0;
+  color: var(--ink);
+  line-height: 1.2;
+}
+h3.sub-title {
+  font-family: var(--font-hand);
+  font-size: 1.38rem;
+  margin: 22px 0 8px;
+  color: var(--accent);
+}
+h4.mini-title {
+  font-size: 15px;
+  font-weight: 700;
+  margin: 12px 0 6px;
+  color: var(--ink);
+}
+
+.paper-card {
+  position: relative;
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-card);
+  padding: 22px 24px;
+  box-shadow: var(--shadow-soft);
+  margin: 18px 0;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.paper-card.tilt-l { transform: rotate(-0.35deg); }
+.paper-card.tilt-r { transform: rotate(0.35deg); }
+.paper-card.tilt-l:hover, .paper-card.tilt-r:hover { transform: rotate(0deg); box-shadow: var(--shadow-lift); }
+
+.paper-card.ruled {
+  background-image: linear-gradient(var(--line-ruled) 1px, transparent 1px);
+  background-size: 100% 30px;
+  background-position: 0 18px;
+}
+
+.polaroid-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 18px;
+  margin: 18px 0;
+}
+.polaroid {
+  position: relative;
+  background: #fffdf9;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 16px 16px 18px;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+.polaroid:nth-child(odd) { transform: rotate(-0.7deg); }
+.polaroid:nth-child(even) { transform: rotate(0.65deg); }
+.polaroid:hover { transform: rotate(0deg) translateY(-2px); box-shadow: var(--shadow-lift); }
+.polaroid-cap {
+  font-family: var(--font-hand);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.polaroid p, .polaroid ul { margin: 6px 0 0; font-size: 14.5px; color: var(--ink-soft); }
+
+/* Sticky notes (Callouts) */
+.sticky {
+  position: relative;
+  border-radius: 4px 12px 12px 12px;
+  padding: 16px 20px 16px 22px;
+  margin: 18px 0;
+  box-shadow: 0 6px 14px rgba(48, 38, 25, 0.08);
+  border: 1px solid rgba(43, 39, 35, 0.1);
+}
+.sticky::before {
+  content: "";
+  position: absolute;
+  top: -7px; left: 22px;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  box-shadow: inset -2px -2px 3px rgba(0,0,0,0.18), 0 2px 4px rgba(0,0,0,0.22);
+}
+.sticky.abstract { background: #e6f4fc; border-left: 5px solid var(--sky-dark); }
+.sticky.abstract::before { background: #3b8db8; }
+.sticky.tip { background: #fdf5cc; border-left: 5px solid var(--butter-dark); }
+.sticky.tip::before { background: #d6a11c; }
+.sticky.warning { background: #fee9eb; border-left: 5px solid var(--coral-dark); }
+.sticky.warning::before { background: #d15666; }
+.sticky.example { background: #e2f6eb; border-left: 5px solid var(--mint-dark); }
+.sticky.example::before { background: #2f9968; }
+.sticky.note { background: #f2ecfd; border-left: 5px solid var(--lavender-dark); }
+.sticky.note::before { background: #8164bd; }
+
+.sticky-title {
+  font-family: var(--font-hand);
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 0 0 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sticky.abstract .sticky-title { color: var(--sky-dark); }
+.sticky.tip .sticky-title { color: var(--butter-dark); }
+.sticky.warning .sticky-title { color: var(--coral-dark); }
+.sticky.example .sticky-title { color: var(--mint-dark); }
+.sticky.note .sticky-title { color: var(--lavender-dark); }
+.sticky p { margin: 6px 0; }
+.sticky ul, .sticky ol { margin: 6px 0 4px; padding-left: 20px; }
+.sticky li { margin: 4px 0; }
+
+/* Highlight marker */
+mark.hl {
+  background: linear-gradient(transparent 55%, rgba(252, 224, 118, 0.72) 55%);
+  color: inherit;
+  padding: 0 2px;
+  border-radius: 2px;
+}
+mark.hl-mint { background: linear-gradient(transparent 55%, rgba(162, 227, 195, 0.72) 55%); padding: 0 2px; }
+mark.hl-sky { background: linear-gradient(transparent 55%, rgba(168, 217, 245, 0.72) 55%); padding: 0 2px; }
+mark.hl-coral { background: linear-gradient(transparent 55%, rgba(248, 184, 193, 0.72) 55%); padding: 0 2px; }
+mark.hl-lav { background: linear-gradient(transparent 55%, rgba(210, 194, 245, 0.75) 55%); padding: 0 2px; }
+
+/* Inline term chips / code */
+.term {
+  font-style: italic;
+  font-weight: 600;
+  color: var(--accent);
+}
+code.inline {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--paper-deep);
+  border: 1px solid var(--line);
+  padding: 1px 6px;
+  border-radius: 5px;
+  color: var(--ink);
+}
+
+/* Tables as ruled notebook cards */
+.table-wrap {
+  overflow-x: auto;
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-soft);
+  margin: 18px 0;
+}
+table.notebook-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 580px;
+  font-size: 14.3px;
+}
+table.notebook-table thead th {
+  font-family: var(--font-hand);
+  font-size: 1.15rem;
+  text-align: left;
+  background: var(--accent-bg);
+  color: var(--accent);
+  padding: 12px 14px;
+  border-bottom: 2px solid var(--accent-tape);
+  font-weight: 700;
+}
+table.notebook-table tbody td {
+  padding: 11px 14px;
+  border-bottom: 1px dashed var(--line);
+  vertical-align: top;
+}
+table.notebook-table tbody tr:last-child td { border-bottom: none; }
+table.notebook-table tbody tr:nth-child(even) { background: rgba(251, 247, 238, 0.55); }
+table.notebook-table tbody tr:hover { background: rgba(252, 240, 184, 0.25); }
+
+/* Diagrams */
+.diagram-box {
+  background: #fffdf9;
+  border: 1.5px dashed var(--line);
+  border-radius: var(--radius-card);
+  padding: 18px 14px 14px;
+  margin: 18px 0;
+  text-align: center;
+  box-shadow: var(--shadow-soft);
+}
+.diagram-box svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+.diagram-cap {
+  font-family: var(--font-hand);
+  font-size: 15.5px;
+  color: var(--ink-muted);
+  margin-top: 8px;
+}
+
+/* Interactive Lab Card */
+.lab-card {
+  position: relative;
+  background: #fffdf6;
+  border: 2px solid var(--accent-tape);
+  border-radius: 14px;
+  padding: 24px 22px 20px;
+  margin: 22px 0;
+  box-shadow: var(--shadow-soft);
+}
+.lab-badge {
+  position: absolute;
+  top: -13px; left: 20px;
+  font-family: var(--font-hand);
+  font-size: 16px;
+  font-weight: 700;
+  background: var(--accent);
+  color: #fff;
+  padding: 2px 14px;
+  border-radius: 999px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.12);
+}
+.lab-title {
+  font-family: var(--font-hand);
+  font-size: 1.45rem;
+  color: var(--ink);
+  margin: 4px 0 8px;
+}
+.lab-desc {
+  font-size: 14.3px;
+  color: var(--ink-soft);
+  margin: 0 0 14px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1.5px solid var(--accent);
+  background: #fff;
+  color: var(--accent);
+  transition: all 0.16s ease;
+}
+.btn:hover { background: var(--accent-bg); transform: translateY(-1px); }
+.btn.primary, .btn.active { background: var(--accent); color: #fff; }
+.btn.soft { background: var(--paper-deep); border-color: var(--line); color: var(--ink); }
+.btn.soft.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn-group { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+
+/* Checklist */
+.checklist { list-style: none; padding: 0; margin: 12px 0; }
+.checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 9px 12px;
+  margin-bottom: 8px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  transition: background 0.16s ease;
+}
+.checklist li.checked { background: var(--mint); border-color: var(--mint-tape); }
+.checklist input[type="checkbox"] {
+  margin-top: 4px;
+  width: 17px; height: 17px;
+  accent-color: var(--mint-dark);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+.checklist label { cursor: pointer; font-size: 14.3px; flex: 1; }
+
+/* Collapsible details */
+details.scrap-fold {
+  background: var(--card);
+  border: 1.5px dashed var(--line);
+  border-radius: 10px;
+  padding: 10px 16px;
+  margin: 12px 0;
+}
+details.scrap-fold summary {
+  font-family: var(--font-hand);
+  font-size: 1.18rem;
+  font-weight: 700;
+  color: var(--accent);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+details.scrap-fold summary::-webkit-details-marker { display: none; }
+details.scrap-fold summary::after { content: "＋"; font-size: 1.1rem; }
+details.scrap-fold[open] summary::after { content: "－"; }
+details.scrap-fold .fold-body { padding-top: 10px; border-top: 1px dashed var(--line); margin-top: 8px; font-size: 14.5px; }
+
+/* Feedback box */
+.feedback-box {
+  background: var(--paper);
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 15px;
+  margin-top: 12px;
+  font-size: 14.2px;
+}
+.feedback-box.ok { background: var(--mint); border-color: var(--mint-dark); }
+.feedback-box.warn { background: var(--butter); border-color: var(--butter-dark); }
+.feedback-box.bad { background: var(--coral); border-color: var(--coral-dark); }
+
+/* Form fields inside labs */
+.lab-input, .lab-select, .lab-textarea {
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: 14px;
+  padding: 8px 11px;
+  border-radius: 8px;
+  border: 1.5px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+}
+.lab-input:focus, .lab-select:focus, .lab-textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-bg);
+}
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+  margin: 10px 0;
+}
+.field-label {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-soft);
+  margin-bottom: 4px;
+}
+
+/* Divider */
+.torn-divider {
+  border: none;
+  height: 2px;
+  background-image: repeating-linear-gradient(90deg, var(--line) 0 10px, transparent 10px 16px);
+  margin: 30px 0;
+}
+
+/* Chapter Footer Nav */
+.chap-nav-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 2px dashed var(--line);
+}
+.chap-nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 18px;
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 14px;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.18s ease, border-color 0.18s ease;
+}
+.chap-nav-link:hover { transform: translateY(-2px); border-color: var(--accent); color: var(--accent); }
+.page-footer {
+  text-align: center;
+  color: var(--ink-muted);
+  font-size: 12.8px;
+  margin-top: 28px;
+  padding-bottom: 16px;
+}
+
+/* Numbered badge list */
+.step-list { list-style: none; padding: 0; margin: 14px 0; counter-reset: st; }
+.step-list li {
+  counter-increment: st;
+  position: relative;
+  padding: 10px 14px 10px 46px;
+  margin: 10px 0;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(48, 38, 25, 0.04);
+}
+.step-list li::before {
+  content: counter(st);
+  position: absolute;
+  left: 11px; top: 11px;
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  background: var(--accent-bg);
+  color: var(--accent);
+  font-family: var(--font-hand);
+  font-weight: 700;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--accent-tape);
+}
+
+.clean-list { padding-left: 20px; margin: 8px 0; }
+.clean-list li { margin: 5px 0; }
+
+/* Progress pill bar */
+.mini-bar-bg {
+  width: 100%;
+  height: 11px;
+  background: var(--paper-deep);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  margin: 8px 0 4px;
+}
+.mini-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent-tape), var(--accent));
+  transition: width 0.25s ease;
+}
+
+
+/* Unified chapter chrome (nav-mini, done-toggle, footer nav) */
+.ribbon-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.nav-mini {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  text-decoration: none;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 4px 11px;
+  border-radius: 999px;
+  color: var(--ink-soft);
+  background: var(--paper-deep);
+  border: 1.5px solid var(--line);
+  white-space: nowrap;
+  transition: all 0.18s ease;
+}
+.nav-mini:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--accent-bg);
+}
+.done-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1.5px solid var(--accent);
+  background: #fff;
+  color: var(--accent);
+  white-space: nowrap;
+  user-select: none;
+  transition: all 0.18s ease;
+}
+.done-toggle:hover { background: var(--accent-bg); }
+.done-toggle input {
+  accent-color: var(--mint-dark);
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  cursor: pointer;
+}
+.done-toggle.is-done {
+  background: var(--mint-dark);
+  border-color: var(--mint-dark);
+  color: #fff;
+}
+.done-toggle.is-done input { accent-color: #fff; }
+.chapter-footer-nav {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 2px dashed var(--line);
+}
+.nav-card {
+  text-decoration: none;
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 16px;
+  color: var(--ink);
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+}
+.nav-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  background: var(--accent-bg);
+}
+.nav-card.center { text-align: center; justify-content: center; }
+.nav-card.right { text-align: right; }
+.nav-card span.label {
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+}
+.nav-card strong {
+  font-family: var(--font-hand);
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+/* Responsive tweaks */
+@media (max-width: 720px) {
+  .hero-card { padding: 28px 18px 20px; transform: none; }
+  .paper-card { padding: 18px 16px; }
+  .paper-card.tilt-l, .paper-card.tilt-r, .polaroid { transform: none !important; }
+  .ribbon-inner { padding: 8px 12px; }
+  .toc-pills { display: none; }
+  body { font-size: 15px; }
+}
+
+@media print {
+  .top-ribbon, .progress-track, .done-btn, .lab-card .btn { display: none !important; }
+  body { background: #fff !important; }
+  .hero-card, .paper-card, .polaroid { box-shadow: none !important; transform: none !important; break-inside: avoid; }
+}
+
+:root {
+  --accent: #8a6209;
+  --accent-bg: #fcf0b8;
+  --accent-tape: rgba(244, 214, 110, 0.68);
+}
+  </style>
+</head>
+<body data-chapter-id="ch2">
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+  <nav class="top-ribbon" aria-label="Điều hướng chương">
+    <div class="ribbon-inner">
+      <div class="ribbon-left">
+        <a class="home-pill" href="../index.html">🏠 Trang chủ</a>
+        <span class="chapter-badge-nav">Ch.2</span>
+      </div>
+      <div class="toc-pills">
+        <a href="#big-picture">Tổng thể</a>
+<a href="#urgency">Tính cấp thiết</a>
+<a href="#topic">Đề tài & Mục tiêu</a>
+<a href="#variables">Biến số & Giả thuyết</a>
+<a href="#proposal">Đề cương 8 phần</a>
+<a href="#synthesis">Tổng hợp</a>
+      
+      </div>
+      <div class="ribbon-right">
+        <a class="nav-mini" href="chapter-1-overview-of-scientific-research.html">← Ch 01</a>
+        <a class="nav-mini" href="chapter-3-citation-methods.html">Ch 03 →</a>
+        <label class="done-toggle" id="chapterDoneLabel">
+          <input type="checkbox" id="chapterDoneChk" />
+          <span id="chapterDoneText">Đánh dấu đã đọc</span>
+        </label>
+      </div>
+    </div>
+  </nav>
+
+  <main class="page-wrap" id="top">
+    
+<header class="hero-card">
+  <span class="washi left butter"></span>
+  <span class="washi right coral"></span>
+  <div class="course-kicker">
+    <span class="tag-chip">RMD3001 • Phương pháp nghiên cứu khoa học</span>
+    <span class="tag-chip neutral">DUE – Khoa Quản trị Kinh doanh</span>
+    <span class="tag-chip neutral">28 slides gốc</span>
+  </div>
+  <h1 class="hero-title">Chương 2: Xác định tính cấp thiết và vấn đề nghiên cứu</h1>
+  <p class="hero-subtitle"><em>Identifying Research Urgency and the Research Problem</em> — Biến một ý tưởng kinh doanh rộng thành <span class="term">research proposal</span> sắc nét, cấp thiết và kiểm định được.</p>
+
+  <div class="sticky abstract" style="margin-bottom:14px;">
+    <div class="sticky-title">📌 Abstract • Tóm tắt chương</div>
+    <p><strong>Câu hỏi trung tâm:</strong> Làm thế nào chuyển một vấn đề kinh doanh chung chung thành đề cương nghiên cứu rõ ràng, có tính cấp thiết cao và có thể kiểm định bằng dữ liệu?</p>
+    <p><strong>Kiến thức nền cần có:</strong> Khái niệm, phân loại và quy trình 8 bước nghiên cứu khoa học (Chương 1) cùng cách trích dẫn nguồn đáng tin cậy (Chương 3).</p>
+  </div>
+
+  <div class="hero-meta-grid">
+    <div class="meta-mini">
+      <strong>🔥 Urgency (Tính cấp thiết)</strong>
+      Chứng minh đề tài đáng làm bằng 4 tiêu chí đánh giá và 5 yêu cầu khi viết tuyên bố tính cấp thiết.
+    </div>
+    <div class="meta-mini">
+      <strong>🎯 Title &amp; Objectives</strong>
+      Đặt tên đề tài khách quan (tránh 7 lỗi phổ biến) và phân tầng mục tiêu <span class="term">general vs. specific</span>.
+    </div>
+    <div class="meta-mini">
+      <strong>🔗 Variables, Hypotheses &amp; Proposal</strong>
+      Phân biệt 6 loại biến (IV, DV, IVV, MV, CV, CFV), cặp giả thuyết H<sub>0</sub> / H<sub>1</sub> và lắp ghép 8 phần của <span class="term">research proposal</span>.
+    </div>
+  </div>
+</header>
+
+<!-- SECTION 1 -->
+<section class="chapter-sec" id="big-picture">
+  <div class="sec-heading-wrap">
+    <span class="sec-num">01</span>
+    <h2 class="sec-title">Bức tranh tổng thể (The Big Picture)</h2>
+  </div>
+  <div class="paper-card">
+    <p>Ở Chương 1, ta đã biết quy trình 8 bước bắt đầu bằng việc <em>xác định vấn đề</em>. Nhưng thực tế, người mới thường mắc kẹt ngay vạch xuất phát: chọn đề tài quá mơ hồ, không chứng minh được vì sao ai đó nên quan tâm, hoặc vội làm khảo sát khi chưa rõ mình đo biến nào. Nếu bài toán gốc yếu, thống kê giỏi đến mấy về sau cũng không cứu nổi dự án.</p>
+    <p>Ví dụ xuyên suốt chương này lấy trực tiếp từ slide: <strong>nghiên cứu xem tuần làm việc 4 ngày (<span class="term">4-day workweek</span>) có nâng cao năng suất nhân viên không</strong> — kết hợp các nghiên cứu mẫu của DUE về giao thông đô thị, đào tạo khởi nghiệp và tài trợ chuỗi cung ứng.</p>
+  </div>
+
+  <div class="diagram-box">
+    <svg viewBox="0 0 880 142" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sơ đồ 4 khối Chương 2">
+      <defs>
+        <marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M1 1 L9 5 L1 9 z" fill="#8a6209"/>
+        </marker>
+      </defs>
+      <rect x="12" y="18" width="192" height="96" rx="12" fill="#fcf0b8" stroke="#8a6209" stroke-width="2"/>
+      <text x="108" y="46" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="16" font-weight="700" fill="#8a6209">Block 1: Urgency</text>
+      <text x="108" y="69" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="12" fill="#2b2723">Tính cấp thiết</text>
+      <text x="108" y="90" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11.2" fill="#574e45">Vì sao đề tài quan trọng lúc này?</text>
+      <line x1="204" y1="66" x2="229" y2="66" stroke="#8a6209" stroke-width="2.2" marker-end="url(#arr2)"/>
+
+      <rect x="234" y="18" width="192" height="96" rx="12" fill="#d6edf9" stroke="#256487" stroke-width="2"/>
+      <text x="330" y="46" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="16" font-weight="700" fill="#256487">Block 2: Topic &amp; Objectives</text>
+      <text x="330" y="69" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="12" fill="#2b2723">Đề tài, Tên &amp; Mục tiêu</text>
+      <text x="330" y="90" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11.2" fill="#574e45">Ta nghiên cứu chính xác cái gì?</text>
+      <line x1="426" y1="66" x2="451" y2="66" stroke="#8a6209" stroke-width="2.2" marker-end="url(#arr2)"/>
+
+      <rect x="456" y="18" width="192" height="96" rx="12" fill="#d4f1e2" stroke="#1d6b47" stroke-width="2"/>
+      <text x="552" y="46" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="16" font-weight="700" fill="#1d6b47">Block 3: Vars &amp; Hypotheses</text>
+      <text x="552" y="69" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="12" fill="#2b2723">Biến số &amp; Giả thuyết</text>
+      <text x="552" y="90" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11.2" fill="#574e45">Kiểm định mối quan hệ nào?</text>
+      <line x1="648" y1="66" x2="673" y2="66" stroke="#8a6209" stroke-width="2.2" marker-end="url(#arr2)"/>
+
+      <rect x="678" y="18" width="190" height="96" rx="12" fill="#fde0e3" stroke="#9c3342" stroke-width="2"/>
+      <text x="773" y="46" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="16" font-weight="700" fill="#9c3342">Block 4: Proposal</text>
+      <text x="773" y="69" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="12" fill="#2b2723">Đề cương nghiên cứu</text>
+      <text x="773" y="90" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11.2" fill="#574e45">Ghép kế hoạch 8 phần hoàn chỉnh</text>
+    </svg>
+    <div class="diagram-cap">Hình 2.1: Hành trình từ ý tưởng rộng đến bản đề cương nghiên cứu (research proposal) sẵn sàng triển khai.</div>
+  </div>
+</section>
+
+<!-- SECTION 2 -->
+<section class="chapter-sec" id="urgency">
+  <div class="sec-heading-wrap">
+    <span class="sec-num">02</span>
+    <h2 class="sec-title">Xác lập tính cấp thiết (Research Urgency)</h2>
+  </div>
+
+  <h3 class="sub-title">2.1. Các chủ đề kinh doanh hiện đại giàu tiềm năng</h3>
+  <div class="polaroid-grid">
+    <div class="polaroid"><div class="polaroid-cap">♻️ Circular Economy Business Models</div><p>Mô hình kinh doanh kinh tế tuần hoàn — tính bền vững vượt ra khỏi việc tái chế đơn thuần.</p></div>
+    <div class="polaroid"><div class="polaroid-cap">🔄 Linear-to-Circular Sourcing</div><p>Chuyển dịch chuỗi cung ứng sản xuất từ đầu vào tuyến tính sang đầu vào tái sử dụng.</p></div>
+    <div class="polaroid"><div class="polaroid-cap">🤝 Sharing Economy Behavior</div><p>Niềm tin người tiêu dùng và cách ra quyết định trên các nền tảng ngang hàng (<span class="term">peer-to-peer</span>).</p></div>
+    <div class="polaroid"><div class="polaroid-cap">💻 Remote &amp; Hybrid Work Models</div><p>Cách tính linh hoạt nơi làm việc tiến hóa sau chuyển đổi số.</p></div>
+    <div class="polaroid"><div class="polaroid-cap">🛡️ Resilient Supply Chains</div><p>Khả năng chống chịu của chuỗi cung ứng trước bất ổn địa chính trị và đứt gãy.</p></div>
+    <div class="polaroid"><div class="polaroid-cap">🛍️ Omnichannel Retail Transformation</div><p>Kết nối liền mạch hoạt động marketing trực tuyến (<span class="term">online</span>) và cửa hàng vật lý.</p></div>
+  </div>
+
+  <h3 class="sub-title">2.2. Bốn tiêu chí đánh giá tính cấp thiết</h3>
+  <div class="table-wrap">
+    <table class="notebook-table">
+      <thead>
+        <tr>
+          <th style="width:32%;">Tiêu chí (Criterion)</th>
+          <th>Câu hỏi cốt lõi cần trả lời</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>1. Importance</strong> <em>(Tầm quan trọng)</em></td><td>Vấn đề tác động lớn đến mức nào đối với xã hội, học thuật hoặc doanh nghiệp?</td></tr>
+        <tr><td><strong>2. Necessity</strong> <em>(Sự cần thiết)</em></td><td>Vì sao phải giải quyết vấn đề này <em>ngay lúc này</em> thay vì làm ngơ?</td></tr>
+        <tr><td><strong>3. Development potential</strong> <em>(Tiềm năng phát triển)</em></td><td>Nghiên cứu có mở ra tri thức mới, hướng nghiên cứu tiếp nối hay ý tưởng nhân rộng được không?</td></tr>
+        <tr><td><strong>4. Applicability</strong> <em>(Khả năng ứng dụng)</em></td><td>Kết quả có thể áp dụng để giải quyết các vấn đề thực tiễn không?</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="sub-title">2.3. Năm yêu cầu khi viết tuyên bố tính cấp thiết</h3>
+  <ol class="step-list">
+    <li><strong>Ngôn ngữ đơn giản, rõ ràng:</strong> Viết câu ngắn, trực diện. Tránh thuật ngữ khó hiểu; nếu bắt buộc dùng từ chuyên ngành, hãy giải thích ngay để người ngoài ngành cũng đọc hiểu.</li>
+    <li><strong>Nêu rõ tầm quan trọng:</strong> Chỉ rõ ai hưởng lợi — xã hội (nâng cao chất lượng sống), học thuật (lấp khoảng trống tri thức) hay ngành/doanh nghiệp (giảm chi phí).</li>
+    <li><strong>Dẫn chứng bằng ví dụ và số liệu:</strong> Thay nhận định chung chung bằng số liệu và nghiên cứu trước (ví dụ: <em>"Vấn đề ảnh hưởng tới 50% doanh nghiệp Việt Nam"</em> hay <em>"Theo báo cáo 2023, con số này tăng 20%"</em>).</li>
+    <li><strong>Làm nổi bật giải pháp mới &amp; ứng dụng thực tế:</strong> Giải thích vì sao cách cũ chưa đủ (vd. <em>"Phương pháp truyền thống thất bại trên dữ liệu lớn"</em>) và mô tả giá trị thực tiễn (vd. <em>"giảm 30% thời gian xử lý"</em> hoặc <em>"tích hợp vào ứng dụng di động"</em>).</li>
+    <li><strong>Trích dẫn nguồn uy tín:</strong> Xác minh mọi số liệu từ sách, bài báo bình duyệt hoặc báo cáo chính thức (WHO, cơ quan nhà nước...) — tuyệt đối tránh tin đồn — và trích dẫn đúng chuẩn để người đọc kiểm tra được.</li>
+  </ol>
+</section>
+
+<!-- SECTION 3 -->
+<section class="chapter-sec" id="topic">
+  <div class="sec-heading-wrap">
+    <span class="sec-num">03</span>
+    <h2 class="sec-title">Chọn đề tài, đặt tên &amp; xác định mục tiêu</h2>
+  </div>
+
+  <div class="paper-card tilt-r">
+    <h3 class="sub-title" style="margin-top:0;">3.1. Chọn vấn đề nghiên cứu khả thi</h3>
+    <p>Trước khi chốt đề tài, hãy tự hỏi nhanh <strong>5 câu hỏi sàng lọc</strong>:</p>
+    <ul class="clean-list">
+      <li>Có <strong>ý nghĩa khoa học</strong> (<span class="term">scientific significance</span>) không?</li>
+      <li>Có <strong>ý nghĩa thực tiễn</strong> (<span class="term">practical significance</span>) không?</li>
+      <li>Có <strong>tính cấp thiết</strong> (<span class="term">urgent</span>) không?</li>
+      <li>Mình có <strong>khả năng hoàn thành</strong> với thời gian, kỹ năng và quyền truy cập dữ liệu hiện có không?</li>
+      <li>Mình có <strong>thật sự thích</strong> làm đề tài đó không?</li>
+    </ul>
+    <p style="margin-top:10px;">Ba nhóm lĩnh vực kinh doanh chính: <strong>Organization &amp; management</strong> (chất lượng, lãnh đạo, hiệu suất, cơ cấu, văn hóa, công nghệ, marketing &amp; bán hàng); <strong>Finance &amp; accounting</strong> (dự báo lãi suất, định giá, cổ phiếu &amp; trái phiếu, tài chính doanh nghiệp, cấu trúc vốn, thuế, định chế tài chính); <strong>General economics</strong> (dự báo, xu hướng ngành &amp; doanh nghiệp, giá cả &amp; lạm phát, môi trường kinh doanh toàn cầu).</p>
+    <div class="sticky warning">
+      <div class="sticky-title">🚫 Các đề tài nên tránh</div>
+      <p>Tránh đề tài <strong>quá rộng hoặc quá hẹp</strong>, <strong>khó tiếp cận</strong> (thiếu dữ liệu, đối tượng không hợp tác), <strong>khó đo lường</strong> (thiếu công cụ đánh giá tin cậy) hoặc <strong>vượt quá năng lực hiện tại</strong>. Thay vào đó, hãy hình thành 4 thói quen: mục tiêu cụ thể, thu hẹp phạm vi để đào sâu, tạo góc nhìn mới/sáng tạo và chọn phương pháp khớp với nguồn lực.</p>
+    </div>
+  </div>
+
+  <h3 class="sub-title">3.2. Cách đặt tên đề tài &amp; 7 lỗi phổ biến cần tránh</h3>
+  <p>Tên đề tài (<span class="term">research title</span>) cần dùng <em>ít từ nhất có thể</em> nhưng gói <em>nhiều thông tin nhất</em>. Mỗi từ chỉ mang <strong>một nghĩa rõ ràng</strong> và phải thống nhất với mục tiêu, phạm vi, đối tượng và ý nghĩa nghiên cứu.</p>
+
+  <div class="table-wrap">
+    <table class="notebook-table">
+      <thead>
+        <tr>
+          <th style="width:28%;">Lỗi cần tránh</th>
+          <th style="width:36%;">Ví dụ yếu / Từ khóa có vấn đề</th>
+          <th style="width:36%;">Vì sao không đạt?</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Diễn đạt mơ hồ, thiếu chắc chắn</strong></td><td><em>"Bàn về…", "Thảo luận về…", "Một số biện pháp…", "Tìm hiểu về…"</em></td><td>Thêm từ đệm nhưng không nêu rõ nghiên cứu thực sự làm gì.</td></tr>
+        <tr><td><strong>Đưa mục đích vào tên đề tài</strong></td><td><em>"Nhằm…", "Góp phần…", "Hướng tới…"</em></td><td>Nêu mong muốn/mục đích thay vì đối tượng nghiên cứu.</td></tr>
+        <tr><td><strong>Từ mang cảm xúc / thiên vị</strong></td><td><em>"Cực kỳ quan trọng", "Tồi tệ", "Tuyệt vời"</em></td><td>Tên khoa học phải trung lập và khách quan.</td></tr>
+        <tr><td><strong>Dùng câu khẳng định/phủ định hoặc câu hỏi</strong></td><td>Câu hỏi Có/Không hoặc câu trần thuật dài</td><td>Thiếu trang trọng và gượng trong đề cương học thuật.</td></tr>
+        <tr><td><strong>Viết tắt / từ viết tắt không giải thích</strong></td><td>Acronym lơ lửng ngay trên tiêu đề</td><td>Người đọc ngoài ngách chuyên môn có thể không hiểu.</td></tr>
+        <tr><td><strong>Áp đặt trước kết quả</strong></td><td><em>"Tác động tiêu cực của A lên B"</em> hoặc <em>"Tác động tích cực…"</em></td><td>Kết luận sẵn trước cả khi thu thập hay phân tích dữ liệu.</td></tr>
+        <tr><td><strong>Tiêu đề quá dài</strong></td><td>Nhiều dòng nhồi nhét quá nhiều mệnh đề phụ</td><td>Khó đọc, khó nhớ và khó lập chỉ mục.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Interactive Title Mistake Detector -->
+  <div class="lab-card">
+    <span class="lab-badge">🔎 Mini-Lab 2.1</span>
+    <h3 class="lab-title">Soi lỗi tên đề tài (Title Mistake Detector)</h3>
+    <p class="lab-desc">Nhấn mở từng thẻ để xem lỗi thuộc nhóm nào trong 7 lỗi trên và gợi ý sửa sắc nét hơn:</p>
+    <details class="scrap-fold"><summary>❌ "Tìm hiểu về một số biện pháp nhằm nâng cao hiệu quả HRM tại DN"</summary><div class="fold-body"><strong>Lỗi mắc phải:</strong> Mơ hồ (<em>"Tìm hiểu về một số biện pháp"</em>) + lồng mục đích (<em>"nhằm"</em>) + viết tắt không giải thích (<em>HRM, DN</em>).<br/><strong>✅ Gợi ý trung lập:</strong> <em>"Các yếu tố quản trị nguồn nhân lực ảnh hưởng đến hiệu suất làm việc tại doanh nghiệp X."</em></div></details>
+    <details class="scrap-fold"><summary>❌ "Tác động tiêu cực khủng khiếp của việc họp quá nhiều lên năng suất?"</summary><div class="fold-body"><strong>Lỗi mắc phải:</strong> Áp đặt kết quả (<em>"tiêu cực"</em>) + cảm xúc/thiên vị (<em>"khủng khiếp"</em>) + dùng dạng câu hỏi.<br/><strong>✅ Gợi ý trung lập:</strong> <em>"Tác động của tần suất họp nội bộ đến năng suất làm việc của nhân viên."</em></div></details>
+    <details class="scrap-fold"><summary>❌ "Nghiên cứu sâu rộng và toàn diện về tác động của mô hình làm việc tuần 4 ngày kết hợp hybrid lên nhiều khía cạnh tinh thần, gắn kết và hiệu quả tài chính trong mọi ngành nghề"</summary><div class="fold-body"><strong>Lỗi mắc phải:</strong> Tiêu đề quá dài &amp; phạm vi quá rộng.<br/><strong>✅ Gợi ý gọn gàng:</strong> <em>"Tác động của mô hình tuần làm việc 4 ngày đến năng suất nhân viên."</em></div></details>
+  </div>
+
+  <h3 class="sub-title">3.3. Research Purpose (Mục đích) vs. Research Objectives (Mục tiêu)</h3>
+  <div class="polaroid-grid">
+    <div class="polaroid">
+      <div class="polaroid-cap">❓ Purpose (Mục đích)</div>
+      <p>Trả lời câu hỏi <em>"Vì sao chúng ta thực hiện nghiên cứu này?"</em> (mục tiêu thực tiễn rộng hơn).</p>
+    </div>
+    <div class="polaroid">
+      <div class="polaroid-cap">🎯 Objectives (Mục tiêu — 2 cấp)</div>
+      <p>Trả lời <em>"Nội dung cụ thể nào phải xem xét và làm rõ trong nghiên cứu?"</em></p>
+      <ul class="clean-list">
+        <li><strong>Level 1 — General objective:</strong> Sứ mệnh bao trùm toàn nghiên cứu.</li>
+        <li><strong>Level 2 — Specific objectives:</strong> Các nhiệm vụ nhỏ, cụ thể cộng lại hoàn thành mục tiêu chung.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sticky example">
+    <div class="sticky-title">📌 Ví dụ nghiên cứu CRM (từ slide)</div>
+    <p><strong>Tên đề tài:</strong> Tác động của quản trị quan hệ khách hàng (CRM) đến kết quả kinh doanh.</p>
+    <ul class="clean-list">
+      <li><strong>Purpose:</strong> Tăng hiệu quả bán hàng <em>(lý do thực hiện nghiên cứu)</em>.</li>
+      <li><strong>Objectives:</strong> (1) Xác định mối quan hệ giữa CRM và kết quả kinh doanh; (2) Xác định một mô hình CRM hiệu quả <em>(những gì cần làm rõ để đạt mục đích)</em>.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- SECTION 4 -->
+<section class="chapter-sec" id="variables">
+  <div class="sec-heading-wrap">
+    <span class="sec-num">04</span>
+    <h2 class="sec-title">Biến số và Giả thuyết nghiên cứu (Variables &amp; Hypotheses)</h2>
+  </div>
+
+  <h3 class="sub-title">4.1. Biến số nghiên cứu &amp; 2 lý thuyết hành vi nền</h3>
+  <p>Một <strong>variable</strong> (biến số) là đại diện đo lường được của một sự kiện, hành động, đặc điểm hoặc thuộc tính mà giá trị thay đổi giữa các quan sát hoặc nhóm (ví dụ tuổi nhân viên, điểm hài lòng, sản lượng tuần). Hai mô hình hành vi kinh điển minh họa cách nối biến:</p>
+  <ul class="clean-list">
+    <li><strong>Theory of Planned Behavior (TPB — Ajzen, 1991):</strong> <em>Attitude toward behavior</em> (Thái độ), <em>subjective norms</em> (Chuẩn chủ quan) và <em>perceived behavioral control</em> (Nhận thức kiểm soát hành vi) dẫn dắt <em>behavioral intention</em> (Ý định) → <em>actual behavior</em> (Hành vi thực tế).</li>
+    <li><strong>Technology Acceptance Model (TAM — Davis, 1989):</strong> <em>External variables</em> tác động lên <em>perceived usefulness</em> (Tính hữu ích cảm nhận) và <em>perceived ease of use</em> (Tính dễ sử dụng cảm nhận) → <em>attitude</em> → <em>behavioral intention</em> → <em>actual usage</em>. <span style="font-size:13px;color:var(--ink-muted);">(Ghi chú slide: in "David, 1989" trên slide 20.)</span></li>
+  </ul>
+
+  <div class="table-wrap">
+    <table class="notebook-table">
+      <thead>
+        <tr>
+          <th style="width:9%;">Mã</th>
+          <th style="width:27%;">Loại biến (Variable Type)</th>
+          <th style="width:36%;">Vai trò trong mô hình</th>
+          <th style="width:28%;">Ví dụ tuần làm việc 4 ngày</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><code class="inline">IV</code></td><td><strong>Independent Variable</strong><br/><em>(Biến độc lập)</em></td><td>Nguyên nhân giả định hoặc chính sách được tác động/kiểm định.</td><td><strong>4-day workweek</strong> (Tuần làm việc 4 ngày)</td></tr>
+        <tr><td><code class="inline">DV</code></td><td><strong>Dependent Variable</strong><br/><em>(Biến phụ thuộc)</em></td><td>Kết quả hoặc tác động đang được đo lường.</td><td><strong>Productivity</strong> (Năng suất)</td></tr>
+        <tr><td><code class="inline">IVV</code></td><td><strong>Intervening / Mediating Variable</strong><br/><em>(Biến can thiệp / trung gian)</em></td><td>Giải thích <em>bằng cách nào</em> hoặc qua <em>cơ chế nào</em> IV ảnh hưởng tới DV.</td><td><strong>Job satisfaction</strong> (Thỏa mãn công việc) / <strong>Work process</strong> (Quy trình công việc)</td></tr>
+        <tr><td><code class="inline">MV</code></td><td><strong>Moderating Variable</strong><br/><em>(Biến điều tiết)</em></td><td>Làm thay đổi <em>cường độ</em> hoặc <em>chiều hướng</em> quan hệ giữa IV/IVV và DV.</td><td><strong>Employee age</strong> (Tuổi người lao động)</td></tr>
+        <tr><td><code class="inline">CV</code></td><td><strong>Control Variable</strong><br/><em>(Biến điều khiển)</em></td><td>Giữ cố định hoặc đưa vào kiểm soát để không làm méo DV.</td><td><strong>Weather</strong> (Thời tiết)</td></tr>
+        <tr><td><code class="inline">CFV</code></td><td><strong>Confounding Variable</strong><br/><em>(Biến gây nhiễu)</em></td><td>Yếu tố bên ngoài / chưa đo lường chen ngang mối liên hệ giữa các biến.</td><td><strong>Meeting participation</strong> (Tham gia họp)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Interactive Variable Mapper Lab -->
+  <div class="lab-card">
+    <span class="lab-badge">🧪 Interactive Lab 2.2</span>
+    <h3 class="lab-title">Ghép vai trò 6 loại biến (4-Day Workweek Mapper)</h3>
+    <p class="lab-desc">Khớp đúng từng biến thực tế trong nghiên cứu <em>"tuần làm việc 4 ngày"</em> với mã vai trò (<strong>IV, DV, IVV, MV, CV, CFV</strong>)!</p>
+    <div class="form-grid" id="ch2VarGrid"></div>
+    <div class="btn-group">
+      <button type="button" class="btn primary" id="ch2VarCheck">Chấm điểm ngay</button>
+      <button type="button" class="btn soft" id="ch2VarReset">Làm lại</button>
+    </div>
+    <div id="ch2VarFb" class="feedback-box" style="display:none;"></div>
+  </div>
+
+  <h3 class="sub-title">4.2. Giả thuyết nghiên cứu (H₀ vs. H₁)</h3>
+  <p><strong>Research hypothesis</strong> (giả thuyết nghiên cứu) là phát biểu tạm thời, kiểm định được về bản chất hiện tượng hoặc quan hệ giữa các biến. Một giả thuyết hợp lệ cần đáp ứng <strong>3 tiêu chí</strong>: (1) dựa trên quan sát (<span class="term">grounded in observation</span>); (2) không mâu thuẫn với lý thuyết đã được công nhận nếu thiếu luận cứ mạnh; (3) có thể kiểm định bằng dữ liệu (<span class="term">testable</span>).</p>
+
+  <div class="polaroid-grid">
+    <div class="polaroid">
+      <div class="polaroid-cap">⚖️ Null Hypothesis (H₀)</div>
+      <p>Khẳng định <strong>không có mối quan hệ có ý nghĩa thống kê</strong> giữa hai biến, hoặc <strong>không có khác biệt</strong> giữa các nhóm (giả định mặc định <em>"status quo / không thay đổi"</em>).</p>
+    </div>
+    <div class="polaroid">
+      <div class="polaroid-cap">✨ Alternative Hypothesis (H₁)</div>
+      <p>Khẳng định <strong>có tồn tại</strong> mối quan hệ hoặc khác biệt có ý nghĩa thống kê — tuyên bố nhà nghiên cứu muốn tìm bằng chứng ủng hộ.</p>
+    </div>
+  </div>
+
+  <div class="sticky tip">
+    <div class="sticky-title">💍 Ẩn dụ cầu hôn (Marriage-proposal analogy — từ slide)</div>
+    <p>Hãy tưởng tượng có người hỏi: <em>"Em đồng ý lấy anh nhé?"</em> và người kia đáp: <strong><em>"Em bác bỏ giả thuyết H₀!"</em></strong> Vì <code class="inline">H₀</code> luôn mang nghĩa <em>"mọi thứ giữ nguyên, không đổi"</em>, nên <strong>bác bỏ H₀ nghĩa là "Có, CÓ sự thay đổi!"</strong> Trong thống kê, bạn không bao giờ "chứng minh" trực tiếp H₁; bạn tìm đủ bằng chứng để <strong>bác bỏ H₀</strong>.</p>
+  </div>
+
+  <div class="diagram-box">
+    <svg viewBox="0 0 880 175" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Vòng đời kiểm định giả thuyết H0 và H1">
+      <defs>
+        <marker id="arrH" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M1 1 L9 5 L1 9 z" fill="#1d6b47"/>
+        </marker>
+        <marker id="arrRev" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M1 1 L9 5 L1 9 z" fill="#9c3342"/>
+        </marker>
+      </defs>
+      <rect x="12" y="34" width="110" height="50" rx="8" fill="#d6edf9" stroke="#256487" stroke-width="1.6"/>
+      <text x="67" y="56" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11" font-weight="600" fill="#256487">Research</text>
+      <text x="67" y="71" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11" font-weight="600" fill="#256487">Question</text>
+      <line x1="122" y1="59" x2="142" y2="59" stroke="#1d6b47" stroke-width="1.8" marker-end="url(#arrH)"/>
+
+      <rect x="146" y="34" width="106" height="50" rx="8" fill="#d6edf9" stroke="#256487" stroke-width="1.6"/>
+      <text x="199" y="56" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11" font-weight="600" fill="#256487">Theoretical</text>
+      <text x="199" y="71" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11" font-weight="600" fill="#256487">Basis</text>
+      <line x1="252" y1="59" x2="272" y2="59" stroke="#1d6b47" stroke-width="1.8" marker-end="url(#arrH)"/>
+
+      <rect x="276" y="34" width="120" height="50" rx="8" fill="#fcf0b8" stroke="#8a6209" stroke-width="1.6"/>
+      <text x="336" y="56" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11" font-weight="700" fill="#8a6209">Formulate</text>
+      <text x="336" y="71" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11" font-weight="700" fill="#8a6209">H₀ vs. H₁</text>
+      <line x1="396" y1="59" x2="416" y2="59" stroke="#1d6b47" stroke-width="1.8" marker-end="url(#arrH)"/>
+
+      <rect x="420" y="34" width="110" height="50" rx="8" fill="#d4f1e2" stroke="#1d6b47" stroke-width="1.6"/>
+      <text x="475" y="56" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11" font-weight="600" fill="#1d6b47">Hypothesis</text>
+      <text x="475" y="71" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11" font-weight="600" fill="#1d6b47">Testing</text>
+      <line x1="530" y1="59" x2="550" y2="59" stroke="#1d6b47" stroke-width="1.8" marker-end="url(#arrH)"/>
+
+      <rect x="554" y="34" width="102" height="50" rx="8" fill="#ebe3fb" stroke="#573d91" stroke-width="1.6"/>
+      <text x="605" y="56" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11" font-weight="600" fill="#573d91">Data</text>
+      <text x="605" y="71" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11" font-weight="600" fill="#573d91">Analysis</text>
+
+      <!-- Branching to outcomes -->
+      <path d="M656 48 L698 30" fill="none" stroke="#1d6b47" stroke-width="1.8" marker-end="url(#arrH)"/>
+      <rect x="702" y="10" width="166" height="40" rx="8" fill="#d4f1e2" stroke="#1d6b47" stroke-width="1.8"/>
+      <text x="785" y="27" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="10.5" font-weight="700" fill="#1d6b47">Đủ bằng chứng →</text>
+      <text x="785" y="42" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="10.5" fill="#2b2723">Reject H₀ / Support H₁</text>
+
+      <path d="M656 70 L698 92" fill="none" stroke="#9c3342" stroke-width="1.8" marker-end="url(#arrRev)"/>
+      <rect x="702" y="76" width="166" height="40" rx="8" fill="#fde0e3" stroke="#9c3342" stroke-width="1.8"/>
+      <text x="785" y="93" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="10.5" font-weight="700" fill="#9c3342">Thiếu bằng chứng →</text>
+      <text x="785" y="108" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="10.5" fill="#2b2723">Fail to reject H₀</text>
+
+      <!-- Re-evaluate loop -->
+      <path d="M785 116 L785 148 L336 148 L336 88" fill="none" stroke="#9c3342" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrRev)"/>
+      <rect x="505" y="135" width="122" height="24" rx="12" fill="#fffdf8" stroke="#9c3342" stroke-width="1.2"/>
+      <text x="566" y="151" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="10.5" font-weight="600" fill="#9c3342">Re-evaluate (Đánh giá lại)</text>
+
+      <!-- Report badge -->
+      <text x="785" y="168" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11" font-weight="600" fill="#574e45">Cả hai nhánh đều được báo cáo trung thực (Report Results)</text>
+    </svg>
+    <div class="diagram-cap">Hình 2.2: Vòng đời kiểm định giả thuyết — dù bác bỏ hay chưa thể bác bỏ H₀ đều phải báo cáo kết quả minh bạch.</div>
+  </div>
+
+  <!-- Hypothesis Simulator -->
+  <div class="lab-card">
+    <span class="lab-badge">🎛️ Simulator 2.3</span>
+    <h3 class="lab-title">Mô phỏng ra quyết định H₀ / H₁</h3>
+    <p class="lab-desc">Giả sử <strong>H₀:</strong> Tuần làm việc 4 ngày <em>không</em> thay đổi năng suất; <strong>H₁:</strong> Tuần làm việc 4 ngày <em>có</em> làm thay đổi năng suất. Hãy thử chọn tình huống bằng chứng:</p>
+    <div class="btn-group">
+      <button type="button" class="btn soft active" id="simHypYes">✅ Đủ bằng chứng thống kê</button>
+      <button type="button" class="btn soft" id="simHypNo">⚖️ Không đủ bằng chứng thống kê</button>
+    </div>
+    <div id="simHypOut" class="feedback-box ok">
+      <strong>Kết luận đúng chuẩn:</strong> <code>Reject H₀</code> (Bác bỏ giả thuyết không) → có bằng chứng ủng hộ <strong>H₁</strong>.<br/>
+      <em>Cẩn thận câu chữ:</em> Đừng viết "chứng minh H₁ đúng 100%", hãy nói "dữ liệu ủng hộ giả thuyết H₁ và đủ căn cứ bác bỏ H₀".
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 5 -->
+<section class="chapter-sec" id="proposal">
+  <div class="sec-heading-wrap">
+    <span class="sec-num">05</span>
+    <h2 class="sec-title">Xây dựng đề cương nghiên cứu 8 phần (Research Proposal)</h2>
+  </div>
+  <p>Khi đã xác lập tính cấp thiết, tên đề tài, mục tiêu, biến số và giả thuyết, bạn tổng hợp tất cả thành một tài liệu kế hoạch hoàn chỉnh gọi là <strong>research proposal</strong> (đề cương nghiên cứu). Tích vào danh sách dưới đây khi bạn hoàn thiện đề cương của riêng mình:</p>
+
+  <div class="lab-card">
+    <span class="lab-badge">📋 Proposal Checklist</span>
+    <div class="mini-bar-bg"><div class="mini-bar-fill" id="ch2Bar"></div></div>
+    <div id="ch2Txt" style="font-size:13px;font-weight:600;color:var(--accent);margin-bottom:8px;">0/8 mục đã hoàn thành (0%)</div>
+    <ul class="checklist" data-store-key="ch2_proposal" data-bar="ch2Bar" data-txt="ch2Txt">
+      <li><input type="checkbox" id="p2_1"><label for="p2_1"><strong>1. Research title</strong> (<em>Tên đề tài</em>) — Ngắn gọn, khách quan, tránh 7 lỗi đặt tên.</label></li>
+      <li><input type="checkbox" id="p2_2"><label for="p2_2"><strong>2. Research background / literature history</strong> (<em>Lịch sử nghiên cứu</em>).</label></li>
+      <li><input type="checkbox" id="p2_3"><label for="p2_3"><strong>3. Rationale / urgency for choosing the topic</strong> (<em>Lý do chọn đề tài / tính cấp thiết</em>).</label></li>
+      <li><input type="checkbox" id="p2_4"><label for="p2_4"><strong>4. Research objectives</strong> (<em>Mục tiêu nghiên cứu</em> — chung và cụ thể).</label></li>
+      <li><input type="checkbox" id="p2_5"><label for="p2_5"><strong>5. Research scope</strong> (<em>Phạm vi nghiên cứu</em> — không gian, thời gian, nội dung).</label></li>
+      <li><input type="checkbox" id="p2_6"><label for="p2_6"><strong>6. Research objects / subjects</strong> (<em>Đối tượng nghiên cứu</em>).</label></li>
+      <li><input type="checkbox" id="p2_7"><label for="p2_7"><strong>7. Research methods</strong> (<em>Phương pháp nghiên cứu</em>).</label></li>
+      <li><input type="checkbox" id="p2_8"><label for="p2_8"><strong>8. Content outline</strong> (<em>Dàn ý nội dung</em>).</label></li>
+    </ul>
+  </div>
+</section>
+
+<!-- SECTION 6 -->
+<section class="chapter-sec" id="synthesis">
+  <div class="sec-heading-wrap">
+    <span class="sec-num">06</span>
+    <h2 class="sec-title">Kết nối toàn bộ (Putting It All Together)</h2>
+  </div>
+  <div class="sticky example">
+    <div class="sticky-title">🚌 Nghiên cứu thực tế tại DUE — Nguyen et al. (2024, Transportation Research Part A)</div>
+    <ol class="clean-list">
+      <li><strong>Urgency:</strong> Đô thị hóa nhanh và sự áp đảo của xe máy tại Việt Nam khiến ùn tắc, khí thải ngày càng nghiêm trọng; nhà quy hoạch cần dữ liệu xác thực trước khi đầu tư giao thông công cộng.</li>
+      <li><strong>Topic, Title &amp; Objectives:</strong> Thay vì tên mơ hồ kiểu <em>"Một vài suy nghĩ về xe buýt"</em>, nhóm tác giả đặt tên chuẩn xác, khách quan: <em>"Applying a Bayesian network for modelling the shift from motorcycle to public transport use in Vietnam."</em> Mục tiêu tập trung nhận diện yếu tố thúc đẩy chuyển đổi và mô hình hóa hành vi dự báo.</li>
+      <li><strong>Variables &amp; Hypotheses:</strong> Dựa trên lý thuyết như <strong>Theory of Planned Behavior (Ajzen, 1991)</strong>, bài nghiên cứu nối các biến tâm lý (thái độ, chuẩn mực, nhận thức kiểm soát) tới ý định và lựa chọn phương tiện thực tế, kiểm định ý nghĩa thống kê (H<sub>0</sub> vs. H<sub>1</sub>).</li>
+      <li><strong>Proposal → Publication:</strong> Nhờ khóa chặt phạm vi, tổng thể (người đi xe máy VN), phương pháp (khảo sát + <span class="term">Bayesian network</span>) và dàn ý trước khi thu dữ liệu, công trình tiến triển mạch lạc đến xuất bản bình duyệt quốc tế.</li>
+    </ol>
+  </div>
+
+  <details class="scrap-fold">
+    <summary>📚 Nguồn gốc, giáo trình &amp; phạm vi giới hạn</summary>
+    <div class="fold-body">
+      <ul class="clean-list">
+        <li><strong>Nguồn chính:</strong> <em>Chương 2 – Xác định tính cấp thiết và vấn đề nghiên cứu</em> (<code>RMD3001 – Phương pháp nghiên cứu khoa học</code>), Khoa Quản trị Kinh doanh, DUE, 28 slides.</li>
+        <li><strong>Giáo trình tham chiếu trong slide:</strong> Saunders et al., <em>Research Methods for Business Students</em> (5th ed.), Chương 2; Sekaran &amp; Bougie, <em>Research Methods for Business: A Skill-Building Approach</em> (7th ed.), Chương 1.</li>
+        <li><strong>Lý thuyết &amp; nghiên cứu mẫu:</strong> Ajzen, I. (1991), <em>Theory of Planned Behavior</em>; Davis, F. D. (1989), <em>Technology Acceptance Model</em> (ghi chú: slide 20 in "David, 1989"); Nguyen, S.-T. et al. (2023, 2024); Le, T. M. H., Hoang, H., &amp; Nguyen, S.-T. (2023); Le, T. M. H., &amp; Nguyen, S.-T. (2019).</li>
+        <li><strong>Giới hạn tài liệu:</strong> Các công thức thống kê cụ thể dùng kiểm định H<sub>0</sub> (như <em>p</em>-value, <em>t</em>-test, hồi quy) và quy tắc thiết kế bảng hỏi thuộc các chương sau của RMD3001.</li>
+      </ul>
+    </div>
+  </details>
+</section>
+
+
+    <nav class="chapter-footer-nav" aria-label="Điều hướng chương">
+      <a class="nav-card" href="chapter-1-overview-of-scientific-research.html"><span class="label">← Chương trước</span><strong>Chapter 01: Tổng quan về nghiên cứu khoa học</strong></a>
+      <a class="nav-card center" href="../index.html"><span class="label">Mục lục</span><strong>← Trang chủ (index.html)</strong></a>
+      <a class="nav-card right" href="chapter-3-citation-methods.html"><span class="label">Chương tiếp theo →</span><strong>Chapter 03: Phương pháp trích dẫn</strong></a>
+    </nav>
+
+    <footer class="page-footer">
+      Sổ tay học tập tương tác • <strong>RMD3001 – Phương pháp nghiên cứu khoa học</strong> (Faculty of Business Administration, DUE)<br/>
+      Phiên bản Việt hóa (giữ nguyên thuật ngữ chuyên ngành tiếng Anh) • Self-contained HTML Scrapbook
+    </footer>
+  </main>
+
+  <script>
+
+(function(){
+  // Progress bar
+  const fill = document.getElementById('progressFill');
+  function updateProgress() {
+    if (!fill) return;
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = h > 0 ? Math.min(100, Math.max(0, (window.scrollY / h) * 100)) : 0;
+    fill.style.width = pct.toFixed(1) + '%';
+  }
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  updateProgress();
+
+  // Active TOC highlighting
+  const tocLinks = Array.from(document.querySelectorAll('.toc-pills a[href^="#"]'));
+  if (tocLinks.length && 'IntersectionObserver' in window) {
+    const map = {};
+    tocLinks.forEach(a => {
+      const id = a.getAttribute('href').slice(1);
+      if (id) map[id] = a;
+    });
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(en => {
+        if (en.isIntersecting && map[en.target.id]) {
+          tocLinks.forEach(l => l.classList.remove('active'));
+          map[en.target.id].classList.add('active');
+        }
+      });
+    }, { rootMargin: '-25% 0px -65% 0px' });
+    Object.keys(map).forEach(id => {
+      const el = document.getElementById(id);
+      if (el) obs.observe(el);
+    });
+  }
+
+  // Chapter completion state synced with index.html
+  const STORAGE_KEY = "scrapbook_research_method_5ch_progress_v1";
+  const CHAPTER_ID = "ch2";
+  function loadChapterProgress() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); }
+    catch { return {}; }
+  }
+  function saveChapterProgress(obj) {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(obj)); }
+    catch {}
+  }
+  const doneChk = document.getElementById("chapterDoneChk");
+  const doneLabel = document.getElementById("chapterDoneLabel");
+  const doneText = document.getElementById("chapterDoneText");
+  function syncDoneUI(isDone) {
+    if (!doneChk || !doneLabel || !doneText) return;
+    doneChk.checked = isDone;
+    doneLabel.classList.toggle("is-done", isDone);
+    doneText.textContent = isDone ? "Đã đọc xong" : "Đánh dấu đã đọc";
+  }
+  syncDoneUI(Boolean(loadChapterProgress()[CHAPTER_ID]));
+  if (doneChk) {
+    doneChk.addEventListener("change", () => {
+      const p = loadChapterProgress();
+      p[CHAPTER_ID] = doneChk.checked;
+      saveChapterProgress(p);
+      syncDoneUI(doneChk.checked);
+    });
+  }
+
+  // Persistent checklists with data-store-key
+  document.querySelectorAll('.checklist[data-store-key]').forEach(list => {
+    const storeKey = 'rmd3001_chk_' + list.dataset.storeKey;
+    const saved = JSON.parse(localStorage.getItem(storeKey) || '{}');
+    const boxes = Array.from(list.querySelectorAll('input[type="checkbox"]'));
+    const barId = list.dataset.bar;
+    const txtId = list.dataset.txt;
+
+    function updateChkUI() {
+      let count = 0;
+      const state = {};
+      boxes.forEach((b, i) => {
+        const id = b.id || ('idx_' + i);
+        state[id] = b.checked;
+        if (b.checked) count++;
+        const li = b.closest('li');
+        if (li) li.classList.toggle('checked', b.checked);
+      });
+      localStorage.setItem(storeKey, JSON.stringify(state));
+      const pct = boxes.length ? Math.round((count / boxes.length) * 100) : 0;
+      if (barId) {
+        const bar = document.getElementById(barId);
+        if (bar) bar.style.width = pct + '%';
+      }
+      if (txtId) {
+        const txt = document.getElementById(txtId);
+        if (txt) txt.textContent = count + '/' + boxes.length + ' mục đã hoàn thành (' + pct + '%)';
+      }
+    }
+
+    boxes.forEach((b, i) => {
+      const id = b.id || ('idx_' + i);
+      if (saved[id]) b.checked = true;
+      b.addEventListener('change', updateChkUI);
+    });
+    updateChkUI();
+  });
+})();
+
+
+(function(){
+  const vars = [
+    { name: "4-day workweek (Tuần làm việc 4 ngày)", ans: "IV", exp: "Chính sách / nguyên nhân được thử nghiệm → Independent Variable (IV)." },
+    { name: "Productivity (Năng suất)", ans: "DV", exp: "Kết quả đầu ra cần đo lường → Dependent Variable (DV)." },
+    { name: "Job satisfaction / Work process", ans: "IVV", exp: "Cơ chế giải thích vì sao IV ảnh hưởng tới DV → Intervening / Mediating Variable (IVV)." },
+    { name: "Employee age (Tuổi người lao động)", ans: "MV", exp: "Làm mạnh/yếu hoặc đổi chiều tác động → Moderating Variable (MV)." },
+    { name: "Weather (Thời tiết)", ans: "CV", exp: "Được giữ cố định/kiểm soát để tránh méo DV → Control Variable (CV)." },
+    { name: "Meeting participation (Tham gia họp)", ans: "CFV", exp: "Yếu tố nhiễu chen ngang mối quan hệ giữa các biến → Confounding Variable (CFV)." }
+  ];
+  const opts = [
+    ["", "-- Chọn mã biến --"],
+    ["IV", "IV – Independent Variable"],
+    ["DV", "DV – Dependent Variable"],
+    ["IVV", "IVV – Intervening / Mediating"],
+    ["MV", "MV – Moderating Variable"],
+    ["CV", "CV – Control Variable"],
+    ["CFV", "CFV – Confounding Variable"]
+  ];
+  const grid = document.getElementById('ch2VarGrid');
+  vars.forEach((v, i) => {
+    const wrap = document.createElement('div');
+    const lbl = document.createElement('label');
+    lbl.className = 'field-label';
+    lbl.htmlFor = 'v_sel_' + i;
+    lbl.textContent = v.name;
+    const sel = document.createElement('select');
+    sel.className = 'lab-select';
+    sel.id = 'v_sel_' + i;
+    opts.forEach(([val, text]) => {
+      const o = document.createElement('option');
+      o.value = val; o.textContent = text;
+      sel.appendChild(o);
+    });
+    wrap.appendChild(lbl); wrap.appendChild(sel);
+    grid.appendChild(wrap);
+  });
+
+  const fb = document.getElementById('ch2VarFb');
+  document.getElementById('ch2VarCheck').addEventListener('click', () => {
+    let ok = 0;
+    const lines = [];
+    vars.forEach((v, i) => {
+      const val = document.getElementById('v_sel_' + i).value;
+      if (val === v.ans) {
+        ok++;
+        lines.push(`<li>✅ <strong>${v.name}</strong> → <code>${v.ans}</code>: ${v.exp}</li>`);
+      } else {
+        lines.push(`<li>❌ <strong>${v.name}</strong>: bạn chọn <code>${val||'chưa chọn'}</code> (đúng là <code>${v.ans}</code>) — ${v.exp}</li>`);
+      }
+    });
+    fb.style.display = 'block';
+    fb.className = ok === 6 ? 'feedback-box ok' : (ok >= 4 ? 'feedback-box warn' : 'feedback-box bad');
+    fb.innerHTML = `<strong>Điểm: ${ok}/6</strong><ul class="clean-list" style="margin-top:6px;">${lines.join('')}</ul>`;
+  });
+  document.getElementById('ch2VarReset').addEventListener('click', () => {
+    vars.forEach((_, i) => document.getElementById('v_sel_' + i).value = '');
+    fb.style.display = 'none';
+  });
+
+  // Hypothesis simulator
+  const bYes = document.getElementById('simHypYes');
+  const bNo = document.getElementById('simHypNo');
+  const out = document.getElementById('simHypOut');
+  bYes.addEventListener('click', () => {
+    bYes.classList.add('active'); bNo.classList.remove('active');
+    out.className = 'feedback-box ok';
+    out.innerHTML = '<strong>Kết luận đúng chuẩn:</strong> <code>Reject H₀</code> (Bác bỏ giả thuyết không) → có bằng chứng ủng hộ <strong>H₁</strong>.<br/><em>Cẩn thận câu chữ:</em> Đừng viết "chứng minh H₁ đúng 100%", hãy nói "dữ liệu đủ căn cứ bác bỏ H₀ và ủng hộ giả thuyết H₁".';
+  });
+  bNo.addEventListener('click', () => {
+    bNo.classList.add('active'); bYes.classList.remove('active');
+    out.className = 'feedback-box warn';
+    out.innerHTML = '<strong>Kết luận đúng chuẩn:</strong> <code>Fail to reject H₀</code> (Chưa thể bác bỏ H₀) → cần quay lại <strong>Re-evaluate</strong> (đánh giá lại thiết kế/mẫu/giả thuyết) và vẫn báo cáo trung thực kết quả này.<br/><em>Lưu ý:</em> Không bác bỏ được H₀ không đồng nghĩa khẳng định chắc chắn "H₀ hoàn toàn đúng"!';
+  });
+})();
+
+  </script>
+</body>
+</html>

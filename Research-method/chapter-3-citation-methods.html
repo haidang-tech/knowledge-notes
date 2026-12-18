@@ -1,0 +1,1415 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 03: Phương pháp trích dẫn — Research Method Scrapbook</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&family=Patrick+Hand&display=swap" rel="stylesheet" />
+  <style>
+
+:root {
+  --paper: #fbf7ee;
+  --paper-deep: #f2ebdc;
+  --card: #fffdf8;
+  --ink: #2b2723;
+  --ink-soft: #574e45;
+  --ink-muted: #7a6f63;
+  --line: #e2d9c8;
+  --line-ruled: rgba(125, 148, 168, 0.22);
+  --shadow-soft: 0 6px 18px rgba(48, 38, 25, 0.08), 0 1px 3px rgba(48, 38, 25, 0.06);
+  --shadow-lift: 0 12px 26px rgba(48, 38, 25, 0.13), 0 2px 6px rgba(48, 38, 25, 0.08);
+  --sky: #d6edf9;
+  --sky-tape: rgba(135, 198, 232, 0.62);
+  --sky-dark: #256487;
+  --butter: #fcf0b8;
+  --butter-tape: rgba(244, 214, 110, 0.66);
+  --butter-dark: #8a6209;
+  --lavender: #ebe3fb;
+  --lavender-tape: rgba(190, 166, 236, 0.62);
+  --lavender-dark: #573d91;
+  --mint: #d4f1e2;
+  --mint-tape: rgba(135, 210, 173, 0.62);
+  --mint-dark: #1d6b47;
+  --coral: #fde0e3;
+  --coral-tape: rgba(242, 160, 172, 0.62);
+  --coral-dark: #9c3342;
+  --accent: var(--sky-dark);
+  --accent-bg: var(--sky);
+  --accent-tape: var(--sky-tape);
+  --radius-card: 12px;
+  --font-hand: 'Patrick Hand', 'Mali', 'Segoe Print', 'Bradley Hand', cursive, sans-serif;
+  --font-body: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 15.5px;
+  line-height: 1.72;
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(rgba(115, 98, 76, 0.14) 1px, transparent 1px),
+    radial-gradient(circle at 12% 8%, rgba(252, 240, 184, 0.35), transparent 34%),
+    radial-gradient(circle at 88% 92%, rgba(214, 237, 249, 0.35), transparent 36%);
+  background-size: 24px 24px, 100% 100%, 100% 100%;
+  background-attachment: fixed;
+}
+
+/* Progress bar */
+.progress-track {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: rgba(43, 39, 35, 0.08);
+  z-index: 120;
+}
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent-tape), var(--accent));
+  transition: width 0.12s linear;
+}
+
+/* Top sticky ribbon */
+.top-ribbon {
+  position: sticky;
+  top: 4px;
+  z-index: 100;
+  background: rgba(255, 253, 248, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1.5px dashed var(--line);
+  box-shadow: 0 3px 12px rgba(48, 38, 25, 0.05);
+}
+.ribbon-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 10px 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.ribbon-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.home-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  text-decoration: none;
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 13px;
+  background: var(--paper-deep);
+  border: 1.5px solid var(--line);
+  transition: transform 0.18s ease, background 0.18s ease;
+}
+.home-pill:hover { transform: translateY(-1px); background: var(--accent-bg); }
+.chapter-badge-nav {
+  font-family: var(--font-hand);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-bg);
+  padding: 2px 12px;
+  border-radius: 8px;
+  border: 1px dashed var(--accent);
+}
+.toc-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.toc-pills a {
+  text-decoration: none;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink-soft);
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  transition: all 0.18s ease;
+}
+.toc-pills a:hover, .toc-pills a.active {
+  background: var(--accent-bg);
+  color: var(--accent);
+  border-color: var(--accent-tape);
+  font-weight: 600;
+}
+.done-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1.5px solid var(--accent);
+  background: #fff;
+  color: var(--accent);
+  transition: all 0.18s ease;
+}
+.done-btn:hover { background: var(--accent-bg); }
+.done-btn.is-done {
+  background: var(--mint-dark);
+  border-color: var(--mint-dark);
+  color: #fff;
+}
+
+/* Container */
+.page-wrap {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 28px 18px 64px;
+}
+
+/* Hero Polaroid */
+.hero-card {
+  position: relative;
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-card);
+  padding: 36px 32px 28px;
+  box-shadow: var(--shadow-soft);
+  margin: 18px 0 32px;
+  transform: rotate(-0.45deg);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.hero-card:hover { transform: rotate(0deg); box-shadow: var(--shadow-lift); }
+.washi {
+  position: absolute;
+  height: 24px;
+  width: 118px;
+  top: -12px;
+  background: var(--accent-tape);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255,255,255,0.28) 0px,
+    rgba(255,255,255,0.28) 6px,
+    transparent 6px,
+    transparent 12px
+  );
+  border-radius: 2px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.09);
+  pointer-events: none;
+}
+.washi.left { left: 32px; transform: rotate(-4deg); }
+.washi.right { right: 32px; transform: rotate(3.5deg); background-color: var(--butter-tape); }
+.washi.center { left: 50%; transform: translateX(-50%) rotate(-1.5deg); }
+.washi.mint { background-color: var(--mint-tape); }
+.washi.coral { background-color: var(--coral-tape); }
+.washi.lavender { background-color: var(--lavender-tape); }
+.washi.sky { background-color: var(--sky-tape); }
+.washi.butter { background-color: var(--butter-tape); }
+
+.course-kicker {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  margin-bottom: 10px;
+}
+.tag-chip {
+  background: var(--accent-bg);
+  color: var(--accent);
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid rgba(43, 39, 35, 0.08);
+}
+.tag-chip.neutral { background: var(--paper-deep); color: var(--ink-soft); }
+
+h1.hero-title {
+  font-family: var(--font-hand);
+  font-size: clamp(2rem, 4.4vw, 3rem);
+  line-height: 1.15;
+  margin: 4px 0 8px;
+  color: var(--ink);
+  letter-spacing: 0.2px;
+}
+.hero-subtitle {
+  font-size: 16px;
+  color: var(--ink-soft);
+  margin: 0 0 18px;
+}
+.hero-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+.meta-mini {
+  background: var(--paper);
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 13.5px;
+}
+.meta-mini strong { color: var(--accent); display: block; margin-bottom: 3px; font-family: var(--font-hand); font-size: 16px; }
+
+/* Sections & Cards */
+section.chapter-sec {
+  margin: 34px 0;
+  scroll-margin-top: 76px;
+}
+.sec-heading-wrap {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 14px;
+  border-bottom: 2px dashed var(--line);
+  padding-bottom: 6px;
+}
+.sec-num {
+  font-family: var(--font-hand);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-bg);
+  padding: 1px 11px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+h2.sec-title {
+  font-family: var(--font-hand);
+  font-size: clamp(1.55rem, 3vw, 2rem);
+  margin: 0;
+  color: var(--ink);
+  line-height: 1.2;
+}
+h3.sub-title {
+  font-family: var(--font-hand);
+  font-size: 1.38rem;
+  margin: 22px 0 8px;
+  color: var(--accent);
+}
+h4.mini-title {
+  font-size: 15px;
+  font-weight: 700;
+  margin: 12px 0 6px;
+  color: var(--ink);
+}
+
+.paper-card {
+  position: relative;
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-card);
+  padding: 22px 24px;
+  box-shadow: var(--shadow-soft);
+  margin: 18px 0;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.paper-card.tilt-l { transform: rotate(-0.35deg); }
+.paper-card.tilt-r { transform: rotate(0.35deg); }
+.paper-card.tilt-l:hover, .paper-card.tilt-r:hover { transform: rotate(0deg); box-shadow: var(--shadow-lift); }
+
+.paper-card.ruled {
+  background-image: linear-gradient(var(--line-ruled) 1px, transparent 1px);
+  background-size: 100% 30px;
+  background-position: 0 18px;
+}
+
+.polaroid-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 18px;
+  margin: 18px 0;
+}
+.polaroid {
+  position: relative;
+  background: #fffdf9;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 16px 16px 18px;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+.polaroid:nth-child(odd) { transform: rotate(-0.7deg); }
+.polaroid:nth-child(even) { transform: rotate(0.65deg); }
+.polaroid:hover { transform: rotate(0deg) translateY(-2px); box-shadow: var(--shadow-lift); }
+.polaroid-cap {
+  font-family: var(--font-hand);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.polaroid p, .polaroid ul { margin: 6px 0 0; font-size: 14.5px; color: var(--ink-soft); }
+
+/* Sticky notes (Callouts) */
+.sticky {
+  position: relative;
+  border-radius: 4px 12px 12px 12px;
+  padding: 16px 20px 16px 22px;
+  margin: 18px 0;
+  box-shadow: 0 6px 14px rgba(48, 38, 25, 0.08);
+  border: 1px solid rgba(43, 39, 35, 0.1);
+}
+.sticky::before {
+  content: "";
+  position: absolute;
+  top: -7px; left: 22px;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  box-shadow: inset -2px -2px 3px rgba(0,0,0,0.18), 0 2px 4px rgba(0,0,0,0.22);
+}
+.sticky.abstract { background: #e6f4fc; border-left: 5px solid var(--sky-dark); }
+.sticky.abstract::before { background: #3b8db8; }
+.sticky.tip { background: #fdf5cc; border-left: 5px solid var(--butter-dark); }
+.sticky.tip::before { background: #d6a11c; }
+.sticky.warning { background: #fee9eb; border-left: 5px solid var(--coral-dark); }
+.sticky.warning::before { background: #d15666; }
+.sticky.example { background: #e2f6eb; border-left: 5px solid var(--mint-dark); }
+.sticky.example::before { background: #2f9968; }
+.sticky.note { background: #f2ecfd; border-left: 5px solid var(--lavender-dark); }
+.sticky.note::before { background: #8164bd; }
+
+.sticky-title {
+  font-family: var(--font-hand);
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 0 0 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sticky.abstract .sticky-title { color: var(--sky-dark); }
+.sticky.tip .sticky-title { color: var(--butter-dark); }
+.sticky.warning .sticky-title { color: var(--coral-dark); }
+.sticky.example .sticky-title { color: var(--mint-dark); }
+.sticky.note .sticky-title { color: var(--lavender-dark); }
+.sticky p { margin: 6px 0; }
+.sticky ul, .sticky ol { margin: 6px 0 4px; padding-left: 20px; }
+.sticky li { margin: 4px 0; }
+
+/* Highlight marker */
+mark.hl {
+  background: linear-gradient(transparent 55%, rgba(252, 224, 118, 0.72) 55%);
+  color: inherit;
+  padding: 0 2px;
+  border-radius: 2px;
+}
+mark.hl-mint { background: linear-gradient(transparent 55%, rgba(162, 227, 195, 0.72) 55%); padding: 0 2px; }
+mark.hl-sky { background: linear-gradient(transparent 55%, rgba(168, 217, 245, 0.72) 55%); padding: 0 2px; }
+mark.hl-coral { background: linear-gradient(transparent 55%, rgba(248, 184, 193, 0.72) 55%); padding: 0 2px; }
+mark.hl-lav { background: linear-gradient(transparent 55%, rgba(210, 194, 245, 0.75) 55%); padding: 0 2px; }
+
+/* Inline term chips / code */
+.term {
+  font-style: italic;
+  font-weight: 600;
+  color: var(--accent);
+}
+code.inline {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--paper-deep);
+  border: 1px solid var(--line);
+  padding: 1px 6px;
+  border-radius: 5px;
+  color: var(--ink);
+}
+
+/* Tables as ruled notebook cards */
+.table-wrap {
+  overflow-x: auto;
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-soft);
+  margin: 18px 0;
+}
+table.notebook-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 580px;
+  font-size: 14.3px;
+}
+table.notebook-table thead th {
+  font-family: var(--font-hand);
+  font-size: 1.15rem;
+  text-align: left;
+  background: var(--accent-bg);
+  color: var(--accent);
+  padding: 12px 14px;
+  border-bottom: 2px solid var(--accent-tape);
+  font-weight: 700;
+}
+table.notebook-table tbody td {
+  padding: 11px 14px;
+  border-bottom: 1px dashed var(--line);
+  vertical-align: top;
+}
+table.notebook-table tbody tr:last-child td { border-bottom: none; }
+table.notebook-table tbody tr:nth-child(even) { background: rgba(251, 247, 238, 0.55); }
+table.notebook-table tbody tr:hover { background: rgba(252, 240, 184, 0.25); }
+
+/* Diagrams */
+.diagram-box {
+  background: #fffdf9;
+  border: 1.5px dashed var(--line);
+  border-radius: var(--radius-card);
+  padding: 18px 14px 14px;
+  margin: 18px 0;
+  text-align: center;
+  box-shadow: var(--shadow-soft);
+}
+.diagram-box svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+.diagram-cap {
+  font-family: var(--font-hand);
+  font-size: 15.5px;
+  color: var(--ink-muted);
+  margin-top: 8px;
+}
+
+/* Interactive Lab Card */
+.lab-card {
+  position: relative;
+  background: #fffdf6;
+  border: 2px solid var(--accent-tape);
+  border-radius: 14px;
+  padding: 24px 22px 20px;
+  margin: 22px 0;
+  box-shadow: var(--shadow-soft);
+}
+.lab-badge {
+  position: absolute;
+  top: -13px; left: 20px;
+  font-family: var(--font-hand);
+  font-size: 16px;
+  font-weight: 700;
+  background: var(--accent);
+  color: #fff;
+  padding: 2px 14px;
+  border-radius: 999px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.12);
+}
+.lab-title {
+  font-family: var(--font-hand);
+  font-size: 1.45rem;
+  color: var(--ink);
+  margin: 4px 0 8px;
+}
+.lab-desc {
+  font-size: 14.3px;
+  color: var(--ink-soft);
+  margin: 0 0 14px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1.5px solid var(--accent);
+  background: #fff;
+  color: var(--accent);
+  transition: all 0.16s ease;
+}
+.btn:hover { background: var(--accent-bg); transform: translateY(-1px); }
+.btn.primary, .btn.active { background: var(--accent); color: #fff; }
+.btn.soft { background: var(--paper-deep); border-color: var(--line); color: var(--ink); }
+.btn.soft.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn-group { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+
+/* Checklist */
+.checklist { list-style: none; padding: 0; margin: 12px 0; }
+.checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 9px 12px;
+  margin-bottom: 8px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  transition: background 0.16s ease;
+}
+.checklist li.checked { background: var(--mint); border-color: var(--mint-tape); }
+.checklist input[type="checkbox"] {
+  margin-top: 4px;
+  width: 17px; height: 17px;
+  accent-color: var(--mint-dark);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+.checklist label { cursor: pointer; font-size: 14.3px; flex: 1; }
+
+/* Collapsible details */
+details.scrap-fold {
+  background: var(--card);
+  border: 1.5px dashed var(--line);
+  border-radius: 10px;
+  padding: 10px 16px;
+  margin: 12px 0;
+}
+details.scrap-fold summary {
+  font-family: var(--font-hand);
+  font-size: 1.18rem;
+  font-weight: 700;
+  color: var(--accent);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+details.scrap-fold summary::-webkit-details-marker { display: none; }
+details.scrap-fold summary::after { content: "＋"; font-size: 1.1rem; }
+details.scrap-fold[open] summary::after { content: "－"; }
+details.scrap-fold .fold-body { padding-top: 10px; border-top: 1px dashed var(--line); margin-top: 8px; font-size: 14.5px; }
+
+/* Feedback box */
+.feedback-box {
+  background: var(--paper);
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 15px;
+  margin-top: 12px;
+  font-size: 14.2px;
+}
+.feedback-box.ok { background: var(--mint); border-color: var(--mint-dark); }
+.feedback-box.warn { background: var(--butter); border-color: var(--butter-dark); }
+.feedback-box.bad { background: var(--coral); border-color: var(--coral-dark); }
+
+/* Form fields inside labs */
+.lab-input, .lab-select, .lab-textarea {
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: 14px;
+  padding: 8px 11px;
+  border-radius: 8px;
+  border: 1.5px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+}
+.lab-input:focus, .lab-select:focus, .lab-textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-bg);
+}
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+  margin: 10px 0;
+}
+.field-label {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-soft);
+  margin-bottom: 4px;
+}
+
+/* Divider */
+.torn-divider {
+  border: none;
+  height: 2px;
+  background-image: repeating-linear-gradient(90deg, var(--line) 0 10px, transparent 10px 16px);
+  margin: 30px 0;
+}
+
+/* Chapter Footer Nav */
+.chap-nav-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 2px dashed var(--line);
+}
+.chap-nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 18px;
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 14px;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.18s ease, border-color 0.18s ease;
+}
+.chap-nav-link:hover { transform: translateY(-2px); border-color: var(--accent); color: var(--accent); }
+.page-footer {
+  text-align: center;
+  color: var(--ink-muted);
+  font-size: 12.8px;
+  margin-top: 28px;
+  padding-bottom: 16px;
+}
+
+/* Numbered badge list */
+.step-list { list-style: none; padding: 0; margin: 14px 0; counter-reset: st; }
+.step-list li {
+  counter-increment: st;
+  position: relative;
+  padding: 10px 14px 10px 46px;
+  margin: 10px 0;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(48, 38, 25, 0.04);
+}
+.step-list li::before {
+  content: counter(st);
+  position: absolute;
+  left: 11px; top: 11px;
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  background: var(--accent-bg);
+  color: var(--accent);
+  font-family: var(--font-hand);
+  font-weight: 700;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--accent-tape);
+}
+
+.clean-list { padding-left: 20px; margin: 8px 0; }
+.clean-list li { margin: 5px 0; }
+
+/* Progress pill bar */
+.mini-bar-bg {
+  width: 100%;
+  height: 11px;
+  background: var(--paper-deep);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  margin: 8px 0 4px;
+}
+.mini-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent-tape), var(--accent));
+  transition: width 0.25s ease;
+}
+
+
+/* Unified chapter chrome (nav-mini, done-toggle, footer nav) */
+.ribbon-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.nav-mini {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  text-decoration: none;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 4px 11px;
+  border-radius: 999px;
+  color: var(--ink-soft);
+  background: var(--paper-deep);
+  border: 1.5px solid var(--line);
+  white-space: nowrap;
+  transition: all 0.18s ease;
+}
+.nav-mini:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--accent-bg);
+}
+.done-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1.5px solid var(--accent);
+  background: #fff;
+  color: var(--accent);
+  white-space: nowrap;
+  user-select: none;
+  transition: all 0.18s ease;
+}
+.done-toggle:hover { background: var(--accent-bg); }
+.done-toggle input {
+  accent-color: var(--mint-dark);
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  cursor: pointer;
+}
+.done-toggle.is-done {
+  background: var(--mint-dark);
+  border-color: var(--mint-dark);
+  color: #fff;
+}
+.done-toggle.is-done input { accent-color: #fff; }
+.chapter-footer-nav {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 2px dashed var(--line);
+}
+.nav-card {
+  text-decoration: none;
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 16px;
+  color: var(--ink);
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+}
+.nav-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  background: var(--accent-bg);
+}
+.nav-card.center { text-align: center; justify-content: center; }
+.nav-card.right { text-align: right; }
+.nav-card span.label {
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+}
+.nav-card strong {
+  font-family: var(--font-hand);
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+/* Responsive tweaks */
+@media (max-width: 720px) {
+  .hero-card { padding: 28px 18px 20px; transform: none; }
+  .paper-card { padding: 18px 16px; }
+  .paper-card.tilt-l, .paper-card.tilt-r, .polaroid { transform: none !important; }
+  .ribbon-inner { padding: 8px 12px; }
+  .toc-pills { display: none; }
+  body { font-size: 15px; }
+}
+
+@media print {
+  .top-ribbon, .progress-track, .done-btn, .lab-card .btn { display: none !important; }
+  body { background: #fff !important; }
+  .hero-card, .paper-card, .polaroid { box-shadow: none !important; transform: none !important; break-inside: avoid; }
+}
+
+:root {
+  --accent: #573d91;
+  --accent-bg: #ebe3fb;
+  --accent-tape: rgba(190, 166, 236, 0.65);
+}
+  </style>
+</head>
+<body data-chapter-id="ch3">
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+  <nav class="top-ribbon" aria-label="Điều hướng chương">
+    <div class="ribbon-inner">
+      <div class="ribbon-left">
+        <a class="home-pill" href="../index.html">🏠 Trang chủ</a>
+        <span class="chapter-badge-nav">Ch.3</span>
+      </div>
+      <div class="toc-pills">
+        <a href="#big-picture">Tổng thể</a>
+<a href="#intext">In-Text</a>
+<a href="#reflist">Reference List</a>
+<a href="#apa">Chuẩn APA</a>
+<a href="#synthesis">Tổng hợp</a>
+      
+      </div>
+      <div class="ribbon-right">
+        <a class="nav-mini" href="chapter-2-identifying-research-urgency-and-the-research-problem.html">← Ch 02</a>
+        <a class="nav-mini" href="chapter-4-literature-review.html">Ch 04 →</a>
+        <label class="done-toggle" id="chapterDoneLabel">
+          <input type="checkbox" id="chapterDoneChk" />
+          <span id="chapterDoneText">Đánh dấu đã đọc</span>
+        </label>
+      </div>
+    </div>
+  </nav>
+
+  <main class="page-wrap" id="top">
+    
+<header class="hero-card">
+  <span class="washi left lavender"></span>
+  <span class="washi right mint"></span>
+  <div class="course-kicker">
+    <span class="tag-chip">RMD3001 • Phương pháp nghiên cứu khoa học</span>
+    <span class="tag-chip neutral">DUE – Khoa Quản trị Kinh doanh</span>
+    <span class="tag-chip neutral">10 slides gốc</span>
+  </div>
+  <h1 class="hero-title">Chương 3: Phương pháp trích dẫn</h1>
+  <p class="hero-subtitle"><em>Citation Methods</em> — Ghi nhận trung thực mọi ý tưởng vay mượn và chuẩn hóa danh mục tài liệu tham khảo theo phong cách <span class="term">APA</span>.</p>
+
+  <div class="sticky abstract" style="margin-bottom:14px;">
+    <div class="sticky-title">📌 Abstract • Tóm tắt chương</div>
+    <p><strong>Câu hỏi trung tâm:</strong> Làm thế nào ghi nhận minh bạch các ý tưởng đi trước ngay trong văn bản và sắp xếp nguồn thành danh mục tài liệu tham khảo chuẩn hóa để người đọc xác minh được mọi tuyên bố?</p>
+    <p><strong>Kiến thức nền cần có:</strong> Vì sao nghiên cứu khoa học đòi hỏi thông tin xác thực và chuẩn mực đạo đức (Chương 1).</p>
+  </div>
+
+  <div class="hero-meta-grid">
+    <div class="meta-mini">
+      <strong>✍️ In-text Citations</strong>
+      Phân biệt <span class="term">parenthetical</span> và <span class="term">narrative citation</span>, cách trích dẫn nguyên văn kèm số trang và tổng hợp nhiều nghiên cứu trong cùng đoạn văn.
+    </div>
+    <div class="meta-mini">
+      <strong>🗂️ Reference List</strong>
+      Nhóm tài liệu vào 3 nhóm nguồn chuẩn và sắp xếp theo bảng chữ cái (A–Z) theo họ tác giả hoặc tên cơ quan phát hành.
+    </div>
+    <div class="meta-mini">
+      <strong>📐 APA Syntax</strong>
+      Định dạng chuẩn sách, bài báo tạp chí, chương trong sách biên tập và website theo cú pháp <span class="term">APA</span>.
+    </div>
+  </div>
+</header>
+
+<!-- SECTION 1 -->
+<section class="chapter-sec" id="big-picture">
+  <div class="sec-heading-wrap">
+    <span class="sec-num">01</span>
+    <h2 class="sec-title">Bức tranh tổng thể (The Big Picture)</h2>
+  </div>
+  <div class="paper-card">
+    <p>Ở Chương 1, ta đã biết nghiên cứu khoa học tốt phải dựa trên tri thức đi trước và tuân thủ nghiêm ngặt đạo đức học thuật. Nếu bạn chỉ kể lại kết quả cũ mà không nêu rõ <em>ai nói</em>, <em>công bố khi nào</em> và <em>tìm ở đâu</em>, hai hậu quả sẽ xảy ra ngay lập tức: người đọc không thể xác minh tuyên bố có đúng không, và bạn đối mặt rủi ro <mark class="hl-coral"><strong>plagiarism</strong> (đạo văn)</mark> — chiếm dụng công sức người khác.</p>
+    <p><strong>Citation (trích dẫn)</strong> giải quyết cả hai bằng cách nối mọi ý tưởng vay mượn trong thân bài trực tiếp với một mục đầy đủ trong <strong>reference list</strong> (danh mục tài liệu tham khảo). Ví dụ xuyên suốt chương này lấy từ slide: <strong>rà soát nghiên cứu về dị thường thị trường chứng khoán Việt Nam và chính sách kinh tế</strong> — đi từ một câu có trích dẫn đến cả đoạn tổng hợp rồi thành danh mục chuẩn.</p>
+  </div>
+
+  <div class="diagram-box">
+    <svg viewBox="0 0 860 132" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sơ đồ 3 khối Chương 3">
+      <defs>
+        <marker id="arr3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M1 1 L9 5 L1 9 z" fill="#573d91"/>
+        </marker>
+      </defs>
+      <rect x="20" y="18" width="245" height="92" rx="12" fill="#ebe3fb" stroke="#573d91" stroke-width="2"/>
+      <text x="142" y="47" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="16" font-weight="700" fill="#573d91">Block 1: In-Text Citations</text>
+      <text x="142" y="70" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="12" fill="#2b2723">Trích dẫn trong văn bản</text>
+      <text x="142" y="90" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11.2" fill="#574e45">Báo hiệu ý tưởng vay mượn trong câu</text>
+      <line x1="265" y1="64" x2="300" y2="64" stroke="#573d91" stroke-width="2.2" marker-end="url(#arr3)"/>
+
+      <rect x="307" y="18" width="245" height="92" rx="12" fill="#d6edf9" stroke="#256487" stroke-width="2"/>
+      <text x="429" y="47" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="16" font-weight="700" fill="#256487">Block 2: Reference List</text>
+      <text x="429" y="70" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="12" fill="#2b2723">Cấu trúc danh mục tham khảo</text>
+      <text x="429" y="90" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11.2" fill="#574e45">Nhóm và xếp A–Z mọi nguồn đã trích</text>
+      <line x1="552" y1="64" x2="587" y2="64" stroke="#573d91" stroke-width="2.2" marker-end="url(#arr3)"/>
+
+      <rect x="594" y="18" width="246" height="92" rx="12" fill="#d4f1e2" stroke="#1d6b47" stroke-width="2"/>
+      <text x="717" y="47" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="16" font-weight="700" fill="#1d6b47">Block 3: APA Rules</text>
+      <text x="717" y="70" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="12" fill="#2b2723">Quy tắc định dạng APA</text>
+      <text x="717" y="90" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11.2" fill="#574e45">Viết mục chuẩn, kiểm chứng ngay</text>
+    </svg>
+    <div class="diagram-cap">Hình 3.1: Ba khối liên hoàn biến câu trích dẫn ngắn gọn trong thân bài thành tài liệu tham khảo kiểm chứng được.</div>
+  </div>
+</section>
+
+<!-- SECTION 2 -->
+<section class="chapter-sec" id="intext">
+  <div class="sec-heading-wrap">
+    <span class="sec-num">02</span>
+    <h2 class="sec-title">Trích dẫn trong văn bản (In-Text Citations)</h2>
+  </div>
+
+  <h3 class="sub-title">2.1. Parenthetical vs. Narrative Citations</h3>
+  <div class="table-wrap">
+    <table class="notebook-table">
+      <thead>
+        <tr>
+          <th style="width:22%;">Kiểu trích dẫn</th>
+          <th style="width:25%;">Cấu trúc</th>
+          <th style="width:31%;">Ví dụ (dịch từ slide)</th>
+          <th style="width:22%;">Khi nào nên dùng?</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Parenthetical citation</strong><br/><em>(Trong ngoặc đơn)</em></td>
+          <td>Cả <strong>tên tác giả</strong> và <strong>năm xuất bản</strong> nằm gọn trong ngoặc đơn cuối mệnh đề hoặc cuối câu.</td>
+          <td>Lạm phát năm 2009 tại Việt Nam không do yếu tố cầu kéo gây ra <strong>(Nguyen Van A, 2009)</strong>.</td>
+          <td>Khi muốn người đọc tập trung vào <strong>thông tin / phát hiện</strong> hơn là người viết.</td>
+        </tr>
+        <tr>
+          <td><strong>Narrative citation</strong><br/><em>(Tường thuật)</em></td>
+          <td><strong>Tên tác giả</strong> là một phần câu văn; chỉ <strong>năm xuất bản</strong> đặt trong ngoặc đơn.</td>
+          <td><strong>Nguyen Van A (2009)</strong> lập luận rằng lạm phát năm 2009 không do yếu tố cầu kéo gây ra.</td>
+          <td>Khi muốn nhấn mạnh <strong>tác giả / nhà nghiên cứu</strong> như một chủ thể đang đối thoại.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Interactive In-Text Switcher -->
+  <div class="lab-card">
+    <span class="lab-badge">🎛️ Switcher 3.1</span>
+    <h3 class="lab-title">Chuyển đổi Parenthetical ↔ Narrative ↔ Direct Quote</h3>
+    <p class="lab-desc">Bấm từng nút để thấy cùng một thông tin từ <strong>Nguyen Van A (2009)</strong> đổi vị trí ngoặc đơn, dấu ngoặc kép và số trang ra sao:</p>
+    <div class="btn-group">
+      <button type="button" class="btn soft active" id="citModeParen">Parenthetical (Trong ngoặc)</button>
+      <button type="button" class="btn soft" id="citModeNarr">Narrative (Tường thuật)</button>
+      <button type="button" class="btn soft" id="citModeQuote">Direct Quote (Nguyên văn + số trang)</button>
+    </div>
+    <div class="feedback-box" id="citModeOut" style="background:#fffdf9;font-size:15px;"></div>
+  </div>
+
+  <h3 class="sub-title">2.2. Tổng hợp nhiều nghiên cứu trong một đoạn văn</h3>
+  <p>Trong văn viết học thuật thực tế, hiếm khi một đoạn chỉ trích duy nhất 1 tài liệu. Nhà nghiên cứu thường nhóm nhiều công trình để phác họa bức tranh chung, rồi tóm lược đóng góp riêng của từng nghiên cứu.</p>
+
+  <div class="sticky example">
+    <div class="sticky-title">📑 Ví dụ trích từ slide: Dị thường thị trường chứng khoán Việt Nam</div>
+    <p>Trong những năm gần đây, nhiều nghiên cứu đã khảo sát các dị thường (<span class="term">anomalies</span>) trên thị trường chứng khoán Việt Nam như <strong>Farber et al. (2006)</strong>, <strong>Truong Dong Loc (2010)</strong>, <strong>Tran Thi Xuan Huong et al. (2014)</strong>, <strong>Vo Xuan Vinh (2015)</strong>, <strong>Chung Tien Luu et al. (2016)</strong> và <strong>Dang Ngoc Hung and Tran Manh Dung (2019)</strong>. Tuy nhiên, các nghiên cứu này mới tập trung vào một số ít dị thường. Chẳng hạn, <strong>Farber et al. (2006)</strong> đánh giá sự tồn tại của dị thường bằng phân tích biến động giá cổ phiếu theo ngày giai đoạn 2000–2006. <strong>Vo Xuan Vinh (2015)</strong> kiểm tra hiệu ứng ngày thứ Hai (<span class="term">Monday effect</span>) giai đoạn 2000–2013 và phát hiện khác biệt trước và sau khủng hoảng tài chính. Trong khi đó, <strong>Chung Tien Luu et al. (2016)</strong> nhận diện hiệu ứng mùa vụ (<span class="term">seasonality effect</span>), còn <strong>Dang Ngoc Hung and Tran Manh Dung (2019)</strong> chỉ ra dị thường dồn tích (<span class="term">accrual anomaly</span>) tác động đến lợi suất cổ phiếu giai đoạn 2008–2018.</p>
+  </div>
+  <ul class="clean-list">
+    <li>Khi nguồn có <strong>nhiều tác giả</strong>, ghi tên tác giả đầu tiên kèm <strong>"et al."</strong> (<em>và cộng sự</em>).</li>
+    <li>Câu mở đoạn liệt kê nhanh toàn bộ nghiên cứu để dựng bối cảnh; các câu sau làm rõ đóng góp cụ thể của <em>từng</em> nghiên cứu.</li>
+  </ul>
+</section>
+
+<!-- SECTION 3 -->
+<section class="chapter-sec" id="reflist">
+  <div class="sec-heading-wrap">
+    <span class="sec-num">03</span>
+    <h2 class="sec-title">Tổ chức danh mục tài liệu tham khảo (Reference List)</h2>
+  </div>
+
+  <h3 class="sub-title">3.1. Ba nhóm nguồn tài liệu chính</h3>
+  <div class="polaroid-grid">
+    <div class="polaroid">
+      <div class="polaroid-cap">📕 Nhóm 1: Sách &amp; Tài liệu dài</div>
+      <p>Sách, giáo trình, luận văn/luận án, báo cáo, tài liệu kỹ thuật: ghi <strong>tác giả hoặc cơ quan ban hành</strong>, <strong>năm xuất bản</strong>, <strong>tên tài liệu</strong> và <strong>nhà xuất bản</strong>.</p>
+    </div>
+    <div class="polaroid">
+      <div class="polaroid-cap">📰 Nhóm 2: Bài báo &amp; Chương sách</div>
+      <p>Bài báo tạp chí, chương sách, bài trong sách biên tập, kỷ yếu hội thảo: ghi <strong>tác giả</strong>, <strong>năm</strong>, <strong>tên bài/chương</strong>, <strong>tên tạp chí/sách</strong>, <strong>tập (<span class="term">volume</span>)</strong>, <strong>số (<span class="term">issue</span>)</strong> và <strong>dải trang</strong>.</p>
+    </div>
+    <div class="polaroid">
+      <div class="polaroid-cap">🌐 Nhóm 3: Nguồn Internet</div>
+      <p>Tài liệu trực tuyến: ghi <strong>tác giả</strong>, <strong>ngày xuất bản</strong>, <strong>tên tài liệu</strong>, <strong>đường dẫn URL đầy đủ</strong> và <strong>ngày truy cập (<span class="term">access date</span>)</strong>.</p>
+    </div>
+  </div>
+
+  <h3 class="sub-title">3.2. Quy tắc sắp xếp theo bảng chữ cái (A–Z)</h3>
+  <p>Các mục được xếp theo <strong>thứ tự bảng chữ cái (A, B, C)</strong> căn cứ vào <strong>họ tác giả (<span class="term">author's surname</span>)</strong> (áp dụng cho cả tác giả trong và ngoài nước). Nếu tài liệu <strong>không có tác giả cá nhân</strong>, xếp theo <strong>từ đầu tiên trong tên cơ quan/tổ chức phát hành</strong>.</p>
+
+  <div class="sticky warning">
+    <div class="sticky-title">⚠️ Coi chừng lỗi trộn lẫn phong cách định dạng!</div>
+    <p>Trong danh sách mẫu thô từ slide (<code class="inline">A → B → C → L → W</code>, lưu ý mục tiếng Việt có thể theo thông lệ xếp trong nước hoặc theo họ tùy quy định trường): <code class="inline">Anderson E. et Weitz B. (1989)</code> dùng chữ Pháp <em>"et"</em> và không ngoặc kép, <code class="inline">Lê Văn H (2009)</code> dùng tiếng Việt <em>"số 15, tr. 12-19"</em>, còn <code class="inline">Westbrook, R.A. (1987)</code> lại dùng dấu chấm và ngoặc kép. Trộn lẫn style trong cùng một danh mục khiến bài viết trông cẩu thả — đó là lý do các trường đại học yêu cầu <strong>một chuẩn trích dẫn thống nhất duy nhất</strong>, phổ biến nhất là <strong>APA</strong>.</p>
+  </div>
+</section>
+
+<!-- SECTION 4 -->
+<section class="chapter-sec" id="apa">
+  <div class="sec-heading-wrap">
+    <span class="sec-num">04</span>
+    <h2 class="sec-title">Định dạng theo chuẩn APA (APA Formatting Rules)</h2>
+  </div>
+  <p>Hãy chú ý kỹ <em>phần nào in nghiêng</em>, <em>dấu câu</em> và <em>thứ tự thông tin</em> trong 4 mẫu chuẩn của slide dưới đây:</p>
+
+  <div class="table-wrap">
+    <table class="notebook-table">
+      <thead>
+        <tr>
+          <th style="width:18%;">Loại nguồn</th>
+          <th style="width:39%;">Cú pháp mẫu APA (Template)</th>
+          <th style="width:43%;">Ví dụ chuẩn từ slide</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Book</strong><br/><em>(Sách)</em></td>
+          <td>Author. (Year). <em>Title of book</em> (Edition ed.). Location: Publisher.</td>
+          <td>McWhorter, K. (2010). <em>Academic reading</em> (7th ed.). Boston, MA: Longman.</td>
+        </tr>
+        <tr>
+          <td><strong>Journal article</strong><br/><em>(Bài báo tạp chí)</em></td>
+          <td>Author. (Year). Title of article. <em>Title of journal, Volume</em>(Issue), start page–end page. DOI (if available).</td>
+          <td>Perrey, S. (2017). Do we perform better when we increase red blood cells? <em>The Lancet Haematology, 17</em>, 2352-3026. <code class="inline">https://doi.org/10.1016/12345678910</code></td>
+        </tr>
+        <tr>
+          <td><strong>Chapter in edited book</strong><br/><em>(Chương sách biên tập)</em></td>
+          <td>Chapter author(s). (Year). Title of chapter. In Editor(s) (Eds.), <em>Title of book</em> (pp. start–end). Location: Publisher.</td>
+          <td>Smith, F. M., &amp; Jones, W. (2004). The college student. In C. Wood, &amp; M. Meyer (Eds.), <em>Cross-cultural education</em> (pp. 75-105). London, Canada: MacMillan.</td>
+        </tr>
+        <tr>
+          <td><strong>Website</strong><br/><em>(Trang web)</em></td>
+          <td>Author. (Year). <em>Title of webpage</em>. Retrieved Month Day, Year, from URL.</td>
+          <td>Buzan, T. (n.d.). <em>What is a mind map?</em>. Retrieved July 17, 2017, from <code class="inline">https://imind.com/how-to-mind-map/</code>.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sticky tip">
+    <div class="sticky-title">📅 Mẹo xử lý thiếu năm xuất bản: (n.d.)</div>
+    <p>Trong ví dụ website của Buzan, vì trang web <strong>không ghi ngày xuất bản</strong>, ta viết <strong><code class="inline">(n.d.)</code></strong> (viết tắt của <em>no date</em>) trong ngoặc đơn để người đọc biết bạn kiểm tra kỹ chứ không phải quên ghi năm.</p>
+  </div>
+
+  <!-- INTERACTIVE APA BUILDER -->
+  <div class="lab-card">
+    <span class="lab-badge">🛠️ Interactive Lab 3.2</span>
+    <h3 class="lab-title">Trình tạo trích dẫn APA trực tiếp (APA Citation Builder)</h3>
+    <p class="lab-desc">Chọn loại nguồn, nạp nhanh ví dụ từ slide hoặc tự nhập thông tin của bạn để sinh mục APA đúng chuẩn in nghiêng + sao chép ngay:</p>
+    <div class="btn-group" id="apaTypeTabs">
+      <button type="button" class="btn soft active" data-type="book">📕 Book</button>
+      <button type="button" class="btn soft" data-type="journal">📰 Journal Article</button>
+      <button type="button" class="btn soft" data-type="chapter">📘 Edited Book Chapter</button>
+      <button type="button" class="btn soft" data-type="web">🌐 Website</button>
+    </div>
+    <div class="form-grid" id="apaFields"></div>
+    <div class="btn-group">
+      <button type="button" class="btn soft" id="apaLoadSample">📥 Nạp ví dụ từ slide</button>
+      <button type="button" class="btn primary" id="apaCopyBtn">📋 Sao chép trích dẫn</button>
+    </div>
+    <div class="feedback-box" style="background:#fffdf9;border-color:var(--lavender-dark);">
+      <div style="font-size:12px;font-weight:700;color:var(--lavender-dark);margin-bottom:4px;">KẾT QUẢ XEM TRƯỚC (APA 6th theo mẫu slide):</div>
+      <div id="apaPreview" style="padding-left:24px;text-indent:-24px;line-height:1.6;"></div>
+      <div id="apaCopyStatus" style="font-size:12.5px;color:var(--mint-dark);margin-top:6px;"></div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 5 -->
+<section class="chapter-sec" id="synthesis">
+  <div class="sec-heading-wrap">
+    <span class="sec-num">05</span>
+    <h2 class="sec-title">Kết nối toàn bộ (Putting It All Together)</h2>
+  </div>
+  <div class="diagram-box">
+    <svg viewBox="0 0 820 118" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Quy trình 3 bước trích dẫn khép kín">
+      <defs>
+        <marker id="arrP3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M1 1 L9 5 L1 9 z" fill="#573d91"/>
+        </marker>
+      </defs>
+      <rect x="20" y="18" width="235" height="78" rx="10" fill="#ebe3fb" stroke="#573d91" stroke-width="1.8"/>
+      <text x="137" y="45" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="15.5" font-weight="700" fill="#573d91">1. Viết luận điểm + In-text</text>
+      <text x="137" y="69" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#2b2723">vd. (McWhorter, 2010)</text>
+      <line x1="255" y1="57" x2="286" y2="57" stroke="#573d91" stroke-width="2" marker-end="url(#arrP3)"/>
+
+      <rect x="292" y="18" width="235" height="78" rx="10" fill="#fcf0b8" stroke="#8a6209" stroke-width="1.8"/>
+      <text x="409" y="45" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="15.5" font-weight="700" fill="#8a6209">2. Xác định loại nguồn</text>
+      <text x="409" y="69" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#2b2723">Book / Article / Chapter / Web</text>
+      <line x1="527" y1="57" x2="558" y2="57" stroke="#573d91" stroke-width="2" marker-end="url(#arrP3)"/>
+
+      <rect x="564" y="18" width="236" height="78" rx="10" fill="#d4f1e2" stroke="#1d6b47" stroke-width="1.8"/>
+      <text x="682" y="45" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="15.5" font-weight="700" fill="#1d6b47">3. Thêm mục APA đầy đủ</text>
+      <text x="682" y="69" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#2b2723">Xếp A–Z ở Reference List</text>
+    </svg>
+    <div class="diagram-cap">Hình 3.2: Mọi câu trích dẫn trong văn bản đều phải khớp 1-1 với một mục đầy đủ trong danh mục tham khảo.</div>
+  </div>
+
+  <div class="sticky example">
+    <div class="sticky-title">✅ Kiểm tra cặp đôi hoàn chỉnh (McWhorter, 2010)</div>
+    <ol class="clean-list">
+      <li><strong>Thân bài:</strong> <em>"Active reading improves comprehension (McWhorter, 2010)."</em></li>
+      <li><strong>Loại nguồn:</strong> Sách (<strong>Book</strong>).</li>
+      <li><strong>Danh mục (mục chữ M):</strong> <code class="inline">McWhorter, K. (2010). <em>Academic reading</em> (7th ed.). Boston, MA: Longman.</code></li>
+    </ol>
+  </div>
+
+  <details class="scrap-fold">
+    <summary>📚 Nguồn gốc &amp; lưu ý APA 6th vs. APA 7th</summary>
+    <div class="fold-body">
+      <ul class="clean-list">
+        <li><strong>Nguồn chính:</strong> <em>Chương 3 – Phương pháp trích dẫn</em> (<code>RMD3001 – Phương pháp nghiên cứu khoa học</code>), Khoa Quản trị Kinh doanh, DUE, 10 slides.</li>
+        <li><strong>Nguồn bổ sung:</strong> Không có ngoài slide gốc.</li>
+        <li><strong>Giới hạn / lưu ý quan trọng:</strong> Các ví dụ APA trong slide thể hiện quy ước <strong>APA 6th edition</strong> cổ điển (chẳng hạn ghi kèm địa điểm nhà xuất bản như <code>Boston, MA:</code> và cụm <code>Retrieved [date], from</code> đối với trang web thông thường). Hãy kiểm tra lại với giảng viên xem bài nộp yêu cầu <strong>APA 6th</strong> hay bản mới hơn <strong>APA 7th edition</strong>.</li>
+      </ul>
+    </div>
+  </details>
+</section>
+
+
+    <nav class="chapter-footer-nav" aria-label="Điều hướng chương">
+      <a class="nav-card" href="chapter-2-identifying-research-urgency-and-the-research-problem.html"><span class="label">← Chương trước</span><strong>Chapter 02: Xác định tính cấp thiết và vấn đề nghiên cứu</strong></a>
+      <a class="nav-card center" href="../index.html"><span class="label">Mục lục</span><strong>← Trang chủ (index.html)</strong></a>
+      <a class="nav-card right" href="chapter-4-literature-review.html"><span class="label">Chương tiếp theo →</span><strong>Chapter 04: Tổng quan tài liệu nghiên cứu</strong></a>
+    </nav>
+
+    <footer class="page-footer">
+      Sổ tay học tập tương tác • <strong>RMD3001 – Phương pháp nghiên cứu khoa học</strong> (Faculty of Business Administration, DUE)<br/>
+      Phiên bản Việt hóa (giữ nguyên thuật ngữ chuyên ngành tiếng Anh) • Self-contained HTML Scrapbook
+    </footer>
+  </main>
+
+  <script>
+
+(function(){
+  // Progress bar
+  const fill = document.getElementById('progressFill');
+  function updateProgress() {
+    if (!fill) return;
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = h > 0 ? Math.min(100, Math.max(0, (window.scrollY / h) * 100)) : 0;
+    fill.style.width = pct.toFixed(1) + '%';
+  }
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  updateProgress();
+
+  // Active TOC highlighting
+  const tocLinks = Array.from(document.querySelectorAll('.toc-pills a[href^="#"]'));
+  if (tocLinks.length && 'IntersectionObserver' in window) {
+    const map = {};
+    tocLinks.forEach(a => {
+      const id = a.getAttribute('href').slice(1);
+      if (id) map[id] = a;
+    });
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(en => {
+        if (en.isIntersecting && map[en.target.id]) {
+          tocLinks.forEach(l => l.classList.remove('active'));
+          map[en.target.id].classList.add('active');
+        }
+      });
+    }, { rootMargin: '-25% 0px -65% 0px' });
+    Object.keys(map).forEach(id => {
+      const el = document.getElementById(id);
+      if (el) obs.observe(el);
+    });
+  }
+
+  // Chapter completion state synced with index.html
+  const STORAGE_KEY = "scrapbook_research_method_5ch_progress_v1";
+  const CHAPTER_ID = "ch3";
+  function loadChapterProgress() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); }
+    catch { return {}; }
+  }
+  function saveChapterProgress(obj) {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(obj)); }
+    catch {}
+  }
+  const doneChk = document.getElementById("chapterDoneChk");
+  const doneLabel = document.getElementById("chapterDoneLabel");
+  const doneText = document.getElementById("chapterDoneText");
+  function syncDoneUI(isDone) {
+    if (!doneChk || !doneLabel || !doneText) return;
+    doneChk.checked = isDone;
+    doneLabel.classList.toggle("is-done", isDone);
+    doneText.textContent = isDone ? "Đã đọc xong" : "Đánh dấu đã đọc";
+  }
+  syncDoneUI(Boolean(loadChapterProgress()[CHAPTER_ID]));
+  if (doneChk) {
+    doneChk.addEventListener("change", () => {
+      const p = loadChapterProgress();
+      p[CHAPTER_ID] = doneChk.checked;
+      saveChapterProgress(p);
+      syncDoneUI(doneChk.checked);
+    });
+  }
+
+  // Persistent checklists with data-store-key
+  document.querySelectorAll('.checklist[data-store-key]').forEach(list => {
+    const storeKey = 'rmd3001_chk_' + list.dataset.storeKey;
+    const saved = JSON.parse(localStorage.getItem(storeKey) || '{}');
+    const boxes = Array.from(list.querySelectorAll('input[type="checkbox"]'));
+    const barId = list.dataset.bar;
+    const txtId = list.dataset.txt;
+
+    function updateChkUI() {
+      let count = 0;
+      const state = {};
+      boxes.forEach((b, i) => {
+        const id = b.id || ('idx_' + i);
+        state[id] = b.checked;
+        if (b.checked) count++;
+        const li = b.closest('li');
+        if (li) li.classList.toggle('checked', b.checked);
+      });
+      localStorage.setItem(storeKey, JSON.stringify(state));
+      const pct = boxes.length ? Math.round((count / boxes.length) * 100) : 0;
+      if (barId) {
+        const bar = document.getElementById(barId);
+        if (bar) bar.style.width = pct + '%';
+      }
+      if (txtId) {
+        const txt = document.getElementById(txtId);
+        if (txt) txt.textContent = count + '/' + boxes.length + ' mục đã hoàn thành (' + pct + '%)';
+      }
+    }
+
+    boxes.forEach((b, i) => {
+      const id = b.id || ('idx_' + i);
+      if (saved[id]) b.checked = true;
+      b.addEventListener('change', updateChkUI);
+    });
+    updateChkUI();
+  });
+})();
+
+
+(function(){
+  // In-text switcher
+  const out = document.getElementById('citModeOut');
+  const modes = {
+    paren: '<strong>Parenthetical citation:</strong><br/>Lạm phát năm 2009 tại Việt Nam không do yếu tố cầu kéo gây ra <strong>(Nguyen Van A, 2009)</strong>.<br/><span style="font-size:13px;color:var(--ink-muted);">→ Nhấn mạnh dữ kiện/phát hiện; cả tên và năm đặt trong ngoặc cuối câu.</span>',
+    narr: '<strong>Narrative citation:</strong><br/><strong>Nguyen Van A (2009)</strong> lập luận rằng lạm phát năm 2009 không do yếu tố cầu kéo gây ra.<br/><span style="font-size:13px;color:var(--ink-muted);">→ Nhấn mạnh vai trò tác giả ngay trong mạch câu; chỉ năm đặt trong ngoặc.</span>',
+    quote: '<strong>Direct quotation (Trích nguyên văn):</strong><br/>Nguyen Van A <strong>(2009, p. 3)</strong> nêu rõ rằng <em>"Inflation in 2009 in Vietnam was not impacted by demand-pull factors."</em><br/><span style="font-size:13px;color:var(--ink-muted);">→ Bắt buộc đặt trong dấu ngoặc kép và bổ sung <strong>số trang (p. 3)</strong>!</span>'
+  };
+  const bP = document.getElementById('citModeParen');
+  const bN = document.getElementById('citModeNarr');
+  const bQ = document.getElementById('citModeQuote');
+  function setMode(k, btn){
+    [bP,bN,bQ].forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    out.innerHTML = modes[k];
+  }
+  bP.addEventListener('click',()=>setMode('paren',bP));
+  bN.addEventListener('click',()=>setMode('narr',bN));
+  bQ.addEventListener('click',()=>setMode('quote',bQ));
+  setMode('paren', bP);
+
+  // APA Builder
+  const schema = {
+    book: [
+      {id:"author", label:"Author (vd: McWhorter, K.)", sample:"McWhorter, K."},
+      {id:"year", label:"Year (hoặc n.d.)", sample:"2010"},
+      {id:"title", label:"Book Title", sample:"Academic reading"},
+      {id:"ed", label:"Edition (tùy chọn)", sample:"7th ed."},
+      {id:"loc", label:"Location (APA 6th)", sample:"Boston, MA"},
+      {id:"pub", label:"Publisher", sample:"Longman"}
+    ],
+    journal: [
+      {id:"author", label:"Author", sample:"Perrey, S."},
+      {id:"year", label:"Year", sample:"2017"},
+      {id:"title", label:"Article Title", sample:"Do we perform better when we increase red blood cells?"},
+      {id:"journal", label:"Journal Title", sample:"The Lancet Haematology"},
+      {id:"vol", label:"Volume", sample:"17"},
+      {id:"issue", label:"Issue (tùy chọn)", sample:""},
+      {id:"pages", label:"Pages", sample:"2352-3026"},
+      {id:"doi", label:"DOI / URL (tùy chọn)", sample:"https://doi.org/10.1016/12345678910"}
+    ],
+    chapter: [
+      {id:"author", label:"Chapter Author(s)", sample:"Smith, F. M., & Jones, W."},
+      {id:"year", label:"Year", sample:"2004"},
+      {id:"ctitle", label:"Chapter Title", sample:"The college student"},
+      {id:"eds", label:"Editor(s)", sample:"C. Wood, & M. Meyer"},
+      {id:"btitle", label:"Book Title", sample:"Cross-cultural education"},
+      {id:"pages", label:"Page range", sample:"75-105"},
+      {id:"loc", label:"Location", sample:"London, Canada"},
+      {id:"pub", label:"Publisher", sample:"MacMillan"}
+    ],
+    web: [
+      {id:"author", label:"Author", sample:"Buzan, T."},
+      {id:"year", label:"Year (trống → n.d.)", sample:"n.d."},
+      {id:"title", label:"Webpage Title", sample:"What is a mind map?"},
+      {id:"rdate", label:"Retrieved date", sample:"July 17, 2017"},
+      {id:"url", label:"URL", sample:"https://imind.com/how-to-mind-map/"}
+    ]
+  };
+  let curType = 'book';
+  const fieldsDiv = document.getElementById('apaFields');
+  const prevDiv = document.getElementById('apaPreview');
+  const statusDiv = document.getElementById('apaCopyStatus');
+
+  function escapeHtml(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+  function renderFields(loadSample){
+    fieldsDiv.innerHTML = '';
+    schema[curType].forEach(f => {
+      const wrap = document.createElement('div');
+      const lbl = document.createElement('label');
+      lbl.className = 'field-label';
+      lbl.textContent = f.label;
+      const inp = document.createElement('input');
+      inp.className = 'lab-input';
+      inp.id = 'apa_' + f.id;
+      inp.value = loadSample ? f.sample : '';
+      inp.placeholder = f.sample;
+      inp.addEventListener('input', updatePreview);
+      wrap.appendChild(lbl); wrap.appendChild(inp);
+      fieldsDiv.appendChild(wrap);
+    });
+    updatePreview();
+  }
+
+  function g(id){
+    const el = document.getElementById('apa_' + id);
+    return el ? el.value.trim() : '';
+  }
+
+  function updatePreview(){
+    statusDiv.textContent = '';
+    let html = '';
+    if (curType === 'book') {
+      const ed = g('ed') ? ` (${escapeHtml(g('ed'))})` : '';
+      html = `${escapeHtml(g('author')||'Author')}. (${escapeHtml(g('year')||'n.d.')}). <em>${escapeHtml(g('title')||'Title')}</em>${ed}. ${escapeHtml(g('loc')||'Location')}: ${escapeHtml(g('pub')||'Publisher')}.`;
+    } else if (curType === 'journal') {
+      const iss = g('issue') ? `(${escapeHtml(g('issue'))})` : '';
+      const doi = g('doi') ? ` ${escapeHtml(g('doi'))}` : '';
+      html = `${escapeHtml(g('author')||'Author')}. (${escapeHtml(g('year')||'n.d.')}). ${escapeHtml(g('title')||'Article title')}. <em>${escapeHtml(g('journal')||'Journal')}, ${escapeHtml(g('vol')||'Vol')}</em>${iss}, ${escapeHtml(g('pages')||'pp')}.${doi}`;
+    } else if (curType === 'chapter') {
+      html = `${escapeHtml(g('author')||'Author')}. (${escapeHtml(g('year')||'n.d.')}). ${escapeHtml(g('ctitle')||'Chapter title')}. In ${escapeHtml(g('eds')||'Editors')} (Eds.), <em>${escapeHtml(g('btitle')||'Book title')}</em> (pp. ${escapeHtml(g('pages')||'start-end')}). ${escapeHtml(g('loc')||'Location')}: ${escapeHtml(g('pub')||'Publisher')}.`;
+    } else {
+      const yr = g('year') || 'n.d.';
+      html = `${escapeHtml(g('author')||'Author')}. (${escapeHtml(yr)}). <em>${escapeHtml(g('title')||'Webpage title')}</em>. Retrieved ${escapeHtml(g('rdate')||'Month Day, Year')}, from ${escapeHtml(g('url')||'https://...')}.`;
+    }
+    prevDiv.innerHTML = html;
+  }
+
+  document.querySelectorAll('#apaTypeTabs button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#apaTypeTabs button').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      curType = btn.dataset.type;
+      renderFields(true);
+    });
+  });
+  document.getElementById('apaLoadSample').addEventListener('click', () => renderFields(true));
+  document.getElementById('apaCopyBtn').addEventListener('click', () => {
+    const plain = prevDiv.textContent;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(plain).then(()=>{ statusDiv.textContent = '✓ Đã sao chép vào clipboard!'; });
+    } else {
+      statusDiv.textContent = 'Hãy bôi đen dòng kết quả phía trên rồi bấm Ctrl/Cmd+C để sao chép.';
+    }
+  });
+  renderFields(true);
+})();
+
+  </script>
+</body>
+</html>
