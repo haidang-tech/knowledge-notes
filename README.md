@@ -1,6 +1,6 @@
-# 📚 Study Scrapbook — 3 Môn học · 19 Chapters
+# 📚 Study Scrapbook — 4 Môn học · 24 Chapters
 
-Sổ tay học tập dạng **scrapbook** cho ba môn học, được viết hoàn toàn bằng **HTML/CSS/JavaScript thuần**. Mỗi chương là một trang HTML tự chứa, trình bày bài giảng tiếng Việt, sơ đồ SVG nội tuyến, ví dụ code Python, quiz tự chấm và các **Interactive Lab** chạy ngay trên trình duyệt — không cần build, không cần cài đặt, không phụ thuộc framework.
+Sổ tay học tập dạng **scrapbook** cho **bốn môn học**, được viết hoàn toàn bằng **HTML/CSS/JavaScript thuần**. Mỗi chương là một trang HTML tự chứa, trình bày bài giảng tiếng Việt, sơ đồ SVG nội tuyến, ví dụ code (Python cho môn DA), quiz tự chấm và các **Interactive Lab** chạy ngay trên trình duyệt — không cần build, không cần cài đặt, không phụ thuộc framework.
 
 > Mở `index.html` là bắt đầu học. Tiến độ được lưu tự động trong `localStorage` của trình duyệt.
 
@@ -8,13 +8,13 @@ Sổ tay học tập dạng **scrapbook** cho ba môn học, được viết ho�
 
 ## ✨ Tính năng
 
-- **Hub 19 chương** với thẻ polaroid, washi tape và hiệu ứng nghiêng giấy thủ công.
+- **Hub 24 chương / 4 môn** với thẻ polaroid, washi tape và hiệu ứng nghiêng giấy thủ công.
 - **Tìm kiếm tức thời** theo tên chương, mô tả, lab hoặc tên file.
-- **6 bộ lọc**: Tất cả, DW & DM, Chuyển đổi số, Python DA, Chưa đọc, Đã đọc.
-- **Theo dõi tiến độ** theo từng môn (3 thanh riêng) và tổng tiến độ 19 chương.
-- **Nội dung phong phú**: lý thuyết có cấu trúc, bảng so sánh, sơ đồ SVG, code Python, mẹo ghi nhớ.
-- **50 Interactive Lab** và **7 quiz tự chấm** giúp kiểm tra hiểu bài ngay tại chỗ.
-- **Responsive** cho desktop, tablet và mobile; có thanh tiến độ cuộn trang, nút về đầu trang, điều hướng chương trước/sau.
+- **7 bộ lọc**: Tất cả, DW & DM, Chuyển đổi số, Python DA, Research Method, Chưa đọc, Đã đọc.
+- **Theo dõi tiến độ** theo từng môn (4 thanh riêng) và tổng tiến độ 24 chương.
+- **Nội dung phong phú**: lý thuyết có cấu trúc, bảng so sánh, sơ đồ SVG, code Python / ví dụ thực tế, mẹo ghi nhớ.
+- **60+ Interactive Lab / checklist tương tác** và các quiz tự chấm giúp kiểm tra hiểu bài ngay tại chỗ.
+- **Responsive** cho desktop, tablet và mobile; có thanh tiến độ cuộn trang, điều hướng chương trước/sau.
 - **Chạy offline** (chỉ font Google cần mạng; nếu offline, trình duyệt tự dùng font dự phòng).
 
 ---
@@ -47,7 +47,7 @@ Sau đó mở `http://localhost:8000`.
 
 ```text
 knowledge-notes/
-├── index.html                 # Hub duy nhất: 19 chương, tìm kiếm, lọc, tiến độ
+├── index.html                 # Hub duy nhất: 24 chương, tìm kiếm, lọc, tiến độ
 ├── README.md                  # File này
 ├── AGENTS.md                  # Quy ước chi tiết cho người/agent chỉnh sửa dự án
 ├── DW-DM/                     # MIS3009 — Kho & Khai phá dữ liệu (7 chương)
@@ -64,14 +64,20 @@ knowledge-notes/
 │   ├── chapter-3-digital-transformation-roadmap.html
 │   ├── chapter-4-digital-maturity-assessment.html
 │   └── chapter-5-digitization-and-internal-process-digitalization.html
-└── DA-with-Python/            # Phân tích dữ liệu bằng Python (7 chương)
-    ├── chapter-1-business-analytics.html
-    ├── chapter-2-numpy.html
-    ├── chapter-3-pandas.html
-    ├── chapter-4-data-preprocessing.html
-    ├── chapter-5-tests-of-hypothesis.html
-    ├── chapter-6-data-mining-regression.html
-    └── chapter-7-time-series-forecasting.html
+├── DA-with-Python/            # Phân tích dữ liệu bằng Python (7 chương)
+│   ├── chapter-1-business-analytics.html
+│   ├── chapter-2-numpy.html
+│   ├── chapter-3-pandas.html
+│   ├── chapter-4-data-preprocessing.html
+│   ├── chapter-5-tests-of-hypothesis.html
+│   ├── chapter-6-data-mining-regression.html
+│   └── chapter-7-time-series-forecasting.html
+└── Research-method/           # RMD3001 — Phương pháp nghiên cứu khoa học (5 chương)
+    ├── chapter-1-overview-of-scientific-research.html
+    ├── chapter-2-identifying-research-urgency-and-the-research-problem.html
+    ├── chapter-3-citation-methods.html
+    ├── chapter-4-literature-review.html
+    └── chapter-5-scale-development-and-questionnaire-design.html
 ```
 
 Không có `index.html` riêng trong từng thư mục môn: mọi nút "Trang chủ" đều quay về `../index.html`.
@@ -114,6 +120,16 @@ Không có `index.html` riêng trong từng thư mục môn: mọi nút "Trang c
 | 06 | [Data Mining & Regression](DA-with-Python/chapter-6-data-mining-regression.html) | Apriori, K-Means, Decision Trees (ID3/C4.5/CART), OLS, Logistic Regression | Apriori Explorer, K-Means Step-by-Step, Regression & Logistic |
 | 07 | [Time-Series Analysis and Forecasting](DA-with-Python/chapter-7-time-series-forecasting.html) | MA / EMA, độ chính xác dự báo, tính dừng, ARIMA / Box-Jenkins, mùa vụ | Forecast Accuracy, Smoothing, Differencing & AR(1), Seasonality |
 
+### RMD3001 — Phương pháp nghiên cứu khoa học (Research Method)
+
+| # | Chương | Nội dung chính | Lab |
+|---|---|---|---|
+| 01 | [Tổng quan về nghiên cứu khoa học](Research-method/chapter-1-overview-of-scientific-research.html) | Scientific research, phân loại theo object / function / nature, quy trình 8 bước, 9 tiêu chí chất lượng, đạo đức & 4 xu hướng mới | Phân loại đề tài, Self-Audit 9 tiêu chí |
+| 02 | [Xác định tính cấp thiết và vấn đề nghiên cứu](Research-method/chapter-2-identifying-research-urgency-and-the-research-problem.html) | Research urgency, đặt tên đề tài tránh 7 lỗi, mục tiêu, 6 loại biến (IV/DV/IVV/MV/CV/CFV), H₀/H₁, research proposal 8 phần | Title Mistake Detector, 6 Variables Mapper, H₀/H₁ Simulator |
+| 03 | [Phương pháp trích dẫn](Research-method/chapter-3-citation-methods.html) | In-text citation (parenthetical, narrative, direct quote), Reference List A–Z, cú pháp APA cho sách / bài báo / chương sách / website | In-Text Switcher, APA Citation Builder |
+| 04 | [Tổng quan tài liệu nghiên cứu](Research-method/chapter-4-literature-review.html) | Narrative vs. systematic review, quy trình 5 bước, Google Scholar / Elicit, sơ đồ sàng lọc PRISMA, cấu trúc viết 3 phần | PRISMA Funnel, 4W Keyword Builder |
+| 05 | [Phát triển thang đo và thiết kế bảng hỏi](Research-method/chapter-5-scale-development-and-questionnaire-design.html) | Quy trình Churchill 8 bước, 4 cấp độ đo (nominal/ordinal/interval/ratio), Likert / Semantic Differential / Stapel, thiết kế bảng hỏi 8 bước, pilot test | Construct Explorer, Scale Sandbox, Double-Barreled Fixer, Pilot Checklist |
+
 ---
 
 ## 🧪 Interactive Lab hoạt động thế nào?
@@ -125,27 +141,29 @@ Mỗi lab là một khối HTML + CSS + JavaScript thuần, không gọi API, kh
 | DW-DM | `.lab-card` + `.lab-badge` | `Interactive Lab N` | Bộ gợi ý kiến trúc ODS Latency & Data Mart |
 | Digital-Transformation | `.lab-box` + `.lab-ribbon` | `🧪 Interactive Lab N.x` | 4 Pillars Simulator, DBI Calculator |
 | DA-with-Python | `.lab-card` + `.lab-title` | `🧪 Interactive Lab N` | `.loc` vs `.iloc` Explorer, One-Way ANOVA |
+| Research-method | `.lab-card` + `.lab-badge` / `.lab-title` | `Interactive Lab`, `Mini-Lab`, `Self-Audit`… | APA Citation Builder, PRISMA Funnel, Scale Sandbox |
 
-Ngoài ra DA-with-Python còn dùng `.quiz-box` với các nút `.quiz-opt`; đáp án đúng/sai và giải thích được xử lý bởi hàm `answerQuiz()` trong từng trang.
+Ngoài ra DA-with-Python còn dùng `.quiz-box` với các nút `.quiz-opt`; đáp án đúng/sai và giải thích được xử lý bởi hàm `answerQuiz()` trong từng trang. Một số checklist trong Research-method tự lưu trạng thái riêng qua key `rmd3001_chk_<data-store-key>`.
 
 ---
 
 ## 💾 Tiến độ học tập
 
-Mỗi môn lưu một object JSON dạng `{ "ch1": true, "ch2": false, ... }` dưới ba key riêng:
+Mỗi môn lưu một object JSON dạng `{ "ch1": true, "ch2": false, ... }` dưới bốn key riêng:
 
 | Môn | Key `localStorage` |
 |---|---|
 | DW & DM | `scrapbook_dwdm_7chapters_progress_v1` |
 | Chuyển đổi số | `scrapbook_digital_transformation_5ch_progress_v1` |
 | Python DA | `scrapbook_da_python_7ch_progress_v1` |
+| Research Method | `scrapbook_research_method_5ch_progress_v1` |
 
 - Trang chương ghi trạng thái khi tick "Đánh dấu đã đọc".
-- `index.html` đọc cả ba key để vẽ thanh tiến độ tổng và từng môn.
-- **Không đổi tên ba key này**, nếu không người học sẽ mất tiến độ đã tích.
+- `index.html` đọc cả bốn key để vẽ thanh tiến độ tổng (24 chương) và từng môn.
+- **Không đổi tên bốn key này**, nếu không người học sẽ mất tiến độ đã tích.
 - Chuyển đổi số có thêm key phụ cho checkbox mục tiêu: `STORAGE_KEY + "_goals_" + CHAPTER_ID + "_" + goal`.
 
-Muốn đặt lại tiến độ: mở DevTools → Application → Local Storage và xóa ba key trên.
+Muốn đặt lại tiến độ: mở DevTools → Application → Local Storage và xóa bốn key trên.
 
 ---
 
@@ -156,7 +174,7 @@ Muốn đặt lại tiến độ: mở DevTools → Application → Local Storag
 | Markup | HTML5, `lang="vi"`, SVG nội tuyến |
 | Styling | CSS3 thuần: custom properties, Grid, Flexbox, `clamp()`, animation/transition |
 | Logic | JavaScript ES6+ thuần (DOM API, `localStorage`, không module, không thư viện) |
-| Font | Google Fonts: Be Vietnam Pro, Patrick Hand, JetBrains Mono, Mali (tùy bộ môn) |
+| Font | Google Fonts: Be Vietnam Pro, Patrick Hand, JetBrains Mono, IBM Plex Mono, Mali (tùy bộ môn) |
 | Build tool | Không có — chạy trực tiếp file HTML |
 | Package manager | Không có `package.json`, không dependency |
 
@@ -167,8 +185,8 @@ Muốn đặt lại tiến độ: mở DevTools → Application → Local Storag
 - Nền giấy `--paper` có chấm bi, đường kẻ nét đứt, bóng đổ mềm.
 - Thẻ chương kiểu **polaroid** xoay nhẹ (`--tilt`), dán bằng **washi tape** (`--tape-tilt`, `--tape-color`).
 - Mỗi môn có bảng màu riêng (mint, butter, coral, sky, lavender, peach, sage).
-- Tiêu đề dùng font viết tay **Patrick Hand**; nội dung dùng **Be Vietnam Pro**; code dùng **JetBrains Mono**.
-- Ba bộ có CSS/JS nội bộ khác nhau (tên class ribbon, footer, checkbox…) nhưng thống nhất ở các class dùng chung như `.nav-mini`, `.done-toggle`.
+- Tiêu đề dùng font viết tay **Patrick Hand**; nội dung dùng **Be Vietnam Pro**; code dùng **JetBrains Mono** / **IBM Plex Mono**.
+- Bốn bộ có CSS/JS nội bộ khác nhau (tên class ribbon, footer, checkbox…) nhưng thống nhất ở các class dùng chung như `.nav-mini`, `.done-toggle`; DT/DA/RM dùng chung `.chapter-footer-nav` + `.nav-card`.
 
 ---
 
@@ -179,6 +197,7 @@ Muốn đặt lại tiến độ: mở DevTools → Application → Local Storag
    - `Chapter 0N: <Tên chương> — MIS3009 Study Scrapbook`
    - `Chapter 0N: <Tên chương> — Digital Transformation Scrapbook`
    - `Chapter 0N: <Tên chương> — Python for Data Analysis Scrapbook`
+   - `Chapter 0N: <Tên chương> — Research Method Scrapbook`
 3. **Khai báo chương** trong mảng `chapters` của `index.html` với đủ trường: `id`, `subject`, `number`, `partLabel`, `title`, `description`, `lab`, `href`, `color`, `tapeColor`, `tilt`, `tapeTilt`.
 4. **Đồng bộ số liệu** trong `index.html`:
    - Nhãn filter ("Tất cả (N)", số của từng môn).
@@ -195,9 +214,9 @@ Chi tiết đầy đủ về quy ước, cấu trúc từng bộ và checklist k
 ## ✅ Kiểm tra nhanh trước khi commit
 
 - Mọi `href` nội bộ trỏ tới file tồn tại.
-- Không còn `href="./index.html"` trong ba thư mục môn.
+- Không còn `href="./index.html"` hoặc `href="index.html"` thiếu `../` trong bốn thư mục môn.
 - Mọi `<script>` parse được (có thể kiểm tra bằng `new vm.Script(...)` trong Node).
-- `index.html`: `chapters.length === 19`, đúng 7/5/7 theo môn, `id` không trùng trong cùng môn, `href` không trùng.
+- `index.html`: `chapters.length === 24`, đúng 7/5/7/5 theo môn, `id` không trùng trong cùng môn, `href` không trùng.
 - Mở thử một chương ở desktop và mobile: ribbon, tiến độ cuộn, checkbox "đã đọc", lab và quiz vẫn hoạt động.
 
 ---
