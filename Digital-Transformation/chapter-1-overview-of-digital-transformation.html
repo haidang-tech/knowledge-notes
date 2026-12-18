@@ -1,0 +1,1647 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 01: Overview of Digital Transformation — Digital Transformation Scrapbook</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Patrick+Hand&display=swap" rel="stylesheet" />
+  <style>
+
+:root {
+  --paper: #fbf8f1;
+  --paper-card: #fffdf9;
+  --paper-soft: #f5efe3;
+  --ink: #2b2b2b;
+  --ink-muted: #5f5b52;
+  --line: #ddd5c4;
+  --line-strong: #c2b69d;
+  --dot: rgba(130, 118, 96, 0.21);
+
+  --mint: #d4f1e4;
+  --butter: #fef0b3;
+  --coral: #ffd6d6;
+  --sky: #d6ecff;
+  --lavender: #e6dcff;
+  --peach: #ffe3c8;
+  --sage: #e2f0cb;
+
+  --pin-red: #d94f4f;
+  --pin-blue: #3b82c4;
+  --pin-green: #3f9c6d;
+  --pin-amber: #d49617;
+
+  --shadow-card: 0 6px 16px rgba(64, 52, 34, 0.09), 0 2px 4px rgba(64, 52, 34, 0.05);
+  --shadow-hover: 0 12px 24px rgba(64, 52, 34, 0.13), 0 3px 8px rgba(64, 52, 34, 0.07);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(var(--dot) 1.2px, transparent 1.2px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.42), rgba(244, 239, 230, 0.38));
+  background-size: 24px 24px, 100% 100%;
+  color: var(--ink);
+  line-height: 1.68;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Sticky top navigation ribbon */
+.top-ribbon {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: rgba(251, 248, 241, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1.5px dashed var(--line);
+}
+.scroll-track {
+  height: 3.5px;
+  width: 100%;
+  background: rgba(221, 213, 196, 0.45);
+}
+.scroll-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--ch-accent-dark, #1f5c41);
+  transition: width 0.08s linear;
+}
+.ribbon-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0.55rem 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+.ribbon-left {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
+}
+.home-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  text-decoration: none;
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.04rem;
+  color: var(--ink);
+  background: var(--paper-card);
+  border: 1.5px solid var(--line);
+  border-radius: 6px;
+  padding: 0.22rem 0.68rem;
+  white-space: nowrap;
+  transition: background 0.18s, border-color 0.18s;
+}
+.home-btn:hover { background: var(--ch-accent, var(--butter)); border-color: var(--ink); }
+.ribbon-title {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.2rem;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ribbon-right {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.done-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--paper-card);
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  padding: 0.26rem 0.75rem;
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.2s;
+}
+.done-toggle input {
+  accent-color: var(--pin-green);
+  width: 14px;
+  height: 14px;
+  cursor: pointer;
+}
+.done-toggle.is-done {
+  background: var(--mint);
+  border-color: var(--pin-green);
+  color: #1f5c41;
+}
+.nav-mini {
+  text-decoration: none;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  padding: 0.24rem 0.55rem;
+  border-radius: 5px;
+  border: 1px solid transparent;
+  transition: all 0.15s;
+}
+.nav-mini:hover { color: var(--ink); background: var(--paper-soft); border-color: var(--line); }
+
+/* Floating ToC pill bar */
+.toc-bar {
+  position: sticky;
+  top: 49px;
+  z-index: 45;
+  background: rgba(255, 253, 249, 0.9);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid rgba(221, 213, 196, 0.75);
+}
+.toc-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0.42rem 1.2rem;
+  display: flex;
+  gap: 0.38rem;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.toc-pill {
+  flex-shrink: 0;
+  text-decoration: none;
+  font-size: 0.77rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  transition: all 0.18s;
+  white-space: nowrap;
+}
+.toc-pill:hover { color: var(--ink); background: var(--paper-soft); }
+.toc-pill.active {
+  color: var(--ch-accent-dark, var(--ink));
+  background: var(--ch-accent, var(--butter));
+  border-color: rgba(43, 43, 43, 0.16);
+}
+
+/* Main container */
+.page-wrap {
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 2.3rem 1.35rem 3.5rem;
+  flex: 1;
+}
+
+/* Hero Card */
+.hero-card {
+  position: relative;
+  background: var(--paper-card);
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
+  padding: 2.4rem 2.2rem 2rem;
+  margin-bottom: 2.2rem;
+  box-shadow: var(--shadow-card);
+  transform: rotate(-0.35deg);
+  transition: transform 0.25s ease;
+}
+.hero-card:hover { transform: rotate(0deg); }
+.hero-card::before, .hero-card::after {
+  content: "";
+  position: absolute;
+  top: -12px;
+  width: 112px;
+  height: 24px;
+  opacity: 0.86;
+  border-left: 2px dotted rgba(255, 255, 255, 0.82);
+  border-right: 2px dotted rgba(255, 255, 255, 0.82);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+  pointer-events: none;
+}
+.hero-card::before { left: 7%; background: var(--ch-tape, var(--butter)); transform: rotate(-3.5deg); }
+.hero-card::after { right: 7%; background: var(--ch-accent, var(--mint)); transform: rotate(3.2deg); }
+
+.hero-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  margin-bottom: 0.85rem;
+}
+.badge-hand {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.02rem;
+  background: var(--ch-accent, var(--mint));
+  color: var(--ch-accent-dark, var(--ink));
+  padding: 0.18rem 0.82rem;
+  border-radius: 4px;
+  border: 1px solid rgba(43, 43, 43, 0.1);
+}
+.badge-course {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  background: var(--paper-soft);
+  border: 1px solid var(--line);
+  padding: 0.18rem 0.65rem;
+  border-radius: 999px;
+}
+.hero-card h1 {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: clamp(2rem, 4.6vw, 2.9rem);
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--ink);
+  margin-bottom: 0.3rem;
+}
+.hero-sub {
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: var(--ch-accent-dark, var(--ink-muted));
+  margin-bottom: 1.15rem;
+}
+
+/* Abstract Overview Box */
+.abstract-box {
+  background: #f4f9fd;
+  border: 1.5px solid #c5dcf0;
+  border-left: 5px solid var(--pin-blue);
+  border-radius: 6px;
+  padding: 1.15rem 1.35rem;
+  margin-top: 1rem;
+  font-size: 0.92rem;
+}
+.abstract-box h3 {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.24rem;
+  font-weight: 400;
+  color: #1c4e80;
+  margin-bottom: 0.45rem;
+}
+.abstract-meta p { margin-bottom: 0.45rem; }
+.goal-list {
+  list-style: none;
+  margin-top: 0.5rem;
+  display: grid;
+  gap: 0.38rem;
+}
+.goal-list label {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  cursor: pointer;
+  line-height: 1.48;
+}
+.goal-list input[type="checkbox"] {
+  margin-top: 0.25rem;
+  accent-color: var(--pin-green);
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+.goal-list input:checked + span {
+  text-decoration: line-through;
+  color: var(--ink-muted);
+}
+
+/* Section blocks */
+.chapter-section {
+  scroll-margin-top: 104px;
+  margin-bottom: 2.6rem;
+}
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1.1rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 2px dashed var(--line);
+}
+.section-num {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.22rem;
+  background: var(--ch-accent, var(--butter));
+  color: var(--ch-accent-dark, var(--ink));
+  padding: 0.12rem 0.65rem;
+  border-radius: 6px;
+  border: 1px solid rgba(43, 43, 43, 0.12);
+  flex-shrink: 0;
+}
+.section-header h2 {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: clamp(1.5rem, 3vw, 1.92rem);
+  font-weight: 400;
+  color: var(--ink);
+  line-height: 1.2;
+}
+h3.sub-heading {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.38rem;
+  font-weight: 400;
+  color: var(--ink);
+  margin: 1.4rem 0 0.55rem;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+h3.sub-heading::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ch-accent-dark, var(--pin-blue));
+  flex-shrink: 0;
+}
+p.lead { font-size: 0.96rem; margin-bottom: 0.85rem; }
+ul.clean-list, ol.clean-list {
+  margin: 0.5rem 0 0.9rem 1.35rem;
+  font-size: 0.94rem;
+}
+ul.clean-list li, ol.clean-list li { margin-bottom: 0.42rem; }
+
+/* Scrapbook Paper Cards & Polaroids */
+.paper-card {
+  position: relative;
+  background: var(--paper-card);
+  border: 1.5px solid var(--line);
+  border-radius: 7px;
+  padding: 1.35rem 1.45rem;
+  box-shadow: var(--shadow-card);
+  margin-bottom: 1.2rem;
+}
+.paper-card.tape-top { padding-top: 1.65rem; margin-top: 1.15rem; }
+.washi-strip {
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  transform: translateX(-50%) rotate(var(--wtilt, -2deg));
+  width: 100px;
+  height: 22px;
+  background: var(--wcolor, var(--butter));
+  opacity: 0.85;
+  border-left: 2px dotted rgba(255, 255, 255, 0.78);
+  border-right: 2px dotted rgba(255, 255, 255, 0.78);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+  pointer-events: none;
+}
+
+.card-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+  gap: 1.15rem;
+  margin: 0.9rem 0 1.2rem;
+}
+.card-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.05rem;
+  margin: 0.9rem 0 1.2rem;
+}
+.card-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+  gap: 0.95rem;
+  margin: 0.9rem 0 1.2rem;
+}
+.mini-card {
+  position: relative;
+  background: var(--paper-card);
+  border: 1.5px solid var(--line);
+  border-top: 5px solid var(--mc-top, var(--butter));
+  border-radius: 6px;
+  padding: 1rem 1.05rem;
+  box-shadow: 0 3px 10px rgba(64, 52, 34, 0.06);
+  transition: transform 0.2s, box-shadow 0.2s;
+  font-size: 0.89rem;
+}
+.mini-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-hover);
+}
+.mini-card h4 {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.2rem;
+  font-weight: 400;
+  color: var(--ink);
+  margin-bottom: 0.35rem;
+  line-height: 1.22;
+}
+.mini-card .mc-tag {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding: 0.1rem 0.42rem;
+  border-radius: 4px;
+  background: var(--mc-top, var(--butter));
+  color: var(--ink);
+  margin-bottom: 0.38rem;
+}
+
+/* Sticky Notes & Callouts */
+.sticky {
+  position: relative;
+  border-radius: 4px;
+  padding: 1.08rem 1.25rem 1.05rem 1.3rem;
+  margin: 1.15rem 0 1.35rem;
+  font-size: 0.91rem;
+  box-shadow: 0 6px 14px rgba(70, 56, 30, 0.09);
+}
+.sticky::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: 24px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.24), inset -2px -2px 0 rgba(0, 0, 0, 0.18);
+}
+.sticky-title {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.18rem;
+  font-weight: 400;
+  margin-bottom: 0.25rem;
+  display: block;
+}
+.sticky.warning {
+  background: #fff1f1;
+  border: 1.5px solid #f2b7b7;
+  transform: rotate(-0.35deg);
+}
+.sticky.warning::before { background: var(--pin-red); }
+.sticky.warning .sticky-title { color: #8a2323; }
+
+.sticky.tip {
+  background: #fff9d6;
+  border: 1.5px solid #ecd982;
+  transform: rotate(0.35deg);
+}
+.sticky.tip::before { background: var(--pin-amber); }
+.sticky.tip .sticky-title { color: #6e4f05; }
+
+.sticky.info {
+  background: #eef9f3;
+  border: 1.5px solid #b5e0c9;
+  transform: rotate(-0.25deg);
+}
+.sticky.info::before { background: var(--pin-green); }
+.sticky.info .sticky-title { color: #1f5c41; }
+
+.sticky.note-sources {
+  background: #f5f2fc;
+  border: 1.5px solid #d5c7f2;
+  transform: rotate(0deg);
+}
+.sticky.note-sources::before { background: #6b4cb5; }
+.sticky.note-sources .sticky-title { color: #472d8f; }
+
+.sticky:hover { transform: rotate(0deg); transition: transform 0.2s; }
+
+/* Ruled Notebook Tables */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 0.9rem 0 1.25rem;
+  border-radius: 7px;
+  border: 1.5px solid var(--line);
+  background: var(--paper-card);
+  box-shadow: 0 4px 12px rgba(64, 52, 34, 0.06);
+}
+table.notebook-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.87rem;
+  min-width: 580px;
+}
+table.notebook-table thead th {
+  background: var(--ch-accent, var(--butter));
+  color: var(--ink);
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.07rem;
+  font-weight: 400;
+  text-align: left;
+  padding: 0.68rem 0.85rem;
+  border-bottom: 2px solid var(--line-strong);
+  letter-spacing: 0.01em;
+}
+table.notebook-table tbody td {
+  padding: 0.62rem 0.85rem;
+  border-bottom: 1px dashed #e2dac9;
+  vertical-align: top;
+}
+table.notebook-table tbody tr:nth-child(even) td {
+  background: rgba(251, 248, 241, 0.62);
+}
+table.notebook-table tbody tr:last-child td { border-bottom: none; }
+table.notebook-table tbody tr:hover td {
+  background: rgba(254, 240, 179, 0.22);
+}
+
+/* Diagram Frames */
+.diagram-frame {
+  position: relative;
+  background: #ffffff;
+  background-image:
+    linear-gradient(to right, rgba(221, 213, 196, 0.25) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(221, 213, 196, 0.25) 1px, transparent 1px);
+  background-size: 20px 20px;
+  border: 1.5px solid var(--line);
+  border-radius: 7px;
+  padding: 1.45rem 1rem 0.9rem;
+  margin: 1.15rem 0 1.4rem;
+  box-shadow: var(--shadow-card);
+  text-align: center;
+}
+.diagram-frame .diag-badge {
+  position: absolute;
+  top: -11px;
+  left: 16px;
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 0.94rem;
+  background: var(--ch-tape, var(--butter));
+  color: var(--ink);
+  padding: 0.08rem 0.68rem;
+  border-radius: 4px;
+  border: 1px solid rgba(43, 43, 43, 0.14);
+  transform: rotate(-1.5deg);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.07);
+}
+.diagram-frame svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+  max-width: 940px;
+}
+.diagram-caption {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 0.96rem;
+  color: var(--ink-muted);
+  margin-top: 0.55rem;
+}
+
+/* Formula Showcase */
+.formula-card {
+  background: #fffdf5;
+  border: 2px dashed var(--ch-accent-dark, #3b82c4);
+  border-radius: 8px;
+  padding: 1.15rem 1.4rem;
+  margin: 1rem 0 1.25rem;
+  text-align: center;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: clamp(0.95rem, 2.2vw, 1.18rem);
+  font-weight: 700;
+  color: var(--ch-accent-dark, var(--ink));
+}
+.formula-card small {
+  display: block;
+  font-family: "Be Vietnam Pro", sans-serif;
+  font-weight: 500;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  margin-top: 0.35rem;
+}
+
+/* Interactive Lab Box */
+.lab-box {
+  position: relative;
+  background: #fffef9;
+  border: 2px solid var(--ch-accent-dark, #3b82c4);
+  border-radius: 10px;
+  padding: 1.75rem 1.4rem 1.35rem;
+  margin: 1.4rem 0 1.8rem;
+  box-shadow: 0 8px 20px rgba(43, 43, 43, 0.08);
+}
+.lab-ribbon {
+  position: absolute;
+  top: -13px;
+  left: 18px;
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.05rem;
+  background: var(--ch-accent-dark, #1f5c41);
+  color: #fff;
+  padding: 0.14rem 0.88rem;
+  border-radius: 999px;
+  letter-spacing: 0.02em;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.16);
+}
+.lab-box h3 {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.45rem;
+  font-weight: 400;
+  margin-bottom: 0.25rem;
+  color: var(--ink);
+}
+.lab-desc {
+  font-size: 0.87rem;
+  color: var(--ink-muted);
+  margin-bottom: 1rem;
+}
+.btn-chip {
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 0.38rem 0.78rem;
+  border-radius: 6px;
+  border: 1.5px solid var(--line-strong);
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.btn-chip:hover { background: var(--ch-accent, var(--butter)); border-color: var(--ink); }
+.btn-chip.active, .btn-chip.primary {
+  background: var(--ch-accent-dark, var(--ink));
+  color: #fff;
+  border-color: var(--ch-accent-dark, var(--ink));
+}
+.btn-row { display: flex; flex-wrap: wrap; gap: 0.48rem; margin-bottom: 0.85rem; }
+
+.lab-output {
+  background: var(--paper-soft);
+  border: 1.5px dashed var(--line-strong);
+  border-radius: 7px;
+  padding: 0.95rem 1.05rem;
+  font-size: 0.89rem;
+}
+.slider-row {
+  display: grid;
+  grid-template-columns: 190px 1fr 62px;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 0.55rem;
+  font-size: 0.85rem;
+}
+.slider-row input[type="range"] {
+  width: 100%;
+  accent-color: var(--ch-accent-dark, #3b82c4);
+  cursor: pointer;
+}
+.slider-val {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-weight: 700;
+  text-align: right;
+  font-size: 0.83rem;
+}
+@media (max-width: 600px) {
+  .slider-row { grid-template-columns: 1fr 56px; }
+  .slider-row label { grid-column: 1 / -1; margin-bottom: -0.35rem; }
+}
+
+/* Status Pill */
+.status-pill {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.18rem 0.62rem;
+  border-radius: 999px;
+}
+.sp-good { background: #d4f1e4; color: #1f5c41; border: 1px solid #8fd1b2; }
+.sp-warn { background: #fef0b3; color: #6e5307; border: 1px solid #e6c656; }
+.sp-bad  { background: #ffd6d6; color: #8a2323; border: 1px solid #eb9f9f; }
+.sp-info { background: #d6ecff; color: #1b4f82; border: 1px solid #96c5f2; }
+
+/* Collapsible Details */
+details.note-fold {
+  background: var(--paper-card);
+  border: 1.5px solid var(--line);
+  border-radius: 7px;
+  margin: 0.85rem 0 1.1rem;
+  overflow: hidden;
+  box-shadow: 0 2px 7px rgba(64, 52, 34, 0.05);
+}
+details.note-fold summary {
+  cursor: pointer;
+  padding: 0.72rem 1.05rem;
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.14rem;
+  background: var(--paper-soft);
+  color: var(--ink);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+details.note-fold summary::-webkit-details-marker { display: none; }
+details.note-fold summary::after {
+  content: "+";
+  font-family: ui-monospace, monospace;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--ch-accent-dark, var(--ink-muted));
+}
+details.note-fold[open] summary::after { content: "−"; }
+details.note-fold .fold-body {
+  padding: 0.9rem 1.1rem 1rem;
+  border-top: 1px dashed var(--line);
+  font-size: 0.9rem;
+}
+
+/* Case Story Timeline Strip */
+.case-steps {
+  display: grid;
+  gap: 0.7rem;
+  margin: 0.8rem 0 1rem;
+}
+.case-step {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: 0.75rem;
+  align-items: start;
+  background: var(--paper-card);
+  border: 1.5px solid var(--line);
+  border-radius: 7px;
+  padding: 0.82rem 1rem;
+}
+.step-circle {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--ch-accent, var(--butter));
+  border: 1.5px solid var(--ch-accent-dark, var(--ink));
+  color: var(--ch-accent-dark, var(--ink));
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.12rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* Bottom chapter nav */
+.chapter-footer-nav {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.9rem;
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 2px dashed var(--line);
+}
+.nav-card {
+  text-decoration: none;
+  background: var(--paper-card);
+  border: 1.5px solid var(--line);
+  border-radius: 7px;
+  padding: 0.9rem 1.1rem;
+  color: var(--ink);
+  box-shadow: 0 3px 8px rgba(64, 52, 34, 0.06);
+  transition: transform 0.18s, border-color 0.18s, background 0.18s;
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+}
+.nav-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--ch-accent-dark, var(--ink));
+  background: var(--ch-accent, var(--butter));
+}
+.nav-card.center { text-align: center; justify-content: center; }
+.nav-card.right { text-align: right; }
+.nav-card span.label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+}
+.nav-card strong {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.2rem;
+  font-weight: 400;
+}
+
+footer.site-footer {
+  text-align: center;
+  padding: 1.35rem 1rem 1.8rem;
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.02rem;
+  color: var(--ink-muted);
+  border-top: 1.5px dashed var(--line);
+}
+
+code.inline-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.84em;
+  background: #f0e9db;
+  padding: 0.1rem 0.36rem;
+  border-radius: 4px;
+}
+
+.mark-next-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.8rem;
+  background: var(--ch-accent-dark, #1f5c41);
+  color: #fff;
+  border: none;
+  border-radius: 7px;
+  padding: 0.55rem 1.1rem;
+  font-family: inherit;
+  font-size: 0.87rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.14);
+  transition: transform 0.15s, opacity 0.15s;
+}
+.mark-next-btn:hover { transform: translateY(-2px); opacity: 0.94; }
+
+@media (max-width: 720px) {
+  .hero-card { padding: 1.9rem 1.2rem 1.5rem; transform: none; }
+  .sticky { transform: none; }
+  .ribbon-title { display: none; }
+  .toc-bar { top: 47px; }
+  .page-wrap { padding: 1.6rem 0.95rem 2.8rem; }
+}
+@media print {
+  .top-ribbon, .toc-bar, .lab-box, .chapter-footer-nav { display: none !important; }
+  body { background: #fff; }
+  .paper-card, .hero-card, .diagram-frame { box-shadow: none; transform: none; }
+}
+
+    :root {
+      --ch-accent: #d4f1e4;
+      --ch-accent-dark: #1f5c41;
+      --ch-tape: #fef0b3;
+    }
+
+  </style>
+</head>
+<body>
+  <header class="top-ribbon">
+    <div class="scroll-track"><div class="scroll-fill" id="scrollProgressFill"></div></div>
+    <div class="ribbon-inner">
+      <div class="ribbon-left">
+        <a class="home-btn" href="../index.html">← Trang chủ</a>
+        <span class="ribbon-title">Chapter 01 • Tổng quan về Chuyển đổi số</span>
+      </div>
+      <div class="ribbon-right">
+        
+        <a class="nav-mini" href="./chapter-2-digital-transformation-strategy.html">Ch 02 →</a>
+        <label class="done-toggle" id="chapterDoneLabel">
+          <input type="checkbox" id="chapterDoneCheck" />
+          <span id="chapterDoneText">Đánh dấu đã đọc</span>
+        </label>
+      </div>
+    </div>
+  </header>
+
+  <nav class="toc-bar" aria-label="Mục lục nhanh chương">
+    <div class="toc-inner">
+      <a class="toc-pill" href="#ch1-s1">1. Big Picture</a>
+<a class="toc-pill" href="#ch1-s2">2. Nature & 4 Pillars</a>
+<a class="toc-pill" href="#ch1-lab1">Lab: 4 Pillars</a>
+<a class="toc-pill" href="#ch1-s3">3. Industry 4.0 Tech</a>
+<a class="toc-pill" href="#ch1-s4">4. Benefits & Role</a>
+<a class="toc-pill" href="#ch1-s5">5. 7 Enablers</a>
+<a class="toc-pill" href="#ch1-s6">6. 8 Barriers</a>
+<a class="toc-pill" href="#ch1-lab2">Lab: Barrier Audit</a>
+<a class="toc-pill" href="#ch1-s7">7. Putting It Together</a>
+<a class="toc-pill" href="#ch1-lab3">Lab: Order Tracer</a>
+<a class="toc-pill" href="#ch1-sources">Sources</a>
+    </div>
+  </nav>
+
+  <main class="page-wrap">
+    
+<section class="hero-card">
+  <div class="hero-badges">
+    <span class="badge-hand">Chapter 01 • Nền tảng</span>
+    <span class="badge-course">Digital Transformation • DUE (2026)</span>
+  </div>
+  <h1>Overview of Digital Transformation</h1>
+  <div class="hero-sub">Tổng quan về Chuyển đổi số — Từ mua công nghệ rời rạc đến hệ sinh thái dữ liệu</div>
+
+  <div class="abstract-box">
+    <h3>📌 Chapter Overview (Tóm lược chương)</h3>
+    <div class="abstract-meta">
+      <p><strong>Central Question (Câu hỏi trọng tâm):</strong> Làm thế nào một tổ chức tích hợp công nghệ số vào chiến lược, dữ liệu và văn hóa để phá vỡ các <em>operational silos</em> (phòng ban cô lập) và tạo ra giá trị bền vững — thay vì chỉ đơn thuần mua phần mềm mới?</p>
+      <p><strong>You should already know:</strong> Kiến thức cơ bản về cách doanh nghiệp vận hành qua các phòng ban (<em>sales, marketing, operations, finance, human resources</em>) và sự quen thuộc với các công cụ số hằng ngày (<em>mobile apps, websites, cloud storage</em>).</p>
+      <p><strong>By the end, you can (tick để tự đánh giá):</strong></p>
+    </div>
+    <ul class="goal-list">
+      <li><label><input type="checkbox" data-goal="g1" /><span>Phân biệt <strong>Digital Transformation</strong> (Chuyển đổi số) với việc áp dụng công nghệ rời rạc, và giải thích <strong>Four Core Pillars</strong> (4 trụ cột cốt lõi).</span></label></li>
+      <li><label><input type="checkbox" data-goal="g2" /><span>Mô tả cách <strong>5 công nghệ nền tảng Industry 4.0</strong> phối hợp thành một <em>digital ecosystem</em> (hệ sinh thái số).</span></label></li>
+      <li><label><input type="checkbox" data-goal="g3" /><span>Phân tích <strong>6 lợi ích &amp; vai trò tổ chức</strong> của chuyển đổi số thông qua <em>data-driven decision-making</em> và <em>customer-centricity</em>.</span></label></li>
+      <li><label><input type="checkbox" data-goal="g4" /><span>Nhận diện <strong>8 rào cản lớn</strong> (nội bộ và khi triển khai) khiến các sáng kiến chuyển đổi số bị đình trệ.</span></label></li>
+      <li><label><input type="checkbox" data-goal="g5" /><span>Giải thích <strong>7 technological enablers</strong> dẫn dắt hành trình từ thu thập dữ liệu đến truy cập đa kênh hợp nhất (<em>omnichannel access</em>).</span></label></li>
+    </ul>
+  </div>
+</section>
+
+    
+<section id="ch1-s1" class="chapter-section">
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <h2>The Big Picture — Bức tranh toàn cảnh</h2>
+  </div>
+  <div class="paper-card tape-top" style="--wcolor:#fef0b3; --wtilt:-1.8deg;">
+    <div class="washi-strip"></div>
+    <p class="lead">Hãy hình dung một chuỗi cà phê tầm trung trong khu vực tên là <strong>Hoi An Roasters</strong> <em>(case giả định)</em>. Chuỗi vận hành <strong>20 quán vật lý</strong>, quản lý tồn kho bằng các file bảng tính (spreadsheets) rời rạc, chạy khuyến mãi trên mạng xã hội nhưng không đo lường được ai thực sự ghé quán, và thu thập phiếu góp ý bằng giấy hiếm khi tới tay ban quản lý. Khi một đối thủ mới mở gần đó với ứng dụng đặt trước qua điện thoại (<em>mobile pre-order app</em>) và tích điểm cá nhân hóa (<em>personalized loyalty rewards</em>), Hoi An Roasters bắt đầu mất khách quen.</p>
+    <p class="lead">Chỉ mua một máy tính tiền <strong>POS (Point-of-Sale)</strong> mới sẽ không thể cứu vãn doanh nghiệp. Vấn đề sâu xa hơn là sự <strong>fragmentation (phân mảnh)</strong>: các bộ phận <em>sales, marketing, operations, finance</em> và <em>human resources</em> hoạt động trong các <strong>silos</strong> biệt lập (những phòng ban không chia sẻ dữ liệu hoặc phối hợp quanh mục tiêu chung). Vì dữ liệu phân tán và quy trình thủ công, quyết định chậm chạp, sai sót thường xuyên, và khách hàng nhận dịch vụ thiếu nhất quán giữa các kênh.</p>
+    <p class="lead" style="margin-bottom:0;">Để giải quyết tận gốc, Hoi An Roasters phải thiết kế lại cách vận hành từ nền móng. Xuyên suốt 5 chương, chúng ta sẽ theo chân chuỗi cà phê này đi từ doanh nghiệp truyền thống rời rạc trở thành tổ chức kết nối và dẫn dắt bởi dữ liệu.</p>
+  </div>
+
+  <div class="diagram-frame">
+    <span class="diag-badge">Sơ đồ 1.1 • Roadmap Chương 1</span>
+    <svg viewBox="0 0 920 148" role="img" aria-label="Roadmap 5 khối kiến thức của Chương 1">
+      <defs>
+        <marker id="ch1Arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M0,1 L10,5 L0,9 z" fill="#1f5c41"/>
+        </marker>
+      </defs>
+      <g font-family="Be Vietnam Pro, sans-serif">
+        <rect x="8" y="28" width="136" height="90" rx="8" fill="#d4f1e4" stroke="#1f5c41" stroke-width="1.6"/>
+        <text x="76" y="54" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="14" fill="#1f5c41">2. Nature &amp; 4 Pillars</text>
+        <text x="76" y="76" text-anchor="middle" font-size="10.2" fill="#2b2b2b">Strategy, Tech,</text>
+        <text x="76" y="92" text-anchor="middle" font-size="10.2" fill="#2b2b2b">Data, People</text>
+
+        <line x1="146" y1="73" x2="160" y2="73" stroke="#1f5c41" stroke-width="2" marker-end="url(#ch1Arr)"/>
+
+        <rect x="163" y="28" width="136" height="90" rx="8" fill="#d6ecff" stroke="#1b4f82" stroke-width="1.6"/>
+        <text x="231" y="54" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="14" fill="#1b4f82">3. Industry 4.0 Tech</text>
+        <text x="231" y="76" text-anchor="middle" font-size="10.2" fill="#2b2b2b">Cloud, Big Data,</text>
+        <text x="231" y="92" text-anchor="middle" font-size="10.2" fill="#2b2b2b">AI, IoT, Blockchain</text>
+
+        <line x1="301" y1="73" x2="315" y2="73" stroke="#1f5c41" stroke-width="2" marker-end="url(#ch1Arr)"/>
+
+        <rect x="318" y="28" width="136" height="90" rx="8" fill="#fef0b3" stroke="#6e5307" stroke-width="1.6"/>
+        <text x="386" y="54" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="14" fill="#6e5307">4. Benefits &amp; Role</text>
+        <text x="386" y="76" text-anchor="middle" font-size="10.2" fill="#2b2b2b">Efficiency, Insights,</text>
+        <text x="386" y="92" text-anchor="middle" font-size="10.2" fill="#2b2b2b">Experience, Agility</text>
+
+        <line x1="456" y1="73" x2="470" y2="73" stroke="#1f5c41" stroke-width="2" marker-end="url(#ch1Arr)"/>
+
+        <rect x="473" y="28" width="136" height="90" rx="8" fill="#e6dcff" stroke="#472d8f" stroke-width="1.6"/>
+        <text x="541" y="54" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="14" fill="#472d8f">5. 7 Enablers</text>
+        <text x="541" y="76" text-anchor="middle" font-size="10.2" fill="#2b2b2b">Data Collection →</text>
+        <text x="541" y="92" text-anchor="middle" font-size="10.2" fill="#2b2b2b">Omnichannel Access</text>
+
+        <line x1="611" y1="73" x2="625" y2="73" stroke="#1f5c41" stroke-width="2" marker-end="url(#ch1Arr)"/>
+
+        <rect x="628" y="28" width="136" height="90" rx="8" fill="#ffd6d6" stroke="#8a2936" stroke-width="1.6"/>
+        <text x="696" y="54" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="14" fill="#8a2936">6. 8 Barriers</text>
+        <text x="696" y="76" text-anchor="middle" font-size="10.2" fill="#2b2b2b">Internal &amp;</text>
+        <text x="696" y="92" text-anchor="middle" font-size="10.2" fill="#2b2b2b">Implementation Risks</text>
+
+        <line x1="766" y1="73" x2="780" y2="73" stroke="#1f5c41" stroke-width="2" marker-end="url(#ch1Arr)"/>
+
+        <rect x="783" y="28" width="129" height="90" rx="8" fill="#ffe3c8" stroke="#8a4b14" stroke-width="1.6"/>
+        <text x="847" y="54" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="14" fill="#8a4b14">7. Synthesis</text>
+        <text x="847" y="76" text-anchor="middle" font-size="10.2" fill="#2b2b2b">Hoi An Roasters</text>
+        <text x="847" y="92" text-anchor="middle" font-size="10.2" fill="#2b2b2b">End-to-End Flow</text>
+      </g>
+    </svg>
+    <div class="diagram-caption">Chuỗi logic 6 bước từ bản chất nền tảng đến case tích hợp hoàn chỉnh của Hoi An Roasters.</div>
+  </div>
+</section>
+
+<section id="ch1-s2" class="chapter-section">
+  <div class="section-header">
+    <span class="section-num">02</span>
+    <h2>Nature &amp; Four Core Pillars of Digital Transformation</h2>
+  </div>
+
+  <h3 class="sub-heading">2.1. What Is Digital Transformation?</h3>
+  <p class="lead">Nhiều tổ chức thất bại vì nhầm lẫn giữa việc <em>mua công nghệ</em> và <em>thay đổi cách kinh doanh</em>. Khi Hoi An Roasters mới nghĩ đến chuyện “số hóa”, quản lý đề xuất thay máy tính tiền bằng tablet. Tuy nhiên, nếu buổi tối nhân viên vẫn gõ tay doanh thu ngày vào các file Excel riêng lẻ, quy trình cốt lõi vẫn chậm và dễ sai sót.</p>
+  <p class="lead">Chính thức mà nói, <strong>Digital Transformation (Chuyển đổi số)</strong> là quá trình tích hợp công nghệ số vào mọi lĩnh vực của tổ chức nhằm thay đổi căn bản cách doanh nghiệp vận hành và tạo ra giá trị mới cho khách hàng. Khái niệm này <em>không chỉ</em> là gắn phần mềm lên quy trình cũ, mà gồm <strong>3 dịch chuyển đan xen</strong>:</p>
+  <div class="card-grid-3">
+    <div class="mini-card" style="--mc-top:#d4f1e4;">
+      <span class="mc-tag">Shift 1</span>
+      <h4>Reorganizing Operations</h4>
+      <p>Tái cấu trúc quy trình quanh công nghệ để các phòng ban kết nối liên thông thay vì làm việc trong <em>silos</em> biệt lập.</p>
+    </div>
+    <div class="mini-card" style="--mc-top:#d6ecff;">
+      <span class="mc-tag">Shift 2</span>
+      <h4>Tech + People + Processes</h4>
+      <p>Kết hợp chặt chẽ công cụ mới với thói quen làm việc, quy trình và kỹ năng số đã được cập nhật.</p>
+    </div>
+    <div class="mini-card" style="--mc-top:#fef0b3;">
+      <span class="mc-tag">Shift 3</span>
+      <h4>New Digital Business Models</h4>
+      <p>Tạo mô hình kinh doanh mới — ví dụ Hoi An Roasters mở gói <em>subscription</em> giao hạt cà phê định kỳ và đặt trước qua mobile app.</p>
+    </div>
+  </div>
+
+  <div class="sticky warning">
+    <span class="sticky-title">⚠️ Common Misconception (Hiểu lầm phổ biến)</span>
+    <strong>Digital Transformation KHÔNG bắt đầu từ công nghệ.</strong> Nó bắt đầu từ <strong>business strategy (chiến lược kinh doanh)</strong> và <strong>business model (mô hình kinh doanh)</strong>. Công nghệ chỉ đóng vai trò <em>enabler</em> giúp hiện thực hóa chiến lược bạn đã chọn.
+  </div>
+
+  <h3 class="sub-heading">2.2. The Four Core Pillars (Erl &amp; Stoffers, 2021)</h3>
+  <p class="lead">Đổi mới công nghệ là tác nhân kích hoạt chuyển đổi số, nhưng động cơ, tác động và phạm vi của nó vượt xa phòng IT (Erl &amp; Stoffers, 2021). Để tránh những dự án phần mềm cô lập, tổ chức cần đồng bộ <strong>4 trụ cột cốt lõi</strong>:</p>
+
+  <div class="table-wrap">
+    <table class="notebook-table">
+      <thead>
+        <tr>
+          <th style="width:14%;">Core Pillar</th>
+          <th style="width:24%;">Strategic Role</th>
+          <th style="width:31%;">Key Components</th>
+          <th style="width:31%;">Application at Hoi An Roasters</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Business</strong></td>
+          <td>Định nghĩa <em>vì sao</em> và <em>bằng cách nào</em> tổ chức tạo giá trị</td>
+          <td>Strategy &amp; digital vision; Business model innovation; Process &amp; operations redesign</td>
+          <td>Đặt mục tiêu giảm 50% thời gian chờ và ra mắt mô hình <em>mobile subscription</em></td>
+        </tr>
+        <tr>
+          <td><strong>Technology</strong></td>
+          <td>Cung cấp nền móng số để thực thi chiến lược</td>
+          <td>Digital infrastructure (cloud, networks, scalability); Platforms &amp; applications; Cybersecurity &amp; compliance</td>
+          <td>Chuyển từ bảng tính cục bộ sang nền tảng POS &amp; đặt hàng bảo mật trên <em>cloud</em></td>
+        </tr>
+        <tr>
+          <td><strong>Data</strong></td>
+          <td>Nguồn tài nguyên chiến lược giúp thấu hiểu thực tế</td>
+          <td>Collection from multiple sources; Governance &amp; integration; Analysis &amp; exploitation</td>
+          <td>Hợp nhất doanh thu cửa hàng, lượt click trên app và tồn kho vào một cơ sở dữ liệu sạch duy nhất</td>
+        </tr>
+        <tr>
+          <td><strong>People</strong></td>
+          <td>Trung tâm và nhân tố quyết định thành bại của mọi thay đổi</td>
+          <td>Digital skills &amp; mindset; Culture of innovation &amp; adaptability; Committed leadership &amp; capable teams</td>
+          <td>Đào tạo barista dùng hệ thống mới và khen thưởng quản lý dám thử nghiệm cải tiến</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="diagram-frame">
+    <span class="diag-badge">Sơ đồ 1.2 • Four Interlocking Pillars</span>
+    <svg viewBox="0 0 760 220" role="img" aria-label="Bốn trụ cột cốt lõi của chuyển đổi số">
+      <g font-family="Be Vietnam Pro, sans-serif">
+        <!-- Roof / Outcome -->
+        <polygon points="80,58 380,14 680,58" fill="#fef0b3" stroke="#6e5307" stroke-width="2" stroke-linejoin="round"/>
+        <text x="380" y="47" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="18" fill="#2b2b2b">Sustainable Digital Transformation Value</text>
+
+        <!-- 4 Pillars -->
+        <rect x="98" y="64" width="124" height="110" rx="6" fill="#d4f1e4" stroke="#1f5c41" stroke-width="1.8"/>
+        <text x="160" y="96" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="18" fill="#1f5c41">Business</text>
+        <text x="160" y="120" text-anchor="middle" font-size="10.5" fill="#2b2b2b">Why &amp; How</text>
+        <text x="160" y="138" text-anchor="middle" font-size="9.5" fill="#5f5b52">Vision &amp; Model</text>
+        <text x="160" y="153" text-anchor="middle" font-size="9.5" fill="#5f5b52">Process Redesign</text>
+
+        <rect x="242" y="64" width="124" height="110" rx="6" fill="#d6ecff" stroke="#1b4f82" stroke-width="1.8"/>
+        <text x="304" y="96" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="18" fill="#1b4f82">Technology</text>
+        <text x="304" y="120" text-anchor="middle" font-size="10.5" fill="#2b2b2b">Foundation</text>
+        <text x="304" y="138" text-anchor="middle" font-size="9.5" fill="#5f5b52">Cloud &amp; Apps</text>
+        <text x="304" y="153" text-anchor="middle" font-size="9.5" fill="#5f5b52">Cybersecurity</text>
+
+        <rect x="386" y="64" width="124" height="110" rx="6" fill="#e6dcff" stroke="#472d8f" stroke-width="1.8"/>
+        <text x="448" y="96" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="18" fill="#472d8f">Data</text>
+        <text x="448" y="120" text-anchor="middle" font-size="10.5" fill="#2b2b2b">Strategic Asset</text>
+        <text x="448" y="138" text-anchor="middle" font-size="9.5" fill="#5f5b52">Governance</text>
+        <text x="448" y="153" text-anchor="middle" font-size="9.5" fill="#5f5b52">Analytics</text>
+
+        <rect x="530" y="64" width="124" height="110" rx="6" fill="#ffd6d6" stroke="#8a2936" stroke-width="1.8"/>
+        <text x="592" y="96" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="18" fill="#8a2936">People</text>
+        <text x="592" y="120" text-anchor="middle" font-size="10.5" fill="#2b2b2b">Deciding Factor</text>
+        <text x="592" y="138" text-anchor="middle" font-size="9.5" fill="#5f5b52">Skills &amp; Mindset</text>
+        <text x="592" y="153" text-anchor="middle" font-size="9.5" fill="#5f5b52">Culture &amp; Leaders</text>
+
+        <!-- Base -->
+        <rect x="76" y="180" width="608" height="24" rx="5" fill="#f5efe3" stroke="#5f5b52" stroke-width="1.5"/>
+        <text x="380" y="196" text-anchor="middle" font-size="10.5" font-weight="600" fill="#2b2b2b">Thiếu bất kỳ 1 trụ cột nào → mái nhà chuyển đổi số sẽ nghiêng hoặc đình trệ!</text>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<section id="ch1-lab1" class="chapter-section">
+  <div class="lab-box">
+    <span class="lab-ribbon">🧪 Interactive Lab 1.1</span>
+    <h3>Four Pillars Balance Simulator</h3>
+    <p class="lab-desc">Điều chỉnh mức độ sẵn sàng (0–100%) của từng trụ cột tại <strong>Hoi An Roasters</strong>. Thử kịch bản “mua nhiều công nghệ nhưng bỏ quên con người” để xem hệ lụy xuất hiện ngay lập tức.</p>
+    <div class="btn-row">
+      <button type="button" class="btn-chip" onclick="setPillars(25,90,85,20)">Kịch bản: Mua Tech, quên People/Business</button>
+      <button type="button" class="btn-chip" onclick="setPillars(85,80,25,75)">Kịch bản: Thiếu Data Governance</button>
+      <button type="button" class="btn-chip" onclick="setPillars(90,88,86,85)">Kịch bản: Cân bằng cả 4 trụ cột</button>
+    </div>
+    <div class="slider-row"><label for="pBiz">Business (Chiến lược &amp; mô hình)</label><input type="range" id="pBiz" min="0" max="100" value="75" /><span class="slider-val" id="pBizVal">75%</span></div>
+    <div class="slider-row"><label for="pTech">Technology (Hạ tầng &amp; nền tảng)</label><input type="range" id="pTech" min="0" max="100" value="85" /><span class="slider-val" id="pTechVal">85%</span></div>
+    <div class="slider-row"><label for="pData">Data (Thu thập &amp; tích hợp)</label><input type="range" id="pData" min="0" max="100" value="65" /><span class="slider-val" id="pDataVal">65%</span></div>
+    <div class="slider-row"><label for="pPeople">People (Kỹ năng &amp; văn hóa)</label><input type="range" id="pPeople" min="0" max="100" value="40" /><span class="slider-val" id="pPeopleVal">40%</span></div>
+    <div class="lab-output" id="pillarResult"></div>
+  </div>
+</section>
+
+<section id="ch1-s3" class="chapter-section">
+  <div class="section-header">
+    <span class="section-num">03</span>
+    <h2>Core Technologies of Industry 4.0</h2>
+  </div>
+  <p class="lead">Hệ thống IT truyền thống (như một máy tính để bàn chạy cơ sở dữ liệu cục bộ) khó xử lý đơn hàng real-time từ hàng nghìn người dùng di động hay tự động dự báo nhu cầu hạt cà phê tuần tới. Chuyển đổi số hiện đại dựa trên <strong>5 core technologies</strong> của Cách mạng Công nghiệp 4.0 — chúng không hoạt động riêng lẻ mà ghép nối thành một <strong>digital ecosystem</strong>:</p>
+
+  <div class="card-grid-2">
+    <div class="mini-card" style="--mc-top:#d6ecff;">
+      <span class="mc-tag">1 • Nervous System</span>
+      <h4>Cloud Computing</h4>
+      <p>Lưu trữ, xử lý và truy cập dữ liệu/ứng dụng linh hoạt qua internet thay vì phụ thuộc máy chủ cục bộ cố định. Tại Hoi An Roasters, <em>cloud</em> giúp cả 20 quán dùng chung một hệ thống tồn kho real-time và tự mở rộng tài nguyên giờ cao điểm buổi sáng.</p>
+    </div>
+    <div class="mini-card" style="--mc-top:#e6dcff;">
+      <span class="mc-tag">2 • Memory</span>
+      <h4>Big Data</h4>
+      <p>Thu thập, lưu trữ và phân tích khối lượng dữ liệu khổng lồ, đa dạng để tìm quy luật ẩn. Chuỗi cà phê gom lịch sử giao dịch, lượt tìm kiếm trên app, thời tiết địa phương và phản hồi mạng xã hội.</p>
+    </div>
+    <div class="mini-card" style="--mc-top:#fef0b3;">
+      <span class="mc-tag">3 • Brain</span>
+      <h4>Artificial Intelligence (AI)</h4>
+      <p>Ứng dụng tự động hóa, <em>machine learning</em> và phân tích thông minh để tối ưu vận hành &amp; trải nghiệm. Từ <em>Big Data</em>, AI dự báo số ly iced latte bán ra vào sáng thứ Sáu nắng nóng và gợi ý thức uống cá nhân hóa trên app.</p>
+    </div>
+    <div class="mini-card" style="--mc-top:#d4f1e4;">
+      <span class="mc-tag">4 • Senses</span>
+      <h4>Internet of Things (IoT)</h4>
+      <p>Kết nối thiết bị vật lý và cảm biến để thu thập, chia sẻ dữ liệu theo thời gian thực. Cảm biến trong máy pha espresso và tủ sữa báo bất thường nhiệt độ hoặc sắp hết hạt trước khi xảy ra sự cố.</p>
+    </div>
+  </div>
+  <div class="mini-card" style="--mc-top:#ffe3c8; margin-bottom:1.1rem;">
+    <span class="mc-tag">5 • Tamper-Proof Notary</span>
+    <h4>Blockchain</h4>
+    <p>Lưu trữ và xác minh dữ liệu minh bạch, bảo mật và bất biến (<em>immutably</em> — không thể sửa đổi sau khi ghi nhận). Hoi An Roasters có thể chứng minh nguồn gốc nông trại và ngày rang chính xác của từng lô hạt cà phê specialty cho khách hàng.</p>
+  </div>
+
+  <div class="sticky tip">
+    <span class="sticky-title">💡 Cách hình dung hệ sinh thái số (Ecosystem Metaphor)</span>
+    Hãy ví <strong>IoT</strong> như <em>giác quan</em> thu tín hiệu thô từ thế giới vật lý, <strong>Cloud Computing</strong> như <em>hệ thần kinh &amp; không gian làm việc</em> linh hoạt, <strong>Big Data</strong> như <em>trí nhớ</em>, <strong>AI</strong> như <em>bộ não</em> biến ký ức thành dự báo, và <strong>Blockchain</strong> như <em>công chứng viên chống giả mạo</em> đảm bảo niềm tin.
+  </div>
+
+  <div class="diagram-frame">
+    <span class="diag-badge">Sơ đồ 1.3 • Industry 4.0 Digital Ecosystem</span>
+    <svg viewBox="0 0 860 190" role="img" aria-label="Hệ sinh thái 5 công nghệ Industry 4.0">
+      <defs>
+        <marker id="ecoArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M0,1 L10,5 L0,9 z" fill="#2b2b2b"/>
+        </marker>
+      </defs>
+      <g font-family="Be Vietnam Pro, sans-serif">
+        <!-- Cloud background foundation -->
+        <rect x="20" y="130" width="820" height="44" rx="22" fill="#d6ecff" stroke="#1b4f82" stroke-width="1.8" stroke-dasharray="6 3"/>
+        <text x="430" y="157" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="17" fill="#1b4f82">☁️ Cloud Computing — Hạ tầng linh hoạt &amp; không gian kết nối (Nervous System)</text>
+
+        <!-- Upper 4 connected nodes -->
+        <rect x="34" y="24" width="168" height="82" rx="10" fill="#d4f1e4" stroke="#1f5c41" stroke-width="1.8"/>
+        <text x="118" y="52" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="16" fill="#1f5c41">IoT (Senses)</text>
+        <text x="118" y="72" text-anchor="middle" font-size="10.2" fill="#2b2b2b">Cảm biến máy pha,</text>
+        <text x="118" y="88" text-anchor="middle" font-size="10.2" fill="#2b2b2b">tủ lạnh, tồn kho</text>
+
+        <line x1="204" y1="65" x2="232" y2="65" stroke="#2b2b2b" stroke-width="2" marker-end="url(#ecoArr)"/>
+
+        <rect x="236" y="24" width="168" height="82" rx="10" fill="#e6dcff" stroke="#472d8f" stroke-width="1.8"/>
+        <text x="320" y="52" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="16" fill="#472d8f">Big Data (Memory)</text>
+        <text x="320" y="72" text-anchor="middle" font-size="10.2" fill="#2b2b2b">Giao dịch, click app,</text>
+        <text x="320" y="88" text-anchor="middle" font-size="10.2" fill="#2b2b2b">thời tiết, mạng XH</text>
+
+        <line x1="406" y1="65" x2="434" y2="65" stroke="#2b2b2b" stroke-width="2" marker-end="url(#ecoArr)"/>
+
+        <rect x="438" y="24" width="168" height="82" rx="10" fill="#fef0b3" stroke="#6e5307" stroke-width="1.8"/>
+        <text x="522" y="52" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="16" fill="#6e5307">AI (Brain)</text>
+        <text x="522" y="72" text-anchor="middle" font-size="10.2" fill="#2b2b2b">Dự báo nhu cầu,</text>
+        <text x="522" y="88" text-anchor="middle" font-size="10.2" fill="#2b2b2b">gợi ý cá nhân hóa</text>
+
+        <line x1="608" y1="65" x2="636" y2="65" stroke="#2b2b2b" stroke-width="2" marker-end="url(#ecoArr)"/>
+
+        <rect x="640" y="24" width="186" height="82" rx="10" fill="#ffe3c8" stroke="#8a4b14" stroke-width="1.8"/>
+        <text x="733" y="52" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="16" fill="#8a4b14">Blockchain (Notary)</text>
+        <text x="733" y="72" text-anchor="middle" font-size="10.2" fill="#2b2b2b">Xác minh bất biến:</text>
+        <text x="733" y="88" text-anchor="middle" font-size="10.2" fill="#2b2b2b">nguồn gốc &amp; hóa đơn</text>
+
+        <!-- Vertical connectors to Cloud -->
+        <line x1="118" y1="106" x2="118" y2="128" stroke="#1b4f82" stroke-width="1.5" stroke-dasharray="3 2"/>
+        <line x1="320" y1="106" x2="320" y2="128" stroke="#1b4f82" stroke-width="1.5" stroke-dasharray="3 2"/>
+        <line x1="522" y1="106" x2="522" y2="128" stroke="#1b4f82" stroke-width="1.5" stroke-dasharray="3 2"/>
+        <line x1="733" y1="106" x2="733" y2="128" stroke="#1b4f82" stroke-width="1.5" stroke-dasharray="3 2"/>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<section id="ch1-s4" class="chapter-section">
+  <div class="section-header">
+    <span class="section-num">04</span>
+    <h2>Benefits &amp; Organizational Role (6 Key Areas)</h2>
+  </div>
+
+  <h3 class="sub-heading">4.1. Breaking Silos &amp; Automating Operations</h3>
+  <p class="lead">Trong tổ chức bị cô lập (<em>siloed</em>), mỗi phòng ban giữ dữ liệu riêng và theo đuổi mục tiêu hẹp. Ví dụ Marketing chạy chương trình “Mua 1 tặng 1” nhưng không báo trước cho Operations, khiến quán hết sữa ngay giữa giờ đông khách. <strong>Organizational integration (tích hợp tổ chức)</strong> phá bỏ các “hòn đảo chức năng” để cả công ty dùng chung <em>one source of truth</em>.</p>
+  <p class="lead">Khi các phòng ban đã kết nối, doanh nghiệp có thể thay công việc lặp lại thủ công bằng <strong>automation (tự động hóa)</strong> — giảm chi phí vận hành, hạn chế lỗi con người và giải phóng nhân sự để tập trung phục vụ khách hàng:</p>
+
+  <div class="diagram-frame">
+    <span class="diag-badge">Sơ đồ 1.4 • Workflow Shift: Before vs After Automation</span>
+    <svg viewBox="0 0 880 198" role="img" aria-label="So sánh quy trình thủ công và quy trình tự động hóa">
+      <defs>
+        <marker id="wfArrR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#8a2936"/></marker>
+        <marker id="wfArrG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#1f5c41"/></marker>
+      </defs>
+      <g font-family="Be Vietnam Pro, sans-serif">
+        <!-- Before row -->
+        <rect x="14" y="14" width="852" height="74" rx="8" fill="#fff5f5" stroke="#eb9f9f" stroke-width="1.4" stroke-dasharray="5 3"/>
+        <text x="28" y="34" font-family="Patrick Hand, sans-serif" font-size="14" fill="#8a2936">BEFORE — Manual Process (Chậm &amp; dễ sai sót)</text>
+        <rect x="30" y="44" width="175" height="34" rx="6" fill="#ffd6d6" stroke="#8a2936" stroke-width="1.3"/>
+        <text x="117" y="65" text-anchor="middle" font-size="11" font-weight="600">Manual Task</text>
+        <line x1="208" y1="61" x2="232" y2="61" stroke="#8a2936" stroke-width="1.8" marker-end="url(#wfArrR)"/>
+        <rect x="236" y="44" width="190" height="34" rx="6" fill="#ffd6d6" stroke="#8a2936" stroke-width="1.3"/>
+        <text x="331" y="65" text-anchor="middle" font-size="10.5" font-weight="600">Paper / Scattered Data</text>
+        <line x1="429" y1="61" x2="453" y2="61" stroke="#8a2936" stroke-width="1.8" marker-end="url(#wfArrR)"/>
+        <rect x="457" y="44" width="180" height="34" rx="6" fill="#ffd6d6" stroke="#8a2936" stroke-width="1.3"/>
+        <text x="547" y="65" text-anchor="middle" font-size="11" font-weight="600">Manual Processing</text>
+        <line x1="640" y1="61" x2="664" y2="61" stroke="#8a2936" stroke-width="1.8" marker-end="url(#wfArrR)"/>
+        <rect x="668" y="44" width="180" height="34" rx="6" fill="#ffd6d6" stroke="#8a2936" stroke-width="1.3"/>
+        <text x="758" y="65" text-anchor="middle" font-size="10.5" font-weight="600">Fragmented Storage</text>
+
+        <!-- After row -->
+        <rect x="14" y="108" width="852" height="76" rx="8" fill="#f0fbf5" stroke="#8fd1b2" stroke-width="1.4"/>
+        <text x="28" y="128" font-family="Patrick Hand, sans-serif" font-size="14" fill="#1f5c41">AFTER — Automated Process (Nhanh, chính xác &amp; liên thông)</text>
+        <rect x="30" y="138" width="175" height="35" rx="6" fill="#d4f1e4" stroke="#1f5c41" stroke-width="1.3"/>
+        <text x="117" y="160" text-anchor="middle" font-size="11" font-weight="600">Digital Task</text>
+        <line x1="208" y1="155" x2="232" y2="155" stroke="#1f5c41" stroke-width="1.8" marker-end="url(#wfArrG)"/>
+        <rect x="236" y="138" width="190" height="35" rx="6" fill="#d4f1e4" stroke="#1f5c41" stroke-width="1.3"/>
+        <text x="331" y="160" text-anchor="middle" font-size="10.5" font-weight="600">Automated Collection</text>
+        <line x1="429" y1="155" x2="453" y2="155" stroke="#1f5c41" stroke-width="1.8" marker-end="url(#wfArrG)"/>
+        <rect x="457" y="138" width="180" height="35" rx="6" fill="#d4f1e4" stroke="#1f5c41" stroke-width="1.3"/>
+        <text x="547" y="160" text-anchor="middle" font-size="10.2" font-weight="600">Remote &amp; Smart Processing</text>
+        <line x1="640" y1="155" x2="664" y2="155" stroke="#1f5c41" stroke-width="1.8" marker-end="url(#wfArrG)"/>
+        <rect x="668" y="138" width="180" height="35" rx="6" fill="#d4f1e4" stroke="#1f5c41" stroke-width="1.3"/>
+        <text x="758" y="160" text-anchor="middle" font-size="10" font-weight="600">Auto Decision &amp; Safe Store</text>
+      </g>
+    </svg>
+  </div>
+
+  <h3 class="sub-heading">4.2. Data-Driven Decision-Making &amp; Customer Experience</h3>
+  <p class="lead">Tự động hóa tạo ra dòng dữ liệu sạch liên tục, mở khóa năng lực <strong>ra quyết định dựa trên dữ liệu</strong> thay vì phỏng đoán cuối tháng theo chu trình: <code class="inline-code">Data → Insight → Decision</code>. Nhờ phân tích real-time, nhà quản lý nhận ra xu hướng mới, nút thắt nguồn lực và cho phép phần mềm xử lý các quyết định thường nhật tự động.</p>
+  <p class="lead">Sự thấu hiểu này đặt <strong>khách hàng làm trung tâm (customer-centricity)</strong> qua chuỗi giá trị <strong>5 bước</strong> (thay cho trạng thái cũ phân tán, phản hồi chậm và dịch vụ thiếu nhất quán):</p>
+  <div class="case-steps">
+    <div class="case-step"><div class="step-circle">1</div><div><strong>Collect data</strong> across touchpoints — thu thập dữ liệu đa điểm chạm (website, mobile app, social media, POS tại quán, CSKH, khảo sát).</div></div>
+    <div class="case-step"><div class="step-circle">2</div><div><strong>Understand needs and behavior</strong> — phân khúc khách hàng, phân tích lịch sử mua, lịch sử tìm kiếm, vị trí và thời điểm.</div></div>
+    <div class="case-step"><div class="step-circle">3</div><div><strong>Personalize experiences</strong> — tùy biến sản phẩm, khuyến mãi, thông điệp và kênh tương tác cho từng cá nhân.</div></div>
+    <div class="case-step"><div class="step-circle">4</div><div><strong>Deliver better experiences</strong> — nhanh, tiện lợi và đồng nhất trên mọi kênh.</div></div>
+    <div class="case-step"><div class="step-circle">5</div><div><strong>Build lasting relationships</strong> — nâng cao hài lòng, niềm tin, tỷ lệ giữ chân và <strong>Customer Lifetime Value (CLV)</strong> (tổng doanh thu kỳ vọng từ một khách hàng trong suốt vòng đời gắn bó).</div></div>
+  </div>
+
+  <h3 class="sub-heading">4.3. Resource Management, Agility &amp; Market Growth</h3>
+  <div class="card-grid-3">
+    <div class="mini-card" style="--mc-top:#d4f1e4;">
+      <h4>Optimal Resource Management</h4>
+      <p>Dữ liệu và hệ thống tích hợp loại bỏ việc trùng lặp, phân bổ nhân sự, ngân sách và tồn kho đúng nơi — đúng lúc.</p>
+    </div>
+    <div class="mini-card" style="--mc-top:#d6ecff;">
+      <h4>Organizational Agility</h4>
+      <p>Nhanh nhạy nắm bắt biến động ở 3 môi trường: <strong>internal</strong> (nội bộ), <strong>market</strong> (thị trường) và <strong>legal/policy</strong> (pháp lý/chính sách) để chớp cơ hội.</p>
+    </div>
+    <div class="mini-card" style="--mc-top:#fef0b3;">
+      <h4>Market Growth</h4>
+      <p>Tạo 3 kết quả cộng hưởng: thu hút thêm khách mới, ra mắt sản phẩm/dịch vụ số mới, và tăng tỷ lệ mua lặp lại.</p>
+    </div>
+  </div>
+
+  <h3 class="sub-heading">4.4. Fostering a Digital Culture</h3>
+  <p class="lead">Công nghệ và dữ liệu không thể tự duy trì sự linh hoạt. Con người cần môi trường khuyến khích thích nghi — gọi là <strong>digital culture (văn hóa số)</strong> — thông qua 4 thay đổi lãnh đạo:</p>
+  <ul class="clean-list">
+    <li><strong>Empower employees:</strong> Trao quyền, cấp công cụ số để nhân viên tuyến đầu tự quyết nhanh mà không qua quá nhiều tầng duyệt.</li>
+    <li><strong>Accelerate workflows:</strong> Tinh gọn quy trình bằng tự động hóa để đội ngũ làm việc nhanh hơn.</li>
+    <li><strong>Test and learn from failure:</strong> Xem thử nghiệm là cơ hội học hỏi thay vì lỗi lầm bị trừng phạt.</li>
+    <li><strong>Continuously improve:</strong> Khuyến khích sáng tạo, cộng tác liên phòng ban và lặp lại nhanh để liên tục tạo giá trị mới.</li>
+  </ul>
+</section>
+
+<section id="ch1-s5" class="chapter-section">
+  <div class="section-header">
+    <span class="section-num">05</span>
+    <h2>Seven Technological Enablers Driving the Journey</h2>
+  </div>
+  <p class="lead">Khi đội IT và kinh doanh bắt tay xây dựng giải pháp thực tế, họ dựa vào <strong>7 technological enablers</strong> gom thành <strong>4 giai đoạn chức năng</strong> từ đầu vào dữ liệu thô đến màn hình khách hàng:</p>
+
+  <div class="table-wrap">
+    <table class="notebook-table">
+      <thead>
+        <tr>
+          <th style="width:18%;">Stage</th>
+          <th style="width:27%;">Technological Enabler</th>
+          <th style="width:28%;">What It Does</th>
+          <th style="width:27%;">Hoi An Roasters Example</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Data Foundation</strong></td><td><strong>1. Advanced &amp; Diverse Data Collection</strong></td><td>Thu dữ liệu từ khách hàng, cảm biến IoT/telemetry, nguồn thị trường bên thứ 3 và tài liệu số hóa</td><td>Gộp click trên app, cảm biến tủ sữa, dự báo thời tiết và hóa đơn nhà cung cấp</td></tr>
+        <tr><td><strong>Data Foundation</strong></td><td><strong>2. Modern Data Science</strong></td><td>Tổng hợp, lọc, học liên tục và phân tích dữ liệu thô để rút ra <em>actionable insights</em></td><td>Làm sạch bản ghi trùng và huấn luyện mô hình dự báo nhu cầu hằng ngày từng quán</td></tr>
+        <tr><td><strong>Action &amp; Speed</strong></td><td><strong>3. Advanced Automation</strong></td><td>Dùng <em>software bots</em> và hệ thống tích hợp để xử lý nhanh tác vụ lặp lại</td><td>Tự động gửi lệnh bổ sung hàng về kho khi lượng hạt xuống dưới ngưỡng</td></tr>
+        <tr><td><strong>Action &amp; Speed</strong></td><td><strong>4. Autonomous Decision-Making</strong></td><td>Ủy quyền các quyết định rõ ràng cho phần mềm thông minh theo dữ liệu real-time</td><td>Tự cập nhật thời gian chờ trên app và tạm dừng khuyến mãi ở quán đang quá tải</td></tr>
+        <tr><td><strong>Infrastructure &amp; Trust</strong></td><td><strong>5. Centralized, Scalable &amp; Sustainable IT Resources</strong></td><td>Tài nguyên tính toán dùng chung, bền vững (private/public cloud) co giãn theo nhu cầu</td><td>Chạy nền tảng trên cloud server tự mở rộng dịp lễ và thu hẹp ban đêm</td></tr>
+        <tr><td><strong>Infrastructure &amp; Trust</strong></td><td><strong>6. Immutable Data Storage</strong></td><td>Lưu trữ bản ghi quan trọng chống chỉnh sửa bên cạnh cơ sở dữ liệu chính</td><td>Lưu nhật ký tài chính và chứng nhận nguồn gốc trang trại không thể bí mật sửa</td></tr>
+        <tr><td><strong>Customer Interface</strong></td><td><strong>7. Ubiquitous Multi-Experience Access</strong></td><td>Cho phép khách tương tác liền mạch qua nhiều kênh thay vì chỉ một kênh</td><td>Kết nối website, mobile app, kiosk, tổng đài, mạng xã hội, email và chatbot</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sticky info">
+    <span class="sticky-title">🔄 Single-channel vs Multi-channel vs Omnichannel (Enabler 7)</span>
+    <strong>Single channel:</strong> Chỉ 1 kênh (quầy vật lý hoặc chỉ web). &nbsp;|&nbsp;
+    <strong>Multi-channel:</strong> Có app, web, cửa hàng nhưng chạy <em>tách rời</em>. &nbsp;|&nbsp;
+    <strong>Omnichannel:</strong> Mọi kênh <em>kết nối liền mạch</em> — khách đặt món trên app, hỏi chatbot về sữa yến mạch, và nhận đồ tại quán trong một trải nghiệm đồng nhất.
+  </div>
+</section>
+
+<section id="ch1-s6" class="chapter-section">
+  <div class="section-header">
+    <span class="section-num">06</span>
+    <h2>Eight Barriers to Digital Transformation</h2>
+  </div>
+  <p class="lead">Chuyển đổi số đòi hỏi thay đổi đồng thời công nghệ, quy trình và thói quen con người. Sự phức tạp này tạo ra <strong>8 rào cản lớn</strong> chia làm 2 nhóm:</p>
+
+  <div class="table-wrap">
+    <table class="notebook-table">
+      <thead>
+        <tr>
+          <th style="width:24%;">Category</th>
+          <th style="width:28%;">Barrier</th>
+          <th style="width:48%;">Why It Happens / Impact</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Internal to Organization</strong></td><td><strong>1. High investment costs</strong></td><td>Xây hạ tầng cloud, mua công cụ và đào tạo lại nhân sự cần ngân sách ban đầu lớn trước khi thấy lợi nhuận.</td></tr>
+        <tr><td><strong>Internal to Organization</strong></td><td><strong>2. Habits &amp; resistance to change</strong></td><td>Nhân viên quen quy trình thủ công sợ thêm việc, sợ sai sót hoặc mất quyền kiểm soát công việc.</td></tr>
+        <tr><td><strong>Internal to Organization</strong></td><td><strong>3. Lack of suitable talent</strong></td><td>Đội ngũ hiện tại thiếu kỹ năng data science, cybersecurity hoặc quản trị linh hoạt (agile).</td></tr>
+        <tr><td><strong>Internal to Organization</strong></td><td><strong>4. Inadequate IT infrastructure</strong></td><td>Phần cứng cũ kỹ (<em>legacy hardware</em>) và mạng lỗi thời không tải nổi cloud, cảm biến real-time hay lượng truy cập lớn.</td></tr>
+        <tr><td><strong>During Implementation</strong></td><td><strong>5. Lack of clear info &amp; direction</strong></td><td>Thiếu tầm nhìn số cụ thể từ lãnh đạo khiến các phòng ban đuổi theo mục tiêu mâu thuẫn, lãng phí ngân sách.</td></tr>
+        <tr><td><strong>During Implementation</strong></td><td><strong>6. System integration difficulties</strong></td><td>Kết nối ứng dụng cloud mới với cơ sở dữ liệu cũ rời rạc gây nghẽn kỹ thuật và lệch dữ liệu.</td></tr>
+        <tr><td><strong>During Implementation</strong></td><td><strong>7. Lack of commitment &amp; coordination</strong></td><td>Khi quản lý ngừng bảo trợ hoặc phòng ban từ chối chia sẻ dữ liệu, <em>silos</em> nhanh chóng quay trở lại.</td></tr>
+        <tr><td><strong>During Implementation</strong></td><td><strong>8. Data leak &amp; security risks</strong></td><td>Tập trung hóa dữ liệu khách hàng và kinh doanh làm mở rộng bề mặt tấn công, tăng rủi ro riêng tư &amp; tuân thủ.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="lead">Vượt qua 8 rào cản này đòi hỏi nhiều hơn việc chi thêm tiền IT: cần chiến lược kinh doanh rõ ràng, cam kết nhìn thấy được từ lãnh đạo, đầu tư theo giai đoạn, quản trị an ninh mạng vững chắc và thay đổi đồng bộ <strong>people, processes &amp; technology</strong>.</p>
+</section>
+
+<section id="ch1-lab2" class="chapter-section">
+  <div class="lab-box">
+    <span class="lab-ribbon">🧪 Interactive Lab 1.2</span>
+    <h3>Barrier Diagnosis Checklist (Audit rủi ro)</h3>
+    <p class="lab-desc">Chọn các rào cản bạn nhận thấy trong một dự án chuyển đổi số để xem phân loại rủi ro (<em>Internal</em> vs <em>Implementation</em>) và hướng xử lý ưu tiên.</p>
+    <div id="barrierChecks" class="card-grid-2" style="gap:0.55rem; margin-bottom:0.9rem;"></div>
+    <div class="lab-output" id="barrierReport">Hãy tick vào ít nhất 1 rào cản ở trên để nhận phân tích.</div>
+  </div>
+</section>
+
+<section id="ch1-s7" class="chapter-section">
+  <div class="section-header">
+    <span class="section-num">07</span>
+    <h2>Putting It All Together — Một ly Iced Coconut Latte buổi sáng</h2>
+  </div>
+  <p class="lead">Cùng lần theo một đơn hàng buổi sáng tại <strong>Hoi An Roasters</strong> sau khi hoàn tất chuyển đổi số để thấy mọi khái niệm trong chương vận hành cùng lúc:</p>
+  <div class="case-steps">
+    <div class="case-step"><div class="step-circle">1</div><div><strong>Strategy &amp; Culture (Business &amp; People):</strong> Lãnh đạo đặt mục tiêu trải nghiệm nhận hàng buổi sáng liền mạch và huấn luyện nhân viên tin tưởng cảnh báo tự động thay vì bảng kẹp giấy.</div></div>
+    <div class="case-step"><div class="step-circle">2</div><div><strong>Omnichannel Entry (Enabler 7):</strong> Khách quen mở mobile app khi đang trên đường đi làm và đặt 1 ly <em>iced coconut latte</em>.</div></div>
+    <div class="case-step"><div class="step-circle">3</div><div><strong>Ecosystem in Action (Cloud, IoT, Big Data, AI, Blockchain):</strong> Đơn hàng chạy trên <em>scalable cloud</em> (Enabler 5); cảm biến <em>IoT</em> xác nhận sữa và hạt (Enabler 1); <em>Big Data &amp; Modern Data Science</em> (Enabler 2) kết hợp lịch sử mua + dự báo thời tiết để <em>AI</em> gợi ý bánh ngọt hợp gu; <em>autonomous decision engine</em> (Enabler 4) kiểm tra hàng đợi và báo chính xác 6 phút lấy đồ; <em>advanced automation</em> (Enabler 3) đẩy ticket tới màn hình barista đồng thời cập nhật tồn kho &amp; kế toán (xóa sổ silos); hóa đơn và nguồn gốc hạt ghi vào <em>immutable storage</em> bằng <em>Blockchain</em> (Enabler 6).</div></div>
+    <div class="case-step"><div class="step-circle">4</div><div><strong>Outcomes &amp; Risk Control:</strong> Ban quản lý thấy nhu cầu real-time trên cả 20 quán; khách hàng hài lòng và tăng <strong>CLV</strong>; cơ chế phân quyền và mã hóa giảm thiểu rủi ro rò rỉ dữ liệu.</div></div>
+  </div>
+</section>
+
+<section id="ch1-lab3" class="chapter-section">
+  <div class="lab-box">
+    <span class="lab-ribbon">🧪 Interactive Lab 1.3</span>
+    <h3>Hoi An Roasters Morning Order Tracer</h3>
+    <p class="lab-desc">Bấm từng bước từ lúc khách chạm điện thoại đến lúc nhận ly cà phê để thấy <strong>Industry 4.0 Tech</strong> và <strong>Enabler (1–7)</strong> nào đang kích hoạt!</p>
+    <div class="btn-row" id="tracerBtns"></div>
+    <div class="lab-output" id="tracerDetail"></div>
+  </div>
+</section>
+
+<section id="ch1-sources" class="chapter-section">
+  <div class="sticky note-sources">
+    <span class="sticky-title">📚 Sources &amp; Scope</span>
+    <ul class="clean-list" style="margin-bottom:0;">
+      <li><strong>Primary source:</strong> <em>Chương 1: Tổng quan về chuyển đổi số</em> (Faculty of Business Administration, University of Economics – University of Danang, DUE, 2026).</li>
+      <li><strong>Referenced framework:</strong> Erl, T., &amp; Stoffers, R. (2021). <em>A field guide to digital transformation</em>. Addison-Wesley Professional (4 trụ cột cốt lõi).</li>
+      <li><strong>Additional readings listed in source:</strong> Raut (2025), Ris &amp; Puvaca (2023), Wenzel (2022), và Queiroz &amp; Wamba (2022).</li>
+      <li><strong>Limitations:</strong> Case <em>Hoi An Roasters</em> là tình huống <em>giả định</em> nhằm minh họa khái niệm xuyên suốt. Tài liệu không thực hiện kiểm chứng web ngoài cho các sách 2022–2025.</li>
+    </ul>
+  </div>
+</section>
+
+
+    <div style="text-align:center; margin-top: 1.4rem;">
+      <button type="button" class="mark-next-btn" id="markAndNextBtn" data-next="./chapter-2-digital-transformation-strategy.html">
+        ✓ Đánh dấu đã đọc &amp; sang Ch 02 →
+      </button>
+    </div>
+
+    <nav class="chapter-footer-nav" aria-label="Điều hướng chương">
+      <a class="nav-card" href="../index.html"><span class="label">← Bắt đầu hành trình</span><strong>Quay về Trang chủ (index.html)</strong></a>
+      <a class="nav-card center" href="../index.html">
+        <span class="label">Mục lục tổng hợp</span>
+        <strong>🏠 Digital Transformation (5 Chapters)</strong>
+      </a>
+      <a class="nav-card right" href="./chapter-2-digital-transformation-strategy.html"><span class="label">Chương tiếp theo →</span><strong>Chapter 02: Digital Transformation Strategy</strong></a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    Digital Transformation Study Scrapbook (DUE, 2026) • Chapter 01: Overview of Digital Transformation • Self-contained Offline HTML
+  </footer>
+
+  <script>
+
+(function() {
+  const STORAGE_KEY = "scrapbook_digital_transformation_5ch_progress_v1";
+  const CHAPTER_ID = "ch1";
+
+  function loadProgress() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); }
+    catch { return {}; }
+  }
+  function saveProgress(data) {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); }
+    catch {}
+  }
+
+  // Sync "mark as read" checkbox
+  const toggle = document.getElementById("chapterDoneCheck");
+  const toggleWrap = document.getElementById("chapterDoneLabel");
+  const toggleText = document.getElementById("chapterDoneText");
+
+  function syncDoneUI(isDone) {
+    if (!toggle || !toggleWrap || !toggleText) return;
+    toggle.checked = isDone;
+    toggleWrap.classList.toggle("is-done", isDone);
+    toggleText.textContent = isDone ? "Đã đọc ✓" : "Đánh dấu đã đọc";
+  }
+
+  const prog = loadProgress();
+  syncDoneUI(Boolean(prog[CHAPTER_ID]));
+
+  if (toggle) {
+    toggle.addEventListener("change", () => {
+      const p = loadProgress();
+      p[CHAPTER_ID] = toggle.checked;
+      saveProgress(p);
+      syncDoneUI(toggle.checked);
+    });
+  }
+
+  const markNextBtn = document.getElementById("markAndNextBtn");
+  if (markNextBtn) {
+    markNextBtn.addEventListener("click", () => {
+      const p = loadProgress();
+      p[CHAPTER_ID] = true;
+      saveProgress(p);
+      syncDoneUI(true);
+      const href = markNextBtn.dataset.next;
+      if (href) window.location.href = href;
+    });
+  }
+
+  // Persist chapter learning goal checkboxes
+  document.querySelectorAll("[data-goal]").forEach((cb) => {
+    const key = STORAGE_KEY + "_goals_" + CHAPTER_ID + "_" + cb.dataset.goal;
+    try { cb.checked = localStorage.getItem(key) === "1"; } catch {}
+    cb.addEventListener("change", () => {
+      try { localStorage.setItem(key, cb.checked ? "1" : "0"); } catch {}
+    });
+  });
+
+  // Scroll progress bar
+  const fill = document.getElementById("scrollProgressFill");
+  function updateScroll() {
+    const doc = document.documentElement;
+    const max = doc.scrollHeight - doc.clientHeight;
+    const pct = max > 0 ? Math.min(100, Math.max(0, (doc.scrollTop / max) * 100)) : 0;
+    if (fill) fill.style.width = pct.toFixed(1) + "%";
+  }
+  window.addEventListener("scroll", updateScroll, { passive: true });
+  updateScroll();
+
+  // Scroll-spy for ToC pills
+  const pills = Array.from(document.querySelectorAll(".toc-pill"));
+  const sections = pills
+    .map((p) => document.querySelector(p.getAttribute("href")))
+    .filter(Boolean);
+
+  if ("IntersectionObserver" in window && sections.length) {
+    const io = new IntersectionObserver((entries) => {
+      const visible = entries.filter((e) => e.isIntersecting)
+        .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+      if (!visible.length) return;
+      const id = "#" + visible[0].target.id;
+      pills.forEach((p) => p.classList.toggle("active", p.getAttribute("href") === id));
+    }, { rootMargin: "-115px 0px -65% 0px", threshold: 0.01 });
+    sections.forEach((s) => io.observe(s));
+  }
+})();
+
+
+// Lab 1.1: Four Pillars Simulator
+const pIds = ["pBiz", "pTech", "pData", "pPeople"];
+function setPillars(b, t, d, p) {
+  pBiz.value = b; pTech.value = t; pData.value = d; pPeople.value = p;
+  updatePillars();
+}
+function updatePillars() {
+  const b = +pBiz.value, t = +pTech.value, d = +pData.value, p = +pPeople.value;
+  pBizVal.textContent = b + "%";
+  pTechVal.textContent = t + "%";
+  pDataVal.textContent = d + "%";
+  pPeopleVal.textContent = p + "%";
+  const minVal = Math.min(b, t, d, p);
+  const avg = Math.round((b + t + d + p) / 4);
+  const maxGap = Math.max(b, t, d, p) - minVal;
+  let badge = "sp-good", status = "Cân bằng & Sẵn sàng", note = "Cả 4 trụ cột phối hợp tốt: công nghệ phục vụ chiến lược, dữ liệu sạch hỗ trợ quyết định và đội ngũ sẵn sàng đổi mới.";
+  if (minVal < 40) {
+    badge = "sp-bad";
+    if (p === minVal) { status = "Đình trệ vì thiếu People!"; note = "Dù hệ thống Cloud và Data hiện đại đến đâu, nếu barista từ chối dùng và quản lý thiếu tư duy số, dự án sẽ bị bỏ xó."; }
+    else if (b === minVal) { status = "Mua phần mềm rời rạc (thiếu Business)!"; note = "Không có mục tiêu kinh doanh và mô hình rõ ràng, các khoản chi IT trở thành thử nghiệm tốn kém không tạo giá trị."; }
+    else if (d === minVal) { status = "Mù thông tin (thiếu Data)!"; note = "Có ứng dụng đẹp nhưng dữ liệu phân mảnh trong Excel → AI không dự báo được và lãnh đạo vẫn phải đoán mò."; }
+    else { status = "Hạ tầng tắc nghẽn (thiếu Technology)!"; note = "Ý tưởng và con người sẵn sàng nhưng phần cứng cũ kỹ, không bảo mật và thiếu cloud khiến việc mở rộng thất bại."; }
+  } else if (maxGap >= 30 || avg < 70) {
+    badge = "sp-warn";
+    status = "Lệch trụ cột — Cần cân bằng";
+    note = "Điểm yếu nhất đang kéo tụt hiệu quả tổng thể (" + minVal + "%). Nên ưu tiên đầu tư bù đắp trụ cột thấp nhất trước khi mở rộng.";
+  }
+  pillarResult.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.45rem;">
+    <strong>Điểm trung bình: ${avg}% • Trụ cột yếu nhất: ${minVal}%</strong>
+    <span class="status-pill ${badge}">${status}</span></div>
+    <div>${note}</div>`;
+}
+pIds.forEach(id => document.getElementById(id).addEventListener("input", updatePillars));
+updatePillars();
+
+// Lab 1.2: Barrier Audit
+const barriersData = [
+  { id: 1, cat: "Internal", name: "1. High investment costs", fix: "Chia dự án thành từng phase nhỏ (MVP trước), ưu tiên sáng kiến ROI nhanh để tạo nguồn tái đầu tư." },
+  { id: 2, cat: "Internal", name: "2. Habits & resistance to change", fix: "Truyền thông lý do 'tại sao', đào tạo kèm cặp và trao quyền cho nhân viên tuyến đầu tham gia thử nghiệm." },
+  { id: 3, cat: "Internal", name: "3. Lack of suitable talent", fix: "Upskill nội bộ kết hợp thuê chuyên gia/đối tác bên ngoài trong giai đoạn chuyển giao." },
+  { id: 4, cat: "Internal", name: "4. Inadequate IT infrastructure", fix: "Chuyển dần lên cloud infrastructure co giãn thay vì nâng cấp server cục bộ đắt đỏ." },
+  { id: 5, cat: "Implementation", name: "5. Lack of clear info & direction", fix: "Chốt tầm nhìn số và guiding policy từ lãnh đạo cấp cao trước khi giao KPI cho phòng ban." },
+  { id: 6, cat: "Implementation", name: "6. System integration difficulties", fix: "Chuẩn hóa API, làm sạch dữ liệu nền và kiểm thử tích hợp trên quy mô thí điểm trước." },
+  { id: 7, cat: "Implementation", name: "7. Lack of commitment & coordination", fix: "Thiết lập cơ chế bảo trợ liên phòng ban (CEO/CTO sponsor) và KPI dùng chung để phá bỏ silos." },
+  { id: 8, cat: "Implementation", name: "8. Data leak & security risks", fix: "Áp dụng mã hóa, phân quyền truy cập (RBAC), backup định kỳ và tuân thủ quy định bảo mật dữ liệu." },
+];
+const bcWrap = document.getElementById("barrierChecks");
+barriersData.forEach(b => {
+  const lbl = document.createElement("label");
+  lbl.style.cssText = "display:flex;gap:0.5rem;align-items:flex-start;background:#fbf8f1;border:1px solid #ddd5c4;padding:0.52rem 0.65rem;border-radius:6px;cursor:pointer;font-size:0.82rem;";
+  lbl.innerHTML = `<input type="checkbox" data-bid="${b.id}" style="margin-top:3px;accent-color:#8a2936;" /><span><strong>${b.name}</strong><br/><span style="color:#5f5b52;font-size:0.75rem;">${b.cat}</span></span>`;
+  bcWrap.appendChild(lbl);
+});
+function updateBarriers() {
+  const checked = Array.from(bcWrap.querySelectorAll("input:checked")).map(i => barriersData.find(x => x.id === +i.dataset.bid));
+  if (!checked.length) { barrierReport.innerHTML = "Hãy tick vào ít nhất 1 rào cản ở trên để nhận phân tích."; return; }
+  const nInt = checked.filter(x => x.cat === "Internal").length;
+  const nImp = checked.filter(x => x.cat === "Implementation").length;
+  let html = `<div style="margin-bottom:0.5rem;"><strong>Đã chọn ${checked.length} rào cản:</strong> <span class="status-pill sp-warn">Internal: ${nInt}</span> <span class="status-pill sp-bad">Implementation: ${nImp}</span></div><ul class="clean-list" style="margin-bottom:0;">`;
+  checked.forEach(x => { html += `<li><strong>${x.name}:</strong> ${x.fix}</li>`; });
+  html += `</ul>`;
+  barrierReport.innerHTML = html;
+}
+bcWrap.addEventListener("change", updateBarriers);
+
+// Lab 1.3: Order Tracer
+const traceSteps = [
+  { label: "1. Strategy", tech: "Business & People Pillars", enabler: "Culture & Training", desc: "Lãnh đạo thống nhất mục tiêu giảm thời gian chờ buổi sáng và đào tạo barista tin cậy vào cảnh báo số thay vì giấy kẹp." },
+  { label: "2. App Tap", tech: "Mobile App (Omnichannel)", enabler: "Enabler 7: Multi-Experience Access", desc: "Khách quen mở ứng dụng khi đang di chuyển và chọn 1 ly Iced Coconut Latte — trải nghiệm liền mạch từ mobile tới quầy." },
+  { label: "3. Cloud Load", tech: "Cloud Computing", enabler: "Enabler 5: Scalable IT Resources", desc: "Yêu cầu được xử lý trên hạ tầng cloud co giãn linh hoạt, chịu tải hàng nghìn đơn hàng đồng thời lúc 8h sáng." },
+  { label: "4. IoT Check", tech: "Internet of Things (IoT)", enabler: "Enabler 1: Diverse Data Collection", desc: "Cảm biến trong máy pha espresso và tủ sữa tự kiểm tra nhiệt độ và xác nhận tồn kho nguyên liệu theo thời gian thực." },
+  { label: "5. AI Suggest", tech: "Big Data & AI", enabler: "Enabler 2: Modern Data Science", desc: "Kết hợp lịch sử mua của khách với thời tiết nóng hôm nay để AI gợi ý đúng món bánh ngọt khách yêu thích." },
+  { label: "6. Queue ETA", tech: "AI Decision Engine", enabler: "Enabler 4: Autonomous Decision-Making", desc: "Phần mềm tự động kiểm tra hàng đợi hiện tại của quán và hẹn chính xác khung giờ nhận đồ là 6 phút." },
+  { label: "7. Sync Flow", tech: "Integrated Platform", enabler: "Enabler 3: Advanced Automation", desc: "Ticket pha chế chạy thẳng lên màn hình barista đồng thời cập nhật tồn kho & sổ kế toán — xóa sạch departmental silos." },
+  { label: "8. Receipt Proof", tech: "Blockchain", enabler: "Enabler 6: Immutable Data Storage", desc: "Biên lai thanh toán và chứng nhận nguồn gốc trang trại hạt cà phê được lưu bất biến, minh bạch và chống sửa đổi." },
+];
+const tbWrap = document.getElementById("tracerBtns");
+function selectTrace(idx) {
+  Array.from(tbWrap.children).forEach((b, i) => b.classList.toggle("active", i === idx));
+  const s = traceSteps[idx];
+  tracerDetail.innerHTML = `<div style="display:flex;flex-wrap:wrap;gap:0.45rem;margin-bottom:0.5rem;">
+    <span class="status-pill sp-info">${s.tech}</span>
+    <span class="status-pill sp-good">${s.enabler}</span>
+  </div><p style="margin:0;"><strong>${s.label}:</strong> ${s.desc}</p>`;
+}
+traceSteps.forEach((s, idx) => {
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "btn-chip";
+  btn.textContent = s.label;
+  btn.onclick = () => selectTrace(idx);
+  tbWrap.appendChild(btn);
+});
+selectTrace(0);
+
+  </script>
+</body>
+</html>

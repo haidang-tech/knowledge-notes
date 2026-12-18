@@ -1,0 +1,1428 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 04: Digital Maturity Assessment — Digital Transformation Scrapbook</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Patrick+Hand&display=swap" rel="stylesheet" />
+  <style>
+
+:root {
+  --paper: #fbf8f1;
+  --paper-card: #fffdf9;
+  --paper-soft: #f5efe3;
+  --ink: #2b2b2b;
+  --ink-muted: #5f5b52;
+  --line: #ddd5c4;
+  --line-strong: #c2b69d;
+  --dot: rgba(130, 118, 96, 0.21);
+
+  --mint: #d4f1e4;
+  --butter: #fef0b3;
+  --coral: #ffd6d6;
+  --sky: #d6ecff;
+  --lavender: #e6dcff;
+  --peach: #ffe3c8;
+  --sage: #e2f0cb;
+
+  --pin-red: #d94f4f;
+  --pin-blue: #3b82c4;
+  --pin-green: #3f9c6d;
+  --pin-amber: #d49617;
+
+  --shadow-card: 0 6px 16px rgba(64, 52, 34, 0.09), 0 2px 4px rgba(64, 52, 34, 0.05);
+  --shadow-hover: 0 12px 24px rgba(64, 52, 34, 0.13), 0 3px 8px rgba(64, 52, 34, 0.07);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(var(--dot) 1.2px, transparent 1.2px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.42), rgba(244, 239, 230, 0.38));
+  background-size: 24px 24px, 100% 100%;
+  color: var(--ink);
+  line-height: 1.68;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Sticky top navigation ribbon */
+.top-ribbon {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: rgba(251, 248, 241, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1.5px dashed var(--line);
+}
+.scroll-track {
+  height: 3.5px;
+  width: 100%;
+  background: rgba(221, 213, 196, 0.45);
+}
+.scroll-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--ch-accent-dark, #1f5c41);
+  transition: width 0.08s linear;
+}
+.ribbon-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0.55rem 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+.ribbon-left {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
+}
+.home-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  text-decoration: none;
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.04rem;
+  color: var(--ink);
+  background: var(--paper-card);
+  border: 1.5px solid var(--line);
+  border-radius: 6px;
+  padding: 0.22rem 0.68rem;
+  white-space: nowrap;
+  transition: background 0.18s, border-color 0.18s;
+}
+.home-btn:hover { background: var(--ch-accent, var(--butter)); border-color: var(--ink); }
+.ribbon-title {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.2rem;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ribbon-right {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.done-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--paper-card);
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  padding: 0.26rem 0.75rem;
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.2s;
+}
+.done-toggle input {
+  accent-color: var(--pin-green);
+  width: 14px;
+  height: 14px;
+  cursor: pointer;
+}
+.done-toggle.is-done {
+  background: var(--mint);
+  border-color: var(--pin-green);
+  color: #1f5c41;
+}
+.nav-mini {
+  text-decoration: none;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  padding: 0.24rem 0.55rem;
+  border-radius: 5px;
+  border: 1px solid transparent;
+  transition: all 0.15s;
+}
+.nav-mini:hover { color: var(--ink); background: var(--paper-soft); border-color: var(--line); }
+
+/* Floating ToC pill bar */
+.toc-bar {
+  position: sticky;
+  top: 49px;
+  z-index: 45;
+  background: rgba(255, 253, 249, 0.9);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid rgba(221, 213, 196, 0.75);
+}
+.toc-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0.42rem 1.2rem;
+  display: flex;
+  gap: 0.38rem;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.toc-pill {
+  flex-shrink: 0;
+  text-decoration: none;
+  font-size: 0.77rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  transition: all 0.18s;
+  white-space: nowrap;
+}
+.toc-pill:hover { color: var(--ink); background: var(--paper-soft); }
+.toc-pill.active {
+  color: var(--ch-accent-dark, var(--ink));
+  background: var(--ch-accent, var(--butter));
+  border-color: rgba(43, 43, 43, 0.16);
+}
+
+/* Main container */
+.page-wrap {
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 2.3rem 1.35rem 3.5rem;
+  flex: 1;
+}
+
+/* Hero Card */
+.hero-card {
+  position: relative;
+  background: var(--paper-card);
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
+  padding: 2.4rem 2.2rem 2rem;
+  margin-bottom: 2.2rem;
+  box-shadow: var(--shadow-card);
+  transform: rotate(-0.35deg);
+  transition: transform 0.25s ease;
+}
+.hero-card:hover { transform: rotate(0deg); }
+.hero-card::before, .hero-card::after {
+  content: "";
+  position: absolute;
+  top: -12px;
+  width: 112px;
+  height: 24px;
+  opacity: 0.86;
+  border-left: 2px dotted rgba(255, 255, 255, 0.82);
+  border-right: 2px dotted rgba(255, 255, 255, 0.82);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+  pointer-events: none;
+}
+.hero-card::before { left: 7%; background: var(--ch-tape, var(--butter)); transform: rotate(-3.5deg); }
+.hero-card::after { right: 7%; background: var(--ch-accent, var(--mint)); transform: rotate(3.2deg); }
+
+.hero-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  margin-bottom: 0.85rem;
+}
+.badge-hand {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.02rem;
+  background: var(--ch-accent, var(--mint));
+  color: var(--ch-accent-dark, var(--ink));
+  padding: 0.18rem 0.82rem;
+  border-radius: 4px;
+  border: 1px solid rgba(43, 43, 43, 0.1);
+}
+.badge-course {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  background: var(--paper-soft);
+  border: 1px solid var(--line);
+  padding: 0.18rem 0.65rem;
+  border-radius: 999px;
+}
+.hero-card h1 {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: clamp(2rem, 4.6vw, 2.9rem);
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--ink);
+  margin-bottom: 0.3rem;
+}
+.hero-sub {
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: var(--ch-accent-dark, var(--ink-muted));
+  margin-bottom: 1.15rem;
+}
+
+/* Abstract Overview Box */
+.abstract-box {
+  background: #f4f9fd;
+  border: 1.5px solid #c5dcf0;
+  border-left: 5px solid var(--pin-blue);
+  border-radius: 6px;
+  padding: 1.15rem 1.35rem;
+  margin-top: 1rem;
+  font-size: 0.92rem;
+}
+.abstract-box h3 {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.24rem;
+  font-weight: 400;
+  color: #1c4e80;
+  margin-bottom: 0.45rem;
+}
+.abstract-meta p { margin-bottom: 0.45rem; }
+.goal-list {
+  list-style: none;
+  margin-top: 0.5rem;
+  display: grid;
+  gap: 0.38rem;
+}
+.goal-list label {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  cursor: pointer;
+  line-height: 1.48;
+}
+.goal-list input[type="checkbox"] {
+  margin-top: 0.25rem;
+  accent-color: var(--pin-green);
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+.goal-list input:checked + span {
+  text-decoration: line-through;
+  color: var(--ink-muted);
+}
+
+/* Section blocks */
+.chapter-section {
+  scroll-margin-top: 104px;
+  margin-bottom: 2.6rem;
+}
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1.1rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 2px dashed var(--line);
+}
+.section-num {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.22rem;
+  background: var(--ch-accent, var(--butter));
+  color: var(--ch-accent-dark, var(--ink));
+  padding: 0.12rem 0.65rem;
+  border-radius: 6px;
+  border: 1px solid rgba(43, 43, 43, 0.12);
+  flex-shrink: 0;
+}
+.section-header h2 {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: clamp(1.5rem, 3vw, 1.92rem);
+  font-weight: 400;
+  color: var(--ink);
+  line-height: 1.2;
+}
+h3.sub-heading {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.38rem;
+  font-weight: 400;
+  color: var(--ink);
+  margin: 1.4rem 0 0.55rem;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+h3.sub-heading::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ch-accent-dark, var(--pin-blue));
+  flex-shrink: 0;
+}
+p.lead { font-size: 0.96rem; margin-bottom: 0.85rem; }
+ul.clean-list, ol.clean-list {
+  margin: 0.5rem 0 0.9rem 1.35rem;
+  font-size: 0.94rem;
+}
+ul.clean-list li, ol.clean-list li { margin-bottom: 0.42rem; }
+
+/* Scrapbook Paper Cards & Polaroids */
+.paper-card {
+  position: relative;
+  background: var(--paper-card);
+  border: 1.5px solid var(--line);
+  border-radius: 7px;
+  padding: 1.35rem 1.45rem;
+  box-shadow: var(--shadow-card);
+  margin-bottom: 1.2rem;
+}
+.paper-card.tape-top { padding-top: 1.65rem; margin-top: 1.15rem; }
+.washi-strip {
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  transform: translateX(-50%) rotate(var(--wtilt, -2deg));
+  width: 100px;
+  height: 22px;
+  background: var(--wcolor, var(--butter));
+  opacity: 0.85;
+  border-left: 2px dotted rgba(255, 255, 255, 0.78);
+  border-right: 2px dotted rgba(255, 255, 255, 0.78);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+  pointer-events: none;
+}
+
+.card-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+  gap: 1.15rem;
+  margin: 0.9rem 0 1.2rem;
+}
+.card-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.05rem;
+  margin: 0.9rem 0 1.2rem;
+}
+.card-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+  gap: 0.95rem;
+  margin: 0.9rem 0 1.2rem;
+}
+.mini-card {
+  position: relative;
+  background: var(--paper-card);
+  border: 1.5px solid var(--line);
+  border-top: 5px solid var(--mc-top, var(--butter));
+  border-radius: 6px;
+  padding: 1rem 1.05rem;
+  box-shadow: 0 3px 10px rgba(64, 52, 34, 0.06);
+  transition: transform 0.2s, box-shadow 0.2s;
+  font-size: 0.89rem;
+}
+.mini-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-hover);
+}
+.mini-card h4 {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.2rem;
+  font-weight: 400;
+  color: var(--ink);
+  margin-bottom: 0.35rem;
+  line-height: 1.22;
+}
+.mini-card .mc-tag {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding: 0.1rem 0.42rem;
+  border-radius: 4px;
+  background: var(--mc-top, var(--butter));
+  color: var(--ink);
+  margin-bottom: 0.38rem;
+}
+
+/* Sticky Notes & Callouts */
+.sticky {
+  position: relative;
+  border-radius: 4px;
+  padding: 1.08rem 1.25rem 1.05rem 1.3rem;
+  margin: 1.15rem 0 1.35rem;
+  font-size: 0.91rem;
+  box-shadow: 0 6px 14px rgba(70, 56, 30, 0.09);
+}
+.sticky::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: 24px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.24), inset -2px -2px 0 rgba(0, 0, 0, 0.18);
+}
+.sticky-title {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.18rem;
+  font-weight: 400;
+  margin-bottom: 0.25rem;
+  display: block;
+}
+.sticky.warning {
+  background: #fff1f1;
+  border: 1.5px solid #f2b7b7;
+  transform: rotate(-0.35deg);
+}
+.sticky.warning::before { background: var(--pin-red); }
+.sticky.warning .sticky-title { color: #8a2323; }
+
+.sticky.tip {
+  background: #fff9d6;
+  border: 1.5px solid #ecd982;
+  transform: rotate(0.35deg);
+}
+.sticky.tip::before { background: var(--pin-amber); }
+.sticky.tip .sticky-title { color: #6e4f05; }
+
+.sticky.info {
+  background: #eef9f3;
+  border: 1.5px solid #b5e0c9;
+  transform: rotate(-0.25deg);
+}
+.sticky.info::before { background: var(--pin-green); }
+.sticky.info .sticky-title { color: #1f5c41; }
+
+.sticky.note-sources {
+  background: #f5f2fc;
+  border: 1.5px solid #d5c7f2;
+  transform: rotate(0deg);
+}
+.sticky.note-sources::before { background: #6b4cb5; }
+.sticky.note-sources .sticky-title { color: #472d8f; }
+
+.sticky:hover { transform: rotate(0deg); transition: transform 0.2s; }
+
+/* Ruled Notebook Tables */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 0.9rem 0 1.25rem;
+  border-radius: 7px;
+  border: 1.5px solid var(--line);
+  background: var(--paper-card);
+  box-shadow: 0 4px 12px rgba(64, 52, 34, 0.06);
+}
+table.notebook-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.87rem;
+  min-width: 580px;
+}
+table.notebook-table thead th {
+  background: var(--ch-accent, var(--butter));
+  color: var(--ink);
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.07rem;
+  font-weight: 400;
+  text-align: left;
+  padding: 0.68rem 0.85rem;
+  border-bottom: 2px solid var(--line-strong);
+  letter-spacing: 0.01em;
+}
+table.notebook-table tbody td {
+  padding: 0.62rem 0.85rem;
+  border-bottom: 1px dashed #e2dac9;
+  vertical-align: top;
+}
+table.notebook-table tbody tr:nth-child(even) td {
+  background: rgba(251, 248, 241, 0.62);
+}
+table.notebook-table tbody tr:last-child td { border-bottom: none; }
+table.notebook-table tbody tr:hover td {
+  background: rgba(254, 240, 179, 0.22);
+}
+
+/* Diagram Frames */
+.diagram-frame {
+  position: relative;
+  background: #ffffff;
+  background-image:
+    linear-gradient(to right, rgba(221, 213, 196, 0.25) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(221, 213, 196, 0.25) 1px, transparent 1px);
+  background-size: 20px 20px;
+  border: 1.5px solid var(--line);
+  border-radius: 7px;
+  padding: 1.45rem 1rem 0.9rem;
+  margin: 1.15rem 0 1.4rem;
+  box-shadow: var(--shadow-card);
+  text-align: center;
+}
+.diagram-frame .diag-badge {
+  position: absolute;
+  top: -11px;
+  left: 16px;
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 0.94rem;
+  background: var(--ch-tape, var(--butter));
+  color: var(--ink);
+  padding: 0.08rem 0.68rem;
+  border-radius: 4px;
+  border: 1px solid rgba(43, 43, 43, 0.14);
+  transform: rotate(-1.5deg);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.07);
+}
+.diagram-frame svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+  max-width: 940px;
+}
+.diagram-caption {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 0.96rem;
+  color: var(--ink-muted);
+  margin-top: 0.55rem;
+}
+
+/* Formula Showcase */
+.formula-card {
+  background: #fffdf5;
+  border: 2px dashed var(--ch-accent-dark, #3b82c4);
+  border-radius: 8px;
+  padding: 1.15rem 1.4rem;
+  margin: 1rem 0 1.25rem;
+  text-align: center;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: clamp(0.95rem, 2.2vw, 1.18rem);
+  font-weight: 700;
+  color: var(--ch-accent-dark, var(--ink));
+}
+.formula-card small {
+  display: block;
+  font-family: "Be Vietnam Pro", sans-serif;
+  font-weight: 500;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  margin-top: 0.35rem;
+}
+
+/* Interactive Lab Box */
+.lab-box {
+  position: relative;
+  background: #fffef9;
+  border: 2px solid var(--ch-accent-dark, #3b82c4);
+  border-radius: 10px;
+  padding: 1.75rem 1.4rem 1.35rem;
+  margin: 1.4rem 0 1.8rem;
+  box-shadow: 0 8px 20px rgba(43, 43, 43, 0.08);
+}
+.lab-ribbon {
+  position: absolute;
+  top: -13px;
+  left: 18px;
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.05rem;
+  background: var(--ch-accent-dark, #1f5c41);
+  color: #fff;
+  padding: 0.14rem 0.88rem;
+  border-radius: 999px;
+  letter-spacing: 0.02em;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.16);
+}
+.lab-box h3 {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.45rem;
+  font-weight: 400;
+  margin-bottom: 0.25rem;
+  color: var(--ink);
+}
+.lab-desc {
+  font-size: 0.87rem;
+  color: var(--ink-muted);
+  margin-bottom: 1rem;
+}
+.btn-chip {
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 0.38rem 0.78rem;
+  border-radius: 6px;
+  border: 1.5px solid var(--line-strong);
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.btn-chip:hover { background: var(--ch-accent, var(--butter)); border-color: var(--ink); }
+.btn-chip.active, .btn-chip.primary {
+  background: var(--ch-accent-dark, var(--ink));
+  color: #fff;
+  border-color: var(--ch-accent-dark, var(--ink));
+}
+.btn-row { display: flex; flex-wrap: wrap; gap: 0.48rem; margin-bottom: 0.85rem; }
+
+.lab-output {
+  background: var(--paper-soft);
+  border: 1.5px dashed var(--line-strong);
+  border-radius: 7px;
+  padding: 0.95rem 1.05rem;
+  font-size: 0.89rem;
+}
+.slider-row {
+  display: grid;
+  grid-template-columns: 190px 1fr 62px;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 0.55rem;
+  font-size: 0.85rem;
+}
+.slider-row input[type="range"] {
+  width: 100%;
+  accent-color: var(--ch-accent-dark, #3b82c4);
+  cursor: pointer;
+}
+.slider-val {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-weight: 700;
+  text-align: right;
+  font-size: 0.83rem;
+}
+@media (max-width: 600px) {
+  .slider-row { grid-template-columns: 1fr 56px; }
+  .slider-row label { grid-column: 1 / -1; margin-bottom: -0.35rem; }
+}
+
+/* Status Pill */
+.status-pill {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.18rem 0.62rem;
+  border-radius: 999px;
+}
+.sp-good { background: #d4f1e4; color: #1f5c41; border: 1px solid #8fd1b2; }
+.sp-warn { background: #fef0b3; color: #6e5307; border: 1px solid #e6c656; }
+.sp-bad  { background: #ffd6d6; color: #8a2323; border: 1px solid #eb9f9f; }
+.sp-info { background: #d6ecff; color: #1b4f82; border: 1px solid #96c5f2; }
+
+/* Collapsible Details */
+details.note-fold {
+  background: var(--paper-card);
+  border: 1.5px solid var(--line);
+  border-radius: 7px;
+  margin: 0.85rem 0 1.1rem;
+  overflow: hidden;
+  box-shadow: 0 2px 7px rgba(64, 52, 34, 0.05);
+}
+details.note-fold summary {
+  cursor: pointer;
+  padding: 0.72rem 1.05rem;
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.14rem;
+  background: var(--paper-soft);
+  color: var(--ink);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+details.note-fold summary::-webkit-details-marker { display: none; }
+details.note-fold summary::after {
+  content: "+";
+  font-family: ui-monospace, monospace;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--ch-accent-dark, var(--ink-muted));
+}
+details.note-fold[open] summary::after { content: "−"; }
+details.note-fold .fold-body {
+  padding: 0.9rem 1.1rem 1rem;
+  border-top: 1px dashed var(--line);
+  font-size: 0.9rem;
+}
+
+/* Case Story Timeline Strip */
+.case-steps {
+  display: grid;
+  gap: 0.7rem;
+  margin: 0.8rem 0 1rem;
+}
+.case-step {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: 0.75rem;
+  align-items: start;
+  background: var(--paper-card);
+  border: 1.5px solid var(--line);
+  border-radius: 7px;
+  padding: 0.82rem 1rem;
+}
+.step-circle {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--ch-accent, var(--butter));
+  border: 1.5px solid var(--ch-accent-dark, var(--ink));
+  color: var(--ch-accent-dark, var(--ink));
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.12rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* Bottom chapter nav */
+.chapter-footer-nav {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.9rem;
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 2px dashed var(--line);
+}
+.nav-card {
+  text-decoration: none;
+  background: var(--paper-card);
+  border: 1.5px solid var(--line);
+  border-radius: 7px;
+  padding: 0.9rem 1.1rem;
+  color: var(--ink);
+  box-shadow: 0 3px 8px rgba(64, 52, 34, 0.06);
+  transition: transform 0.18s, border-color 0.18s, background 0.18s;
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+}
+.nav-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--ch-accent-dark, var(--ink));
+  background: var(--ch-accent, var(--butter));
+}
+.nav-card.center { text-align: center; justify-content: center; }
+.nav-card.right { text-align: right; }
+.nav-card span.label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+}
+.nav-card strong {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.2rem;
+  font-weight: 400;
+}
+
+footer.site-footer {
+  text-align: center;
+  padding: 1.35rem 1rem 1.8rem;
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.02rem;
+  color: var(--ink-muted);
+  border-top: 1.5px dashed var(--line);
+}
+
+code.inline-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.84em;
+  background: #f0e9db;
+  padding: 0.1rem 0.36rem;
+  border-radius: 4px;
+}
+
+.mark-next-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.8rem;
+  background: var(--ch-accent-dark, #1f5c41);
+  color: #fff;
+  border: none;
+  border-radius: 7px;
+  padding: 0.55rem 1.1rem;
+  font-family: inherit;
+  font-size: 0.87rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.14);
+  transition: transform 0.15s, opacity 0.15s;
+}
+.mark-next-btn:hover { transform: translateY(-2px); opacity: 0.94; }
+
+@media (max-width: 720px) {
+  .hero-card { padding: 1.9rem 1.2rem 1.5rem; transform: none; }
+  .sticky { transform: none; }
+  .ribbon-title { display: none; }
+  .toc-bar { top: 47px; }
+  .page-wrap { padding: 1.6rem 0.95rem 2.8rem; }
+}
+@media print {
+  .top-ribbon, .toc-bar, .lab-box, .chapter-footer-nav { display: none !important; }
+  body { background: #fff; }
+  .paper-card, .hero-card, .diagram-frame { box-shadow: none; transform: none; }
+}
+
+    :root {
+      --ch-accent: #ffd6d6;
+      --ch-accent-dark: #8a2936;
+      --ch-tape: #d4f1e4;
+    }
+
+  </style>
+</head>
+<body>
+  <header class="top-ribbon">
+    <div class="scroll-track"><div class="scroll-fill" id="scrollProgressFill"></div></div>
+    <div class="ribbon-inner">
+      <div class="ribbon-left">
+        <a class="home-btn" href="../index.html">← Trang chủ</a>
+        <span class="ribbon-title">Chapter 04 • Đánh giá mức độ trưởng thành số</span>
+      </div>
+      <div class="ribbon-right">
+        <a class="nav-mini" href="./chapter-3-digital-transformation-roadmap.html">← Ch 03</a>
+        <a class="nav-mini" href="./chapter-5-digitization-and-internal-process-digitalization.html">Ch 05 →</a>
+        <label class="done-toggle" id="chapterDoneLabel">
+          <input type="checkbox" id="chapterDoneCheck" />
+          <span id="chapterDoneText">Đánh dấu đã đọc</span>
+        </label>
+      </div>
+    </div>
+  </header>
+
+  <nav class="toc-bar" aria-label="Mục lục nhanh chương">
+    <div class="toc-inner">
+      <a class="toc-pill" href="#ch4-s1">1. Big Picture</a>
+<a class="toc-pill" href="#ch4-s2">2. Digital Maturity</a>
+<a class="toc-pill" href="#ch4-s3">3. DMMs & DBI</a>
+<a class="toc-pill" href="#ch4-lab1">Lab: DBI Radar</a>
+<a class="toc-pill" href="#ch4-lab2">Lab: MAX DMM</a>
+<a class="toc-pill" href="#ch4-s4">4. VRIO & DTC</a>
+<a class="toc-pill" href="#ch4-lab3">Lab: VRIO Check</a>
+<a class="toc-pill" href="#ch4-s5">5. Putting It Together</a>
+<a class="toc-pill" href="#ch4-sources">Sources</a>
+    </div>
+  </nav>
+
+  <main class="page-wrap">
+    
+<section class="hero-card">
+  <div class="hero-badges">
+    <span class="badge-hand">Chapter 04 • Đánh giá</span>
+    <span class="badge-course">Digital Transformation • DUE (2026)</span>
+  </div>
+  <h1>Digital Maturity Assessment</h1>
+  <div class="hero-sub">Đánh giá mức độ trưởng thành số — DMMs, MAX DMM, chỉ số DBI Việt Nam &amp; khung năng lực DTC</div>
+
+  <div class="abstract-box">
+    <h3>📌 Chapter Overview (Tóm lược chương)</h3>
+    <div class="abstract-meta">
+      <p><strong>Central Question:</strong> Làm thế nào tổ chức đo lường chính xác mình đang đứng ở đâu trên hành trình chuyển đổi số, và kết hợp các nguồn lực đúng cách để xây dựng năng lực chuyển đổi số bền vững?</p>
+      <p><strong>You should already know:</strong> Lộ trình 5 bước, <em>Shared Vision Map</em>, ưu tiên P/O, <em>venture validation</em>, <em>governance</em> và 3 trụ cột năng lực (từ Chương 1–3).</p>
+      <p><strong>By the end, you can:</strong></p>
+    </div>
+    <ul class="goal-list">
+      <li><label><input type="checkbox" data-goal="g1" /><span>Giải thích <strong>digital maturity</strong> và hành trình <strong>5 giai đoạn</strong> từ <em>Initiating</em> đến <em>Leading</em>.</span></label></li>
+      <li><label><input type="checkbox" data-goal="g2" /><span>So sánh các mô hình <strong>DMM toàn cầu</strong>, thang đo dữ liệu <strong>MAX DMM</strong> và chỉ số <strong>DBI của Việt Nam</strong>.</span></label></li>
+      <li><label><input type="checkbox" data-goal="g3" /><span>Nhận diện đặc tính <strong>VRIO</strong> của nguồn lực chiến lược và 3 nhóm nguồn lực trong khung <strong>DTC (Digital Transformation Capability)</strong>.</span></label></li>
+      <li><label><input type="checkbox" data-goal="g4" /><span>Giải thích cách <strong>3 trụ cột nguồn lực số</strong> và <strong>kỹ năng số của nhân viên</strong> phối hợp để thực thi chuyển đổi.</span></label></li>
+    </ul>
+  </div>
+</section>
+
+    
+<section id="ch4-s1" class="chapter-section">
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <h2>The Big Picture — “Khám sức khỏe” cho tổ chức số</h2>
+  </div>
+  <div class="paper-card tape-top" style="--wcolor:#d4f1e4; --wtilt:1.4deg;">
+    <div class="washi-strip"></div>
+    <p class="lead">Nửa năm sau khi triển khai lộ trình Chương 3, CEO của <strong>Hoi An Roasters</strong> <em>(giả định)</em> đặt câu hỏi thẳng thắn: <em>“Chúng ta đã chi tiền thật cho Cloud POS, dashboard và đào tạo — nhưng làm sao biết mình trưởng thành số tới đâu so với đối thủ, và nguồn lực nào vẫn đang kìm chân chúng ta?”</em></p>
+    <p class="lead" style="margin-bottom:0;"><strong>Digital Maturity Assessment</strong> giống như một đợt khám sức khỏe định kỳ: bạn không thể kê đúng “đơn thuốc đầu tư” tiếp theo cho đến khi đo chính xác thể trạng hiện tại qua công nghệ, con người, văn hóa và quản trị.</p>
+  </div>
+
+  <div class="diagram-frame">
+    <span class="diag-badge">Sơ đồ 4.1 • Flow Chương 4</span>
+    <svg viewBox="0 0 860 112" role="img" aria-label="Sơ đồ cấu trúc Chương 4">
+      <defs><marker id="c4Arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#8a2936"/></marker></defs>
+      <g font-family="Be Vietnam Pro, sans-serif">
+        <rect x="8" y="18" width="194" height="74" rx="8" fill="#ffd6d6" stroke="#8a2936" stroke-width="1.6"/>
+        <text x="105" y="45" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="14" fill="#8a2936">2. Digital Maturity</text>
+        <text x="105" y="67" text-anchor="middle" font-size="10">Formula &amp; 5-Stage Journey</text>
+        <line x1="204" y1="55" x2="220" y2="55" stroke="#8a2936" stroke-width="2" marker-end="url(#c4Arr)"/>
+
+        <rect x="223" y="18" width="194" height="74" rx="8" fill="#d6ecff" stroke="#1b4f82" stroke-width="1.6"/>
+        <text x="320" y="45" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="14" fill="#1b4f82">3. Assessment (DMMs)</text>
+        <text x="320" y="67" text-anchor="middle" font-size="10">Global, MAX DMM &amp; Vietnam DBI</text>
+        <line x1="419" y1="55" x2="435" y2="55" stroke="#8a2936" stroke-width="2" marker-end="url(#c4Arr)"/>
+
+        <rect x="438" y="18" width="194" height="74" rx="8" fill="#e6dcff" stroke="#472d8f" stroke-width="1.6"/>
+        <text x="535" y="45" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="14" fill="#472d8f">4. Resources &amp; DTC</text>
+        <text x="535" y="67" text-anchor="middle" font-size="10">VRIO, 3 Groups &amp; Skills</text>
+        <line x1="634" y1="55" x2="650" y2="55" stroke="#8a2936" stroke-width="2" marker-end="url(#c4Arr)"/>
+
+        <rect x="653" y="18" width="198" height="74" rx="8" fill="#d4f1e4" stroke="#1f5c41" stroke-width="1.6"/>
+        <text x="752" y="45" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="14" fill="#1f5c41">5. Putting It Together</text>
+        <text x="752" y="67" text-anchor="middle" font-size="10">Hoi An Roasters Check-up</text>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<section id="ch4-s2" class="chapter-section">
+  <div class="section-header">
+    <span class="section-num">02</span>
+    <h2>Understanding Digital Maturity</h2>
+  </div>
+  <div class="formula-card">
+    Digital Maturity = Implemented Changes + Built Capabilities
+    <small>Đánh giá đồng thời <strong>people, culture, processes</strong> và <strong>technology</strong> so với mục tiêu chuyển đổi — giúp dự báo xác suất thành công hay thất bại của các sáng kiến tương lai.</small>
+  </div>
+
+  <div class="diagram-frame">
+    <span class="diag-badge">Sơ đồ 4.2 • 5-Stage Digital Maturity Journey</span>
+    <svg viewBox="0 0 880 175" role="img" aria-label="Hành trình 5 bậc trưởng thành số">
+      <g font-family="Be Vietnam Pro, sans-serif">
+        <rect x="18" y="114" width="154" height="48" rx="6" fill="#f5efe3" stroke="#5f5b52" stroke-width="1.5"/>
+        <text x="95" y="135" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="14">1. Initiating</text>
+        <text x="95" y="151" text-anchor="middle" font-size="9.5" fill="#5f5b52">Awareness &amp; assess</text>
+
+        <rect x="188" y="92" width="154" height="70" rx="6" fill="#d6ecff" stroke="#1b4f82" stroke-width="1.5"/>
+        <text x="265" y="118" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="14" fill="#1b4f82">2. Orienting</text>
+        <text x="265" y="136" text-anchor="middle" font-size="9.5">Set digital goals</text><text x="265" y="149" text-anchor="middle" font-size="9.5">&amp; strategy</text>
+
+        <rect x="358" y="68" width="154" height="94" rx="6" fill="#fef0b3" stroke="#6e5307" stroke-width="1.5"/>
+        <text x="435" y="96" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="14" fill="#6e5307">3. Implementing</text>
+        <text x="435" y="116" text-anchor="middle" font-size="9.5">Execute changes &amp;</text><text x="435" y="130" text-anchor="middle" font-size="9.5">deploy applications</text>
+
+        <rect x="528" y="42" width="154" height="120" rx="6" fill="#ffe3c8" stroke="#8a4b14" stroke-width="1.5"/>
+        <text x="605" y="72" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="14" fill="#8a4b14">4. Scaling</text>
+        <text x="605" y="92" text-anchor="middle" font-size="9.5">Optimize workflows &amp;</text><text x="605" y="106" text-anchor="middle" font-size="9.5">expand impact</text>
+
+        <rect x="698" y="16" width="164" height="146" rx="6" fill="#d4f1e4" stroke="#1f5c41" stroke-width="1.8"/>
+        <text x="780" y="50" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="15" fill="#1f5c41">5. Leading ⭐</text>
+        <text x="780" y="72" text-anchor="middle" font-size="9.8">Continuous innovation</text><text x="780" y="87" text-anchor="middle" font-size="9.8">&amp; create new</text><text x="780" y="102" text-anchor="middle" font-size="9.8">business value</text>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<section id="ch4-s3" class="chapter-section">
+  <div class="section-header">
+    <span class="section-num">03</span>
+    <h2>Digital Maturity Models (DMMs), MAX DMM &amp; Vietnam DBI</h2>
+  </div>
+
+  <h3 class="sub-heading">3.1. Roles, Goals, Dimensions &amp; Families of DMMs</h3>
+  <p class="lead"><strong>DMM</strong> là khung đánh giá có cấu trúc phục vụ <strong>4 vai trò</strong> (đánh giá hiện trạng, nhận diện năng lực số, xác định cấp độ trưởng thành, định hướng phát triển tương lai) hướng tới <strong>3 mục tiêu chính</strong>: đo mức độ sẵn sàng công nghệ/số, dẫn dắt tầm nhìn tương lai và <em>benchmark</em> so sánh giữa các tổ chức. Tùy mô hình, DMM đánh giá <strong>3–18 dimensions</strong> (định tính &amp; định lượng), trong đó <strong>6 chiều cốt lõi</strong> phổ biến nhất là: <strong>Strategy, Leadership, People, Culture, Governance, Technology</strong>.</p>
+  <div class="card-grid-3">
+    <div class="mini-card" style="--mc-top:#d6ecff;"><span class="mc-tag">General Models</span><h4>Mô hình tổng quát</h4><p>Ví dụ: <strong>MAX DMM</strong> — dùng linh hoạt cho nhiều loại hình doanh nghiệp.</p></div>
+    <div class="mini-card" style="--mc-top:#e6dcff;"><span class="mc-tag">Consulting Firms</span><h4>Hãng tư vấn lớn</h4><p>McKinsey, Deloitte, Forrester, Gartner, EY, PwC, và PMO DMM.</p></div>
+    <div class="mini-card" style="--mc-top:#d4f1e4;"><span class="mc-tag">Sector-Specific</span><h4>Theo ngành chuyên biệt</h4><p>DMM for manufacturing, DMM supply chain, Inventory DMM.</p></div>
+  </div>
+  <div class="sticky tip">
+    <span class="sticky-title">💡 Choosing the right DMM</span>
+    Không có mô hình “tốt nhất cho mọi doanh nghiệp”. Một chuỗi cà phê như <strong>Hoi An Roasters</strong> phù hợp với khung tổng quát/bán lẻ/dữ liệu hơn là DMM sản xuất công nghiệp nặng.
+  </div>
+
+  <h3 class="sub-heading">3.2. MAX DMM: Six Levels of Data Maturity</h3>
+  <div class="table-wrap">
+    <table class="notebook-table">
+      <thead><tr><th style="width:14%;">Level</th><th style="width:26%;">Name</th><th style="width:60%;">Typical Characteristics</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Level 0</strong></td><td><strong>No Data Use</strong></td><td>Quyết định hoàn toàn dựa vào trực giác chủ quan.</td></tr>
+        <tr><td><strong>Level 1</strong></td><td><strong>Fragmented Data</strong></td><td>Tệp dữ liệu rời rạc, khối lượng nhỏ (như các file Excel tách biệt).</td></tr>
+        <tr><td><strong>Level 2</strong></td><td><strong>Decision Support</strong></td><td>Phân tích dữ liệu chủ yếu phụ thuộc vào đội kỹ thuật chuyên trách.</td></tr>
+        <tr><td><strong>Level 3</strong></td><td><strong>Systematic Application</strong></td><td>Dữ liệu được áp dụng có hệ thống với công nghệ làm cốt lõi.</td></tr>
+        <tr><td><strong>Level 4</strong></td><td><strong>Digital Operations</strong></td><td>Công nghệ là lõi và dữ liệu chủ động trao quyền cho đơn vị kinh doanh.</td></tr>
+        <tr><td><strong>Level 5</strong></td><td><strong>Data-Driven</strong></td><td>Dữ liệu dẫn dắt doanh nghiệp, thúc đẩy đổi mới và chuyển đổi liên tục.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="sub-heading">3.3. Vietnam's Digital Business Index (DBI)</h3>
+  <p class="lead">Tại Việt Nam, doanh nghiệp thường dùng <strong>DBI</strong> chấm điểm qua <strong>6 trụ cột đánh giá</strong>: (1) <em>Digital customer experience</em>, (2) <em>Strategy</em>, (3) <em>Digital infrastructure and technology</em>, (4) <em>Operations</em>, (5) <em>Corporate culture transformation</em>, và (6) <em>Data and information assets</em>. Điểm số ánh xạ vào <strong>6 cấp độ</strong>:</p>
+  <div class="table-wrap">
+    <table class="notebook-table">
+      <thead><tr><th style="width:18%;">Level</th><th style="width:42%;">Label (EN / VI)</th><th style="width:40%;">Score Range</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Level 0</strong></td><td>Not started (<em>Chưa khởi động</em>)</td><td>Below 10%</td></tr>
+        <tr><td><strong>Level 1</strong></td><td>Starting (<em>Khởi động</em>)</td><td>10% to 20%</td></tr>
+        <tr><td><strong>Level 2</strong></td><td>Beginning (<em>Bắt đầu</em>)</td><td>Over 20% to 40%</td></tr>
+        <tr><td><strong>Level 3</strong></td><td>Forming (<em>Hình thành</em>)</td><td>Over 40% to 60%</td></tr>
+        <tr><td><strong>Level 4</strong></td><td>Advanced (<em>Nâng cao</em>)</td><td>Over 60% to 80%</td></tr>
+        <tr><td><strong>Level 5</strong></td><td>Leading (<em>Dẫn dắt</em>)</td><td>Over 80% to 100%</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="ch4-lab1" class="chapter-section">
+  <div class="lab-box">
+    <span class="lab-ribbon">🧪 Interactive Lab 4.1</span>
+    <h3>Vietnam DBI Score Calculator &amp; Live 6-Axis Radar Chart</h3>
+    <p class="lab-desc">Kéo 6 thanh trượt tương ứng 6 trụ cột DBI để tính điểm trung bình theo đúng ngưỡng 0–100% của Việt Nam (<em>Level 0: &lt;10% • L1: 10–20% • L2: &gt;20–40% • L3: &gt;40–60% • L4: &gt;60–80% • L5: &gt;80–100%</em>).</p>
+    <div class="btn-row">
+      <button type="button" class="btn-chip primary" onclick="loadDBIPreset('har')">Preset: Hoi An Roasters</button>
+      <button type="button" class="btn-chip" onclick="loadDBIPreset('early')">Preset: Khởi động (L1)</button>
+      <button type="button" class="btn-chip" onclick="loadDBIPreset('lead')">Preset: Dẫn dắt (L5)</button>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:1.1rem;align-items:center;">
+      <div>
+        <div class="slider-row"><label>1. Customer Experience</label><input type="range" id="dbi0" min="0" max="100" value="52" /><span class="slider-val" id="dbi0v"></span></div>
+        <div class="slider-row"><label>2. Strategy</label><input type="range" id="dbi1" min="0" max="100" value="48" /><span class="slider-val" id="dbi1v"></span></div>
+        <div class="slider-row"><label>3. Infrastructure &amp; Tech</label><input type="range" id="dbi2" min="0" max="100" value="55" /><span class="slider-val" id="dbi2v"></span></div>
+        <div class="slider-row"><label>4. Operations</label><input type="range" id="dbi3" min="0" max="100" value="42" /><span class="slider-val" id="dbi3v"></span></div>
+        <div class="slider-row"><label>5. Culture Transformation</label><input type="range" id="dbi4" min="0" max="100" value="38" /><span class="slider-val" id="dbi4v"></span></div>
+        <div class="slider-row"><label>6. Data &amp; Info Assets</label><input type="range" id="dbi5" min="0" max="100" value="30" /><span class="slider-val" id="dbi5v"></span></div>
+        <div class="lab-output" id="dbiResult" style="margin-top:0.65rem;"></div>
+      </div>
+      <div style="text-align:center;background:#fff;border:1.5px solid #ddd5c4;border-radius:8px;padding:0.6rem;">
+        <svg id="dbiRadar" viewBox="0 0 320 290" style="width:100%;max-width:320px;height:auto;" role="img" aria-label="Biểu đồ Radar 6 trụ cột DBI"></svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="ch4-lab2" class="chapter-section">
+  <div class="lab-box">
+    <span class="lab-ribbon">🧪 Interactive Lab 4.2</span>
+    <h3>MAX DMM Interactive Ladder</h3>
+    <p class="lab-desc">Bấm chọn từng cấp độ 0–5 để xem đặc điểm điển hình và bước nhảy cần làm để lên cấp tiếp theo.</p>
+    <div class="btn-row" id="maxBtns"></div>
+    <div class="lab-output" id="maxOut"></div>
+  </div>
+</section>
+
+<section id="ch4-s4" class="chapter-section">
+  <div class="section-header">
+    <span class="section-num">04</span>
+    <h2>Resources, VRIO &amp; DTC Framework</h2>
+  </div>
+
+  <h3 class="sub-heading">4.1. Resources vs Capabilities &amp; The VRIO Lens</h3>
+  <p class="lead"><strong>Resources</strong> là tài sản hữu hình/vô hình tổ chức sở hữu hoặc kiểm soát. <strong>Capabilities</strong> là năng lực <em>phối hợp &amp; sử dụng</em> các nguồn lực đó. Để tạo lợi thế cạnh tranh bền vững, nguồn lực trọng yếu cần đáp ứng 4 đặc tính trong bài giảng (<em>VRIO lens</em>): <strong>Valuable</strong> (có giá trị), <strong>Rare</strong> (hiếm), <strong>Difficult to imitate</strong> (khó bắt chước) và <strong>Non-substitutable</strong> (khó thay thế). <em>(Ghi chú tham khảo thêm: trong mô hình VRIO kinh điển của quản trị chiến lược, chữ “O” còn nhấn mạnh yếu tố <strong>Organized</strong> — tổ chức sẵn sàng khai thác giá trị.)</em></p>
+
+  <h3 class="sub-heading">4.2. The Digital Transformation Capability (DTC) Framework</h3>
+  <div class="table-wrap">
+    <table class="notebook-table">
+      <thead><tr><th style="width:24%;">Resource Group</th><th style="width:40%;">Core Elements</th><th style="width:36%;">Hoi An Roasters Example</th></tr></thead>
+      <tbody>
+        <tr><td><strong>1. Tangible Resources</strong></td><td>IT systems, IT hardware, digital infrastructure</td><td>Cloud POS, Wi-Fi quán, cảm biến tủ sữa IoT</td></tr>
+        <tr><td><strong>2. Intangible Resources</strong></td><td>Digital culture, organizational digital learning, knowledge accumulation &amp; sharing, digital reputation</td><td>Uy tín thương hiệu địa phương, playbook pha chế dùng chung, văn hóa góp ý mở</td></tr>
+        <tr><td><strong>3. Human Resources</strong></td><td>Digital technical skills, digital leadership, digital relationship skills, digital communication, continuous training</td><td>Quản lý biết đọc BI dashboard &amp; barista thành thạo luồng đặt mobile</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="diagram-frame">
+    <span class="diag-badge">Sơ đồ 4.3 • DTC Framework Convergence</span>
+    <svg viewBox="0 0 740 165" role="img" aria-label="Khung năng lực chuyển đổi số DTC gồm 3 nhóm nguồn lực">
+      <defs><marker id="dtcArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#472d8f"/></marker></defs>
+      <g font-family="Be Vietnam Pro, sans-serif">
+        <rect x="20" y="10" width="250" height="42" rx="7" fill="#d6ecff" stroke="#1b4f82" stroke-width="1.5"/>
+        <text x="145" y="36" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1b4f82">Tangible (Infrastructure, IT, Hardware)</text>
+        <rect x="20" y="62" width="250" height="42" rx="7" fill="#fef0b3" stroke="#6e5307" stroke-width="1.5"/>
+        <text x="145" y="88" text-anchor="middle" font-size="11.5" font-weight="700" fill="#6e5307">Intangible (Culture, Learning, Brand)</text>
+        <rect x="20" y="114" width="250" height="42" rx="7" fill="#ffd6d6" stroke="#8a2936" stroke-width="1.5"/>
+        <text x="145" y="140" text-anchor="middle" font-size="11.5" font-weight="700" fill="#8a2936">Human (Skills, Leadership, Analytics)</text>
+
+        <line x1="272" y1="31" x2="412" y2="75" stroke="#472d8f" stroke-width="2" marker-end="url(#dtcArr)"/>
+        <line x1="272" y1="83" x2="412" y2="83" stroke="#472d8f" stroke-width="2" marker-end="url(#dtcArr)"/>
+        <line x1="272" y1="135" x2="412" y2="91" stroke="#472d8f" stroke-width="2" marker-end="url(#dtcArr)"/>
+
+        <rect x="420" y="42" width="295" height="82" rx="14" fill="#e6dcff" stroke="#472d8f" stroke-width="2.2"/>
+        <text x="567" y="76" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="21" fill="#472d8f">Digital Transformation</text>
+        <text x="567" y="102" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="21" fill="#472d8f">Capability (DTC)</text>
+      </g>
+    </svg>
+  </div>
+
+  <h3 class="sub-heading">4.3. Three Digital Resource Pillars &amp; Employee Skills</h3>
+  <div class="card-grid-2">
+    <div class="mini-card" style="--mc-top:#d4f1e4;">
+      <h4>3 Digital Resource Pillars</h4>
+      <ol class="clean-list" style="margin-bottom:0;">
+        <li><strong>IT Resources:</strong> Software, hardware, devices &amp; core infrastructure.</li>
+        <li><strong>Digital Resources (Knowledge &amp; Learning):</strong> Đào tạo liên tục, chia sẻ &amp; lan tỏa tri thức số nội bộ.</li>
+        <li><strong>External Knowledge:</strong> Đối tác dịch vụ số, đơn vị R&amp;D, đồng sáng tạo (<em>co-creation</em>).</li>
+      </ol>
+    </div>
+    <div class="mini-card" style="--mc-top:#d6ecff;">
+      <h4>3 Nhóm kỹ năng số nhân viên</h4>
+      <ul class="clean-list" style="margin-bottom:0;">
+        <li><strong>Communication &amp; Collaboration:</strong> Lãnh đạo, EQ, storytelling, thuyết trình, đàm phán.</li>
+        <li><strong>Data &amp; Analytical Thinking:</strong> Phân tích dữ liệu, giải quyết vấn đề, tư duy phản biện, coding.</li>
+        <li><strong>Leveraging External Resources:</strong> Hợp tác chiến lược, tích hợp &amp; học hỏi từ đối tác.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sticky warning">
+    <span class="sticky-title">⚠️ Avoid the “hardware-first” trap</span>
+    Mua hệ thống IT hữu hình hiện đại mà bỏ qua văn hóa vô hình và kỹ năng con người sẽ để lại phần mềm đắt tiền nằm phủ bụi. DTC chỉ tăng khi cả 3 nhóm nguồn lực cộng hưởng với nhau.
+  </div>
+</section>
+
+<section id="ch4-lab3" class="chapter-section">
+  <div class="lab-box">
+    <span class="lab-ribbon">🧪 Interactive Lab 4.3</span>
+    <h3>Strategic Resource Evaluator (VRIO Traits)</h3>
+    <p class="lab-desc">Chọn 1 tài sản của <strong>Hoi An Roasters</strong> hoặc bật/tắt 4 tiêu chí để kiểm tra xem nguồn lực đó chỉ tạo lợi thế tạm thời hay <em>sustainable competitive advantage</em>.</p>
+    <div class="btn-row">
+      <button type="button" class="btn-chip" onclick="vrioPreset(1,0,0,0)">Cloud POS mua sẵn</button>
+      <button type="button" class="btn-chip primary" onclick="vrioPreset(1,1,1,1)">Di sản rang xay + dữ liệu khách quen</button>
+    </div>
+    <div class="btn-row">
+      <label class="done-toggle"><input type="checkbox" id="vV" checked /><span>Valuable</span></label>
+      <label class="done-toggle"><input type="checkbox" id="vR" checked /><span>Rare</span></label>
+      <label class="done-toggle"><input type="checkbox" id="vI" checked /><span>Difficult to Imitate</span></label>
+      <label class="done-toggle"><input type="checkbox" id="vN" checked /><span>Non-substitutable</span></label>
+    </div>
+    <div class="lab-output" id="vrioOut"></div>
+  </div>
+</section>
+
+<section id="ch4-s5" class="chapter-section">
+  <div class="section-header">
+    <span class="section-num">05</span>
+    <h2>Putting It All Together — Maturity Check-up của Hoi An Roasters</h2>
+  </div>
+  <div class="case-steps">
+    <div class="case-step"><div class="step-circle">1</div><div><strong>Overall Maturity (DBI):</strong> Chấm 6 trụ cột DBI cho thấy <em>Digital customer experience</em> đạt <strong>Level 3 – Forming (40%–60%)</strong>, trong khi <em>Data and information assets</em> mới ở <strong>Level 2 – Beginning (20%–40%)</strong>.</div></div>
+    <div class="case-step"><div class="step-circle">2</div><div><strong>Data Maturity (MAX DMM):</strong> Đa số quản lý vẫn tải Excel hằng tuần → nằm giữa <strong>Level 1 (Fragmented Data)</strong> và <strong>Level 2 (Decision Support)</strong>. Mục tiêu 12 tháng tới: đạt <strong>Level 3 (Systematic Application)</strong>.</div></div>
+    <div class="case-step"><div class="step-circle">3</div><div><strong>Resource &amp; DTC Alignment:</strong> Thay vì mua thêm server (<em>Tangible</em>), lãnh đạo đầu tư vào chia sẻ video tip giữa các quán (<em>Intangible</em>), huấn luyện quản lý đọc BI dashboard (<em>Human</em>) và hợp tác đối tác công nghệ giao hàng địa phương (<em>External Knowledge</em>).</div></div>
+  </div>
+</section>
+
+<section id="ch4-sources" class="chapter-section">
+  <div class="sticky note-sources">
+    <span class="sticky-title">📚 Sources &amp; Scope</span>
+    <ul class="clean-list" style="margin-bottom:0;">
+      <li><strong>Primary source:</strong> <em>Chương 4: Đánh giá mức độ trưởng thành số</em> (Faculty of Business Administration, University of Economics – University of Danang, DUE, 2026).</li>
+      <li><strong>Referenced readings:</strong> Queiroz, M. M., &amp; Wamba, S. F. (2022), <em>Managing the Digital Transformation</em> (CRC Press); Ma, X. (2023), <em>Methodology for Digital Transformation</em> (Springer Nature).</li>
+      <li><strong>Limitations:</strong> Case <em>Hoi An Roasters</em> là giả định tiếp nối từ Chương 1–3.</li>
+    </ul>
+  </div>
+</section>
+
+
+    <div style="text-align:center; margin-top: 1.4rem;">
+      <button type="button" class="mark-next-btn" id="markAndNextBtn" data-next="./chapter-5-digitization-and-internal-process-digitalization.html">
+        ✓ Đánh dấu đã đọc &amp; sang Ch 05 →
+      </button>
+    </div>
+
+    <nav class="chapter-footer-nav" aria-label="Điều hướng chương">
+      <a class="nav-card" href="./chapter-3-digital-transformation-roadmap.html"><span class="label">← Chương trước</span><strong>Chapter 03: The Digital Transformation Roadmap</strong></a>
+      <a class="nav-card center" href="../index.html">
+        <span class="label">Mục lục tổng hợp</span>
+        <strong>🏠 Digital Transformation (5 Chapters)</strong>
+      </a>
+      <a class="nav-card right" href="./chapter-5-digitization-and-internal-process-digitalization.html"><span class="label">Chương tiếp theo →</span><strong>Chapter 05: Digitization & Internal Process Digitalization</strong></a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    Digital Transformation Study Scrapbook (DUE, 2026) • Chapter 04: Digital Maturity Assessment • Self-contained Offline HTML
+  </footer>
+
+  <script>
+
+(function() {
+  const STORAGE_KEY = "scrapbook_digital_transformation_5ch_progress_v1";
+  const CHAPTER_ID = "ch4";
+
+  function loadProgress() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); }
+    catch { return {}; }
+  }
+  function saveProgress(data) {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); }
+    catch {}
+  }
+
+  // Sync "mark as read" checkbox
+  const toggle = document.getElementById("chapterDoneCheck");
+  const toggleWrap = document.getElementById("chapterDoneLabel");
+  const toggleText = document.getElementById("chapterDoneText");
+
+  function syncDoneUI(isDone) {
+    if (!toggle || !toggleWrap || !toggleText) return;
+    toggle.checked = isDone;
+    toggleWrap.classList.toggle("is-done", isDone);
+    toggleText.textContent = isDone ? "Đã đọc ✓" : "Đánh dấu đã đọc";
+  }
+
+  const prog = loadProgress();
+  syncDoneUI(Boolean(prog[CHAPTER_ID]));
+
+  if (toggle) {
+    toggle.addEventListener("change", () => {
+      const p = loadProgress();
+      p[CHAPTER_ID] = toggle.checked;
+      saveProgress(p);
+      syncDoneUI(toggle.checked);
+    });
+  }
+
+  const markNextBtn = document.getElementById("markAndNextBtn");
+  if (markNextBtn) {
+    markNextBtn.addEventListener("click", () => {
+      const p = loadProgress();
+      p[CHAPTER_ID] = true;
+      saveProgress(p);
+      syncDoneUI(true);
+      const href = markNextBtn.dataset.next;
+      if (href) window.location.href = href;
+    });
+  }
+
+  // Persist chapter learning goal checkboxes
+  document.querySelectorAll("[data-goal]").forEach((cb) => {
+    const key = STORAGE_KEY + "_goals_" + CHAPTER_ID + "_" + cb.dataset.goal;
+    try { cb.checked = localStorage.getItem(key) === "1"; } catch {}
+    cb.addEventListener("change", () => {
+      try { localStorage.setItem(key, cb.checked ? "1" : "0"); } catch {}
+    });
+  });
+
+  // Scroll progress bar
+  const fill = document.getElementById("scrollProgressFill");
+  function updateScroll() {
+    const doc = document.documentElement;
+    const max = doc.scrollHeight - doc.clientHeight;
+    const pct = max > 0 ? Math.min(100, Math.max(0, (doc.scrollTop / max) * 100)) : 0;
+    if (fill) fill.style.width = pct.toFixed(1) + "%";
+  }
+  window.addEventListener("scroll", updateScroll, { passive: true });
+  updateScroll();
+
+  // Scroll-spy for ToC pills
+  const pills = Array.from(document.querySelectorAll(".toc-pill"));
+  const sections = pills
+    .map((p) => document.querySelector(p.getAttribute("href")))
+    .filter(Boolean);
+
+  if ("IntersectionObserver" in window && sections.length) {
+    const io = new IntersectionObserver((entries) => {
+      const visible = entries.filter((e) => e.isIntersecting)
+        .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+      if (!visible.length) return;
+      const id = "#" + visible[0].target.id;
+      pills.forEach((p) => p.classList.toggle("active", p.getAttribute("href") === id));
+    }, { rootMargin: "-115px 0px -65% 0px", threshold: 0.01 });
+    sections.forEach((s) => io.observe(s));
+  }
+})();
+
+
+// Lab 4.1: Vietnam DBI Calculator & Radar Chart
+const dbiNames = ["CX", "Strategy", "Infra & Tech", "Operations", "Culture", "Data Assets"];
+function dbiLevel(s) {
+  if (s < 10) return { lv: 0, label: "Level 0 — Chưa khởi động (Not started)", cls: "sp-bad" };
+  if (s <= 20) return { lv: 1, label: "Level 1 — Khởi động (Starting)", cls: "sp-bad" };
+  if (s <= 40) return { lv: 2, label: "Level 2 — Bắt đầu (Beginning)", cls: "sp-warn" };
+  if (s <= 60) return { lv: 3, label: "Level 3 — Hình thành (Forming)", cls: "sp-info" };
+  if (s <= 80) return { lv: 4, label: "Level 4 — Nâng cao (Advanced)", cls: "sp-good" };
+  return { lv: 5, label: "Level 5 — Dẫn dắt (Leading)", cls: "sp-good" };
+}
+function loadDBIPreset(kind) {
+  const vals = kind === "har" ? [52, 48, 55, 42, 38, 30] : kind === "early" ? [18, 15, 22, 14, 16, 10] : [90, 88, 92, 85, 84, 89];
+  vals.forEach((v, i) => document.getElementById("dbi" + i).value = v);
+  updateDBI();
+}
+function updateDBI() {
+  const vals = [0,1,2,3,4,5].map(i => {
+    const v = +document.getElementById("dbi" + i).value;
+    document.getElementById("dbi" + i + "v").textContent = v + "%";
+    return v;
+  });
+  const avg = vals.reduce((a, b) => a + b, 0) / 6;
+  const info = dbiLevel(avg);
+  const minIdx = vals.indexOf(Math.min(...vals));
+  dbiResult.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.4rem;margin-bottom:0.3rem;">
+    <strong>DBI trung bình: ${avg.toFixed(1)}%</strong><span class="status-pill ${info.cls}">${info.label}</span></div>
+    <div style="font-size:0.81rem;color:#5f5b52;">Điểm nghẽn cần ưu tiên: <strong>${dbiNames[minIdx]} (${vals[minIdx]}% — ${dbiLevel(vals[minIdx]).label.split("—")[0].trim()})</strong></div>`;
+  drawDBIRadar(vals);
+}
+function drawDBIRadar(vals) {
+  const svg = document.getElementById("dbiRadar");
+  const cx = 160, cy = 148, R = 98;
+  const pt = (i, r) => {
+    const ang = -Math.PI / 2 + (i * 2 * Math.PI) / 6;
+    return [cx + r * Math.cos(ang), cy + r * Math.sin(ang)];
+  };
+  let out = "";
+  [20, 40, 60, 80, 100].forEach(pct => {
+    const pts = [0,1,2,3,4,5].map(i => pt(i, (pct / 100) * R).map(n => n.toFixed(1)).join(",")).join(" ");
+    out += `<polygon points="${pts}" fill="none" stroke="#d8cfbe" stroke-width="${pct === 100 ? 1.4 : 0.9}" stroke-dasharray="${pct === 100 ? '' : '3 3'}"/>`;
+  });
+  [0,1,2,3,4,5].forEach(i => {
+    const [x, y] = pt(i, R);
+    out += `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#c2b69d" stroke-width="1"/>`;
+    const [lx, ly] = pt(i, R + 22);
+    out += `<text x="${lx.toFixed(1)}" y="${(ly + 4).toFixed(1)}" text-anchor="middle" font-size="10.2" font-weight="600" fill="#2b2b2b">${dbiNames[i]}</text>`;
+  });
+  const dataPts = vals.map((v, i) => pt(i, (v / 100) * R).map(n => n.toFixed(1)).join(",")).join(" ");
+  out += `<polygon points="${dataPts}" fill="#8a2936" fill-opacity="0.24" stroke="#8a2936" stroke-width="2.2"/>`;
+  vals.forEach((v, i) => {
+    const [px, py] = pt(i, (v / 100) * R);
+    out += `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="4" fill="#8a2936" stroke="#fff" stroke-width="1.3"/>`;
+  });
+  svg.innerHTML = out;
+}
+[0,1,2,3,4,5].forEach(i => document.getElementById("dbi" + i).addEventListener("input", updateDBI));
+updateDBI();
+
+// Lab 4.2: MAX DMM Ladder
+const maxLevels = [
+  ["L0 • No Data Use", "Quyết định hoàn toàn theo cảm tính chủ quan.", "Bước lên L1: Bắt đầu số hóa hóa đơn và ghi nhận dữ liệu cơ bản."],
+  ["L1 • Fragmented Data", "Dữ liệu rời rạc, dung lượng nhỏ (các file Excel tách lẻ).", "Bước lên L2: Gom dữ liệu về kho chung và lập báo cáo phân tích đầu tiên."],
+  ["L2 • Decision Support", "Phân tích phụ thuộc vào đội ngũ kỹ thuật chuyên trách.", "Bước lên L3: Chuẩn hóa nền tảng BI/Analytics để các phòng ban dùng có hệ thống."],
+  ["L3 • Systematic Application", "Dữ liệu áp dụng có hệ thống với công nghệ làm lõi (mục tiêu 12 tháng của Hoi An Roasters!).", "Bước lên L4: Tự động đưa insight ra thẳng đơn vị kinh doanh real-time."],
+  ["L4 • Digital Operations", "Công nghệ là lõi, dữ liệu chủ động trao quyền cho từng đơn vị.", "Bước lên L5: Để AI & dữ liệu dẫn dắt đổi mới mô hình kinh doanh."],
+  ["L5 • Data-Driven", "Dữ liệu dẫn dắt toàn doanh nghiệp, đổi mới & chuyển đổi liên tục.", "Duy trì văn hóa thử nghiệm và bảo mật dữ liệu vững mạnh."]
+];
+const mb = document.getElementById("maxBtns");
+function selMax(i) {
+  Array.from(mb.children).forEach((b, k) => b.classList.toggle("active", k === i));
+  const m = maxLevels[i];
+  maxOut.innerHTML = `<strong>${m[0]}</strong><p style="margin:0.3rem 0;">${m[1]}</p><div style="font-size:0.83rem;color:#1f5c41;"><strong>→ Next step:</strong> ${m[2]}</div>`;
+}
+maxLevels.forEach((m, i) => {
+  const b = document.createElement("button"); b.type = "button"; b.className = "btn-chip"; b.textContent = "Level " + i;
+  b.onclick = () => selMax(i); mb.appendChild(b);
+});
+selMax(1);
+
+// Lab 4.3: VRIO Evaluator
+function vrioPreset(v, r, i, n) { vV.checked = !!v; vR.checked = !!r; vI.checked = !!i; vN.checked = !!n; updateVRIO(); }
+function updateVRIO() {
+  const v = vV.checked, r = vR.checked, i = vI.checked, n = vN.checked;
+  let badge = "sp-bad", res = "Bất lợi cạnh tranh (Competitive Disadvantage)";
+  if (!v) {}
+  else if (!r) { badge = "sp-warn"; res = "Cân bằng cạnh tranh (Competitive Parity) — Đối thủ dễ mua tương tự."; }
+  else if (!i) { badge = "sp-info"; res = "Lợi thế tạm thời (Temporary Advantage) — Đối thủ sẽ sớm bắt chước."; }
+  else if (!n) { badge = "sp-info"; res = "Lợi thế trung hạn — Vẫn có nguy cơ bị thay thế bằng giải pháp khác."; }
+  else { badge = "sp-good"; res = "Lợi thế cạnh tranh BỀN VỮNG (Sustainable Competitive Advantage)!"; }
+  vrioOut.innerHTML = `<span class="status-pill ${badge}">${res}</span>`;
+}
+[vV, vR, vI, vN].forEach(el => el.addEventListener("change", updateVRIO));
+updateVRIO();
+
+  </script>
+</body>
+</html>

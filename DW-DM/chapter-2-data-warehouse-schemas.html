@@ -1,0 +1,1511 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 02: Data Warehouse Schemas — MIS3009 Study Scrapbook</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Patrick+Hand&display=swap" rel="stylesheet" />
+  <style>
+    
+:root {
+  --paper: #fbf8f1;
+  --paper-alt: #f4efe6;
+  --paper-card: #fffdf9;
+  --ink: #2b2b2b;
+  --ink-muted: #5a554c;
+  --line: #ddd5c4;
+  --dot: rgba(130, 118, 96, 0.22);
+
+  --mint: #d4f1e4;
+  --mint-dark: #256f50;
+  --butter: #fef0b3;
+  --butter-dark: #806312;
+  --coral: #ffd6d6;
+  --coral-dark: #9c2b2b;
+  --sky: #d6ecff;
+  --sky-dark: #1d5d96;
+  --lavender: #e6dcff;
+  --lavender-dark: #4f319e;
+  --peach: #ffe3c8;
+  --peach-dark: #9a4b14;
+  --sage: #e2f0cb;
+  --sage-dark: #3f6a1a;
+
+  --pin-red: #d94f4f;
+  --pin-blue: #3b82c4;
+  --pin-green: #3f9c6d;
+  --pin-amber: #c98a1c;
+
+  --shadow-card: 0 6px 16px rgba(64, 52, 34, 0.08), 0 2px 4px rgba(64, 52, 34, 0.05);
+  --shadow-hover: 0 12px 26px rgba(64, 52, 34, 0.13), 0 4px 10px rgba(64, 52, 34, 0.07);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(var(--dot) 1.25px, transparent 1.25px),
+    linear-gradient(to bottom, rgba(255,255,255,0.45), rgba(244,239,230,0.4));
+  background-size: 24px 24px, 100% 100%;
+  color: var(--ink);
+  line-height: 1.68;
+  min-height: 100vh;
+}
+
+/* Sticky ribbon */
+.ribbon {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(251, 248, 241, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1.5px dashed var(--line);
+  padding: 0.55rem 1rem;
+}
+.ribbon-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+.ribbon-left {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+.back-home {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1rem;
+  text-decoration: none;
+  color: var(--ink);
+  background: var(--butter);
+  border: 1px solid #e2cc6f;
+  padding: 0.18rem 0.7rem;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.back-home:hover { transform: translateY(-1px); box-shadow: 0 3px 6px rgba(0,0,0,0.08); }
+.ribbon-brand {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--ink);
+}
+.ribbon-brand .dot-badge {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent-dot, var(--pin-red));
+  display: inline-block;
+  box-shadow: inset -1.5px -1.5px 0 rgba(0,0,0,0.18);
+}
+.ribbon-right {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+.done-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  cursor: pointer;
+  background: var(--paper-card);
+  border: 1px solid var(--line);
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  user-select: none;
+  transition: all 0.2s;
+}
+.done-toggle.checked {
+  background: var(--mint);
+  border-color: #82cca7;
+  color: var(--mint-dark);
+}
+.done-toggle input { accent-color: var(--pin-green); cursor: pointer; }
+.nav-mini {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 0.95rem;
+  text-decoration: none;
+  color: var(--ink-muted);
+  background: var(--paper-card);
+  border: 1px solid var(--line);
+  padding: 0.16rem 0.6rem;
+  border-radius: 999px;
+  transition: all 0.18s ease;
+}
+.nav-mini:hover { color: var(--ink); border-color: var(--ink); }
+.scroll-progress-wrap {
+  width: 100%;
+  height: 3px;
+  background: transparent;
+  position: absolute;
+  left: 0;
+  bottom: -1.5px;
+}
+.scroll-progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #7ec8a0, #5b9bd5, #d9825c);
+  transition: width 0.08s linear;
+}
+
+/* Container */
+.container {
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 3.5rem;
+}
+
+/* TOC Pills */
+.toc-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0 0 1.8rem;
+  padding: 0.75rem 0.9rem;
+  background: rgba(255, 253, 249, 0.82);
+  border: 1px dashed #cfc5b0;
+  border-radius: 8px;
+  align-items: center;
+}
+.toc-label {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1rem;
+  color: var(--ink-muted);
+  margin-right: 0.25rem;
+}
+.toc-bar a {
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-decoration: none;
+  color: var(--ink);
+  background: var(--paper-alt);
+  border: 1px solid var(--line);
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  transition: all 0.15s ease;
+}
+.toc-bar a:hover {
+  background: var(--ch-color, var(--butter));
+  border-color: rgba(43,43,43,0.2);
+  transform: translateY(-1px);
+}
+
+/* Hero Banner */
+.hero {
+  position: relative;
+  background: var(--paper-card);
+  border: 1.5px solid var(--line);
+  border-radius: 6px;
+  padding: 2.35rem 1.9rem 2rem;
+  margin-bottom: 1.6rem;
+  box-shadow: var(--shadow-card);
+  transform: rotate(-0.35deg);
+}
+.hero::before, .hero::after {
+  content: "";
+  position: absolute;
+  width: 112px;
+  height: 26px;
+  top: -13px;
+  opacity: 0.82;
+  border-left: 2px dotted rgba(255,255,255,0.75);
+  border-right: 2px dotted rgba(255,255,255,0.75);
+  box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+  pointer-events: none;
+}
+.hero::before { left: 6%; background: var(--tape-1, var(--butter)); transform: rotate(-4deg); }
+.hero::after { right: 6%; background: var(--tape-2, var(--mint)); transform: rotate(3.5deg); }
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  margin-bottom: 0.7rem;
+}
+.ch-tag {
+  display: inline-block;
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.05rem;
+  background: var(--ch-color, var(--mint));
+  color: var(--ink);
+  padding: 0.18rem 0.85rem;
+  border-radius: 4px;
+  transform: rotate(-1deg);
+  border: 1px solid rgba(43,43,43,0.1);
+}
+.course-tag {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  background: var(--paper-alt);
+  padding: 0.18rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+}
+.hero h1 {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: clamp(2rem, 4.5vw, 2.95rem);
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--ink);
+  margin-bottom: 0.5rem;
+}
+.hero-subtitle {
+  font-size: 0.98rem;
+  color: var(--ink-muted);
+  max-width: 780px;
+}
+
+/* Section cards */
+.section-card {
+  position: relative;
+  background: var(--paper-card);
+  border: 1.5px solid var(--line);
+  border-radius: 6px;
+  padding: 1.8rem 1.75rem 1.7rem;
+  margin-bottom: 2rem;
+  box-shadow: var(--shadow-card);
+}
+.section-card.tilted-l { transform: rotate(-0.25deg); }
+.section-card.tilted-r { transform: rotate(0.25deg); }
+.section-card.tilted-l:hover, .section-card.tilted-r:hover { transform: rotate(0deg); }
+.washi-top {
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  width: 96px;
+  height: 22px;
+  transform: translateX(-50%) rotate(var(--tape-tilt, -1.5deg));
+  background: var(--tape-bg, var(--butter));
+  opacity: 0.85;
+  border-left: 2px dotted rgba(255,255,255,0.75);
+  border-right: 2px dotted rgba(255,255,255,0.75);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+  pointer-events: none;
+}
+
+h2.sec-title {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: clamp(1.55rem, 3vw, 2rem);
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--ink);
+  padding-bottom: 0.45rem;
+  margin-bottom: 1rem;
+  border-bottom: 1.5px dashed var(--line);
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+.sec-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  height: 30px;
+  padding: 0 0.4rem;
+  border-radius: 6px;
+  background: var(--ch-color, var(--mint));
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.15rem;
+  border: 1px solid rgba(43,43,43,0.12);
+}
+h3.sub-title {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.38rem;
+  font-weight: 400;
+  color: var(--ink);
+  margin: 1.4rem 0 0.55rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+h3.sub-title::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--ch-color, var(--butter));
+  border: 1.5px solid rgba(43,43,43,0.35);
+  display: inline-block;
+  flex-shrink: 0;
+}
+h4.mini-title {
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 1rem 0 0.4rem;
+}
+p { margin-bottom: 0.85rem; font-size: 0.94rem; }
+p:last-child { margin-bottom: 0; }
+ul, ol { margin: 0.5rem 0 0.95rem 1.35rem; font-size: 0.93rem; }
+li { margin-bottom: 0.42rem; }
+li:last-child { margin-bottom: 0; }
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.84em;
+  background: #f1eadc;
+  color: #3a2d1b;
+  padding: 0.08rem 0.35rem;
+  border-radius: 4px;
+  border: 1px solid #e2d8c5;
+}
+
+/* Sticky notes / Callouts */
+.note-box {
+  position: relative;
+  border-radius: 4px;
+  padding: 1.05rem 1.25rem 1.05rem 1.3rem;
+  margin: 1.15rem 0;
+  box-shadow: 0 4px 12px rgba(64, 52, 34, 0.07);
+  font-size: 0.91rem;
+}
+.note-box::before {
+  content: "";
+  position: absolute;
+  top: -7px;
+  left: 26px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.22), inset -2px -2px 0 rgba(0,0,0,0.18);
+}
+.note-box .note-head {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.18rem;
+  font-weight: 400;
+  margin-bottom: 0.3rem;
+  display: block;
+}
+.note-abstract { background: #eef6ff; border: 1px solid #b8d6f3; border-left: 4px solid #3b82c4; }
+.note-abstract::before { background: var(--pin-blue); }
+.note-tip { background: #e8f8f0; border: 1px solid #a9dec2; border-left: 4px solid #3f9c6d; }
+.note-tip::before { background: var(--pin-green); }
+.note-warning { background: #fff0ed; border: 1px solid #f0b8ae; border-left: 4px solid #d94f4f; }
+.note-warning::before { background: var(--pin-red); }
+.note-example { background: #fff7cf; border: 1px solid #e7d478; border-left: 4px solid #c9971c; }
+.note-example::before { background: var(--pin-amber); }
+.note-source { background: #f4f1ea; border: 1px dashed #c4bba8; font-size: 0.85rem; color: var(--ink-muted); }
+.note-source::before { display: none; }
+
+/* Ruled notebook tables */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 1rem 0 1.2rem;
+  border-radius: 6px;
+  border: 1.5px solid #d5cab4;
+  background: #fffdf8;
+  box-shadow: 0 3px 8px rgba(64, 52, 34, 0.05);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  text-align: left;
+}
+thead th {
+  background: var(--ch-color, #efe6d4);
+  color: var(--ink);
+  font-weight: 700;
+  padding: 0.65rem 0.8rem;
+  border-bottom: 2px solid #c9bda5;
+  white-space: nowrap;
+}
+tbody td {
+  padding: 0.58rem 0.8rem;
+  border-bottom: 1px dashed #e2dac9;
+  vertical-align: top;
+}
+tbody tr:nth-child(even) { background: rgba(244, 239, 230, 0.42); }
+tbody tr:last-child td { border-bottom: none; }
+tbody tr.row-keep { background: rgba(212, 241, 228, 0.45); }
+tbody tr.row-prune { background: rgba(255, 214, 214, 0.35); color: #6e4545; }
+tbody tr.row-highlight { background: rgba(254, 240, 179, 0.55); font-weight: 600; }
+
+/* Diagram frames */
+.diagram-card {
+  background: #fdfbf5;
+  background-image: linear-gradient(rgba(160,148,125,0.08) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(160,148,125,0.08) 1px, transparent 1px);
+  background-size: 20px 20px;
+  border: 1.5px dashed #c8bca4;
+  border-radius: 8px;
+  padding: 1rem 0.85rem 0.75rem;
+  margin: 1.15rem 0 1.25rem;
+  text-align: center;
+  overflow-x: auto;
+}
+.diagram-card svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+  font-family: "Be Vietnam Pro", sans-serif;
+}
+.diagram-caption {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1rem;
+  color: var(--ink-muted);
+  margin-top: 0.55rem;
+}
+
+/* Grids & Pillar cards */
+.mini-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin: 1rem 0 1.2rem;
+}
+.mini-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+  margin: 1rem 0 1.2rem;
+}
+.polaroid-mini {
+  background: #fffdf9;
+  border: 1.5px solid var(--line);
+  border-radius: 6px;
+  padding: 1rem 1.05rem;
+  box-shadow: 0 3px 9px rgba(64, 52, 34, 0.06);
+  position: relative;
+  border-top: 5px solid var(--card-accent, var(--ch-color, var(--butter)));
+}
+.polaroid-mini h4 {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.22rem;
+  font-weight: 400;
+  margin-bottom: 0.35rem;
+  color: var(--ink);
+}
+.polaroid-mini p, .polaroid-mini ul { font-size: 0.87rem; color: var(--ink-muted); margin-bottom: 0; }
+
+/* Math formulas */
+.math-block {
+  background: #faf5e8;
+  border: 1.5px solid #dfd3ba;
+  border-left: 4px solid #7c6742;
+  border-radius: 6px;
+  padding: 0.85rem 1.1rem;
+  margin: 0.85rem 0 1rem;
+  overflow-x: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  font-family: "Cambria Math", "Times New Roman", Georgia, serif;
+  font-size: 1.06rem;
+  color: #241f18;
+}
+.math-inline {
+  font-family: "Cambria Math", "Times New Roman", Georgia, serif;
+  font-style: italic;
+  font-size: 1.02em;
+}
+.frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: middle;
+  margin: 0 0.22rem;
+  line-height: 1.15;
+  font-size: 0.92em;
+}
+.frac > span:first-child {
+  border-bottom: 1.4px solid currentColor;
+  padding: 0 0.3rem 0.1rem;
+}
+.frac > span:last-child { padding: 0.1rem 0.3rem 0; }
+
+/* Code snippets */
+.code-card {
+  position: relative;
+  background: #272822;
+  color: #f4f1ea;
+  border-radius: 8px;
+  margin: 1rem 0 1.2rem;
+  overflow: hidden;
+  border: 1.5px solid #3f3d36;
+  box-shadow: 0 5px 14px rgba(0,0,0,0.12);
+}
+.code-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.42rem 0.85rem;
+  background: #33322c;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.76rem;
+  color: #ddd6c5;
+}
+.copy-btn {
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: #fff;
+  font-family: "Be Vietnam Pro", sans-serif;
+  font-size: 0.74rem;
+  padding: 0.18rem 0.55rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.copy-btn:hover { background: rgba(255,255,255,0.24); }
+.code-card pre {
+  margin: 0;
+  padding: 0.9rem 1rem;
+  overflow-x: auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.82rem;
+  line-height: 1.55;
+}
+
+/* Badges */
+.badge {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 0.12rem 0.48rem;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+.badge-keep { background: var(--mint); color: var(--mint-dark); border: 1px solid #9bd8ba; }
+.badge-prune { background: var(--coral); color: var(--coral-dark); border: 1px solid #efb0b0; }
+.badge-info { background: var(--sky); color: var(--sky-dark); border: 1px solid #a8d2f7; }
+.badge-warn { background: var(--butter); color: var(--butter-dark); border: 1px solid #e6cd6e; }
+
+/* Collapsible details */
+details.folder-toggle {
+  background: #faf6ec;
+  border: 1.5px solid #d5cab4;
+  border-radius: 6px;
+  margin: 1rem 0;
+  overflow: hidden;
+}
+details.folder-toggle summary {
+  cursor: pointer;
+  padding: 0.65rem 1rem;
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.15rem;
+  background: #f2ead8;
+  color: var(--ink);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  user-select: none;
+}
+details.folder-toggle summary::before {
+  content: "▸";
+  display: inline-block;
+  transition: transform 0.2s;
+  font-size: 0.95rem;
+}
+details.folder-toggle[open] summary::before { transform: rotate(90deg); }
+details.folder-toggle .folder-body {
+  padding: 0.9rem 1.1rem;
+  border-top: 1px dashed #d5cab4;
+  font-size: 0.91rem;
+}
+
+/* Interactive Lab */
+.lab-card {
+  position: relative;
+  background: #f7fbff;
+  border: 2px solid #9cc2e5;
+  border-radius: 8px;
+  padding: 1.35rem 1.35rem 1.25rem;
+  margin: 1.35rem 0;
+  box-shadow: 0 6px 16px rgba(34, 72, 112, 0.08);
+}
+.lab-badge {
+  position: absolute;
+  top: -12px;
+  left: 18px;
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 0.98rem;
+  background: #3b82c4;
+  color: #fff;
+  padding: 0.1rem 0.75rem;
+  border-radius: 999px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.12);
+}
+.lab-title {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.4rem;
+  color: #1d4e7d;
+  margin: 0.2rem 0 0.55rem;
+}
+.lab-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0.85rem;
+  margin: 0.85rem 0 1rem;
+}
+.lab-field label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #2b3f54;
+  margin-bottom: 0.25rem;
+}
+.lab-field input[type="range"] { width: 100%; accent-color: #3b82c4; }
+.lab-field input[type="number"],
+.lab-field input[type="text"],
+.lab-field select,
+.lab-field textarea {
+  width: 100%;
+  padding: 0.42rem 0.6rem;
+  font-family: inherit;
+  font-size: 0.86rem;
+  border: 1.5px solid #b6cde3;
+  border-radius: 6px;
+  background: #fff;
+  color: var(--ink);
+}
+.lab-btn {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.02rem;
+  background: #3b82c4;
+  color: #fff;
+  border: none;
+  padding: 0.38rem 0.9rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: transform 0.12s, background 0.15s;
+}
+.lab-btn:hover { background: #2c6aa3; transform: translateY(-1px); }
+.lab-btn.secondary {
+  background: #fff;
+  color: #24517d;
+  border: 1.5px solid #9cc2e5;
+}
+.lab-btn.secondary.active {
+  background: #1d4e7d;
+  color: #fff;
+  border-color: #1d4e7d;
+}
+.btn-row { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 0.55rem 0 0.8rem; }
+.lab-output {
+  background: #fff;
+  border: 1.5px dashed #9cc2e5;
+  border-radius: 6px;
+  padding: 0.9rem 1rem;
+  font-size: 0.9rem;
+}
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+  gap: 0.65rem;
+  margin: 0.65rem 0;
+}
+.kpi-box {
+  background: #f4f8fc;
+  border: 1px solid #c6dcf0;
+  border-radius: 6px;
+  padding: 0.55rem 0.65rem;
+  text-align: center;
+}
+.kpi-box .kpi-val {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.55rem;
+  color: #1c4e80;
+  line-height: 1.15;
+}
+.kpi-box .kpi-lbl { font-size: 0.75rem; color: var(--ink-muted); font-weight: 600; }
+
+/* Timeline / Steps */
+.step-list { list-style: none; margin: 0.8rem 0 1rem; padding: 0; }
+.step-list li {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  margin-bottom: 0.72rem;
+  padding: 0.62rem 0.8rem;
+  background: #faf6ed;
+  border: 1px solid #e3dac7;
+  border-radius: 6px;
+}
+.step-num {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--ch-color, var(--butter));
+  border: 1.5px solid rgba(43,43,43,0.2);
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.05rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+}
+
+/* Prev/Next Nav */
+.chapter-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 2.2rem;
+  padding-top: 1.4rem;
+  border-top: 1.5px dashed var(--line);
+  flex-wrap: wrap;
+}
+.nav-card {
+  flex: 1 1 240px;
+  text-decoration: none;
+  color: var(--ink);
+  background: var(--paper-card);
+  border: 1.5px solid var(--line);
+  border-radius: 6px;
+  padding: 0.85rem 1.1rem;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.nav-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); border-color: #b8aa8f; }
+.nav-card .nav-dir { font-size: 0.76rem; font-weight: 700; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.nav-card .nav-title { font-family: "Patrick Hand", cursive, sans-serif; font-size: 1.3rem; margin-top: 0.1rem; }
+.nav-card.next { text-align: right; }
+
+footer {
+  text-align: center;
+  padding: 1.4rem 1rem 2rem;
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.02rem;
+  color: var(--ink-muted);
+  border-top: 1.5px dashed var(--line);
+}
+
+/* Back to top */
+.to-top {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1.5px solid #c7ba9f;
+  background: var(--butter);
+  color: var(--ink);
+  font-size: 1.15rem;
+  cursor: pointer;
+  box-shadow: var(--shadow-card);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+  z-index: 45;
+}
+.to-top.show { opacity: 1; pointer-events: auto; }
+.to-top:hover { transform: translateY(-3px); }
+
+@media (max-width: 640px) {
+  .container { padding: 1.35rem 0.9rem 2.8rem; }
+  .hero, .section-card { padding: 1.35rem 1.05rem; transform: none !important; }
+  .section-card.tilted-l, .section-card.tilted-r { transform: none !important; }
+  .nav-card.next { text-align: left; }
+}
+
+    :root {
+      --ch-color: #d6ecff;
+      --tape-1: #ffd6d6;
+      --tape-2: #d4f1e4;
+      --accent-dot: #3b82c4;
+    }
+  </style>
+</head>
+<body data-chapter-id="ch2">
+  <nav class="ribbon" aria-label="Điều hướng chương học">
+    <div class="ribbon-inner">
+      <div class="ribbon-left">
+        <a class="back-home" href="../index.html">← Mục lục</a>
+        <div class="ribbon-brand">
+          <span class="dot-badge" aria-hidden="true"></span>
+          <span>Chapter 02 • Data Warehouse Schemas</span>
+        </div>
+      </div>
+      <div class="ribbon-right">
+        <a class="nav-mini" href="chapter-1-data-warehouse-overview.html">← Ch 01</a>
+        <a class="nav-mini" href="chapter-3-olap.html">Ch 03 →</a>
+        <label class="done-toggle" id="doneToggleLabel">
+          <input type="checkbox" id="chapterDoneChk" />
+          <span>Đánh dấu đã đọc</span>
+        </label>
+      </div>
+    </div>
+    <div class="scroll-progress-wrap"><div class="scroll-progress-bar" id="scrollProgressBar"></div></div>
+  </nav>
+
+  <main class="container">
+    <header class="hero">
+      <div class="hero-meta">
+        <span class="ch-tag">Chapter 02</span>
+        <span class="course-tag">MIS3009 • Data Warehousing (Part I)</span>
+      </div>
+      <h1>Data Warehouse Schemas</h1>
+      <p class="hero-subtitle">Thiết kế lược đồ đa chiều cho Data Warehouse: Dimensions, Hierarchies, Measures, 3 loại Fact Table, Star / Snowflake / Galaxy Schema và triển khai SSIS.</p>
+    </header>
+
+    <nav class="toc-bar" aria-label="Mục lục nhanh">
+      <span class="toc-label">Mục lục:</span>
+      <a href="#sec1">1. Big Picture</a><a href="#sec2">2. Building Blocks</a><a href="#sec3">3. Star Schema</a><a href="#sec4">4. Snowflake Schema</a><a href="#sec5">5. Galaxy Schema</a><a href="#sec6">6. ABC Retail & SSIS</a>
+    </nav>
+
+    
+<div class="note-box note-abstract">
+  <span class="note-head">Tổng quan chương học (Chapter Overview)</span>
+  <p><strong>Câu hỏi trung tâm:</strong> Làm thế nào tổ chức các bảng, khóa và chỉ số bên trong Data Warehouse để analyst có thể truy vấn hiệu quả kinh doanh nhiều năm từ mọi góc nhìn mà không hy sinh tốc độ hay tính toàn vẹn dữ liệu?</p>
+  <p><strong>Kiến thức nền cần có:</strong> Lý do bảng 3NF gặp khó khăn với tác vụ phân tích, vai trò pipeline ETL và 4 đặc trưng của Data Warehouse từ Chương 1.</p>
+  <ul>
+    <li>Định nghĩa và phân biệt 4 khối xây dựng của <strong>Dimensional Modeling</strong>: <strong>Dimensions</strong>, <strong>Measures</strong> (additive, semi-additive, non-additive), <strong>Fact Tables</strong> (transaction, periodic snapshot, accumulating snapshot) và <strong>Data Cubes</strong>.</li>
+    <li>Thiết kế <strong>Star Schema</strong> cho một quy trình nghiệp vụ và giải thích vì sao phi chuẩn hóa (denormalization) tăng tốc truy vấn.</li>
+    <li>Chuẩn hóa phân cấp dimension thành <strong>Snowflake Schema</strong> và đánh giá đánh đổi lưu trữ vs. hiệu năng.</li>
+    <li>Mô hình hóa phân tích đa quy trình doanh nghiệp bằng <strong>Galaxy (Fact Constellation) Schema</strong> với conformed dimensions.</li>
+    <li>Truy vết pipeline <strong>SSIS</strong> end-to-end nạp dữ liệu phẳng vào Star Schema và ràng buộc foreign keys.</li>
+  </ul>
+</div>
+
+<section class="section-card tilted-l" id="sec1">
+  <div class="washi-top" style="--tape-bg:#ffd6d6;--tape-tilt:-2deg;"></div>
+  <h2 class="sec-title"><span class="sec-num">1</span> Bức tranh toàn cảnh (The Big Picture)</h2>
+  <p>Ở Chương 1, <strong>OmniShop</strong> đã đưa dữ liệu giao dịch rời rạc ra khỏi cơ sở dữ liệu 3NF vào Enterprise Data Warehouse. Nhưng nếu chỉ chép nguyên bảng 3NF vào DW thì truy vấn phân tích vẫn rất chậm: trả lời câu hỏi <em>“Doanh thu Q1 nhóm Electronics tại các cửa hàng Đà Nẵng theo hạng thành viên là bao nhiêu?”</em> buộc DB engine nối hàng chục bảng nhỏ lẻ.</p>
+  <p>Để dữ liệu lịch sử trực quan và siêu nhanh khi truy vấn, Data Warehouse chuyển sang <strong>Dimensional Modeling</strong> — tách rõ các <em>con số đo lường nghiệp vụ</em> (Facts/Measures) khỏi <em>ngữ cảnh mô tả xung quanh</em> (Dimensions).</p>
+
+  <div class="diagram-card">
+    <svg viewBox="0 0 880 185" width="880" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sơ đồ tiến hóa từ Building Blocks sang Star, Snowflake, Galaxy và SSIS">
+      <defs>
+        <marker id="arr2a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#3a332a"/>
+        </marker>
+      </defs>
+      <rect x="12" y="18" width="290" height="148" rx="9" fill="#eef6ff" stroke="#7fb0df" stroke-width="1.5" stroke-dasharray="5,4"/>
+      <text x="157" y="38" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e5282">1. Core Building Blocks</text>
+      <rect x="26" y="52" width="118" height="44" rx="6" fill="#d6ecff" stroke="#2b2b2b" stroke-width="1.3"/>
+      <text x="85" y="71" text-anchor="middle" font-size="10.5" font-weight="600">Dimensions &amp;</text>
+      <text x="85" y="85" text-anchor="middle" font-size="10.5" font-weight="600">Hierarchies</text>
+      <rect x="26" y="108" width="118" height="44" rx="6" fill="#d6ecff" stroke="#2b2b2b" stroke-width="1.3"/>
+      <text x="85" y="127" text-anchor="middle" font-size="10.5" font-weight="600">Measures &amp;</text>
+      <text x="85" y="141" text-anchor="middle" font-size="10.5" font-weight="600">Fact Tables</text>
+      <rect x="172" y="76" width="114" height="52" rx="6" fill="#fef0b3" stroke="#2b2b2b" stroke-width="1.4"/>
+      <text x="229" y="99" text-anchor="middle" font-size="10.5" font-weight="700">Multidimensional</text>
+      <text x="229" y="114" text-anchor="middle" font-size="10.5" font-weight="700">Data Cube</text>
+      <path d="M 144 74 L 172 95" stroke="#3a332a" stroke-width="1.4" marker-end="url(#arr2a)"/>
+      <path d="M 144 130 L 172 108" stroke="#3a332a" stroke-width="1.4" marker-end="url(#arr2a)"/>
+
+      <rect x="330" y="18" width="356" height="148" rx="9" fill="#eaf8f1" stroke="#76b695" stroke-width="1.5" stroke-dasharray="5,4"/>
+      <text x="508" y="38" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1d5c3d">2. Schema Topologies</text>
+      <rect x="346" y="68" width="96" height="66" rx="7" fill="#d4f1e4" stroke="#2b2b2b" stroke-width="1.5"/>
+      <text x="394" y="95" text-anchor="middle" font-size="11.5" font-weight="700">Star</text>
+      <text x="394" y="111" text-anchor="middle" font-size="9.5" fill="#23543d">Denormalized</text>
+      <text x="394" y="123" text-anchor="middle" font-size="9" fill="#23543d">Fast Reads</text>
+
+      <rect x="462" y="68" width="98" height="66" rx="7" fill="#ffe3c8" stroke="#2b2b2b" stroke-width="1.5"/>
+      <text x="511" y="95" text-anchor="middle" font-size="11.5" font-weight="700">Snowflake</text>
+      <text x="511" y="111" text-anchor="middle" font-size="9.5" fill="#6b4220">Normalized</text>
+      <text x="511" y="123" text-anchor="middle" font-size="9" fill="#6b4220">Dimensions</text>
+
+      <rect x="578" y="68" width="94" height="66" rx="7" fill="#e6dcff" stroke="#2b2b2b" stroke-width="1.5"/>
+      <text x="625" y="95" text-anchor="middle" font-size="11.5" font-weight="700">Galaxy</text>
+      <text x="625" y="111" text-anchor="middle" font-size="9.5" fill="#462d88">Multi-Fact</text>
+      <text x="625" y="123" text-anchor="middle" font-size="9" fill="#462d88">Constellation</text>
+
+      <path d="M 286 102 L 346 102" stroke="#3a332a" stroke-width="1.6" marker-end="url(#arr2a)"/>
+      <path d="M 442 101 L 462 101" stroke="#3a332a" stroke-width="1.5" marker-end="url(#arr2a)"/>
+      <path d="M 560 101 L 578 101" stroke="#3a332a" stroke-width="1.5" marker-end="url(#arr2a)"/>
+
+      <rect x="714" y="18" width="154" height="148" rx="9" fill="#fff3ee" stroke="#dc9a8e" stroke-width="1.5" stroke-dasharray="5,4"/>
+      <text x="791" y="38" text-anchor="middle" font-size="11.5" font-weight="700" fill="#8f2f21">3. Implementation</text>
+      <rect x="730" y="68" width="122" height="66" rx="7" fill="#ffd6d6" stroke="#2b2b2b" stroke-width="1.5"/>
+      <text x="791" y="95" text-anchor="middle" font-size="11" font-weight="700">SSIS Star Schema</text>
+      <text x="791" y="112" text-anchor="middle" font-size="9.5" fill="#682c2c">Loading &amp; FK</text>
+      <text x="791" y="124" text-anchor="middle" font-size="9.5" fill="#682c2c">Constraints</text>
+
+      <path d="M 672 101 L 730 101" stroke="#3a332a" stroke-width="1.6" marker-end="url(#arr2a)"/>
+    </svg>
+    <div class="diagram-caption">Hình 2.1: Lộ trình chương 2 từ khối xây dựng cơ bản đến Star, Snowflake, Galaxy Schema và triển khai SSIS.</div>
+  </div>
+</section>
+
+<section class="section-card tilted-r" id="sec2">
+  <div class="washi-top" style="--tape-bg:#d4f1e4;--tape-tilt:1.8deg;"></div>
+  <h2 class="sec-title"><span class="sec-num">2</span> Các khái niệm nền tảng của Dimensional Modeling</h2>
+
+  <h3 class="sub-title">2.1. Dimensions và Hierarchies</h3>
+  <p>Một con số doanh thu <code>$15,000</code> sẽ vô nghĩa nếu không biết <em>khi nào</em>, <em>bán cái gì</em>, <em>ở đâu</em> và <em>ai mua</em>. <strong>Dimensions</strong> chính là các từ “theo” (<em>by</em>) trong câu hỏi nghiệp vụ — ví dụ doanh thu <em>theo</em> tháng, <em>theo</em> nhóm sản phẩm, <em>theo</em> thành phố. Bảng Dimension chứa thuộc tính mô tả dạng chữ/phân loại, ít thay đổi, và thường xếp thành <strong>hierarchies</strong> (phân cấp) giúp điều hướng từ tổng quát đến chi tiết:</p>
+  <ul>
+    <li><strong>Time Dimension Hierarchy:</strong> <code>Year (2024)</code> → <code>Quarter (Q1–Q4)</code> → <code>Month (1–12)</code> → <code>Week (1–52)</code> → <code>Day (Specific Date)</code></li>
+    <li><strong>Geography Dimension Hierarchy:</strong> <code>Country (Vietnam)</code> → <code>Region (North, Central, South)</code> → <code>Province/City (Hanoi, Da Nang, HCMC)</code> → <code>District (Cau Giay, District 1)</code></li>
+  </ul>
+
+  <h3 class="sub-title">2.2. Measures và Tính cộng được (Additivity)</h3>
+  <p><strong>Measure</strong> là giá trị số lượng hóa kết quả nghiệp vụ (doanh thu, số lượng bán, chi phí, lợi nhuận, số khách, thời gian phục vụ, tỷ lệ chuyển đổi) có thể tổng hợp bằng <code>SUM</code>, <code>AVG</code>, <code>COUNT</code>, <code>MIN</code>, <code>MAX</code>. Tuy nhiên, không phải số nào cũng cộng được trên mọi chiều:</p>
+  <div class="mini-grid">
+    <div class="polaroid-mini" style="--card-accent:#d4f1e4;">
+      <h4>Additive Measures</h4>
+      <p>Cộng có ý nghĩa trên <strong>mọi dimension</strong>. Ví dụ: <em>Sales Revenue</em>, <em>Cost</em>, <em>Units Sold</em> cộng được qua sản phẩm, cửa hàng và ngày.</p>
+    </div>
+    <div class="polaroid-mini" style="--card-accent:#fef0b3;">
+      <h4>Semi-Additive Measures</h4>
+      <p>Chỉ cộng được trên <strong>một số dimension</strong>, KHÔNG cộng qua <strong>Time</strong>. Ví dụ: <em>Account Balance</em>, <em>Inventory Stock Level</em> → cộng qua chi nhánh OK, qua ngày phải dùng <code>AVG</code> hoặc snapshot cuối kỳ.</p>
+    </div>
+    <div class="polaroid-mini" style="--card-accent:#ffd6d6;">
+      <h4>Non-Additive Measures</h4>
+      <p>Không cộng được trên <strong>bất kỳ dimension nào</strong>, cần công thức đặc biệt (weighted average, ratio). Ví dụ: <em>Profit Margin (%)</em>, <em>Unit Price</em>, <em>Conversion Rate</em>.</p>
+    </div>
+  </div>
+
+  <div class="note-box note-warning">
+    <span class="note-head">Cẩn trọng: Lỗi cộng dồn tồn kho Semi-Additive</span>
+    Nếu OmniShop có <code>100</code> laptop tồn kho hôm thứ Hai và bán <code>0</code> máy vào thứ Ba (vẫn còn <code>100</code> máy), chạy <code>SUM(Stock_On_Hand)</code> cho 2 ngày sẽ báo sai thành <strong><code>200</code> laptop</strong>! Luôn kiểm tra tính additivity trước khi áp <code>SUM()</code> lên chiều Time.
+  </div>
+
+  <h3 class="sub-title">2.3. Fact Tables và 3 loại Fact Table</h3>
+  <p><strong>Fact Table</strong> nằm ở trung tâm lược đồ, lưu các <em>measures</em> số lượng cùng <strong>foreign keys</strong> (thường là số nguyên gọn nhẹ để join nhanh) trỏ sang từng bảng Dimension. Mỗi dòng biểu diễn một sự kiện ở độ chi tiết xác định gọi là <strong>grain</strong>.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Time_Key (FK)</th><th>Product_Key (FK)</th><th>Sales_Amount (Measure)</th><th>Quantity (Measure)</th></tr></thead>
+      <tbody>
+        <tr><td><code>20240315</code></td><td><code>P001</code></td><td><code>1,500,000</code></td><td><code>5</code></td></tr>
+        <tr><td><code>20240315</code></td><td><code>P002</code></td><td><code>800,000</code></td><td><code>2</code></td></tr>
+        <tr><td><code>20240316</code></td><td><code>P001</code></td><td><code>900,000</code></td><td><code>3</code></td></tr>
+        <tr><td><code>20240316</code></td><td><code>P003</code></td><td><code>2,200,000</code></td><td><code>8</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ol>
+    <li><strong>Transaction Fact Table:</strong> Ghi từng sự kiện rời rạc ở mức chi tiết nhất (1 dòng = 1 sự kiện). <em>Ví dụ:</em> bảng ngân hàng <code>DAILY_ACCOUNT</code> ghi mỗi lần gửi/rút tiền (<code>TRANSACTION_DATE_ID</code>, <code>ACCOUNT_ID</code>, <code>CUSTOMER_ID</code>, <code>BRANCH_ID</code>, <code>TRANSACTION_TYPE_ID</code> → <code>TRANSACTION_AMOUNT</code>, <code>TRANSACTION_FEES</code>).</li>
+    <li><strong>Periodic Snapshot Fact Table:</strong> Chụp trạng thái tích lũy tại các mốc cố định (cuối ngày/cuối tháng) dù có giao dịch hay không. <em>Ví dụ:</em> <code>MONTHLY_ACCOUNT</code> lưu đúng 1 dòng/tài khoản mỗi cuối tháng (<code>MONTH_END_DATE_ID</code> → <code>PREVIOUS_BALANCE</code>, <code>TOTAL_DEPOSITS</code>, <code>TOTAL_WITHDRAWAL</code>, <code>AVAILABLE_BALANCE</code>).</li>
+    <li><strong>Accumulating Snapshot Fact Table:</strong> Theo dõi toàn bộ vòng đời của một quy trình hữu hạn trên <strong>đúng 1 dòng duy nhất</strong>, cập nhật nhiều khóa ngày khi qua từng mốc. <em>Ví dụ:</em> <code>JOB_APPLICATIONS_FACT</code> (<code>JOB_ADVERTISEMENT_DATE_KEY</code>, <code>APPLICATIONS_RECEIVED_DATE_KEY</code>, <code>INTERVIEW_CONDUCTING_DATE_KEY</code>, <code>FINAL_RESULTS_ANNOUNCEMENT_DATE_KEY</code>).</li>
+  </ol>
+
+  <h3 class="sub-title">2.4. Góc nhìn đa chiều và Data Cubes</h3>
+  <p>Khi kết hợp Fact Table với nhiều Dimensions, analyst nhìn dữ liệu như một khối <strong>Multidimensional Data Cube</strong>: mỗi chiều là một trục (<em>Time, Product, Location</em>), mỗi giao điểm (cell) chứa các measure. Hai nhóm thao tác trực quan:</p>
+  <div class="diagram-card">
+    <svg viewBox="0 0 760 155" width="760" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sơ đồ Data Cube và các thao tác">
+      <defs>
+        <marker id="arr2b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#3a332a"/>
+        </marker>
+      </defs>
+      <!-- Mini isometric cube -->
+      <polygon points="80,45 145,20 205,45 140,70" fill="#fef0b3" stroke="#2b2b2b" stroke-width="1.4"/>
+      <polygon points="80,45 140,70 140,130 80,105" fill="#d6ecff" stroke="#2b2b2b" stroke-width="1.4"/>
+      <polygon points="140,70 205,45 205,105 140,130" fill="#d4f1e4" stroke="#2b2b2b" stroke-width="1.4"/>
+      <text x="142" y="148" text-anchor="middle" font-size="10.5" font-weight="700">Time × Product × Location</text>
+
+      <rect x="255" y="18" width="225" height="54" rx="7" fill="#e8f8f0" stroke="#2b2b2b" stroke-width="1.3"/>
+      <text x="367" y="40" text-anchor="middle" font-size="11.5" font-weight="700">Drill-Down / Roll-Up</text>
+      <text x="367" y="57" text-anchor="middle" font-size="9.5" fill="#2d5742">Year ↔ Quarter ↔ Month (vertical)</text>
+
+      <rect x="255" y="88" width="225" height="54" rx="7" fill="#fff7cf" stroke="#2b2b2b" stroke-width="1.3"/>
+      <text x="367" y="110" text-anchor="middle" font-size="11.5" font-weight="700">Slice &amp; Dice</text>
+      <text x="367" y="127" text-anchor="middle" font-size="9.5" fill="#5e4c18">Lọc 1 chiều (Slice) / nhiều chiều (Dice)</text>
+
+      <rect x="525" y="42" width="215" height="78" rx="8" fill="#e6dcff" stroke="#2b2b2b" stroke-width="1.3"/>
+      <text x="632" y="69" text-anchor="middle" font-size="11" font-weight="700">Ví dụ Slice / Dice</text>
+      <text x="632" y="87" text-anchor="middle" font-size="9.8" fill="#3c2675">Slice: Time = "Q1/2024"</text>
+      <text x="632" y="103" text-anchor="middle" font-size="9.8" fill="#3c2675">Dice: Laptops × Hanoi × Q1/2024</text>
+
+      <path d="M 205 68 L 255 45" stroke="#3a332a" stroke-width="1.4" marker-end="url(#arr2b)"/>
+      <path d="M 205 88 L 255 114" stroke="#3a332a" stroke-width="1.4" marker-end="url(#arr2b)"/>
+      <path d="M 480 112 L 525 88" stroke="#3a332a" stroke-width="1.4" marker-end="url(#arr2b)"/>
+    </svg>
+    <div class="diagram-caption">Hình 2.2: Trực quan hóa khối Multidimensional Data Cube và các thao tác cơ bản.</div>
+  </div>
+</section>
+
+<section class="section-card tilted-l" id="sec3">
+  <div class="washi-top" style="--tape-bg:#fef0b3;--tape-tilt:-1.6deg;"></div>
+  <h2 class="sec-title"><span class="sec-num">3</span> Star Schema (Lược đồ hình sao)</h2>
+
+  <h3 class="sub-title">3.1. Cấu trúc và cơ chế hoạt động</h3>
+  <p><strong>Star Schema</strong> là thiết kế phổ biến nhất: một bảng <strong>Fact Table</strong> duy nhất ở trung tâm kết nối trực tiếp với các bảng <strong>Dimension Tables</strong> đã phi chuẩn hóa (<em>denormalized</em>) qua quan hệ một-nhiều (<code>1:N</code>). Giữa các bảng Dimension <strong>không</strong> có liên kết với nhau.</p>
+
+  <div class="diagram-card">
+    <svg viewBox="0 0 860 320" width="860" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sơ đồ ERD Star Schema SALES_FACT">
+      <!-- Lines -->
+      <line x1="210" y1="88" x2="345" y2="140" stroke="#3a332a" stroke-width="2"/>
+      <text x="275" y="102" font-size="10" font-weight="700" fill="#1d5d96">1:N</text>
+      <line x1="650" y1="88" x2="515" y2="140" stroke="#3a332a" stroke-width="2"/>
+      <text x="572" y="102" font-size="10" font-weight="700" fill="#1d5d96">1:N</text>
+      <line x1="210" y1="238" x2="345" y2="185" stroke="#3a332a" stroke-width="2"/>
+      <text x="270" y="226" font-size="10" font-weight="700" fill="#1d5d96">1:N</text>
+      <line x1="650" y1="238" x2="515" y2="185" stroke="#3a332a" stroke-width="2"/>
+      <text x="572" y="226" font-size="10" font-weight="700" fill="#1d5d96">1:N</text>
+
+      <!-- Center Fact -->
+      <rect x="330" y="88" width="200" height="148" rx="8" fill="#fef0b3" stroke="#2b2b2b" stroke-width="2"/>
+      <rect x="330" y="88" width="200" height="28" rx="6" fill="#f3d45c" stroke="#2b2b2b" stroke-width="1.5"/>
+      <text x="430" y="107" text-anchor="middle" font-size="12" font-weight="700">SALES_FACT</text>
+      <text x="344" y="133" font-size="10.2" font-family="monospace">FK Time_key (int)</text>
+      <text x="344" y="149" font-size="10.2" font-family="monospace">FK Item_key (int)</text>
+      <text x="344" y="165" font-size="10.2" font-family="monospace">FK Branch_key (int)</text>
+      <text x="344" y="181" font-size="10.2" font-family="monospace">FK Location_key (int)</text>
+      <line x1="340" y1="190" x2="520" y2="190" stroke="#998233" stroke-dasharray="3,2"/>
+      <text x="344" y="205" font-size="10.2" font-weight="700" font-family="monospace">Units_sold, Dollars_sold</text>
+      <text x="344" y="221" font-size="10.2" font-weight="700" font-family="monospace">Avg_sales</text>
+
+      <!-- TIME -->
+      <rect x="28" y="20" width="184" height="128" rx="7" fill="#d4f1e4" stroke="#2b2b2b" stroke-width="1.6"/>
+      <rect x="28" y="20" width="184" height="26" rx="6" fill="#9cdbbd" stroke="#2b2b2b" stroke-width="1.3"/>
+      <text x="120" y="38" text-anchor="middle" font-size="11.5" font-weight="700">TIME</text>
+      <text x="40" y="62" font-size="10" font-family="monospace" font-weight="700">PK Time_key</text>
+      <text x="40" y="77" font-size="10" font-family="monospace">Day, Day_of_Week</text>
+      <text x="40" y="92" font-size="10" font-family="monospace">Month</text>
+      <text x="40" y="107" font-size="10" font-family="monospace">Quarter</text>
+      <text x="40" y="122" font-size="10" font-family="monospace">Year</text>
+
+      <!-- ITEM -->
+      <rect x="648" y="20" width="184" height="128" rx="7" fill="#d6ecff" stroke="#2b2b2b" stroke-width="1.6"/>
+      <rect x="648" y="20" width="184" height="26" rx="6" fill="#a2ccf5" stroke="#2b2b2b" stroke-width="1.3"/>
+      <text x="740" y="38" text-anchor="middle" font-size="11.5" font-weight="700">ITEM</text>
+      <text x="660" y="62" font-size="10" font-family="monospace" font-weight="700">PK Item_key</text>
+      <text x="660" y="77" font-size="10" font-family="monospace">Item_name</text>
+      <text x="660" y="92" font-size="10" font-family="monospace">Brand</text>
+      <text x="660" y="107" font-size="10" font-family="monospace">Type</text>
+      <text x="660" y="122" font-size="10" font-family="monospace">Supplier_type</text>
+
+      <!-- BRANCH -->
+      <rect x="28" y="182" width="184" height="106" rx="7" fill="#ffe3c8" stroke="#2b2b2b" stroke-width="1.6"/>
+      <rect x="28" y="182" width="184" height="26" rx="6" fill="#f7c494" stroke="#2b2b2b" stroke-width="1.3"/>
+      <text x="120" y="200" text-anchor="middle" font-size="11.5" font-weight="700">BRANCH</text>
+      <text x="40" y="226" font-size="10" font-family="monospace" font-weight="700">PK Branch_key</text>
+      <text x="40" y="244" font-size="10" font-family="monospace">Branch_name</text>
+      <text x="40" y="262" font-size="10" font-family="monospace">Branch_type</text>
+
+      <!-- LOCATION -->
+      <rect x="648" y="176" width="184" height="122" rx="7" fill="#e6dcff" stroke="#2b2b2b" stroke-width="1.6"/>
+      <rect x="648" y="176" width="184" height="26" rx="6" fill="#c7b5f8" stroke="#2b2b2b" stroke-width="1.3"/>
+      <text x="740" y="194" text-anchor="middle" font-size="11.5" font-weight="700">LOCATION</text>
+      <text x="660" y="220" font-size="10" font-family="monospace" font-weight="700">PK Location_key</text>
+      <text x="660" y="236" font-size="10" font-family="monospace">Street</text>
+      <text x="660" y="252" font-size="10" font-family="monospace">City</text>
+      <text x="660" y="268" font-size="10" font-family="monospace">Province_or_State</text>
+      <text x="660" y="284" font-size="10" font-family="monospace">Country</text>
+    </svg>
+    <div class="diagram-caption">Hình 2.3: Lược đồ Star Schema tiêu chuẩn với SALES_FACT ở trung tâm và 4 bảng Dimension.</div>
+  </div>
+  <p><strong>Ví dụ ứng dụng đa ngành của Star Schema:</strong></p>
+  <ul>
+    <li><strong>Supermarket Chain:</strong> <code>SALES</code> (<code>Units</code>, <code>Dollars</code>) ↔ <code>TIME</code>, <code>STORE</code>, <code>PRODUCT</code>, <code>PROMOTION</code>.</li>
+    <li><strong>Manufacturing:</strong> <code>SHIPMENTS</code> ↔ <code>TIME</code>, <code>CUST_SHIP_TO</code>, <code>PRODUCT</code>, <code>SHIP_MODE</code>, <code>SHIP_FROM</code>, <code>DEAL</code>.</li>
+    <li><strong>Insurance:</strong> <code>CLAIMS</code> ↔ <code>TIME</code>, <code>AGENT</code>, <code>INSURED_PARTY</code>, <code>POLICY</code>, <code>CLAIM_STATUS</code>.</li>
+    <li><strong>Airlines:</strong> <code>FLIGHTS</code> ↔ <code>TIME</code>, <code>CUSTOMER</code>, <code>FREQUENT_FLYER</code>, <code>AIRPORT</code>, <code>FARE_CLASS</code>, <code>FLIGHT_STATUS</code>.</li>
+  </ul>
+
+  <h3 class="sub-title">3.2. Ưu điểm và hạn chế</h3>
+  <div class="mini-grid-2">
+    <div class="polaroid-mini" style="--card-accent:#d4f1e4;">
+      <h4>Ưu điểm (Why Star Schema?)</h4>
+      <ul>
+        <li><strong>High Query Performance:</strong> Mọi dimension cách fact đúng 1 bước join.</li>
+        <li><strong>Intuitive Business Usability:</strong> Analyst dễ đọc và viết SQL nhanh.</li>
+        <li><strong>Native BI Compatibility:</strong> Power BI, Tableau, OLAP tối ưu riêng cho Star.</li>
+        <li><strong>Acceptable Storage Cost:</strong> Dung lượng đĩa rẻ hơn nhiều so với giá trị tốc độ.</li>
+      </ul>
+    </div>
+    <div class="polaroid-mini" style="--card-accent:#ffd6d6;">
+      <h4>Hạn chế (Trade-offs)</h4>
+      <ul>
+        <li><strong>Data Redundancy:</strong> Lặp lại chuỗi văn bản (ví dụ lặp “Vietnam”, “Northern Region” trên mọi quận).</li>
+        <li><strong>Maintenance Overhead:</strong> Đổi tên vùng/ngành phải cập nhật rất nhiều dòng lặp.</li>
+        <li><strong>Limited Structural Flexibility:</strong> Thêm cấp phân cấp mới đòi hỏi sửa bảng rộng.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section-card tilted-r" id="sec4">
+  <div class="washi-top" style="--tape-bg:#d6ecff;--tape-tilt:1.9deg;"></div>
+  <h2 class="sec-title"><span class="sec-num">4</span> Snowflake Schema (Lược đồ bông tuyết)</h2>
+
+  <h3 class="sub-title">4.1. Chuẩn hóa phân cấp Dimension</h3>
+  <p><strong>Snowflake Schema</strong> là biến thể chuẩn hóa của Star Schema: giữ nguyên <strong>Fact Table</strong> trung tâm, nhưng tách các nhánh Dimension lớn/nhiều cấp thành nhiều bảng con liên kết theo đúng phân cấp tự nhiên (giống tinh thể bông tuyết):</p>
+  <ul>
+    <li><strong>Star Schema (<code>DIM_LOCATION</code> — 1 bảng phẳng):</strong> <code>(L001, 'Cau Giay', 'Hanoi', 'North', 'Vietnam')</code> lặp lại liên tục.</li>
+    <li><strong>Snowflake Schema (4 bảng chuẩn hóa):</strong> <code>DIM_DISTRICT(district_key, district_name, city_key)</code> → <code>DIM_CITY(city_key, city_name, region_key)</code> → <code>DIM_REGION(region_key, region_name, country_key)</code> → <code>DIM_COUNTRY(country_key, country_name)</code>. Mỗi tên thành phố/miền/quốc gia chỉ lưu <strong>đúng một lần</strong>.</li>
+  </ul>
+
+  <div class="diagram-card">
+    <svg viewBox="0 0 880 260" width="880" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sơ đồ Snowflake Schema tách nhánh ITEM→SUPPLIER và LOCATION→CITY">
+      <line x1="172" y1="80" x2="296" y2="120" stroke="#3a332a" stroke-width="1.8"/>
+      <line x1="454" y1="100" x2="532" y2="66" stroke="#3a332a" stroke-width="1.8"/>
+      <line x1="664" y1="62" x2="720" y2="62" stroke="#3a332a" stroke-width="1.8"/>
+      <line x1="454" y1="168" x2="532" y2="195" stroke="#3a332a" stroke-width="1.8"/>
+      <line x1="664" y1="196" x2="720" y2="196" stroke="#3a332a" stroke-width="1.8"/>
+
+      <rect x="20" y="34" width="152" height="90" rx="7" fill="#d4f1e4" stroke="#2b2b2b" stroke-width="1.4"/>
+      <text x="96" y="56" text-anchor="middle" font-size="11" font-weight="700">TIME</text>
+      <text x="32" y="78" font-size="9.5" font-family="monospace">PK Time_key</text>
+      <text x="32" y="95" font-size="9.5" font-family="monospace">Day, Month, Qtr, Yr</text>
+
+      <rect x="296" y="68" width="158" height="126" rx="8" fill="#fef0b3" stroke="#2b2b2b" stroke-width="2"/>
+      <rect x="296" y="68" width="158" height="26" rx="6" fill="#f3d45c" stroke="#2b2b2b" stroke-width="1.4"/>
+      <text x="375" y="86" text-anchor="middle" font-size="11.5" font-weight="700">SALES_FACT</text>
+      <text x="308" y="112" font-size="9.5" font-family="monospace">FK Time, Item, Loc</text>
+      <text x="308" y="128" font-size="9.5" font-family="monospace">FK Branch</text>
+      <line x1="306" y1="138" x2="444" y2="138" stroke="#998233" stroke-dasharray="3,2"/>
+      <text x="308" y="156" font-size="9.5" font-weight="700" font-family="monospace">Units_sold</text>
+      <text x="308" y="172" font-size="9.5" font-weight="700" font-family="monospace">Dollars_sold</text>
+
+      <rect x="532" y="20" width="132" height="84" rx="7" fill="#d6ecff" stroke="#2b2b2b" stroke-width="1.4"/>
+      <text x="598" y="40" text-anchor="middle" font-size="11" font-weight="700">ITEM</text>
+      <text x="542" y="59" font-size="9.3" font-family="monospace">PK Item_key</text>
+      <text x="542" y="74" font-size="9.3" font-family="monospace">Item_name, Brand</text>
+      <text x="542" y="89" font-size="9.3" font-family="monospace" fill="#1d5d96" font-weight="700">FK Supplier_key</text>
+
+      <rect x="720" y="28" width="144" height="68" rx="7" fill="#b7dcff" stroke="#2b2b2b" stroke-width="1.4"/>
+      <text x="792" y="48" text-anchor="middle" font-size="10.8" font-weight="700">SUPPLIER</text>
+      <text x="730" y="67" font-size="9.3" font-family="monospace">PK Supplier_key</text>
+      <text x="730" y="82" font-size="9.3" font-family="monospace">Supplier_type</text>
+
+      <rect x="532" y="154" width="132" height="84" rx="7" fill="#e6dcff" stroke="#2b2b2b" stroke-width="1.4"/>
+      <text x="598" y="174" text-anchor="middle" font-size="11" font-weight="700">LOCATION</text>
+      <text x="542" y="193" font-size="9.3" font-family="monospace">PK Location_key</text>
+      <text x="542" y="208" font-size="9.3" font-family="monospace">Street</text>
+      <text x="542" y="223" font-size="9.3" font-family="monospace" fill="#4f319e" font-weight="700">FK City_key</text>
+
+      <rect x="720" y="158" width="144" height="76" rx="7" fill="#d0c1fb" stroke="#2b2b2b" stroke-width="1.4"/>
+      <text x="792" y="178" text-anchor="middle" font-size="10.8" font-weight="700">CITY</text>
+      <text x="730" y="197" font-size="9.3" font-family="monospace">PK City_key</text>
+      <text x="730" y="212" font-size="9.3" font-family="monospace">City_name, Country</text>
+      <text x="375" y="232" text-anchor="middle" font-size="9.5" fill="#555">(+ BRANCH dimension kết nối trực tiếp Fact)</text>
+    </svg>
+    <div class="diagram-caption">Hình 2.4: Snowflake Schema tách nhánh ITEM → SUPPLIER và LOCATION → CITY nhằm giảm dư thừa.</div>
+  </div>
+
+  <h3 class="sub-title">4.2. Đánh đổi Star vs. Snowflake &amp; Thực tiễn Hybrid</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Tiêu chí (Criterion)</th><th>Star Schema</th><th>Snowflake Schema</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Normalization Level</strong></td><td>Denormalized (phi chuẩn hóa)</td><td>Normalized (thường 3NF trong các nhánh dim)</td></tr>
+        <tr><td><strong>Number of Tables</strong></td><td>Ít hơn (đơn giản)</td><td>Nhiều hơn (nhánh phức tạp)</td></tr>
+        <tr><td><strong>Data Redundancy</strong></td><td>Cao hơn</td><td>Thấp hơn</td></tr>
+        <tr><td><strong>Query Performance</strong></td><td>Nhanh hơn (ít <code>JOIN</code>)</td><td>Chậm hơn (nhiều <code>JOIN</code> theo nhánh)</td></tr>
+        <tr><td><strong>Storage Space</strong></td><td>Dung lượng lớn hơn</td><td>Nhỏ gọn hơn</td></tr>
+        <tr><td><strong>Dimension Maintenance</strong></td><td>Khó hơn (sửa nhiều dòng lặp)</td><td>Dễ hơn (sửa 1 dòng trong bảng lookup)</td></tr>
+        <tr><td><strong>BI Tool Compatibility</strong></td><td>Xuất sắc (Excellent)</td><td>Tốt (cần cấu hình semantic thêm)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note-box note-tip">
+    <span class="note-head">Thực tiễn triển khai: Hybrid Modeling</span>
+    Doanh nghiệp hiếm khi xây 100% Snowflake thuần túy. Họ thường áp dụng <strong>hybrid</strong>: giữ bảng nhỏ như <code>DIM_TIME</code>, <code>DIM_BRANCH</code> phẳng kiểu Star để truy vấn nhanh nhất, và chỉ snowflake những phân cấp cực lớn/thay đổi thường xuyên (danh mục sản phẩm phức tạp hoặc địa lý quốc tế).
+  </div>
+</section>
+
+<section class="section-card tilted-l" id="sec5">
+  <div class="washi-top" style="--tape-bg:#e6dcff;--tape-tilt:-2deg;"></div>
+  <h2 class="sec-title"><span class="sec-num">5</span> Galaxy Schema (Fact Constellation)</h2>
+
+  <h3 class="sub-title">5.1. Mô hình hóa đa quy trình nghiệp vụ</h3>
+  <p>Khi doanh nghiệp lớn như OmniShop cần phân tích chéo <strong>Sales</strong>, <strong>Purchasing</strong> và <strong>Inventory Management</strong> (ví dụ: <em>“Trễ giao hàng từ nhà cung cấp tháng trước làm hết hàng và mất bao nhiêu doanh thu?”</em>), mô hình 1 bảng Fact không đủ. <strong>Galaxy Schema (Fact Constellation)</strong> kết hợp <strong>nhiều Fact Tables</strong> chia sẻ chung các <strong>Conformed Dimension Tables</strong>, đồng thời giữ riêng dimension đặc thù từng quy trình.</p>
+
+  <div class="diagram-card">
+    <svg viewBox="0 0 880 280" width="880" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sơ đồ Galaxy Schema gồm 3 Fact tables và shared dimensions">
+      <!-- Connections -->
+      <path d="M 270 112 L 170 68 M 270 112 L 435 68 M 270 112 L 270 198 M 270 112 L 105 186" stroke="#4a4236" stroke-width="1.5"/>
+      <path d="M 485 112 L 435 68 M 485 112 L 170 68 M 485 112 L 690 68 M 485 112 L 485 198 M 485 112 L 635 198" stroke="#4a4236" stroke-width="1.5"/>
+      <path d="M 700 112 L 435 68 M 700 112 L 170 68 M 700 112 L 690 68" stroke="#4a4236" stroke-width="1.5"/>
+
+      <!-- Conformed Dimensions (Top) -->
+      <rect x="92" y="22" width="156" height="46" rx="7" fill="#d4f1e4" stroke="#2b2b2b" stroke-width="1.6"/>
+      <text x="170" y="42" text-anchor="middle" font-size="11" font-weight="700">DIM_TIME</text>
+      <text x="170" y="57" text-anchor="middle" font-size="9" fill="#1e5c3e">(shared dimension)</text>
+
+      <rect x="357" y="22" width="156" height="46" rx="7" fill="#d4f1e4" stroke="#2b2b2b" stroke-width="1.6"/>
+      <text x="435" y="42" text-anchor="middle" font-size="11" font-weight="700">DIM_PRODUCT</text>
+      <text x="435" y="57" text-anchor="middle" font-size="9" fill="#1e5c3e">(shared dimension)</text>
+
+      <rect x="612" y="22" width="156" height="46" rx="7" fill="#d4f1e4" stroke="#2b2b2b" stroke-width="1.6"/>
+      <text x="690" y="42" text-anchor="middle" font-size="11" font-weight="700">DIM_SUPPLIER</text>
+      <text x="690" y="57" text-anchor="middle" font-size="9" fill="#1e5c3e">(shared: Purch + Inv)</text>
+
+      <!-- 3 Fact Tables (Middle) -->
+      <rect x="195" y="106" width="150" height="48" rx="8" fill="#fef0b3" stroke="#2b2b2b" stroke-width="2"/>
+      <text x="270" y="135" text-anchor="middle" font-size="11.5" font-weight="700">SALES_FACT</text>
+
+      <rect x="410" y="106" width="150" height="48" rx="8" fill="#fef0b3" stroke="#2b2b2b" stroke-width="2"/>
+      <text x="485" y="135" text-anchor="middle" font-size="11.5" font-weight="700">PURCHASE_FACT</text>
+
+      <rect x="625" y="106" width="150" height="48" rx="8" fill="#fef0b3" stroke="#2b2b2b" stroke-width="2"/>
+      <text x="700" y="135" text-anchor="middle" font-size="11.5" font-weight="700">INVENTORY_FACT</text>
+
+      <!-- Process-specific Dims (Bottom) -->
+      <rect x="28" y="198" width="152" height="48" rx="7" fill="#ffd6d6" stroke="#2b2b2b" stroke-width="1.4"/>
+      <text x="104" y="219" text-anchor="middle" font-size="10.5" font-weight="700">DIM_CUSTOMER</text>
+      <text x="104" y="234" text-anchor="middle" font-size="8.8" fill="#682c2c">(sales-only)</text>
+
+      <rect x="196" y="198" width="156" height="48" rx="7" fill="#ffd6d6" stroke="#2b2b2b" stroke-width="1.4"/>
+      <text x="274" y="219" text-anchor="middle" font-size="10.5" font-weight="700">DIM_SALES_CHANNEL</text>
+      <text x="274" y="234" text-anchor="middle" font-size="8.8" fill="#682c2c">(sales-only)</text>
+
+      <rect x="394" y="198" width="174" height="48" rx="7" fill="#e6dcff" stroke="#2b2b2b" stroke-width="1.4"/>
+      <text x="481" y="219" text-anchor="middle" font-size="10.2" font-weight="700">DIM_PROCUREMENT_TYPE</text>
+      <text x="481" y="234" text-anchor="middle" font-size="8.8" fill="#472d8f">(purchase-only)</text>
+
+      <rect x="584" y="198" width="170" height="48" rx="7" fill="#e6dcff" stroke="#2b2b2b" stroke-width="1.4"/>
+      <text x="669" y="219" text-anchor="middle" font-size="10.2" font-weight="700">DIM_PURCHASE_ORDER</text>
+      <text x="669" y="234" text-anchor="middle" font-size="8.8" fill="#472d8f">(purchase-only)</text>
+    </svg>
+    <div class="diagram-caption">Hình 2.5: Galaxy Schema kết nối 3 quy trình Sales, Purchasing và Inventory qua các Conformed Dimensions.</div>
+  </div>
+
+  <h3 class="sub-title">5.2. Bảng so sánh tổng hợp cả 3 lược đồ &amp; Hướng dẫn chọn</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Tiêu chí (Criterion)</th><th>Star Schema</th><th>Snowflake Schema</th><th>Galaxy Schema</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Structural Complexity</strong></td><td>Đơn giản</td><td>Trung bình</td><td>Phức tạp</td></tr>
+        <tr><td><strong>Query Performance</strong></td><td>Cao</td><td>Trung bình</td><td>Biến động (tùy cross-fact joins)</td></tr>
+        <tr><td><strong>Storage Footprint</strong></td><td>Lớn</td><td>Nhỏ gọn</td><td>Trung bình</td></tr>
+        <tr><td><strong>Analytical Flexibility</strong></td><td>Thấp (1 quy trình, hierarchy cố định)</td><td>Cao (dễ mở rộng phân cấp)</td><td>Rất cao (đa quy trình)</td></tr>
+        <tr><td><strong>Maintenance Effort</strong></td><td>Cao (do lặp dimension)</td><td>Thấp (cập nhật chuẩn hóa)</td><td>Rất cao (phụ thuộc chéo)</td></tr>
+        <tr><td><strong>BI Tool Readiness</strong></td><td>Rất tốt</td><td>Tốt</td><td>Cần semantic modeling cẩn thận</td></tr>
+        <tr><td><strong>Development Time</strong></td><td>Nhanh</td><td>Trung bình</td><td>Dài</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ol>
+    <li><strong>Doanh nghiệp nhỏ / 1 phòng ban:</strong> Chọn <strong>Star Schema</strong> để triển khai nhanh và báo cáo mượt.</li>
+    <li><strong>Doanh nghiệp vừa:</strong> Chọn <strong>Star + Snowflake Hybrid</strong>, chỉ chuẩn hóa các phân cấp sâu, dễ biến động.</li>
+    <li><strong>Doanh nghiệp lớn:</strong> Chọn <strong>Galaxy Schema</strong> (hoặc bus gồm nhiều Star dùng chung conformed dimensions).</li>
+  </ol>
+</section>
+
+<section class="section-card tilted-r" id="sec6">
+  <div class="washi-top" style="--tape-bg:#d4f1e4;--tape-tilt:1.5deg;"></div>
+  <h2 class="sec-title"><span class="sec-num">6</span> Ứng dụng thực tế: ABC Retail &amp; SSIS Pipeline</h2>
+
+  <h3 class="sub-title">6.1. Case Study: Tiến hóa lược đồ tại ABC Retail</h3>
+  <ol>
+    <li><strong>Stage 1 — Star Schema Design:</strong> <code>FACT_SALES</code> (FKs: <code>Time_Key, Product_Key, Customer_Key, Store_Key, Employee_Key</code>; measures: <code>Quantity_Sold, Sales_Revenue, Discount_Amount</code>) bao quanh bởi 5 bảng <code>DIM_TIME</code>, <code>DIM_PRODUCT</code>, <code>DIM_CUSTOMER</code>, <code>DIM_STORE</code>, <code>DIM_EMPLOYEE</code>.</li>
+    <li><strong>Stage 2 — Snowflaking Geography:</strong> Tách <code>DIM_STORE</code> → <code>DIM_DISTRICT</code> → <code>DIM_CITY</code> → <code>DIM_REGION</code> → <code>DIM_COUNTRY</code> để xóa trùng lặp tên thành phố/miền.</li>
+    <li><strong>Stage 3 — Galaxy Schema:</strong> Bổ sung <code>PURCHASE_FACT</code> và <code>INVENTORY_FACT</code> dùng chung <code>DIM_TIME, DIM_PRODUCT, DIM_STORE</code>; còn <code>DIM_CUSTOMER/EMPLOYEE</code> gắn riêng <code>FACT_SALES</code> và <code>DIM_SUPPLIER</code> gắn <code>PURCHASE_FACT/INVENTORY_FACT</code>.</li>
+  </ol>
+
+  <h3 class="sub-title">6.2. Truy vết SSIS Pipeline: <code>ELT to Star Schema</code></h3>
+  <p>Nguyên tắc vàng: <strong>phải nạp bảng Dimension trước rồi mới nạp Fact Table</strong> để các foreign key resolve hợp lệ. Nguồn staging <code>dbo.ELT_Sales</code> (<code>OrderID, OrderDate, Region, ProductID, CustomerId, Units, Sales, COGS, Product, Description, Supplier, Price, Fname, Lname, Balance, Address, City, Zip</code>) được xử lý qua 3 pha:</p>
+  <div class="diagram-card">
+    <svg viewBox="0 0 880 185" width="880" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sơ đồ 3 pha SSIS nạp Star Schema">
+      <defs>
+        <marker id="arr2c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#3a332a"/>
+        </marker>
+      </defs>
+      <rect x="14" y="16" width="320" height="154" rx="8" fill="#eaf8f1" stroke="#6fad8e" stroke-width="1.5" stroke-dasharray="5,4"/>
+      <text x="174" y="34" text-anchor="middle" font-size="11" font-weight="700" fill="#1e5c3e">Phase 1: Create Dim (Parallel)</text>
+      <rect x="26" y="72" width="96" height="54" rx="6" fill="#ffe3c8" stroke="#2b2b2b" stroke-width="1.3"/>
+      <text x="74" y="95" text-anchor="middle" font-size="10" font-weight="700">dbo.ELT_Sales</text>
+      <text x="74" y="110" text-anchor="middle" font-size="9" fill="#5e4226">Staging Table</text>
+
+      <rect x="150" y="44" width="170" height="24" rx="5" fill="#d4f1e4" stroke="#2b2b2b" stroke-width="1.2"/>
+      <text x="235" y="60" text-anchor="middle" font-size="9.2" font-weight="600">Agg/Sort → Dim_Product</text>
+      <rect x="150" y="74" width="170" height="24" rx="5" fill="#d4f1e4" stroke="#2b2b2b" stroke-width="1.2"/>
+      <text x="235" y="90" text-anchor="middle" font-size="9.2" font-weight="600">Agg/Sort → Dim_Customer</text>
+      <rect x="150" y="104" width="170" height="24" rx="5" fill="#d4f1e4" stroke="#2b2b2b" stroke-width="1.2"/>
+      <text x="235" y="120" text-anchor="middle" font-size="9.2" font-weight="600">Agg+Script SK → Dim_Region</text>
+      <rect x="150" y="134" width="170" height="24" rx="5" fill="#d4f1e4" stroke="#2b2b2b" stroke-width="1.2"/>
+      <text x="235" y="150" text-anchor="middle" font-size="9.2" font-weight="600">Date Parts → Dim_Time</text>
+      <path d="M 122 92 L 150 56 M 122 96 L 150 86 M 122 102 L 150 116 M 122 108 L 150 146" stroke="#3a332a" stroke-width="1.2"/>
+
+      <rect x="364" y="16" width="268" height="154" rx="8" fill="#eef6ff" stroke="#7fb0df" stroke-width="1.5" stroke-dasharray="5,4"/>
+      <text x="498" y="34" text-anchor="middle" font-size="11" font-weight="700" fill="#1e5282">Phase 2: Create Fact Table</text>
+      <rect x="380" y="54" width="236" height="44" rx="6" fill="#d6ecff" stroke="#2b2b2b" stroke-width="1.3"/>
+      <text x="498" y="73" text-anchor="middle" font-size="10" font-weight="700">Lookup Surrogate Keys</text>
+      <text x="498" y="88" text-anchor="middle" font-size="8.8" fill="#254c73">ProductID, CustomerId, RegionID, TimeID</text>
+      <rect x="380" y="114" width="236" height="40" rx="6" fill="#fef0b3" stroke="#2b2b2b" stroke-width="1.4"/>
+      <text x="498" y="133" text-anchor="middle" font-size="10.2" font-weight="700">Load Fact_Sales</text>
+      <text x="498" y="147" text-anchor="middle" font-size="8.8" fill="#5e4b17">Keys + Sales, COGS, Profit</text>
+      <path d="M 498 98 L 498 114" stroke="#3a332a" stroke-width="1.5" marker-end="url(#arr2c)"/>
+
+      <rect x="662" y="16" width="204" height="154" rx="8" fill="#fff2ee" stroke="#dc9a8e" stroke-width="1.5" stroke-dasharray="5,4"/>
+      <text x="764" y="34" text-anchor="middle" font-size="11" font-weight="700" fill="#8f2f21">Phase 3: Enforce FK</text>
+      <rect x="678" y="64" width="172" height="72" rx="7" fill="#ffd6d6" stroke="#2b2b2b" stroke-width="1.4"/>
+      <text x="764" y="86" text-anchor="middle" font-size="10.2" font-weight="700">Execute SQL Task</text>
+      <text x="764" y="103" text-anchor="middle" font-size="8.6" font-family="monospace">ALTER TABLE Fact_Sales</text>
+      <text x="764" y="116" text-anchor="middle" font-size="8.6" font-family="monospace">ADD CONSTRAINT fk_Fact_*</text>
+      <text x="764" y="129" text-anchor="middle" font-size="8.6" font-family="monospace">FOREIGN KEY ...</text>
+
+      <path d="M 334 96 L 364 96" stroke="#3a332a" stroke-width="1.8" marker-end="url(#arr2c)"/>
+      <path d="M 632 96 L 662 96" stroke="#3a332a" stroke-width="1.8" marker-end="url(#arr2c)"/>
+    </svg>
+    <div class="diagram-caption">Hình 2.6: Quy trình 3 pha trong SSIS để xây dựng và khóa toàn vẹn tham chiếu cho Star Schema.</div>
+  </div>
+
+  <div class="lab-card">
+    <span class="lab-badge">Interactive Lab 2</span>
+    <h3 class="lab-title">Kiểm tra Additivity &amp; Ước lượng Star vs. Snowflake</h3>
+    <p style="font-size:0.86rem;color:#39526c;"><strong>Phần A — Thí nghiệm lỗi cộng dồn Semi-Additive:</strong> Giả lập tồn kho <code>Stock_On_Hand</code> vs. doanh thu <code>Sales_Revenue</code> trong 2 ngày ở 2 chi nhánh.</p>
+    <div class="lab-controls">
+      <div class="lab-field"><label>Stock CN-A (Thứ 2 / Thứ 3)</label><div style="display:flex;gap:6px;"><input type="number" id="stA1" value="100" /><input type="number" id="stA2" value="100" /></div></div>
+      <div class="lab-field"><label>Stock CN-B (Thứ 2 / Thứ 3)</label><div style="display:flex;gap:6px;"><input type="number" id="stB1" value="60" /><input type="number" id="stB2" value="50" /></div></div>
+    </div>
+    <div class="lab-output" id="additivityOut"></div>
+
+    <hr style="border:none;border-top:1px dashed #a9c7e4;margin:1rem 0;">
+    <p style="font-size:0.86rem;color:#39526c;"><strong>Phần B — Star vs. Snowflake:</strong> So sánh số dòng lưu tên Region/Country lặp lại vs. số phép <code>JOIN</code> thêm khi truy vấn.</p>
+    <div class="lab-controls">
+      <div class="lab-field"><label>Số cửa hàng (<code>Stores</code>): <span id="nStoresVal">500</span></label><input type="range" id="nStores" min="50" max="5000" step="50" value="500"/></div>
+      <div class="lab-field"><label>Số quận (<code>Districts</code>): <span id="nDistVal">120</span></label><input type="range" id="nDist" min="20" max="600" step="20" value="120"/></div>
+      <div class="lab-field"><label>Số tỉnh/TP (<code>Cities</code>): <span id="nCityVal">20</span></label><input type="range" id="nCity" min="3" max="63" step="1" value="20"/></div>
+      <div class="lab-field"><label>Số miền (<code>Regions</code>): <span id="nRegVal">3</span></label><input type="range" id="nReg" min="2" max="10" step="1" value="3"/></div>
+    </div>
+    <div class="lab-output" id="schemaEstOut"></div>
+  </div>
+
+  <div class="note-box note-source">
+    <strong>Nguồn &amp; phạm vi:</strong> <em>MIS3009 – Kho và Khai phá Dữ liệu</em>, Chương 2: <em>Lược đồ Kho dữ liệu (Data Warehouse Schemas)</em>, TS. Phan Đình Vấn, DUE. Bổ trợ: Kimball &amp; Ross (2013), <em>The Data Warehouse Toolkit</em> (3rd ed.). Indexing vật lý và truy vấn OLAP/MDX sẽ học ở Chương 3.
+  </div>
+</section>
+
+
+    <nav class="chapter-nav" aria-label="Chuyển chương">
+      <a class="nav-card prev" href="./chapter-1-data-warehouse-overview.html"><div class="nav-dir">← Chương trước</div><div class="nav-title">Chapter 01: Data Warehouse Overview</div></a>
+      <a class="nav-card next" href="./chapter-3-olap.html"><div class="nav-dir">Chương tiếp theo →</div><div class="nav-title">Chapter 03: Online Analytical Processing (OLAP)</div></a>
+    </nav>
+  </main>
+
+  <button class="to-top" id="toTopBtn" type="button" title="Lên đầu trang" aria-label="Lên đầu trang">↑</button>
+
+  <footer>
+    MIS3009 — Data Warehousing &amp; Data Mining • Scrapbook Study Guide (Việt hóa giữ thuật ngữ chuyên ngành)
+  </footer>
+
+  <script>
+    
+const STORAGE_KEY = "scrapbook_dwdm_7chapters_progress_v1";
+
+function loadProgress() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); }
+  catch { return {}; }
+}
+function saveProgress(obj) {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(obj)); }
+  catch {}
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  // Done toggle synced with index.html
+  const chk = document.getElementById("chapterDoneChk");
+  const lbl = document.getElementById("doneToggleLabel");
+  const chId = document.body.dataset.chapterId;
+  if (chk && chId) {
+    const state = loadProgress();
+    const syncUI = (val) => {
+      chk.checked = val;
+      if (lbl) lbl.classList.toggle("checked", val);
+      const txt = lbl ? lbl.querySelector("span") : null;
+      if (txt) txt.textContent = val ? "Đã đọc xong" : "Đánh dấu đã đọc";
+    };
+    syncUI(Boolean(state[chId]));
+    chk.addEventListener("change", (e) => {
+      const s = loadProgress();
+      s[chId] = e.target.checked;
+      saveProgress(s);
+      syncUI(e.target.checked);
+    });
+  }
+
+  // Scroll progress bar & back to top
+  const bar = document.getElementById("scrollProgressBar");
+  const topBtn = document.getElementById("toTopBtn");
+  const onScroll = () => {
+    const doc = document.documentElement;
+    const max = doc.scrollHeight - doc.clientHeight;
+    const pct = max > 0 ? (window.scrollY / max) * 100 : 0;
+    if (bar) bar.style.width = `${Math.min(100, Math.max(0, pct))}%`;
+    if (topBtn) topBtn.classList.toggle("show", window.scrollY > 360);
+  };
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+  if (topBtn) topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+  // Copy buttons for code cards
+  document.querySelectorAll(".copy-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const pre = btn.closest(".code-card")?.querySelector("pre");
+      if (!pre) return;
+      navigator.clipboard?.writeText(pre.textContent).then(() => {
+        const orig = btn.textContent;
+        btn.textContent = "Đã copy!";
+        setTimeout(() => (btn.textContent = orig), 1400);
+      }).catch(() => {
+        btn.textContent = "Lỗi copy";
+      });
+    });
+  });
+});
+
+    
+function updateCh2Labs() {
+  const a1 = +document.getElementById("stA1").value || 0;
+  const a2 = +document.getElementById("stA2").value || 0;
+  const b1 = +document.getElementById("stB1").value || 0;
+  const b2 = +document.getElementById("stB2").value || 0;
+  const wrongSum = a1 + a2 + b1 + b2;
+  const day1Tot = a1 + b1;
+  const day2Tot = a2 + b2;
+  const avgStock = ((day1Tot + day2Tot) / 2).toFixed(1);
+  document.getElementById("additivityOut").innerHTML = `
+    <div class="kpi-strip">
+      <div class="kpi-box" style="background:#fff0ed;border-color:#f0b8ae;"><div class="kpi-val" style="color:#b02f2f;">${wrongSum}</div><div class="kpi-lbl">SUM sai qua Time!</div></div>
+      <div class="kpi-box"><div class="kpi-val">${day1Tot} → ${day2Tot}</div><div class="kpi-lbl">Tổng CN (T2 → T3)</div></div>
+      <div class="kpi-box" style="background:#e8f8f0;border-color:#9bd8ba;"><div class="kpi-val" style="color:#1e6b48;">${avgStock}</div><div class="kpi-lbl">AVG hợp lệ theo ngày</div></div>
+      <div class="kpi-box" style="background:#e8f8f0;border-color:#9bd8ba;"><div class="kpi-val" style="color:#1e6b48;">${day2Tot}</div><div class="kpi-lbl">Snapshot cuối kỳ (T3)</div></div>
+    </div>`;
+
+  const st = +document.getElementById("nStores").value;
+  const ds = +document.getElementById("nDist").value;
+  const ct = +document.getElementById("nCity").value;
+  const rg = +document.getElementById("nReg").value;
+  document.getElementById("nStoresVal").textContent = st;
+  document.getElementById("nDistVal").textContent = ds;
+  document.getElementById("nCityVal").textContent = ct;
+  document.getElementById("nRegVal").textContent = rg;
+  const starGeoRows = st; // repeated region/city strings on every store row
+  const snowRows = st + ds + ct + rg + 1;
+  const starRegionWrites = st;
+  const snowRegionWrites = rg;
+  document.getElementById("schemaEstOut").innerHTML = `
+    <div class="kpi-strip">
+      <div class="kpi-box"><div class="kpi-val">1 JOIN</div><div class="kpi-lbl">Star: Fact → DIM_STORE</div></div>
+      <div class="kpi-box"><div class="kpi-val">5 JOINs</div><div class="kpi-lbl">Snowflake (→ Country)</div></div>
+      <div class="kpi-box"><div class="kpi-val">${starRegionWrites} dòng</div><div class="kpi-lbl">Số bản ghi cần sửa nếu đổi tên Region (Star)</div></div>
+      <div class="kpi-box" style="background:#e8f8f0;border-color:#9bd8ba;"><div class="kpi-val" style="color:#1e6b48;">${snowRegionWrites} dòng</div><div class="kpi-lbl">Số dòng bảng DIM_REGION (Snowflake)</div></div>
+    </div>
+    <p style="margin:0.3rem 0 0;font-size:0.84rem;color:#41566b;">Lưu ý: Star lưu thuộc tính <code>City, Region, Country</code> lặp trên <strong>${starGeoRows}</strong> dòng cửa hàng để đổi lấy <strong>1 JOIN</strong> cực nhanh; Snowflake tách thành <strong>${snowRows}</strong> dòng tổng (nhiều bảng lookup) nên tiết kiệm cập nhật khi phân cấp thay đổi.</p>`;
+}
+["stA1","stA2","stB1","stB2","nStores","nDist","nCity","nReg"].forEach(id => {
+  document.getElementById(id).addEventListener("input", updateCh2Labs);
+});
+updateCh2Labs();
+
+  </script>
+</body>
+</html>

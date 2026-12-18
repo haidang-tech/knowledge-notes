@@ -1,0 +1,1421 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 06: Data Clustering — MIS3009 Study Scrapbook</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Patrick+Hand&display=swap" rel="stylesheet" />
+  <style>
+    
+:root {
+  --paper: #fbf8f1;
+  --paper-alt: #f4efe6;
+  --paper-card: #fffdf9;
+  --ink: #2b2b2b;
+  --ink-muted: #5a554c;
+  --line: #ddd5c4;
+  --dot: rgba(130, 118, 96, 0.22);
+
+  --mint: #d4f1e4;
+  --mint-dark: #256f50;
+  --butter: #fef0b3;
+  --butter-dark: #806312;
+  --coral: #ffd6d6;
+  --coral-dark: #9c2b2b;
+  --sky: #d6ecff;
+  --sky-dark: #1d5d96;
+  --lavender: #e6dcff;
+  --lavender-dark: #4f319e;
+  --peach: #ffe3c8;
+  --peach-dark: #9a4b14;
+  --sage: #e2f0cb;
+  --sage-dark: #3f6a1a;
+
+  --pin-red: #d94f4f;
+  --pin-blue: #3b82c4;
+  --pin-green: #3f9c6d;
+  --pin-amber: #c98a1c;
+
+  --shadow-card: 0 6px 16px rgba(64, 52, 34, 0.08), 0 2px 4px rgba(64, 52, 34, 0.05);
+  --shadow-hover: 0 12px 26px rgba(64, 52, 34, 0.13), 0 4px 10px rgba(64, 52, 34, 0.07);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(var(--dot) 1.25px, transparent 1.25px),
+    linear-gradient(to bottom, rgba(255,255,255,0.45), rgba(244,239,230,0.4));
+  background-size: 24px 24px, 100% 100%;
+  color: var(--ink);
+  line-height: 1.68;
+  min-height: 100vh;
+}
+
+/* Sticky ribbon */
+.ribbon {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(251, 248, 241, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1.5px dashed var(--line);
+  padding: 0.55rem 1rem;
+}
+.ribbon-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+.ribbon-left {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+.back-home {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1rem;
+  text-decoration: none;
+  color: var(--ink);
+  background: var(--butter);
+  border: 1px solid #e2cc6f;
+  padding: 0.18rem 0.7rem;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.back-home:hover { transform: translateY(-1px); box-shadow: 0 3px 6px rgba(0,0,0,0.08); }
+.ribbon-brand {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--ink);
+}
+.ribbon-brand .dot-badge {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent-dot, var(--pin-red));
+  display: inline-block;
+  box-shadow: inset -1.5px -1.5px 0 rgba(0,0,0,0.18);
+}
+.ribbon-right {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+.done-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  cursor: pointer;
+  background: var(--paper-card);
+  border: 1px solid var(--line);
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  user-select: none;
+  transition: all 0.2s;
+}
+.done-toggle.checked {
+  background: var(--mint);
+  border-color: #82cca7;
+  color: var(--mint-dark);
+}
+.done-toggle input { accent-color: var(--pin-green); cursor: pointer; }
+.nav-mini {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 0.95rem;
+  text-decoration: none;
+  color: var(--ink-muted);
+  background: var(--paper-card);
+  border: 1px solid var(--line);
+  padding: 0.16rem 0.6rem;
+  border-radius: 999px;
+  transition: all 0.18s ease;
+}
+.nav-mini:hover { color: var(--ink); border-color: var(--ink); }
+.scroll-progress-wrap {
+  width: 100%;
+  height: 3px;
+  background: transparent;
+  position: absolute;
+  left: 0;
+  bottom: -1.5px;
+}
+.scroll-progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #7ec8a0, #5b9bd5, #d9825c);
+  transition: width 0.08s linear;
+}
+
+/* Container */
+.container {
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 3.5rem;
+}
+
+/* TOC Pills */
+.toc-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0 0 1.8rem;
+  padding: 0.75rem 0.9rem;
+  background: rgba(255, 253, 249, 0.82);
+  border: 1px dashed #cfc5b0;
+  border-radius: 8px;
+  align-items: center;
+}
+.toc-label {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1rem;
+  color: var(--ink-muted);
+  margin-right: 0.25rem;
+}
+.toc-bar a {
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-decoration: none;
+  color: var(--ink);
+  background: var(--paper-alt);
+  border: 1px solid var(--line);
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  transition: all 0.15s ease;
+}
+.toc-bar a:hover {
+  background: var(--ch-color, var(--butter));
+  border-color: rgba(43,43,43,0.2);
+  transform: translateY(-1px);
+}
+
+/* Hero Banner */
+.hero {
+  position: relative;
+  background: var(--paper-card);
+  border: 1.5px solid var(--line);
+  border-radius: 6px;
+  padding: 2.35rem 1.9rem 2rem;
+  margin-bottom: 1.6rem;
+  box-shadow: var(--shadow-card);
+  transform: rotate(-0.35deg);
+}
+.hero::before, .hero::after {
+  content: "";
+  position: absolute;
+  width: 112px;
+  height: 26px;
+  top: -13px;
+  opacity: 0.82;
+  border-left: 2px dotted rgba(255,255,255,0.75);
+  border-right: 2px dotted rgba(255,255,255,0.75);
+  box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+  pointer-events: none;
+}
+.hero::before { left: 6%; background: var(--tape-1, var(--butter)); transform: rotate(-4deg); }
+.hero::after { right: 6%; background: var(--tape-2, var(--mint)); transform: rotate(3.5deg); }
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  margin-bottom: 0.7rem;
+}
+.ch-tag {
+  display: inline-block;
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.05rem;
+  background: var(--ch-color, var(--mint));
+  color: var(--ink);
+  padding: 0.18rem 0.85rem;
+  border-radius: 4px;
+  transform: rotate(-1deg);
+  border: 1px solid rgba(43,43,43,0.1);
+}
+.course-tag {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  background: var(--paper-alt);
+  padding: 0.18rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+}
+.hero h1 {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: clamp(2rem, 4.5vw, 2.95rem);
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--ink);
+  margin-bottom: 0.5rem;
+}
+.hero-subtitle {
+  font-size: 0.98rem;
+  color: var(--ink-muted);
+  max-width: 780px;
+}
+
+/* Section cards */
+.section-card {
+  position: relative;
+  background: var(--paper-card);
+  border: 1.5px solid var(--line);
+  border-radius: 6px;
+  padding: 1.8rem 1.75rem 1.7rem;
+  margin-bottom: 2rem;
+  box-shadow: var(--shadow-card);
+}
+.section-card.tilted-l { transform: rotate(-0.25deg); }
+.section-card.tilted-r { transform: rotate(0.25deg); }
+.section-card.tilted-l:hover, .section-card.tilted-r:hover { transform: rotate(0deg); }
+.washi-top {
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  width: 96px;
+  height: 22px;
+  transform: translateX(-50%) rotate(var(--tape-tilt, -1.5deg));
+  background: var(--tape-bg, var(--butter));
+  opacity: 0.85;
+  border-left: 2px dotted rgba(255,255,255,0.75);
+  border-right: 2px dotted rgba(255,255,255,0.75);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+  pointer-events: none;
+}
+
+h2.sec-title {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: clamp(1.55rem, 3vw, 2rem);
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--ink);
+  padding-bottom: 0.45rem;
+  margin-bottom: 1rem;
+  border-bottom: 1.5px dashed var(--line);
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+.sec-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  height: 30px;
+  padding: 0 0.4rem;
+  border-radius: 6px;
+  background: var(--ch-color, var(--mint));
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.15rem;
+  border: 1px solid rgba(43,43,43,0.12);
+}
+h3.sub-title {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.38rem;
+  font-weight: 400;
+  color: var(--ink);
+  margin: 1.4rem 0 0.55rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+h3.sub-title::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--ch-color, var(--butter));
+  border: 1.5px solid rgba(43,43,43,0.35);
+  display: inline-block;
+  flex-shrink: 0;
+}
+h4.mini-title {
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 1rem 0 0.4rem;
+}
+p { margin-bottom: 0.85rem; font-size: 0.94rem; }
+p:last-child { margin-bottom: 0; }
+ul, ol { margin: 0.5rem 0 0.95rem 1.35rem; font-size: 0.93rem; }
+li { margin-bottom: 0.42rem; }
+li:last-child { margin-bottom: 0; }
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.84em;
+  background: #f1eadc;
+  color: #3a2d1b;
+  padding: 0.08rem 0.35rem;
+  border-radius: 4px;
+  border: 1px solid #e2d8c5;
+}
+
+/* Sticky notes / Callouts */
+.note-box {
+  position: relative;
+  border-radius: 4px;
+  padding: 1.05rem 1.25rem 1.05rem 1.3rem;
+  margin: 1.15rem 0;
+  box-shadow: 0 4px 12px rgba(64, 52, 34, 0.07);
+  font-size: 0.91rem;
+}
+.note-box::before {
+  content: "";
+  position: absolute;
+  top: -7px;
+  left: 26px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.22), inset -2px -2px 0 rgba(0,0,0,0.18);
+}
+.note-box .note-head {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.18rem;
+  font-weight: 400;
+  margin-bottom: 0.3rem;
+  display: block;
+}
+.note-abstract { background: #eef6ff; border: 1px solid #b8d6f3; border-left: 4px solid #3b82c4; }
+.note-abstract::before { background: var(--pin-blue); }
+.note-tip { background: #e8f8f0; border: 1px solid #a9dec2; border-left: 4px solid #3f9c6d; }
+.note-tip::before { background: var(--pin-green); }
+.note-warning { background: #fff0ed; border: 1px solid #f0b8ae; border-left: 4px solid #d94f4f; }
+.note-warning::before { background: var(--pin-red); }
+.note-example { background: #fff7cf; border: 1px solid #e7d478; border-left: 4px solid #c9971c; }
+.note-example::before { background: var(--pin-amber); }
+.note-source { background: #f4f1ea; border: 1px dashed #c4bba8; font-size: 0.85rem; color: var(--ink-muted); }
+.note-source::before { display: none; }
+
+/* Ruled notebook tables */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 1rem 0 1.2rem;
+  border-radius: 6px;
+  border: 1.5px solid #d5cab4;
+  background: #fffdf8;
+  box-shadow: 0 3px 8px rgba(64, 52, 34, 0.05);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  text-align: left;
+}
+thead th {
+  background: var(--ch-color, #efe6d4);
+  color: var(--ink);
+  font-weight: 700;
+  padding: 0.65rem 0.8rem;
+  border-bottom: 2px solid #c9bda5;
+  white-space: nowrap;
+}
+tbody td {
+  padding: 0.58rem 0.8rem;
+  border-bottom: 1px dashed #e2dac9;
+  vertical-align: top;
+}
+tbody tr:nth-child(even) { background: rgba(244, 239, 230, 0.42); }
+tbody tr:last-child td { border-bottom: none; }
+tbody tr.row-keep { background: rgba(212, 241, 228, 0.45); }
+tbody tr.row-prune { background: rgba(255, 214, 214, 0.35); color: #6e4545; }
+tbody tr.row-highlight { background: rgba(254, 240, 179, 0.55); font-weight: 600; }
+
+/* Diagram frames */
+.diagram-card {
+  background: #fdfbf5;
+  background-image: linear-gradient(rgba(160,148,125,0.08) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(160,148,125,0.08) 1px, transparent 1px);
+  background-size: 20px 20px;
+  border: 1.5px dashed #c8bca4;
+  border-radius: 8px;
+  padding: 1rem 0.85rem 0.75rem;
+  margin: 1.15rem 0 1.25rem;
+  text-align: center;
+  overflow-x: auto;
+}
+.diagram-card svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+  font-family: "Be Vietnam Pro", sans-serif;
+}
+.diagram-caption {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1rem;
+  color: var(--ink-muted);
+  margin-top: 0.55rem;
+}
+
+/* Grids & Pillar cards */
+.mini-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin: 1rem 0 1.2rem;
+}
+.mini-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+  margin: 1rem 0 1.2rem;
+}
+.polaroid-mini {
+  background: #fffdf9;
+  border: 1.5px solid var(--line);
+  border-radius: 6px;
+  padding: 1rem 1.05rem;
+  box-shadow: 0 3px 9px rgba(64, 52, 34, 0.06);
+  position: relative;
+  border-top: 5px solid var(--card-accent, var(--ch-color, var(--butter)));
+}
+.polaroid-mini h4 {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.22rem;
+  font-weight: 400;
+  margin-bottom: 0.35rem;
+  color: var(--ink);
+}
+.polaroid-mini p, .polaroid-mini ul { font-size: 0.87rem; color: var(--ink-muted); margin-bottom: 0; }
+
+/* Math formulas */
+.math-block {
+  background: #faf5e8;
+  border: 1.5px solid #dfd3ba;
+  border-left: 4px solid #7c6742;
+  border-radius: 6px;
+  padding: 0.85rem 1.1rem;
+  margin: 0.85rem 0 1rem;
+  overflow-x: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  font-family: "Cambria Math", "Times New Roman", Georgia, serif;
+  font-size: 1.06rem;
+  color: #241f18;
+}
+.math-inline {
+  font-family: "Cambria Math", "Times New Roman", Georgia, serif;
+  font-style: italic;
+  font-size: 1.02em;
+}
+.frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: middle;
+  margin: 0 0.22rem;
+  line-height: 1.15;
+  font-size: 0.92em;
+}
+.frac > span:first-child {
+  border-bottom: 1.4px solid currentColor;
+  padding: 0 0.3rem 0.1rem;
+}
+.frac > span:last-child { padding: 0.1rem 0.3rem 0; }
+
+/* Code snippets */
+.code-card {
+  position: relative;
+  background: #272822;
+  color: #f4f1ea;
+  border-radius: 8px;
+  margin: 1rem 0 1.2rem;
+  overflow: hidden;
+  border: 1.5px solid #3f3d36;
+  box-shadow: 0 5px 14px rgba(0,0,0,0.12);
+}
+.code-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.42rem 0.85rem;
+  background: #33322c;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.76rem;
+  color: #ddd6c5;
+}
+.copy-btn {
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: #fff;
+  font-family: "Be Vietnam Pro", sans-serif;
+  font-size: 0.74rem;
+  padding: 0.18rem 0.55rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.copy-btn:hover { background: rgba(255,255,255,0.24); }
+.code-card pre {
+  margin: 0;
+  padding: 0.9rem 1rem;
+  overflow-x: auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.82rem;
+  line-height: 1.55;
+}
+
+/* Badges */
+.badge {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 0.12rem 0.48rem;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+.badge-keep { background: var(--mint); color: var(--mint-dark); border: 1px solid #9bd8ba; }
+.badge-prune { background: var(--coral); color: var(--coral-dark); border: 1px solid #efb0b0; }
+.badge-info { background: var(--sky); color: var(--sky-dark); border: 1px solid #a8d2f7; }
+.badge-warn { background: var(--butter); color: var(--butter-dark); border: 1px solid #e6cd6e; }
+
+/* Collapsible details */
+details.folder-toggle {
+  background: #faf6ec;
+  border: 1.5px solid #d5cab4;
+  border-radius: 6px;
+  margin: 1rem 0;
+  overflow: hidden;
+}
+details.folder-toggle summary {
+  cursor: pointer;
+  padding: 0.65rem 1rem;
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.15rem;
+  background: #f2ead8;
+  color: var(--ink);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  user-select: none;
+}
+details.folder-toggle summary::before {
+  content: "▸";
+  display: inline-block;
+  transition: transform 0.2s;
+  font-size: 0.95rem;
+}
+details.folder-toggle[open] summary::before { transform: rotate(90deg); }
+details.folder-toggle .folder-body {
+  padding: 0.9rem 1.1rem;
+  border-top: 1px dashed #d5cab4;
+  font-size: 0.91rem;
+}
+
+/* Interactive Lab */
+.lab-card {
+  position: relative;
+  background: #f7fbff;
+  border: 2px solid #9cc2e5;
+  border-radius: 8px;
+  padding: 1.35rem 1.35rem 1.25rem;
+  margin: 1.35rem 0;
+  box-shadow: 0 6px 16px rgba(34, 72, 112, 0.08);
+}
+.lab-badge {
+  position: absolute;
+  top: -12px;
+  left: 18px;
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 0.98rem;
+  background: #3b82c4;
+  color: #fff;
+  padding: 0.1rem 0.75rem;
+  border-radius: 999px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.12);
+}
+.lab-title {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.4rem;
+  color: #1d4e7d;
+  margin: 0.2rem 0 0.55rem;
+}
+.lab-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0.85rem;
+  margin: 0.85rem 0 1rem;
+}
+.lab-field label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #2b3f54;
+  margin-bottom: 0.25rem;
+}
+.lab-field input[type="range"] { width: 100%; accent-color: #3b82c4; }
+.lab-field input[type="number"],
+.lab-field input[type="text"],
+.lab-field select,
+.lab-field textarea {
+  width: 100%;
+  padding: 0.42rem 0.6rem;
+  font-family: inherit;
+  font-size: 0.86rem;
+  border: 1.5px solid #b6cde3;
+  border-radius: 6px;
+  background: #fff;
+  color: var(--ink);
+}
+.lab-btn {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.02rem;
+  background: #3b82c4;
+  color: #fff;
+  border: none;
+  padding: 0.38rem 0.9rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: transform 0.12s, background 0.15s;
+}
+.lab-btn:hover { background: #2c6aa3; transform: translateY(-1px); }
+.lab-btn.secondary {
+  background: #fff;
+  color: #24517d;
+  border: 1.5px solid #9cc2e5;
+}
+.lab-btn.secondary.active {
+  background: #1d4e7d;
+  color: #fff;
+  border-color: #1d4e7d;
+}
+.btn-row { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 0.55rem 0 0.8rem; }
+.lab-output {
+  background: #fff;
+  border: 1.5px dashed #9cc2e5;
+  border-radius: 6px;
+  padding: 0.9rem 1rem;
+  font-size: 0.9rem;
+}
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+  gap: 0.65rem;
+  margin: 0.65rem 0;
+}
+.kpi-box {
+  background: #f4f8fc;
+  border: 1px solid #c6dcf0;
+  border-radius: 6px;
+  padding: 0.55rem 0.65rem;
+  text-align: center;
+}
+.kpi-box .kpi-val {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.55rem;
+  color: #1c4e80;
+  line-height: 1.15;
+}
+.kpi-box .kpi-lbl { font-size: 0.75rem; color: var(--ink-muted); font-weight: 600; }
+
+/* Timeline / Steps */
+.step-list { list-style: none; margin: 0.8rem 0 1rem; padding: 0; }
+.step-list li {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  margin-bottom: 0.72rem;
+  padding: 0.62rem 0.8rem;
+  background: #faf6ed;
+  border: 1px solid #e3dac7;
+  border-radius: 6px;
+}
+.step-num {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--ch-color, var(--butter));
+  border: 1.5px solid rgba(43,43,43,0.2);
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.05rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+}
+
+/* Prev/Next Nav */
+.chapter-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 2.2rem;
+  padding-top: 1.4rem;
+  border-top: 1.5px dashed var(--line);
+  flex-wrap: wrap;
+}
+.nav-card {
+  flex: 1 1 240px;
+  text-decoration: none;
+  color: var(--ink);
+  background: var(--paper-card);
+  border: 1.5px solid var(--line);
+  border-radius: 6px;
+  padding: 0.85rem 1.1rem;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.nav-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); border-color: #b8aa8f; }
+.nav-card .nav-dir { font-size: 0.76rem; font-weight: 700; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.nav-card .nav-title { font-family: "Patrick Hand", cursive, sans-serif; font-size: 1.3rem; margin-top: 0.1rem; }
+.nav-card.next { text-align: right; }
+
+footer {
+  text-align: center;
+  padding: 1.4rem 1rem 2rem;
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.02rem;
+  color: var(--ink-muted);
+  border-top: 1.5px dashed var(--line);
+}
+
+/* Back to top */
+.to-top {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1.5px solid #c7ba9f;
+  background: var(--butter);
+  color: var(--ink);
+  font-size: 1.15rem;
+  cursor: pointer;
+  box-shadow: var(--shadow-card);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+  z-index: 45;
+}
+.to-top.show { opacity: 1; pointer-events: auto; }
+.to-top:hover { transform: translateY(-3px); }
+
+@media (max-width: 640px) {
+  .container { padding: 1.35rem 0.9rem 2.8rem; }
+  .hero, .section-card { padding: 1.35rem 1.05rem; transform: none !important; }
+  .section-card.tilted-l, .section-card.tilted-r { transform: none !important; }
+  .nav-card.next { text-align: left; }
+}
+
+    :root {
+      --ch-color: #ffe3c8;
+      --tape-1: #d6ecff;
+      --tape-2: #d4f1e4;
+      --accent-dot: #c96b20;
+    }
+  </style>
+</head>
+<body data-chapter-id="ch6">
+  <nav class="ribbon" aria-label="Điều hướng chương học">
+    <div class="ribbon-inner">
+      <div class="ribbon-left">
+        <a class="back-home" href="../index.html">← Mục lục</a>
+        <div class="ribbon-brand">
+          <span class="dot-badge" aria-hidden="true"></span>
+          <span>Chapter 06 • Data Clustering</span>
+        </div>
+      </div>
+      <div class="ribbon-right">
+        <a class="nav-mini" href="chapter-5-data-classification.html">← Ch 05</a>
+        <a class="nav-mini" href="chapter-7-association-rules.html">Ch 07 →</a>
+        <label class="done-toggle" id="doneToggleLabel">
+          <input type="checkbox" id="chapterDoneChk" />
+          <span>Đánh dấu đã đọc</span>
+        </label>
+      </div>
+    </div>
+    <div class="scroll-progress-wrap"><div class="scroll-progress-bar" id="scrollProgressBar"></div></div>
+  </nav>
+
+  <main class="container">
+    <header class="hero">
+      <div class="hero-meta">
+        <span class="ch-tag">Chapter 06</span>
+        <span class="course-tag">MIS3009 • Data Mining (Part II)</span>
+      </div>
+      <h1>Data Clustering</h1>
+      <p class="hero-subtitle">Học không giám sát: các thước đo Euclidean/Manhattan/Chebyshev/Cosine/Jaccard, K-Means (Elbow WSS/BSS & Silhouette), Hierarchical Clustering & Dendrogram tương tác.</p>
+    </header>
+
+    <nav class="toc-bar" aria-label="Mục lục nhanh">
+      <span class="toc-label">Mục lục:</span>
+      <a href="#sec1">1. Big Picture</a><a href="#sec2">2. Foundations</a><a href="#sec3">3. Distance Metrics</a><a href="#sec4">4. K-Means</a><a href="#sec5">5. Hierarchical & Dendro</a><a href="#sec6">6. Labs & Code</a>
+    </nav>
+
+    
+<div class="note-box note-abstract">
+  <span class="note-head">Tổng quan chương học (Chapter Overview)</span>
+  <p><strong>Câu hỏi trung tâm:</strong> Làm thế nào một thuật toán tự khám phá các nhóm tự nhiên ẩn trong dữ liệu chưa gán nhãn (unlabeled data) và kiểm chứng rằng những nhóm đó thực sự có ý nghĩa?</p>
+  <p><strong>Kiến thức nền cần có:</strong> Hình học tọa độ cơ bản, thống kê mô tả (mean, standard deviation) và sự khác biệt giữa bảng dữ liệu có nhãn vs. không nhãn.</p>
+  <ul>
+    <li>Phân biệt học không giám sát (<strong>Clustering</strong>) với có giám sát (<strong>Classification</strong>) và nêu 4 tiêu chí chất lượng của lời giải phân cụm.</li>
+    <li>Lựa chọn và tính toán đúng thước đo khoảng cách/tương đồng (<strong>Euclidean, Manhattan, Chebyshev, Cosine, Jaccard</strong>) theo hình học và thang đo dữ liệu.</li>
+    <li>Truy vết tay thuật toán <strong>K-Means</strong> và chọn số cụm tối ưu <code>K</code> bằng <strong>Elbow Method (WSS/BSS)</strong> và <strong>Silhouette Score</strong>.</li>
+    <li>Xây dựng cây <strong>Dendrogram</strong> bằng <strong>Agglomerative Hierarchical Clustering</strong> (Single, Complete, Average Linkage) và đối chiếu với Divisive.</li>
+    <li>Triển khai trên <strong>Python (<code>scikit-learn</code>)</strong>, <strong>Weka</strong> và <strong>Orange3</strong> mà không để rò rỉ nhãn lớp (class label leakage).</li>
+  </ul>
+</div>
+
+<section class="section-card tilted-l" id="sec1">
+  <div class="washi-top" style="--tape-bg:#d6ecff;--tape-tilt:-2deg;"></div>
+  <h2 class="sec-title"><span class="sec-num">1</span> Bức tranh toàn cảnh (The Big Picture)</h2>
+  <p>Hãy tưởng tượng bạn phụ trách phân tích dữ liệu cho một chuỗi bán lẻ trực tuyến với hàng triệu khách hàng (tuổi, giới tính, tần suất mua, chi tiêu trung bình, danh mục yêu thích, thời gian phiên duyệt web). Ban lãnh đạo muốn chạy chiến dịch marketing nhắm mục tiêu, nhưng <strong>không có cột nhãn lịch sử nào</strong> chỉ ra ai là “khách hàng trung thành giá trị cao” hay “người chỉ xem không mua”. Vì thiếu target labels, bạn không thể dùng classification.</p>
+  <p>Đó chính là bài toán cốt lõi của <strong>Cluster Analysis (Clustering)</strong>: khám phá các nhóm tự nhiên ẩn trực tiếp từ dữ liệu thô chưa gán nhãn qua 4 bước tuần tự:</p>
+  <div class="diagram-card">
+    <svg viewBox="0 0 860 112" width="860" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Quy trình 5 bước của Clustering">
+      <defs><marker id="arr6a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#3a332a"/></marker></defs>
+      <rect x="10" y="24" width="148" height="62" rx="7" fill="#ffe3c8" stroke="#2b2b2b" stroke-width="1.3"/><text x="84" y="48" text-anchor="middle" font-size="9.8" font-weight="700">1. Quality Criteria</text><text x="84" y="65" text-anchor="middle" font-size="8.6">Unlabeled Data</text>
+      <path d="M158 55L180 55" stroke="#3a332a" stroke-width="1.5" marker-end="url(#arr6a)"/>
+      <rect x="180" y="24" width="166" height="62" rx="7" fill="#d6ecff" stroke="#2b2b2b" stroke-width="1.3"/><text x="263" y="48" text-anchor="middle" font-size="9.8" font-weight="700">2. Distance &amp; Sim.</text><text x="263" y="65" text-anchor="middle" font-size="8.2">L2, L1, L∞, Cosine, Jaccard</text>
+      <path d="M346 55L368 55" stroke="#3a332a" stroke-width="1.5" marker-end="url(#arr6a)"/>
+      <rect x="368" y="24" width="156" height="62" rx="7" fill="#fef0b3" stroke="#2b2b2b" stroke-width="1.4"/><text x="446" y="48" text-anchor="middle" font-size="9.8" font-weight="700">3. K-Means</text><text x="446" y="65" text-anchor="middle" font-size="8.2">Flat + Elbow/Silhouette</text>
+      <path d="M524 55L546 55" stroke="#3a332a" stroke-width="1.5" marker-end="url(#arr6a)"/>
+      <rect x="546" y="24" width="156" height="62" rx="7" fill="#d4f1e4" stroke="#2b2b2b" stroke-width="1.4"/><text x="624" y="48" text-anchor="middle" font-size="9.8" font-weight="700">4. Hierarchical</text><text x="624" y="65" text-anchor="middle" font-size="8.2">Dendrogram + Linkage</text>
+      <path d="M702 55L724 55" stroke="#3a332a" stroke-width="1.5" marker-end="url(#arr6a)"/>
+      <rect x="724" y="24" width="126" height="62" rx="7" fill="#e6dcff" stroke="#2b2b2b" stroke-width="1.3"/><text x="787" y="48" text-anchor="middle" font-size="9.8" font-weight="700">5. Deployment</text><text x="787" y="65" text-anchor="middle" font-size="8.2">Weka, Orange3, Python</text>
+    </svg>
+    <div class="diagram-caption">Hình 6.1: Chuỗi kiến thức phân cụm từ nền tảng, độ đo đến K-Means, Hierarchical và thực thi trên phần mềm.</div>
+  </div>
+</section>
+
+<section class="section-card tilted-r" id="sec2">
+  <div class="washi-top" style="--tape-bg:#fef0b3;--tape-tilt:1.8deg;"></div>
+  <h2 class="sec-title"><span class="sec-num">2</span> Nền tảng Cluster Analysis</h2>
+
+  <h3 class="sub-title">2.1. Clustering vs. Classification &amp; Ứng dụng đa ngành</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Tiêu chí (Dimension)</th><th>Clustering</th><th>Classification</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Learning Paradigm</strong></td><td>Unsupervised learning (không giám sát)</td><td>Supervised learning (có giám sát)</td></tr>
+        <tr><td><strong>Training Labels</strong></td><td>Không có (unlabeled data)</td><td>Bắt buộc (predefined class labels)</td></tr>
+        <tr><td><strong>Number of Groups</strong></td><td>Thường chưa biết trước</td><td>Đã biết trước từ tập nhãn</td></tr>
+        <tr><td><strong>Primary Goal</strong></td><td>Khám phá mẫu ẩn &amp; nhóm tự nhiên</td><td>Dự đoán nhãn đã biết cho dữ liệu mới</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ul>
+    <li><strong>Healthcare &amp; Biology:</strong> Nhóm bệnh nhân theo triệu chứng hỗ trợ chẩn đoán, nhận diện họ gen tương đồng, phát hiện ổ dịch.</li>
+    <li><strong>Information Technology:</strong> Bắt lưu lượng mạng bất thường (cybersecurity), recommendation systems, phân đoạn pixel ảnh, nhóm người dùng web.</li>
+    <li><strong>Social Sciences:</strong> Phân tích dư luận, phân tầng kinh tế–xã hội, ánh xạ cộng đồng mạng xã hội, quy hoạch đô thị.</li>
+    <li><strong>Data Mining Pipeline:</strong> Làm bước tiền xử lý thu gọn độ phức tạp hoặc tóm tắt tập dữ liệu khổng lồ trước khi mô hình hóa hạ nguồn.</li>
+  </ul>
+
+  <h3 class="sub-title">2.2. 4 Tiêu chí chất lượng, 4 Thách thức &amp; Scalability</h3>
+  <div class="mini-grid">
+    <div class="polaroid-mini" style="--card-accent:#d4f1e4;"><h4>1. High Cohesion</h4><p>Intra-cluster similarity cao: các điểm cùng cụm gom sát và rất giống nhau.</p></div>
+    <div class="polaroid-mini" style="--card-accent:#d6ecff;"><h4>2. Low Inter-Cluster Sim.</h4><p>Separation tốt: các cụm khác nhau tách biệt rõ ràng.</p></div>
+    <div class="polaroid-mini" style="--card-accent:#fef0b3;"><h4>3. Interpretability</h4><p>Cụm mang ý nghĩa nghiệp vụ hành động được (vd “mua ít nhưng thường xuyên”).</p></div>
+    <div class="polaroid-mini" style="--card-accent:#e6dcff;"><h4>4. Stability</h4><p>Thêm/sửa nhẹ dữ liệu không làm đảo lộn toàn bộ cấu trúc phân cụm.</p></div>
+  </div>
+  <p><strong>4 thách thức cấu trúc:</strong> (1) Chưa biết số cụm tối ưu <code>K</code>; (2) <strong>Noise &amp; Outliers</strong> (vd 1 khách mua sỉ kéo lệch centroid bán lẻ); (3) <strong>Curse of Dimensionality</strong> (khi số chiều <code>n</code> rất lớn, khoảng cách giữa mọi cặp điểm gần như bằng nhau); (4) <strong>Metric selection</strong> cho từng kiểu biến. Doanh nghiệp còn yêu cầu <strong>scalability</strong> (time complexity, bộ nhớ hợp lý, chạy song song CPU/GPU).</p>
+
+  <div class="note-box note-warning">
+    <span class="note-head">Cảnh báo: Feature Scaling trước khi tính khoảng cách!</span>
+    Chi tiêu năm trải dài <code>$10–$10,000</code> còn tần suất mua chỉ từ <code>1–50</code>. Nếu không normalize trước khi phân cụm, chi tiêu năm sẽ nuốt trọn khoảng cách và làm tần suất mua gần như vô hình!
+  </div>
+</section>
+
+<section class="section-card tilted-l" id="sec3">
+  <div class="washi-top" style="--tape-bg:#d4f1e4;--tape-tilt:-1.6deg;"></div>
+  <h2 class="sec-title"><span class="sec-num">3</span> Đo lường độ tương đồng &amp; khoảng cách</h2>
+  <p>Ta biểu diễn độ gần bằng <strong>Distance (<code>d</code>)</strong> — càng nhỏ càng giống (<code>d=0</code> là trùng nhau) — hoặc nghịch đảo là <strong>Similarity (<code>s</code>)</strong> — càng lớn càng giống.</p>
+
+  <div class="math-block">
+    <span><strong>Euclidean (L<sub>2</sub>):</strong> √&sum;<sub>i=1..n</sub>(x<sub>i</sub> − y<sub>i</sub>)<sup>2</sup></span>
+    <span style="margin-left:1.2rem;"><strong>Manhattan (L<sub>1</sub>):</strong> &sum;<sub>i=1..n</sub>|x<sub>i</sub> − y<sub>i</sub>|</span>
+    <span style="margin-left:1.2rem;"><strong>Chebyshev (L<sub>∞</sub>):</strong> max<sub>i</sub>|x<sub>i</sub> − y<sub>i</sub>|</span>
+  </div>
+  <div class="math-block">
+    <span><strong>Cosine(x,y):</strong></span>
+    <span class="frac"><span>&sum; x<sub>i</sub>y<sub>i</sub></span><span>√(&sum;x<sub>i</sub><sup>2</sup>) · √(&sum;y<sub>i</sub><sup>2</sup>)</span></span>
+    <span style="margin-left:1.5rem;"><strong>Jaccard(A,B):</strong></span>
+    <span class="frac"><span>|A ∩ B|</span><span>|A ∪ B|</span></span>
+    <span style="margin-left:0.6rem;font-size:0.9rem;">(d<sub>J</sub> = 1 − J)</span>
+  </div>
+  <ul>
+    <li><em>Chebyshev:</em> <code>A(1, 2)</code> và <code>B(4, 6)</code> → <code>max(|4−1|, |6−2|) = max(3, 4) = <strong>4</strong></code>.</li>
+    <li><em>Cosine:</em> Khách <code>x=(1, 2)</code> và <code>y=(2, 4)</code> có tỷ lệ mua y hệt → cùng hướng vector → <code>Cosine(x, y) = <strong>1</strong></code> (bỏ qua độ lớn).</li>
+    <li><em>Jaccard:</em> Khách <code>A={a,b,c}</code> và <code>B={b,c,d}</code> → giao 2, hợp 4 → <code>J = 2/4 = <strong>0.5</strong></code>, <code>d<sub>J</sub> = 0.5</code>.</li>
+  </ul>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Metric</th><th>Kiểu dữ liệu</th><th>Điểm mạnh</th><th>Hạn chế</th><th>Ứng dụng tốt nhất</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Euclidean</strong></td><td>Continuous numeric</td><td>Trực quan hình học đường thẳng</td><td>Nhạy với scale &amp; outliers</td><td>Cụm hình cầu đặc</td></tr>
+        <tr><td><strong>Manhattan</strong></td><td>Continuous / discrete</td><td>Bền với outlier hơn L<sub>2</sub></td><td>Ít trực quan đường chéo</td><td>Lưới tọa độ, dữ liệu nhiễu</td></tr>
+        <tr><td><strong>Chebyshev</strong></td><td>Continuous numeric</td><td>Bắt sai lệch tệ nhất trên 1 trục</td><td>Bỏ qua mọi trục còn lại</td><td>QC &amp; phát hiện outlier</td></tr>
+        <tr><td><strong>Cosine</strong></td><td>Numeric vectors</td><td>Bất biến theo độ lớn vector</td><td>Bỏ qua chênh lệch khối lượng</td><td>Văn bản (TF-IDF/NLP), recs</td></tr>
+        <tr><td><strong>Jaccard</strong></td><td>Sets / Binary</td><td>Xử lý dữ liệu nhị phân thưa tốt</td><td>Bỏ qua số lượng mua</td><td>Market basket &amp; clickstream</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="section-card tilted-r" id="sec4">
+  <div class="washi-top" style="--tape-bg:#ffe3c8;--tape-tilt:1.8deg;"></div>
+  <h2 class="sec-title"><span class="sec-num">4</span> Phân cụm phân hoạch: Thuật toán K-Means</h2>
+
+  <div class="diagram-card">
+    <svg viewBox="0 0 820 120" width="820" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Lưu đồ thuật toán K-Means">
+      <defs><marker id="arr6b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#3a332a"/></marker></defs>
+      <rect x="10" y="24" width="144" height="58" rx="8" fill="#ffe3c8" stroke="#2b2b2b" stroke-width="1.4"/><text x="82" y="48" text-anchor="middle" font-size="9.8" font-weight="700">1. Initialize</text><text x="82" y="64" text-anchor="middle" font-size="8.6">Pick K centroids</text>
+      <path d="M154 53L182 53" stroke="#3a332a" stroke-width="1.5" marker-end="url(#arr6b)"/>
+      <rect x="182" y="24" width="166" height="58" rx="8" fill="#d6ecff" stroke="#2b2b2b" stroke-width="1.4"/><text x="265" y="48" text-anchor="middle" font-size="9.8" font-weight="700">2. Assign</text><text x="265" y="64" text-anchor="middle" font-size="8.6">Nearest centroid (L2)</text>
+      <path d="M348 53L376 53" stroke="#3a332a" stroke-width="1.5" marker-end="url(#arr6b)"/>
+      <rect x="376" y="24" width="166" height="58" rx="8" fill="#fef0b3" stroke="#2b2b2b" stroke-width="1.4"/><text x="459" y="48" text-anchor="middle" font-size="9.8" font-weight="700">3. Update Centroids</text><text x="459" y="64" text-anchor="middle" font-size="8.6">Mean of assigned points</text>
+      <path d="M542 53L570 53" stroke="#3a332a" stroke-width="1.5" marker-end="url(#arr6b)"/>
+      <polygon points="635,16 702,53 635,90 568,53" fill="#ffd6d6" stroke="#2b2b2b" stroke-width="1.4"/>
+      <text x="635" y="49" text-anchor="middle" font-size="9.2" font-weight="700">4. Changed?</text>
+      <text x="635" y="62" text-anchor="middle" font-size="8.2">Any point moved?</text>
+      <path d="M702 53L730 53" stroke="#3a332a" stroke-width="1.5" marker-end="url(#arr6b)"/><text x="716" y="45" font-size="8.5" font-weight="700" fill="#1e6b48">No</text>
+      <rect x="730" y="30" width="80" height="46" rx="18" fill="#d4f1e4" stroke="#256f50" stroke-width="1.6"/><text x="770" y="57" text-anchor="middle" font-size="9.8" font-weight="700" fill="#1b593d">Done!</text>
+      <path d="M 635 90 L 635 110 L 265 110 L 265 83" stroke="#9c2b2b" stroke-width="1.4" fill="none" marker-end="url(#arr6b)"/>
+      <text x="450" y="106" text-anchor="middle" font-size="8.6" font-weight="700" fill="#9c2b2b">Yes → lặp lại gán cụm</text>
+    </svg>
+    <div class="diagram-caption">Hình 6.2: Vòng lặp hội tụ của thuật toán K-Means.</div>
+  </div>
+
+  <h3 class="sub-title">4.1. Truy vết tay K-Means (K = 3, 20 điểm 2D)</h3>
+  <p>Khởi tạo 3 centroids từ điểm có sẵn: <code>C₁ = (4.5, 5.6)</code>, <code>C₂ = (8.8, 4.3)</code>, <code>C₃ = (9.5, 5.4)</code>.</p>
+  <ul>
+    <li><strong>Iteration 1:</strong> Tính khoảng cách Euclidean tới 3 tâm — vd <code>(6.0, 8.0)</code>: <code>d = 2.83, 4.64, 4.36 → C₁</code>; <code>(7.5, 4.0)</code>: <code>3.40, 1.33, 2.44 → C₂</code>; <code>(8.5, 7.1)</code>: <code>4.27, 2.82, 1.97 → C₃</code>. Chia thành <strong>10 – 4 – 6 điểm</strong>. Trung bình mới <strong>New Center (1):</strong> <code>C₁(5.7, 6.7)</code>, <code>C₂(8.1, 4.3)</code>, <code>C₃(8.8, 8.4)</code>.</li>
+    <li><strong>Iteration 2:</strong> Tính lại khoảng cách! Điểm <code>(9.5, 5.4)</code> trước đó là <code>C₃</code>, nay có <code>d(C₁)=4.04</code>, <code>d(C₂)=1.73</code>, <code>d(C₃)=3.04</code> → vì <code>1.73 &lt; 3.04</code>, nó nhảy từ <strong>Cluster 3 sang Cluster 2</strong>! Cập nhật <strong>New Center (2):</strong> <code>C₁(5.6, 6.6)</code>, <code>C₂(8.5, 4.5)</code>, <code>C₃(8.8, 8.4)</code>.</li>
+    <li><strong>Iteration 3 (Convergence):</strong> Toàn bộ 20 điểm giữ nguyên nhóm cũ → thuật toán dừng!</li>
+  </ul>
+  <div class="note-box note-tip">
+    <span class="note-head">Bẫy khởi tạo &amp; K-Means++</span>
+    Chọn tâm ngẫu nhiên xấu dễ kẹt ở cực tiểu địa phương (local minimum). Các công cụ hiện đại (Orange3, <code>scikit-learn</code>) dùng <strong>K-Means++</strong> (đặt các tâm ban đầu cách xa nhau) và lặp nhiều lần (<code>re-runs = 10</code>) để giữ nghiệm tốt nhất.
+  </div>
+
+  <h3 class="sub-title">4.2. Chọn K tối ưu: Elbow Method (WSS/BSS) &amp; Silhouette Score</h3>
+  <div class="math-block">
+    <span><strong>WSS (Inertia):</strong> &sum;<sub>i=1..K</sub> &sum;<sub>x∈C<sub>i</sub></sub> d(x, x̄<sub>C<sub>i</sub></sub>)<sup>2</sup></span>
+    <span style="margin-left:1.2rem;"><strong>BSS:</strong> &sum;<sub>i=1..K</sub> |C<sub>i</sub>| · d(x̄<sub>C<sub>i</sub></sub>, x̄)<sup>2</sup></span>
+  </div>
+  <div class="math-block">
+    <span><strong>Silhouette:</strong> s(i) =</span>
+    <span class="frac"><span>b(i) − a(i)</span><span>max{a(i), b(i)}</span></span>
+    <span style="margin-left:0.9rem;font-size:0.9rem;">(−1 ≤ s(i) ≤ 1)</span>
+  </div>
+  <p><strong>Elbow Method:</strong> Vẽ <code>WSS</code> theo <code>K</code>; điểm “khuỷu tay” nơi đường cong đổi từ dốc mạnh sang đi ngang là <code>K</code> tối ưu (vd <code>K=3</code>). <strong>Silhouette Score:</strong> <code>a(i)</code> là khoảng cách TB tới cùng cụm (cohesion — càng nhỏ càng tốt), <code>b(i)</code> là khoảng cách TB tới cụm gần nhất khác (separation — càng lớn càng tốt). <code>s(i) ≈ +1</code> gán cực chuẩn, <code>≈ 0</code> nằm ở ranh giới, <code>&lt; 0</code> nghi ngờ gán nhầm cụm.</p>
+</section>
+
+<section class="section-card tilted-l" id="sec5">
+  <div class="washi-top" style="--tape-bg:#e6dcff;--tape-tilt:-1.6deg;"></div>
+  <h2 class="sec-title"><span class="sec-num">5</span> Hierarchical Clustering &amp; Dendrogram</h2>
+  <p>Khắc phục hạn chế phải chọn trước <code>K</code> của K-Means bằng cây cụm lồng nhau (<strong>dendrogram</strong>): (1) <strong>Agglomerative (Bottom-Up)</strong> bắt đầu từ <code>N</code> cụm đơn rồi gộp dần cặp gần nhất lên đỉnh; (2) <strong>Divisive (Top-Down)</strong> đi ngược lại từ 1 cụm lớn tách xuống (ít dùng vì chi phí tính toán cao hơn nhiều).</p>
+  <div class="math-block">
+    <span><strong>Single:</strong> min d(x,y)</span>
+    <span style="margin-left:1.1rem;"><strong>Complete:</strong> max d(x,y)</span>
+    <span style="margin-left:1.1rem;"><strong>Average:</strong> <span class="frac"><span>1</span><span>|C<sub>A</sub>||C<sub>B</sub>|</span></span> &sum;&sum; d(x,y)</span>
+  </div>
+  <ul>
+    <li><strong>Single Linkage:</strong> Bắt được cụm thuôn dài nhưng dễ dính <em>chaining effect</em> (cầu nhiễu nối nhầm 2 cụm).</li>
+    <li><strong>Complete Linkage:</strong> Tạo cụm đặc, đường kính đều nhưng nhạy với outlier.</li>
+    <li><strong>Average Linkage:</strong> Cân bằng giữa Single và Complete.</li>
+  </ul>
+
+  <h3 class="sub-title">5.1. Truy vết Agglomerative (Single Linkage) trên 6 điểm</h3>
+  <p>6 điểm 2D: <code>A(1,1)</code>, <code>B(1.5,1.5)</code>, <code>C(5,5)</code>, <code>D(3,4)</code>, <code>E(4,4)</code>, <code>F(3,3.5)</code>. Bước 0 — ma trận khoảng cách Euclidean <code>6×6</code>:</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th></tr></thead>
+      <tbody>
+        <tr><td><strong>A</strong></td><td>0.00</td><td>0.71</td><td>5.66</td><td>3.61</td><td>4.24</td><td>3.20</td></tr>
+        <tr><td><strong>B</strong></td><td>0.71</td><td>0.00</td><td>4.95</td><td>2.92</td><td>3.54</td><td>2.50</td></tr>
+        <tr><td><strong>C</strong></td><td>5.66</td><td>4.95</td><td>0.00</td><td>2.24</td><td>1.41</td><td>2.50</td></tr>
+        <tr><td><strong>D</strong></td><td>3.61</td><td>2.92</td><td>2.24</td><td>0.00</td><td>1.00</td><td class="row-highlight">0.50</td></tr>
+        <tr><td><strong>E</strong></td><td>4.24</td><td>3.54</td><td>1.41</td><td>1.00</td><td>0.00</td><td>1.12</td></tr>
+        <tr><td><strong>F</strong></td><td>3.20</td><td>2.50</td><td>2.50</td><td class="row-highlight">0.50</td><td>1.12</td><td>0.00</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ol>
+    <li><strong>Bước 1 (<code>h = 0.50</code>):</strong> Gộp cặp nhỏ nhất <code>{D, F}</code>. Cập nhật khoảng cách Single Linkage: <code>d({D,F}, A)=min(3.61,3.20)=3.20</code>, <code>B=2.50</code>, <code>C=2.24</code>, <code>E=1.00</code>.</li>
+    <li><strong>Bước 2 (<code>h = 0.71</code>):</strong> Gộp <code>{A, B}</code>.</li>
+    <li><strong>Bước 3 (<code>h = 1.00</code>):</strong> Gộp <code>{D, F}</code> với <code>E</code> → <code>{D, F, E}</code> (khoảng cách tới <code>C</code> là <code>min(2.24, 1.41) = 1.41</code>).</li>
+    <li><strong>Bước 4 (<code>h = 1.41</code>):</strong> Gộp <code>{D, F, E}</code> với <code>C</code> → <code>{D, F, E, C}</code>.</li>
+    <li><strong>Bước 5 (<code>h = 2.50</code>):</strong> Gộp cuối <code>{D, F, E, C}</code> và <code>{A, B}</code> thành root <code>{A, B, C, D, E, F}</code>.</li>
+  </ol>
+
+  <div class="lab-card">
+    <span class="lab-badge">Lab 6A — Interactive Dendrogram</span>
+    <h3 class="lab-title">Kéo thanh cắt Dendrogram (6 điểm A–F, Single Linkage)</h3>
+    <div class="lab-field" style="max-width:460px;margin-bottom:0.65rem;">
+      <label>Độ cao cắt ngang (Cut Height): <span id="cutHVal">1.50</span></label>
+      <input type="range" id="cutH" min="0.20" max="2.80" step="0.05" value="1.50"/>
+    </div>
+    <div class="diagram-card" style="margin:0.5rem 0;">
+      <svg id="dendroSvg" viewBox="0 0 600 230" width="600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dendrogram tương tác 6 điểm A đến F"></svg>
+    </div>
+    <div class="lab-output" id="dendroOut"></div>
+  </div>
+</section>
+
+<section class="section-card tilted-r" id="sec6">
+  <div class="washi-top" style="--tape-bg:#d4f1e4;--tape-tilt:1.6deg;"></div>
+  <h2 class="sec-title"><span class="sec-num">6</span> Labs tính khoảng cách, K-Means Simulator &amp; Code</h2>
+
+  <div class="lab-card">
+    <span class="lab-badge">Lab 6B — Distance &amp; Similarity Calc</span>
+    <h3 class="lab-title">Tính trực tiếp Euclidean, Manhattan, Chebyshev, Cosine &amp; Jaccard</h3>
+    <div class="lab-controls">
+      <div class="lab-field"><label>Vector x (phẩy cách)</label><input type="text" id="vecX" value="1, 2"/></div>
+      <div class="lab-field"><label>Vector y (phẩy cách)</label><input type="text" id="vecY" value="2, 4"/></div>
+      <div class="lab-field"><label>Tập A (Jaccard)</label><input type="text" id="setA" value="a, b, c"/></div>
+      <div class="lab-field"><label>Tập B (Jaccard)</label><input type="text" id="setB" value="b, c, d"/></div>
+    </div>
+    <div class="lab-output" id="distOut"></div>
+  </div>
+
+  <div class="lab-card">
+    <span class="lab-badge">Lab 6C — K-Means Interactive Simulator</span>
+    <h3 class="lab-title">Chạy từng bước K-Means (2D Scatter)</h3>
+    <div class="btn-row">
+      <label style="font-size:0.85rem;font-weight:600;display:flex;align-items:center;gap:6px;">K = <select id="kmK" style="padding:0.25rem 0.5rem;border-radius:5px;border:1.5px solid #9cc2e5;"><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option></select></label>
+      <button type="button" class="lab-btn" id="kmStepBtn">Bước tiếp theo (Assign / Update)</button>
+      <button type="button" class="lab-btn secondary" id="kmRunBtn">Chạy tới hội tụ</button>
+      <button type="button" class="lab-btn secondary" id="kmResetBtn">↻ Khởi tạo lại (K-Means++)</button>
+    </div>
+    <div class="diagram-card" style="margin:0.5rem 0;">
+      <svg id="kmSvg" viewBox="0 0 560 280" width="560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mô phỏng phân cụm K-Means 2D"></svg>
+    </div>
+    <div class="lab-output" id="kmOut"></div>
+  </div>
+
+  <div class="note-box note-warning">
+    <span class="note-head">Quy tắc sống còn trên phần mềm: Bỏ cột <code>class</code>!</span>
+    Tập <strong>Iris</strong> (150 dòng, 4 đặc trưng số) có sẵn cột <code>class</code>. Trong Weka phải chọn <strong>Ignore attributes → <code>class</code></strong> trước khi chạy <code>SimpleKMeans</code>. Khi chạy <code>K=3</code>, Weka thu được <strong>50</strong> (33%, <code>Iris-setosa</code>: <code>petallength=1.464, petalwidth=0.244</code>), <strong>61</strong> (41%) và <strong>39</strong> (26%). Với <code>K=2</code>, hai loài lớn gộp thành <strong>100</strong> (67%) tách khỏi <code>Iris-setosa</code> <strong>50</strong> (33%).
+  </div>
+
+  <div class="code-card">
+    <div class="code-header"><span>Python (scikit-learn) — K-Means &amp; Agglomerative trên Iris</span><button class="copy-btn" type="button">Copy</button></div>
+    <pre>import pandas as pd
+from sklearn.datasets import load_iris
+from sklearn.preprocessing import StandardScaler
+from sklearn.cluster import KMeans, AgglomerativeClustering
+from sklearn.metrics import silhouette_score
+
+# 1. Load unlabeled features only (ignore ground-truth target)
+iris = load_iris()
+X = pd.DataFrame(iris.data, columns=iris.feature_names)
+
+# 2. Normalize features so all dimensions contribute equally
+scaler = StandardScaler()
+X_scaled = scaler.fit_transform(X)
+
+# 3. Run K-Means with K=3 and K-Means++ initialization
+kmeans = KMeans(n_clusters=3, init="k-means++", n_init=10, random_state=42)
+kmeans_labels = kmeans.fit_predict(X_scaled)
+
+print(f"K-Means WSS (Inertia): {kmeans.inertia_:.2f}")
+print(f"K-Means Silhouette Score: {silhouette_score(X_scaled, kmeans_labels):.3f}")
+
+# 4. Run Agglomerative Hierarchical Clustering (Average Linkage)
+agg = AgglomerativeClustering(n_clusters=3, metric="euclidean", linkage="average")
+agg_labels = agg.fit_predict(X_scaled)
+
+print(f"Hierarchical Silhouette Score: {silhouette_score(X_scaled, agg_labels):.3f}")</pre>
+  </div>
+  <p style="font-size:0.86rem;color:var(--ink-muted);"><strong>Output kỳ vọng:</strong> <code>Silhouette Score</code> nằm quanh <code>0.46</code> trên đặc trưng Iris đã chuẩn hóa với <code>K=3</code> mà không hề chạm tới <code>iris.target</code>. Trong <strong>Orange3</strong>: nối <code>File → Data Table → k-Means</code> (bật Normalize columns, K-Means++, Re-runs = 10) → <code>Scatter Plot</code>; hoặc <code>File → Distances → Hierarchical Clustering</code>.</p>
+
+  <div class="note-box note-source">
+    <strong>Nguồn &amp; phạm vi:</strong> <em>MIS3009 – Kho và Khai phá Dữ liệu</em>, Chương 6: <em>Phân cụm dữ liệu (Data Clustering)</em>, Bộ môn Thống kê – Tin học, DUE; tham chiếu tài liệu chính thức <code>scikit-learn</code>. <em>Lưu ý kỹ thuật:</em> Slide 19 in thiếu dấu căn bậc hai ở công thức Euclidean, nhưng Slide 46 và bảng truy vết Slide 33 dùng công thức có căn bậc hai chuẩn (đã áp dụng thống nhất tại đây). DBSCAN chỉ nhắc qua ở phần tổng quan công cụ, ngoài phạm vi chương.
+  </div>
+</section>
+
+
+    <nav class="chapter-nav" aria-label="Chuyển chương">
+      <a class="nav-card prev" href="./chapter-5-data-classification.html"><div class="nav-dir">← Chương trước</div><div class="nav-title">Chapter 05: Data Classification</div></a>
+      <a class="nav-card next" href="./chapter-7-association-rules.html"><div class="nav-dir">Chương tiếp theo →</div><div class="nav-title">Chapter 07: Association Rules</div></a>
+    </nav>
+  </main>
+
+  <button class="to-top" id="toTopBtn" type="button" title="Lên đầu trang" aria-label="Lên đầu trang">↑</button>
+
+  <footer>
+    MIS3009 — Data Warehousing &amp; Data Mining • Scrapbook Study Guide (Việt hóa giữ thuật ngữ chuyên ngành)
+  </footer>
+
+  <script>
+    
+const STORAGE_KEY = "scrapbook_dwdm_7chapters_progress_v1";
+
+function loadProgress() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); }
+  catch { return {}; }
+}
+function saveProgress(obj) {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(obj)); }
+  catch {}
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  // Done toggle synced with index.html
+  const chk = document.getElementById("chapterDoneChk");
+  const lbl = document.getElementById("doneToggleLabel");
+  const chId = document.body.dataset.chapterId;
+  if (chk && chId) {
+    const state = loadProgress();
+    const syncUI = (val) => {
+      chk.checked = val;
+      if (lbl) lbl.classList.toggle("checked", val);
+      const txt = lbl ? lbl.querySelector("span") : null;
+      if (txt) txt.textContent = val ? "Đã đọc xong" : "Đánh dấu đã đọc";
+    };
+    syncUI(Boolean(state[chId]));
+    chk.addEventListener("change", (e) => {
+      const s = loadProgress();
+      s[chId] = e.target.checked;
+      saveProgress(s);
+      syncUI(e.target.checked);
+    });
+  }
+
+  // Scroll progress bar & back to top
+  const bar = document.getElementById("scrollProgressBar");
+  const topBtn = document.getElementById("toTopBtn");
+  const onScroll = () => {
+    const doc = document.documentElement;
+    const max = doc.scrollHeight - doc.clientHeight;
+    const pct = max > 0 ? (window.scrollY / max) * 100 : 0;
+    if (bar) bar.style.width = `${Math.min(100, Math.max(0, pct))}%`;
+    if (topBtn) topBtn.classList.toggle("show", window.scrollY > 360);
+  };
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+  if (topBtn) topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+  // Copy buttons for code cards
+  document.querySelectorAll(".copy-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const pre = btn.closest(".code-card")?.querySelector("pre");
+      if (!pre) return;
+      navigator.clipboard?.writeText(pre.textContent).then(() => {
+        const orig = btn.textContent;
+        btn.textContent = "Đã copy!";
+        setTimeout(() => (btn.textContent = orig), 1400);
+      }).catch(() => {
+        btn.textContent = "Lỗi copy";
+      });
+    });
+  });
+});
+
+    
+// --- Lab 6A: Interactive Dendrogram ---
+const dLeaves = { D: 80, F: 165, E: 250, C: 335, A: 445, B: 530 };
+const dY = h => 195 - (h / 2.85) * 165;
+function drawDendro() {
+  const cut = +document.getElementById("cutH").value;
+  document.getElementById("cutHVal").textContent = cut.toFixed(2);
+  const svg = document.getElementById("dendroSvg");
+  // Merge coordinates
+  const mDF = (dLeaves.D + dLeaves.F) / 2;   // h = 0.50
+  const mAB = (dLeaves.A + dLeaves.B) / 2;   // h = 0.71
+  const mDFE = (mDF + dLeaves.E) / 2;        // h = 1.00
+  const mDFEC = (mDFE + dLeaves.C) / 2;      // h = 1.41
+  const mAll = (mDFEC + mAB) / 2;            // h = 2.50
+
+  let s = "";
+  [0.5, 1.0, 1.5, 2.0, 2.5].forEach(h => {
+    const yy = dY(h);
+    s += `<line x1="42" y1="${yy}" x2="575" y2="${yy}" stroke="#e3dac7" stroke-dasharray="3,3"/>`;
+    s += `<text x="36" y="${yy+4}" text-anchor="end" font-size="9.5" fill="#666">${h.toFixed(1)}</text>`;
+  });
+  const seg = (x1,y1,x2,y2, col="#2b2b2b") => `<path d="M${x1},${y1} L${x2},${y2}" stroke="${col}" stroke-width="2.2" fill="none"/>`;
+  // D-F at 0.50
+  s += seg(dLeaves.D, dY(0), dLeaves.D, dY(0.50));
+  s += seg(dLeaves.F, dY(0), dLeaves.F, dY(0.50));
+  s += seg(dLeaves.D, dY(0.50), dLeaves.F, dY(0.50));
+  // A-B at 0.71
+  s += seg(dLeaves.A, dY(0), dLeaves.A, dY(0.71));
+  s += seg(dLeaves.B, dY(0), dLeaves.B, dY(0.71));
+  s += seg(dLeaves.A, dY(0.71), dLeaves.B, dY(0.71));
+  // {D,F}-E at 1.00
+  s += seg(mDF, dY(0.50), mDF, dY(1.00));
+  s += seg(dLeaves.E, dY(0), dLeaves.E, dY(1.00));
+  s += seg(mDF, dY(1.00), dLeaves.E, dY(1.00));
+  // {D,F,E}-C at 1.41
+  s += seg(mDFE, dY(1.00), mDFE, dY(1.41));
+  s += seg(dLeaves.C, dY(0), dLeaves.C, dY(1.41));
+  s += seg(mDFE, dY(1.41), dLeaves.C, dY(1.41));
+  // Root at 2.50
+  s += seg(mDFEC, dY(1.41), mDFEC, dY(2.50));
+  s += seg(mAB, dY(0.71), mAB, dY(2.50));
+  s += seg(mDFEC, dY(2.50), mAB, dY(2.50));
+
+  // Cut line
+  const cy = dY(cut);
+  s += `<line x1="40" y1="${cy}" x2="580" y2="${cy}" stroke="#d94f4f" stroke-width="2.2" stroke-dasharray="6,4"/>`;
+  s += `<rect x="520" y="${cy-18}" width="60" height="16" rx="4" fill="#d94f4f"/>`;
+  s += `<text x="550" y="${cy-6}" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">h=${cut.toFixed(2)}</text>`;
+
+  // Leaf labels
+  Object.entries(dLeaves).forEach(([lbl, x]) => {
+    s += `<circle cx="${x}" cy="${dY(0)}" r="4" fill="#3b82c4"/>`;
+    s += `<text x="${x}" y="216" text-anchor="middle" font-size="12" font-weight="700" fill="#2b2b2b">${lbl}</text>`;
+  });
+  svg.innerHTML = s;
+
+  let clusters;
+  if (cut >= 2.50) clusters = ["{A, B, C, D, E, F}"];
+  else if (cut >= 1.41) clusters = ["{D, F, E, C}", "{A, B}"];
+  else if (cut >= 1.00) clusters = ["{D, F, E}", "{C}", "{A, B}"];
+  else if (cut >= 0.71) clusters = ["{D, F}", "{E}", "{C}", "{A, B}"];
+  else if (cut >= 0.50) clusters = ["{D, F}", "{E}", "{C}", "{A}", "{B}"];
+  else clusters = ["{D}", "{F}", "{E}", "{C}", "{A}", "{B}"];
+  document.getElementById("dendroOut").innerHTML = `<strong>Số cụm thu được: ${clusters.length} cụm</strong> → ` +
+    clusters.map(c => `<span class="badge badge-info" style="margin:2px 4px;font-size:0.84rem;">${c}</span>`).join("");
+}
+document.getElementById("cutH").addEventListener("input", drawDendro);
+drawDendro();
+
+// --- Lab 6B: Distance & Similarity ---
+function runDist() {
+  const vx = document.getElementById("vecX").value.split(/[\s,;]+/).map(Number).filter(n=>!isNaN(n));
+  const vy = document.getElementById("vecY").value.split(/[\s,;]+/).map(Number).filter(n=>!isNaN(n));
+  const sa = new Set(document.getElementById("setA").value.split(/[\s,;]+/).map(s=>s.trim()).filter(Boolean));
+  const sb = new Set(document.getElementById("setB").value.split(/[\s,;]+/).map(s=>s.trim()).filter(Boolean));
+  const len = Math.min(vx.length, vy.length);
+  let eu=0, ma=0, ch=0, dot=0, nx=0, ny=0;
+  for (let i=0;i<len;i++){
+    const d = Math.abs(vx[i]-vy[i]);
+    eu += d*d; ma += d; if (d>ch) ch=d;
+    dot += vx[i]*vy[i]; nx += vx[i]*vx[i]; ny += vy[i]*vy[i];
+  }
+  const cos = (nx>0 && ny>0) ? dot / (Math.sqrt(nx)*Math.sqrt(ny)) : 0;
+  const inter = [...sa].filter(x => sb.has(x)).length;
+  const union = new Set([...sa, ...sb]).size;
+  const jac = union > 0 ? inter / union : 0;
+  document.getElementById("distOut").innerHTML = `
+    <div class="kpi-strip">
+      <div class="kpi-box"><div class="kpi-val">${Math.sqrt(eu).toFixed(3)}</div><div class="kpi-lbl">Euclidean (L<sub>2</sub>)</div></div>
+      <div class="kpi-box"><div class="kpi-val">${ma.toFixed(3)}</div><div class="kpi-lbl">Manhattan (L<sub>1</sub>)</div></div>
+      <div class="kpi-box"><div class="kpi-val">${ch.toFixed(3)}</div><div class="kpi-lbl">Chebyshev (L<sub>∞</sub>)</div></div>
+      <div class="kpi-box" style="background:#e8f8f0;"><div class="kpi-val" style="color:#1e6b48;">${cos.toFixed(3)}</div><div class="kpi-lbl">Cosine Sim.</div></div>
+      <div class="kpi-box" style="background:#eef6ff;"><div class="kpi-val">${jac.toFixed(3)}</div><div class="kpi-lbl">Jaccard (d<sub>J</sub>=${(1-jac).toFixed(3)})</div></div>
+    </div>`;
+}
+["vecX","vecY","setA","setB"].forEach(id => document.getElementById(id).addEventListener("input", runDist));
+runDist();
+
+// --- Lab 6C: Interactive K-Means Simulator ---
+const kmPts = [
+  [1.4,1.8],[1.9,2.4],[2.2,1.5],[2.6,2.1],[1.6,2.9],[2.9,2.7],
+  [5.2,7.1],[5.7,6.5],[6.0,7.8],[4.9,6.4],[6.4,7.2],[5.5,8.0],
+  [8.4,3.1],[8.9,3.8],[9.3,2.7],[7.9,3.5],[9.1,4.2],[8.2,2.4],
+  [7.0,5.2],[3.9,4.3]
+];
+const kmCols = ["#d94f4f", "#3b82c4", "#3f9c6d", "#c98a1c"];
+let kmCentroids = [], kmAssign = [], kmIter = 0, kmPhase = "assign", kmConverged = false;
+
+function kmInit() {
+  const K = +document.getElementById("kmK").value;
+  // Simple K-Means++ init
+  kmCentroids = [[...kmPts[Math.floor(Math.random()*kmPts.length)]]];
+  while (kmCentroids.length < K) {
+    const dists = kmPts.map(p => Math.min(...kmCentroids.map(c => (p[0]-c[0])**2 + (p[1]-c[1])**2)));
+    const sumD = dists.reduce((a,b)=>a+b,0);
+    let r = Math.random()*sumD, pick = 0;
+    for (let i=0;i<dists.length;i++){ r -= dists[i]; if (r <= 0){ pick = i; break; } }
+    kmCentroids.push([...kmPts[pick]]);
+  }
+  kmAssign = kmPts.map(()=>-1);
+  kmIter = 0; kmPhase = "assign"; kmConverged = false;
+  kmDraw();
+}
+function kmWSS() {
+  let w = 0;
+  kmPts.forEach((p,i)=>{ if (kmAssign[i]>=0){ const c=kmCentroids[kmAssign[i]]; w += (p[0]-c[0])**2 + (p[1]-c[1])**2; } });
+  return w;
+}
+function kmStep() {
+  if (kmConverged) return;
+  if (kmPhase === "assign") {
+    let changed = false;
+    kmPts.forEach((p,i)=>{
+      let best=0, bd=Infinity;
+      kmCentroids.forEach((c,k)=>{ const d=(p[0]-c[0])**2+(p[1]-c[1])**2; if(d<bd){bd=d;best=k;} });
+      if (kmAssign[i] !== best) changed = true;
+      kmAssign[i] = best;
+    });
+    kmIter++;
+    if (!changed && kmIter > 1) { kmConverged = true; }
+    else { kmPhase = "update"; }
+  } else {
+    kmCentroids = kmCentroids.map((c,k)=>{
+      const grp = kmPts.filter((_,i)=>kmAssign[i]===k);
+      if (!grp.length) return c;
+      return [grp.reduce((a,p)=>a+p[0],0)/grp.length, grp.reduce((a,p)=>a+p[1],0)/grp.length];
+    });
+    kmPhase = "assign";
+  }
+  kmDraw();
+}
+function kmDraw() {
+  const sx = x => 36 + (x / 10.2) * 500;
+  const sy = y => 250 - (y / 9.0) * 220;
+  let s = `<rect x="36" y="24" width="500" height="226" fill="#fff" stroke="#d5cab4" stroke-width="1.2"/>`;
+  kmPts.forEach((p,i)=>{
+    const k = kmAssign[i];
+    const col = k >= 0 ? kmCols[k % kmCols.length] : "#7a7468";
+    if (k >= 0) {
+      const c = kmCentroids[k];
+      s += `<line x1="${sx(p[0])}" y1="${sy(p[1])}" x2="${sx(c[0])}" y2="${sy(c[1])}" stroke="${col}" stroke-opacity="0.3" stroke-width="1.2"/>`;
+    }
+    s += `<circle cx="${sx(p[0])}" cy="${sy(p[1])}" r="5.5" fill="${col}" stroke="#fff" stroke-width="1.2"/>`;
+  });
+  kmCentroids.forEach((c,k)=>{
+    const col = kmCols[k % kmCols.length];
+    const x=sx(c[0]), y=sy(c[1]);
+    s += `<rect x="${x-7}" y="${y-7}" width="14" height="14" transform="rotate(45 ${x} ${y})" fill="${col}" stroke="#222" stroke-width="1.8"/>`;
+  });
+  document.getElementById("kmSvg").innerHTML = s;
+  const wss = kmAssign[0] >= 0 ? kmWSS().toFixed(2) : "—";
+  const stTxt = kmConverged ? "✅ Đã hội tụ (không điểm nào đổi cụm!)" : (kmPhase === "assign" ? "Sẵn sàng gán điểm vào centroid gần nhất" : "Sẵn sàng cập nhật tọa độ centroid");
+  document.getElementById("kmOut").innerHTML = `<strong>Vòng lặp (Iteration): ${kmIter}</strong> • <strong>WSS (Inertia): ${wss}</strong> • ${stTxt}`;
+}
+document.getElementById("kmStepBtn").addEventListener("click", kmStep);
+document.getElementById("kmRunBtn").addEventListener("click", () => { for (let i=0;i<25 && !kmConverged;i++) kmStep(); });
+document.getElementById("kmResetBtn").addEventListener("click", kmInit);
+document.getElementById("kmK").addEventListener("change", kmInit);
+kmInit();
+
+  </script>
+</body>
+</html>

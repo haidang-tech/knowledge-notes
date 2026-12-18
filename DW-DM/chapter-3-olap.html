@@ -1,0 +1,1476 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 03: Online Analytical Processing (OLAP) — MIS3009 Study Scrapbook</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Patrick+Hand&display=swap" rel="stylesheet" />
+  <style>
+    
+:root {
+  --paper: #fbf8f1;
+  --paper-alt: #f4efe6;
+  --paper-card: #fffdf9;
+  --ink: #2b2b2b;
+  --ink-muted: #5a554c;
+  --line: #ddd5c4;
+  --dot: rgba(130, 118, 96, 0.22);
+
+  --mint: #d4f1e4;
+  --mint-dark: #256f50;
+  --butter: #fef0b3;
+  --butter-dark: #806312;
+  --coral: #ffd6d6;
+  --coral-dark: #9c2b2b;
+  --sky: #d6ecff;
+  --sky-dark: #1d5d96;
+  --lavender: #e6dcff;
+  --lavender-dark: #4f319e;
+  --peach: #ffe3c8;
+  --peach-dark: #9a4b14;
+  --sage: #e2f0cb;
+  --sage-dark: #3f6a1a;
+
+  --pin-red: #d94f4f;
+  --pin-blue: #3b82c4;
+  --pin-green: #3f9c6d;
+  --pin-amber: #c98a1c;
+
+  --shadow-card: 0 6px 16px rgba(64, 52, 34, 0.08), 0 2px 4px rgba(64, 52, 34, 0.05);
+  --shadow-hover: 0 12px 26px rgba(64, 52, 34, 0.13), 0 4px 10px rgba(64, 52, 34, 0.07);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(var(--dot) 1.25px, transparent 1.25px),
+    linear-gradient(to bottom, rgba(255,255,255,0.45), rgba(244,239,230,0.4));
+  background-size: 24px 24px, 100% 100%;
+  color: var(--ink);
+  line-height: 1.68;
+  min-height: 100vh;
+}
+
+/* Sticky ribbon */
+.ribbon {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(251, 248, 241, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1.5px dashed var(--line);
+  padding: 0.55rem 1rem;
+}
+.ribbon-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+.ribbon-left {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+.back-home {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1rem;
+  text-decoration: none;
+  color: var(--ink);
+  background: var(--butter);
+  border: 1px solid #e2cc6f;
+  padding: 0.18rem 0.7rem;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.back-home:hover { transform: translateY(-1px); box-shadow: 0 3px 6px rgba(0,0,0,0.08); }
+.ribbon-brand {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--ink);
+}
+.ribbon-brand .dot-badge {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent-dot, var(--pin-red));
+  display: inline-block;
+  box-shadow: inset -1.5px -1.5px 0 rgba(0,0,0,0.18);
+}
+.ribbon-right {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+.done-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  cursor: pointer;
+  background: var(--paper-card);
+  border: 1px solid var(--line);
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  user-select: none;
+  transition: all 0.2s;
+}
+.done-toggle.checked {
+  background: var(--mint);
+  border-color: #82cca7;
+  color: var(--mint-dark);
+}
+.done-toggle input { accent-color: var(--pin-green); cursor: pointer; }
+.nav-mini {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 0.95rem;
+  text-decoration: none;
+  color: var(--ink-muted);
+  background: var(--paper-card);
+  border: 1px solid var(--line);
+  padding: 0.16rem 0.6rem;
+  border-radius: 999px;
+  transition: all 0.18s ease;
+}
+.nav-mini:hover { color: var(--ink); border-color: var(--ink); }
+.scroll-progress-wrap {
+  width: 100%;
+  height: 3px;
+  background: transparent;
+  position: absolute;
+  left: 0;
+  bottom: -1.5px;
+}
+.scroll-progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #7ec8a0, #5b9bd5, #d9825c);
+  transition: width 0.08s linear;
+}
+
+/* Container */
+.container {
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 3.5rem;
+}
+
+/* TOC Pills */
+.toc-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0 0 1.8rem;
+  padding: 0.75rem 0.9rem;
+  background: rgba(255, 253, 249, 0.82);
+  border: 1px dashed #cfc5b0;
+  border-radius: 8px;
+  align-items: center;
+}
+.toc-label {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1rem;
+  color: var(--ink-muted);
+  margin-right: 0.25rem;
+}
+.toc-bar a {
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-decoration: none;
+  color: var(--ink);
+  background: var(--paper-alt);
+  border: 1px solid var(--line);
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  transition: all 0.15s ease;
+}
+.toc-bar a:hover {
+  background: var(--ch-color, var(--butter));
+  border-color: rgba(43,43,43,0.2);
+  transform: translateY(-1px);
+}
+
+/* Hero Banner */
+.hero {
+  position: relative;
+  background: var(--paper-card);
+  border: 1.5px solid var(--line);
+  border-radius: 6px;
+  padding: 2.35rem 1.9rem 2rem;
+  margin-bottom: 1.6rem;
+  box-shadow: var(--shadow-card);
+  transform: rotate(-0.35deg);
+}
+.hero::before, .hero::after {
+  content: "";
+  position: absolute;
+  width: 112px;
+  height: 26px;
+  top: -13px;
+  opacity: 0.82;
+  border-left: 2px dotted rgba(255,255,255,0.75);
+  border-right: 2px dotted rgba(255,255,255,0.75);
+  box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+  pointer-events: none;
+}
+.hero::before { left: 6%; background: var(--tape-1, var(--butter)); transform: rotate(-4deg); }
+.hero::after { right: 6%; background: var(--tape-2, var(--mint)); transform: rotate(3.5deg); }
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  margin-bottom: 0.7rem;
+}
+.ch-tag {
+  display: inline-block;
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.05rem;
+  background: var(--ch-color, var(--mint));
+  color: var(--ink);
+  padding: 0.18rem 0.85rem;
+  border-radius: 4px;
+  transform: rotate(-1deg);
+  border: 1px solid rgba(43,43,43,0.1);
+}
+.course-tag {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  background: var(--paper-alt);
+  padding: 0.18rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+}
+.hero h1 {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: clamp(2rem, 4.5vw, 2.95rem);
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--ink);
+  margin-bottom: 0.5rem;
+}
+.hero-subtitle {
+  font-size: 0.98rem;
+  color: var(--ink-muted);
+  max-width: 780px;
+}
+
+/* Section cards */
+.section-card {
+  position: relative;
+  background: var(--paper-card);
+  border: 1.5px solid var(--line);
+  border-radius: 6px;
+  padding: 1.8rem 1.75rem 1.7rem;
+  margin-bottom: 2rem;
+  box-shadow: var(--shadow-card);
+}
+.section-card.tilted-l { transform: rotate(-0.25deg); }
+.section-card.tilted-r { transform: rotate(0.25deg); }
+.section-card.tilted-l:hover, .section-card.tilted-r:hover { transform: rotate(0deg); }
+.washi-top {
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  width: 96px;
+  height: 22px;
+  transform: translateX(-50%) rotate(var(--tape-tilt, -1.5deg));
+  background: var(--tape-bg, var(--butter));
+  opacity: 0.85;
+  border-left: 2px dotted rgba(255,255,255,0.75);
+  border-right: 2px dotted rgba(255,255,255,0.75);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+  pointer-events: none;
+}
+
+h2.sec-title {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: clamp(1.55rem, 3vw, 2rem);
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--ink);
+  padding-bottom: 0.45rem;
+  margin-bottom: 1rem;
+  border-bottom: 1.5px dashed var(--line);
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+.sec-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  height: 30px;
+  padding: 0 0.4rem;
+  border-radius: 6px;
+  background: var(--ch-color, var(--mint));
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.15rem;
+  border: 1px solid rgba(43,43,43,0.12);
+}
+h3.sub-title {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.38rem;
+  font-weight: 400;
+  color: var(--ink);
+  margin: 1.4rem 0 0.55rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+h3.sub-title::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--ch-color, var(--butter));
+  border: 1.5px solid rgba(43,43,43,0.35);
+  display: inline-block;
+  flex-shrink: 0;
+}
+h4.mini-title {
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 1rem 0 0.4rem;
+}
+p { margin-bottom: 0.85rem; font-size: 0.94rem; }
+p:last-child { margin-bottom: 0; }
+ul, ol { margin: 0.5rem 0 0.95rem 1.35rem; font-size: 0.93rem; }
+li { margin-bottom: 0.42rem; }
+li:last-child { margin-bottom: 0; }
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.84em;
+  background: #f1eadc;
+  color: #3a2d1b;
+  padding: 0.08rem 0.35rem;
+  border-radius: 4px;
+  border: 1px solid #e2d8c5;
+}
+
+/* Sticky notes / Callouts */
+.note-box {
+  position: relative;
+  border-radius: 4px;
+  padding: 1.05rem 1.25rem 1.05rem 1.3rem;
+  margin: 1.15rem 0;
+  box-shadow: 0 4px 12px rgba(64, 52, 34, 0.07);
+  font-size: 0.91rem;
+}
+.note-box::before {
+  content: "";
+  position: absolute;
+  top: -7px;
+  left: 26px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.22), inset -2px -2px 0 rgba(0,0,0,0.18);
+}
+.note-box .note-head {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.18rem;
+  font-weight: 400;
+  margin-bottom: 0.3rem;
+  display: block;
+}
+.note-abstract { background: #eef6ff; border: 1px solid #b8d6f3; border-left: 4px solid #3b82c4; }
+.note-abstract::before { background: var(--pin-blue); }
+.note-tip { background: #e8f8f0; border: 1px solid #a9dec2; border-left: 4px solid #3f9c6d; }
+.note-tip::before { background: var(--pin-green); }
+.note-warning { background: #fff0ed; border: 1px solid #f0b8ae; border-left: 4px solid #d94f4f; }
+.note-warning::before { background: var(--pin-red); }
+.note-example { background: #fff7cf; border: 1px solid #e7d478; border-left: 4px solid #c9971c; }
+.note-example::before { background: var(--pin-amber); }
+.note-source { background: #f4f1ea; border: 1px dashed #c4bba8; font-size: 0.85rem; color: var(--ink-muted); }
+.note-source::before { display: none; }
+
+/* Ruled notebook tables */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 1rem 0 1.2rem;
+  border-radius: 6px;
+  border: 1.5px solid #d5cab4;
+  background: #fffdf8;
+  box-shadow: 0 3px 8px rgba(64, 52, 34, 0.05);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  text-align: left;
+}
+thead th {
+  background: var(--ch-color, #efe6d4);
+  color: var(--ink);
+  font-weight: 700;
+  padding: 0.65rem 0.8rem;
+  border-bottom: 2px solid #c9bda5;
+  white-space: nowrap;
+}
+tbody td {
+  padding: 0.58rem 0.8rem;
+  border-bottom: 1px dashed #e2dac9;
+  vertical-align: top;
+}
+tbody tr:nth-child(even) { background: rgba(244, 239, 230, 0.42); }
+tbody tr:last-child td { border-bottom: none; }
+tbody tr.row-keep { background: rgba(212, 241, 228, 0.45); }
+tbody tr.row-prune { background: rgba(255, 214, 214, 0.35); color: #6e4545; }
+tbody tr.row-highlight { background: rgba(254, 240, 179, 0.55); font-weight: 600; }
+
+/* Diagram frames */
+.diagram-card {
+  background: #fdfbf5;
+  background-image: linear-gradient(rgba(160,148,125,0.08) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(160,148,125,0.08) 1px, transparent 1px);
+  background-size: 20px 20px;
+  border: 1.5px dashed #c8bca4;
+  border-radius: 8px;
+  padding: 1rem 0.85rem 0.75rem;
+  margin: 1.15rem 0 1.25rem;
+  text-align: center;
+  overflow-x: auto;
+}
+.diagram-card svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+  font-family: "Be Vietnam Pro", sans-serif;
+}
+.diagram-caption {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1rem;
+  color: var(--ink-muted);
+  margin-top: 0.55rem;
+}
+
+/* Grids & Pillar cards */
+.mini-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin: 1rem 0 1.2rem;
+}
+.mini-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+  margin: 1rem 0 1.2rem;
+}
+.polaroid-mini {
+  background: #fffdf9;
+  border: 1.5px solid var(--line);
+  border-radius: 6px;
+  padding: 1rem 1.05rem;
+  box-shadow: 0 3px 9px rgba(64, 52, 34, 0.06);
+  position: relative;
+  border-top: 5px solid var(--card-accent, var(--ch-color, var(--butter)));
+}
+.polaroid-mini h4 {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.22rem;
+  font-weight: 400;
+  margin-bottom: 0.35rem;
+  color: var(--ink);
+}
+.polaroid-mini p, .polaroid-mini ul { font-size: 0.87rem; color: var(--ink-muted); margin-bottom: 0; }
+
+/* Math formulas */
+.math-block {
+  background: #faf5e8;
+  border: 1.5px solid #dfd3ba;
+  border-left: 4px solid #7c6742;
+  border-radius: 6px;
+  padding: 0.85rem 1.1rem;
+  margin: 0.85rem 0 1rem;
+  overflow-x: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  font-family: "Cambria Math", "Times New Roman", Georgia, serif;
+  font-size: 1.06rem;
+  color: #241f18;
+}
+.math-inline {
+  font-family: "Cambria Math", "Times New Roman", Georgia, serif;
+  font-style: italic;
+  font-size: 1.02em;
+}
+.frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: middle;
+  margin: 0 0.22rem;
+  line-height: 1.15;
+  font-size: 0.92em;
+}
+.frac > span:first-child {
+  border-bottom: 1.4px solid currentColor;
+  padding: 0 0.3rem 0.1rem;
+}
+.frac > span:last-child { padding: 0.1rem 0.3rem 0; }
+
+/* Code snippets */
+.code-card {
+  position: relative;
+  background: #272822;
+  color: #f4f1ea;
+  border-radius: 8px;
+  margin: 1rem 0 1.2rem;
+  overflow: hidden;
+  border: 1.5px solid #3f3d36;
+  box-shadow: 0 5px 14px rgba(0,0,0,0.12);
+}
+.code-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.42rem 0.85rem;
+  background: #33322c;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.76rem;
+  color: #ddd6c5;
+}
+.copy-btn {
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: #fff;
+  font-family: "Be Vietnam Pro", sans-serif;
+  font-size: 0.74rem;
+  padding: 0.18rem 0.55rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.copy-btn:hover { background: rgba(255,255,255,0.24); }
+.code-card pre {
+  margin: 0;
+  padding: 0.9rem 1rem;
+  overflow-x: auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.82rem;
+  line-height: 1.55;
+}
+
+/* Badges */
+.badge {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 0.12rem 0.48rem;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+.badge-keep { background: var(--mint); color: var(--mint-dark); border: 1px solid #9bd8ba; }
+.badge-prune { background: var(--coral); color: var(--coral-dark); border: 1px solid #efb0b0; }
+.badge-info { background: var(--sky); color: var(--sky-dark); border: 1px solid #a8d2f7; }
+.badge-warn { background: var(--butter); color: var(--butter-dark); border: 1px solid #e6cd6e; }
+
+/* Collapsible details */
+details.folder-toggle {
+  background: #faf6ec;
+  border: 1.5px solid #d5cab4;
+  border-radius: 6px;
+  margin: 1rem 0;
+  overflow: hidden;
+}
+details.folder-toggle summary {
+  cursor: pointer;
+  padding: 0.65rem 1rem;
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.15rem;
+  background: #f2ead8;
+  color: var(--ink);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  user-select: none;
+}
+details.folder-toggle summary::before {
+  content: "▸";
+  display: inline-block;
+  transition: transform 0.2s;
+  font-size: 0.95rem;
+}
+details.folder-toggle[open] summary::before { transform: rotate(90deg); }
+details.folder-toggle .folder-body {
+  padding: 0.9rem 1.1rem;
+  border-top: 1px dashed #d5cab4;
+  font-size: 0.91rem;
+}
+
+/* Interactive Lab */
+.lab-card {
+  position: relative;
+  background: #f7fbff;
+  border: 2px solid #9cc2e5;
+  border-radius: 8px;
+  padding: 1.35rem 1.35rem 1.25rem;
+  margin: 1.35rem 0;
+  box-shadow: 0 6px 16px rgba(34, 72, 112, 0.08);
+}
+.lab-badge {
+  position: absolute;
+  top: -12px;
+  left: 18px;
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 0.98rem;
+  background: #3b82c4;
+  color: #fff;
+  padding: 0.1rem 0.75rem;
+  border-radius: 999px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.12);
+}
+.lab-title {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.4rem;
+  color: #1d4e7d;
+  margin: 0.2rem 0 0.55rem;
+}
+.lab-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0.85rem;
+  margin: 0.85rem 0 1rem;
+}
+.lab-field label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #2b3f54;
+  margin-bottom: 0.25rem;
+}
+.lab-field input[type="range"] { width: 100%; accent-color: #3b82c4; }
+.lab-field input[type="number"],
+.lab-field input[type="text"],
+.lab-field select,
+.lab-field textarea {
+  width: 100%;
+  padding: 0.42rem 0.6rem;
+  font-family: inherit;
+  font-size: 0.86rem;
+  border: 1.5px solid #b6cde3;
+  border-radius: 6px;
+  background: #fff;
+  color: var(--ink);
+}
+.lab-btn {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.02rem;
+  background: #3b82c4;
+  color: #fff;
+  border: none;
+  padding: 0.38rem 0.9rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: transform 0.12s, background 0.15s;
+}
+.lab-btn:hover { background: #2c6aa3; transform: translateY(-1px); }
+.lab-btn.secondary {
+  background: #fff;
+  color: #24517d;
+  border: 1.5px solid #9cc2e5;
+}
+.lab-btn.secondary.active {
+  background: #1d4e7d;
+  color: #fff;
+  border-color: #1d4e7d;
+}
+.btn-row { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 0.55rem 0 0.8rem; }
+.lab-output {
+  background: #fff;
+  border: 1.5px dashed #9cc2e5;
+  border-radius: 6px;
+  padding: 0.9rem 1rem;
+  font-size: 0.9rem;
+}
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+  gap: 0.65rem;
+  margin: 0.65rem 0;
+}
+.kpi-box {
+  background: #f4f8fc;
+  border: 1px solid #c6dcf0;
+  border-radius: 6px;
+  padding: 0.55rem 0.65rem;
+  text-align: center;
+}
+.kpi-box .kpi-val {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.55rem;
+  color: #1c4e80;
+  line-height: 1.15;
+}
+.kpi-box .kpi-lbl { font-size: 0.75rem; color: var(--ink-muted); font-weight: 600; }
+
+/* Timeline / Steps */
+.step-list { list-style: none; margin: 0.8rem 0 1rem; padding: 0; }
+.step-list li {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  margin-bottom: 0.72rem;
+  padding: 0.62rem 0.8rem;
+  background: #faf6ed;
+  border: 1px solid #e3dac7;
+  border-radius: 6px;
+}
+.step-num {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--ch-color, var(--butter));
+  border: 1.5px solid rgba(43,43,43,0.2);
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.05rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+}
+
+/* Prev/Next Nav */
+.chapter-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 2.2rem;
+  padding-top: 1.4rem;
+  border-top: 1.5px dashed var(--line);
+  flex-wrap: wrap;
+}
+.nav-card {
+  flex: 1 1 240px;
+  text-decoration: none;
+  color: var(--ink);
+  background: var(--paper-card);
+  border: 1.5px solid var(--line);
+  border-radius: 6px;
+  padding: 0.85rem 1.1rem;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.nav-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); border-color: #b8aa8f; }
+.nav-card .nav-dir { font-size: 0.76rem; font-weight: 700; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.nav-card .nav-title { font-family: "Patrick Hand", cursive, sans-serif; font-size: 1.3rem; margin-top: 0.1rem; }
+.nav-card.next { text-align: right; }
+
+footer {
+  text-align: center;
+  padding: 1.4rem 1rem 2rem;
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.02rem;
+  color: var(--ink-muted);
+  border-top: 1.5px dashed var(--line);
+}
+
+/* Back to top */
+.to-top {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1.5px solid #c7ba9f;
+  background: var(--butter);
+  color: var(--ink);
+  font-size: 1.15rem;
+  cursor: pointer;
+  box-shadow: var(--shadow-card);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+  z-index: 45;
+}
+.to-top.show { opacity: 1; pointer-events: auto; }
+.to-top:hover { transform: translateY(-3px); }
+
+@media (max-width: 640px) {
+  .container { padding: 1.35rem 0.9rem 2.8rem; }
+  .hero, .section-card { padding: 1.35rem 1.05rem; transform: none !important; }
+  .section-card.tilted-l, .section-card.tilted-r { transform: none !important; }
+  .nav-card.next { text-align: left; }
+}
+
+    :root {
+      --ch-color: #fef0b3;
+      --tape-1: #e6dcff;
+      --tape-2: #d4f1e4;
+      --accent-dot: #c9971c;
+    }
+  </style>
+</head>
+<body data-chapter-id="ch3">
+  <nav class="ribbon" aria-label="Điều hướng chương học">
+    <div class="ribbon-inner">
+      <div class="ribbon-left">
+        <a class="back-home" href="../index.html">← Mục lục</a>
+        <div class="ribbon-brand">
+          <span class="dot-badge" aria-hidden="true"></span>
+          <span>Chapter 03 • Online Analytical Processing (OLAP)</span>
+        </div>
+      </div>
+      <div class="ribbon-right">
+        <a class="nav-mini" href="chapter-2-data-warehouse-schemas.html">← Ch 02</a>
+        <a class="nav-mini" href="chapter-4-overview-of-data-mining.html">Ch 04 →</a>
+        <label class="done-toggle" id="doneToggleLabel">
+          <input type="checkbox" id="chapterDoneChk" />
+          <span>Đánh dấu đã đọc</span>
+        </label>
+      </div>
+    </div>
+    <div class="scroll-progress-wrap"><div class="scroll-progress-bar" id="scrollProgressBar"></div></div>
+  </nav>
+
+  <main class="container">
+    <header class="hero">
+      <div class="hero-meta">
+        <span class="ch-tag">Chapter 03</span>
+        <span class="course-tag">MIS3009 • Data Warehousing (Part I)</span>
+      </div>
+      <h1>Online Analytical Processing (OLAP)</h1>
+      <p class="hero-subtitle">Khối đa chiều Data Cube (Sparse vs. Dense), kiến trúc ROLAP/MOLAP/HOLAP, 5 phép toán Roll-up/Drill-down/Slice/Dice/Pivot, ngôn ngữ MDX và triển khai thực tế.</p>
+    </header>
+
+    <nav class="toc-bar" aria-label="Mục lục nhanh">
+      <span class="toc-label">Mục lục:</span>
+      <a href="#sec1">1. Big Picture</a><a href="#sec2">2. OLAP Foundations</a><a href="#sec3">3. Cube & Engines</a><a href="#sec4">4. 5 Operations</a><a href="#sec5">5. MDX & Lab</a><a href="#sec6">6. Deployment</a>
+    </nav>
+
+    
+<div class="note-box note-abstract">
+  <span class="note-head">Tổng quan chương học (Chapter Overview)</span>
+  <p><strong>Câu hỏi trung tâm:</strong> Làm thế nào OLAP engine biến lược đồ kho dữ liệu quan hệ tĩnh thành không gian đa chiều tương tác tốc độ cao, cho phép quản lý slice, drill, xoay trục và truy vấn xu hướng phức tạp chỉ trong vài giây?</p>
+  <p><strong>Kiến thức nền cần có:</strong> Dimensions, Hierarchies, Measures, Fact Tables, Data Cube và Star/Snowflake/Galaxy schemas từ Chương 2.</p>
+  <ul>
+    <li>Định nghĩa <strong>OLAP</strong>, nhận diện đặc trưng/ứng dụng và phân biệt OLAP với <strong>OLTP</strong> &amp; <strong>Data Mining</strong>.</li>
+    <li>Giải thích cấu trúc <strong>Multidimensional Data Cubes</strong>, gồm lưu trữ <strong>Sparse</strong> vs. <strong>Dense</strong>.</li>
+    <li>So sánh 3 kiến trúc máy chủ <strong>ROLAP</strong>, <strong>MOLAP</strong>, <strong>HOLAP</strong>.</li>
+    <li>Thực thi và kết hợp 5 phép toán OLAP: <strong>Roll-up</strong>, <strong>Drill-down</strong>, <strong>Slice</strong>, <strong>Dice</strong> và <strong>Pivot</strong>.</li>
+    <li>Đọc và viết truy vấn <strong>MDX (Multidimensional Expressions)</strong> cơ bản (<code>SELECT</code>, <code>FROM</code>, <code>WHERE</code>, <code>ON COLUMNS/ROWS</code> và hàm thời gian/điều hướng).</li>
+    <li>Nắm kiến trúc triển khai 5 lớp và vòng đời triển khai OLAP 6 pha.</li>
+  </ul>
+</div>
+
+<section class="section-card tilted-l" id="sec1">
+  <div class="washi-top" style="--tape-bg:#e6dcff;--tape-tilt:-2deg;"></div>
+  <h2 class="sec-title"><span class="sec-num">1</span> Bức tranh toàn cảnh (The Big Picture)</h2>
+  <p>Ngay cả một Star Schema đẹp vẫn lưu dữ liệu dưới dạng bảng 2D phẳng. Khi giám đốc vùng muốn xoay nhanh từ doanh thu năm sang biên lợi nhuận tháng, lọc 3 thành phố và so cùng kỳ năm ngoái, việc viết lại <code>JOIN</code> và <code>GROUP BY</code> cho từng cú click vừa chậm vừa quá kỹ thuật.</p>
+  <p><strong>Online Analytical Processing (OLAP)</strong> là cầu nối giữa kho dữ liệu đa chiều và bảng điều khiển điều hành: nó tổ chức measures &amp; hierarchies thành các <strong>Data Cubes</strong> có chỉ mục sẵn để phản hồi phân tích trong vài giây.</p>
+  <div class="diagram-card">
+    <svg viewBox="0 0 880 120" width="880" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Lộ trình chương 3 OLAP">
+      <defs>
+        <marker id="arr3a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#3a332a"/>
+        </marker>
+      </defs>
+      <rect x="12" y="28" width="118" height="62" rx="7" fill="#fef0b3" stroke="#2b2b2b" stroke-width="1.3"/>
+      <text x="71" y="54" text-anchor="middle" font-size="10.2" font-weight="700">1. OLAP Traits</text>
+      <text x="71" y="70" text-anchor="middle" font-size="9.2">&amp; vs OLTP/DM</text>
+      <path d="M 130 59 L 154 59" stroke="#3a332a" stroke-width="1.5" marker-end="url(#arr3a)"/>
+
+      <rect x="154" y="28" width="126" height="62" rx="7" fill="#d4f1e4" stroke="#2b2b2b" stroke-width="1.3"/>
+      <text x="217" y="54" text-anchor="middle" font-size="10.2" font-weight="700">2. Data Cube</text>
+      <text x="217" y="70" text-anchor="middle" font-size="9.2">Sparse vs. Dense</text>
+      <path d="M 280 59 L 304 59" stroke="#3a332a" stroke-width="1.5" marker-end="url(#arr3a)"/>
+
+      <rect x="304" y="28" width="136" height="62" rx="7" fill="#d6ecff" stroke="#2b2b2b" stroke-width="1.3"/>
+      <text x="372" y="54" text-anchor="middle" font-size="10.2" font-weight="700">3. OLAP Engines</text>
+      <text x="372" y="70" text-anchor="middle" font-size="9.2">ROLAP / MOLAP / HOLAP</text>
+      <path d="M 440 59 L 464 59" stroke="#3a332a" stroke-width="1.5" marker-end="url(#arr3a)"/>
+
+      <rect x="464" y="28" width="136" height="62" rx="7" fill="#ffe3c8" stroke="#2b2b2b" stroke-width="1.3"/>
+      <text x="532" y="54" text-anchor="middle" font-size="10.2" font-weight="700">4. 5 Operations</text>
+      <text x="532" y="70" text-anchor="middle" font-size="9">Roll, Drill, Slice, Dice, Pivot</text>
+      <path d="M 600 59 L 624 59" stroke="#3a332a" stroke-width="1.5" marker-end="url(#arr3a)"/>
+
+      <rect x="624" y="28" width="110" height="62" rx="7" fill="#e6dcff" stroke="#2b2b2b" stroke-width="1.3"/>
+      <text x="679" y="54" text-anchor="middle" font-size="10.2" font-weight="700">5. MDX Query</text>
+      <text x="679" y="70" text-anchor="middle" font-size="9.2">Axes &amp; Functions</text>
+      <path d="M 734 59 L 758 59" stroke="#3a332a" stroke-width="1.5" marker-end="url(#arr3a)"/>
+
+      <rect x="758" y="28" width="110" height="62" rx="7" fill="#ffd6d6" stroke="#2b2b2b" stroke-width="1.3"/>
+      <text x="813" y="54" text-anchor="middle" font-size="10.2" font-weight="700">6. Deployment</text>
+      <text x="813" y="70" text-anchor="middle" font-size="9.2">5 Layers &amp; 6 Phases</text>
+    </svg>
+    <div class="diagram-caption">Hình 3.1: Tổng quan tiến trình kiến thức Chương 3 về OLAP.</div>
+  </div>
+</section>
+
+<section class="section-card tilted-r" id="sec2">
+  <div class="washi-top" style="--tape-bg:#fef0b3;--tape-tilt:1.8deg;"></div>
+  <h2 class="sec-title"><span class="sec-num">2</span> Nền tảng Online Analytical Processing (OLAP)</h2>
+
+  <h3 class="sub-title">2.1. Định nghĩa, Đặc trưng &amp; Ứng dụng đa ngành</h3>
+  <p>Thuật ngữ do <strong>TS. Edgar F. Codd</strong> đặt ra năm <strong>1993</strong>. OLAP là công nghệ BI cốt lõi giúp trả lời nhanh, tương tác các truy vấn phân tích đa chiều, mô hình hóa xu hướng và thử nghiệm kịch bản <em>“what-if”</em>.</p>
+  <div class="mini-grid-2">
+    <div class="polaroid-mini" style="--card-accent:#fef0b3;">
+      <h4>4 Functional Characteristics</h4>
+      <ol>
+        <li><strong>Multidimensional View:</strong> Tổ chức theo Time, Geography, Product, Customer.</li>
+        <li><strong>Complex Calculations:</strong> Tổng hợp thống kê, tỷ lệ, tăng trưởng xuyên hierarchy.</li>
+        <li><strong>Fast Query Response:</strong> Phản hồi tính bằng giây trên hàng triệu dòng lịch sử.</li>
+        <li><strong>Intuitive UI:</strong> Pivot table kéo-thả, không cần viết SQL.</li>
+      </ol>
+    </div>
+    <div class="polaroid-mini" style="--card-accent:#d4f1e4;">
+      <h4>3 Technical Enablers</h4>
+      <ol>
+        <li><strong>Pre-Aggregated Data:</strong> Tính sẵn và cache tổng quý/vùng để khỏi quét lại dữ liệu thô.</li>
+        <li><strong>Hierarchical Structure:</strong> Gắn sẵn đường roll-up (Year → Qtr → Month) trong metadata.</li>
+        <li><strong>Time Intelligence:</strong> Hàm lịch sẵn có cho <code>YTD</code> và so sánh cùng kỳ năm trước.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Lĩnh vực (Domain)</th><th>Ứng dụng phân tích OLAP tiêu biểu</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Finance</strong></td><td>Báo cáo tài chính, phân tích chênh lệch ngân sách (budget vs actual), dự báo doanh thu, theo dõi chi phí đa phòng ban.</td></tr>
+        <tr><td><strong>Sales &amp; Retail</strong></td><td>Phân tích xu hướng mùa vụ, tối ưu giá &amp; khuyến mãi động, cân bằng tồn kho đa cửa hàng, đánh giá sales rep.</td></tr>
+        <tr><td><strong>Marketing</strong></td><td>Đo lường hiệu quả chiến dịch, phân khúc khách hàng, tính ROI đa kênh.</td></tr>
+        <tr><td><strong>Supply Chain</strong></td><td>Tối ưu mức tồn kho, theo dõi lead-time nhà cung cấp, dự báo nhu cầu theo vùng.</td></tr>
+        <tr><td><strong>Banking</strong></td><td>Đánh giá rủi ro tín dụng, giám sát giao dịch bất thường, báo cáo tuân thủ, phân tích lợi nhuận sản phẩm.</td></tr>
+        <tr><td><strong>Healthcare</strong></td><td>Đánh giá hiệu quả điều trị, chi phí y tế, sử dụng nguồn lực bệnh viện và dịch tễ học.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="sub-title">2.2. Phân biệt OLAP vs. OLTP và Data Mining</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Tiêu chí (Criterion)</th><th>OLTP (Transaction Processing)</th><th>OLAP (Analytical Processing)</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Primary Purpose</strong></td><td>Thực thi &amp; ghi nhận giao dịch hàng ngày</td><td>Phân tích lịch sử, xu hướng, báo cáo quản trị</td></tr>
+        <tr><td><strong>Query Profile</strong></td><td>Đọc/ghi/sửa ngắn, đơn giản trên từng bản ghi</td><td>Đọc nặng phức tạp, tổng hợp hàng triệu dòng</td></tr>
+        <tr><td><strong>Data Volume</strong></td><td>Nhỏ đến vừa (cửa sổ vận hành hiện hành)</td><td>Rất lớn (lưu trữ nhiều năm)</td></tr>
+        <tr><td><strong>Data Structure</strong></td><td>Chuẩn hóa cao (3NF)</td><td>Phi chuẩn hóa, đa chiều (Star/Snowflake/Cube)</td></tr>
+        <tr><td><strong>Concurrency</strong></td><td>Hàng nghìn nhân viên/khách đồng thời</td><td>Ít người dùng hơn (analysts, managers, executives)</td></tr>
+        <tr><td><strong>Update Pattern</strong></td><td>Insert/Update real-time liên tục</td><td>Batch ETL định kỳ (read-only với end user)</td></tr>
+        <tr><td><strong>Response Time</strong></td><td>Milliseconds</td><td>Seconds đến minutes</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="diagram-card">
+    <svg viewBox="0 0 860 95" width="860" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Chuỗi OLTP đến DW đến OLAP đến Data Mining">
+      <defs><marker id="arr3b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#3a332a"/></marker></defs>
+      <rect x="12" y="18" width="136" height="58" rx="7" fill="#ffe3c8" stroke="#2b2b2b" stroke-width="1.3"/><text x="80" y="43" text-anchor="middle" font-size="10.5" font-weight="700">Raw OLTP Data</text><text x="80" y="59" text-anchor="middle" font-size="9">Daily Ops</text>
+      <path d="M148 47L176 47" stroke="#3a332a" stroke-width="1.5" marker-end="url(#arr3b)"/>
+      <rect x="176" y="18" width="150" height="58" rx="7" fill="#d4f1e4" stroke="#2b2b2b" stroke-width="1.3"/><text x="251" y="43" text-anchor="middle" font-size="10.5" font-weight="700">Data Warehouse</text><text x="251" y="59" text-anchor="middle" font-size="9">Star / Snowflake</text>
+      <path d="M326 47L354 47" stroke="#3a332a" stroke-width="1.5" marker-end="url(#arr3b)"/>
+      <rect x="354" y="18" width="156" height="58" rx="7" fill="#fef0b3" stroke="#2b2b2b" stroke-width="1.5"/><text x="432" y="42" text-anchor="middle" font-size="10.5" font-weight="700">OLAP Analysis</text><text x="432" y="58" text-anchor="middle" font-size="8.8">Query known dimensions</text>
+      <path d="M510 47L538 47" stroke="#3a332a" stroke-width="1.5" marker-end="url(#arr3b)"/>
+      <rect x="538" y="18" width="160" height="58" rx="7" fill="#e6dcff" stroke="#2b2b2b" stroke-width="1.5"/><text x="618" y="42" text-anchor="middle" font-size="10.5" font-weight="700">Data Mining</text><text x="618" y="58" text-anchor="middle" font-size="8.8">Discover hidden patterns</text>
+      <path d="M698 47L724 47" stroke="#3a332a" stroke-width="1.5" marker-end="url(#arr3b)"/>
+      <rect x="724" y="18" width="124" height="58" rx="7" fill="#ffd6d6" stroke="#2b2b2b" stroke-width="1.3"/><text x="786" y="43" text-anchor="middle" font-size="10.2" font-weight="700">Strategic</text><text x="786" y="59" text-anchor="middle" font-size="10.2" font-weight="700">Decision</text>
+    </svg>
+    <div class="diagram-caption">Hình 3.2: OLAP trả lời câu hỏi đã biết (“Doanh thu Q4 Đà Nẵng?”); Data Mining khám phá mẫu ẩn &amp; dự báo (“Ai sắp rời bỏ?”).</div>
+  </div>
+</section>
+
+<section class="section-card tilted-l" id="sec3">
+  <div class="washi-top" style="--tape-bg:#d4f1e4;--tape-tilt:-1.6deg;"></div>
+  <h2 class="sec-title"><span class="sec-num">3</span> Data Cube &amp; Kiến trúc OLAP Server</h2>
+
+  <h3 class="sub-title">3.1. Giải phẫu Data Cube: Dense vs. Sparse</h3>
+  <p>Một <strong>Data Cube</strong> tổng quát là siêu khối <em>n</em> chiều (thường 3–5 chiều thực tế). Khi lưu vật lý sẽ nảy sinh bài toán <strong>sparsity</strong> (độ thưa):</p>
+  <div class="mini-grid-2">
+    <div class="polaroid-mini" style="--card-accent:#d4f1e4;">
+      <h4>Dense Cube</h4>
+      <p>Hầu hết mọi giao điểm đều có dữ liệu hợp lệ (ví dụ hàng thiết yếu bán mỗi ngày ở mọi chi nhánh). Gọn nhẹ, đánh chỉ mục và truy vấn cực nhanh bằng mảng đa chiều.</p>
+    </div>
+    <div class="polaroid-mini" style="--card-accent:#ffd6d6;">
+      <h4>Sparse Cube</h4>
+      <p>Đa số ô trống (<code>NULL</code>/0) — ví dụ áo khoác mùa đông không bán ở TP.HCM vào tháng 7. Thực tế đa số cube doanh nghiệp đều sparse, cần nén chuyên biệt để tránh <em>data explosion</em>.</p>
+    </div>
+  </div>
+  <div class="note-box note-warning">
+    <span class="note-head">Cảnh báo: Bẫy bùng nổ số chiều (Dimensionality Explosion)</span>
+    Nếu cube có <strong>4 dimensions</strong>, mỗi chiều <strong>100 members</strong>, số ô lý thuyết là <code>100⁴ = 100,000,000</code> ô — kể cả khi thực tế chỉ có <code>50,000</code> giao dịch! Tuyệt đối không đưa các định danh siêu nhiều giá trị (như từng CustomerID riêng lẻ) vào trục pre-aggregated của cube; hãy dùng relational drill-through khi cần chi tiết.
+  </div>
+
+  <h3 class="sub-title">3.2. ROLAP, MOLAP và HOLAP</h3>
+  <div class="diagram-card">
+    <svg viewBox="0 0 860 225" width="860" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="So sánh ROLAP, MOLAP và HOLAP">
+      <defs><marker id="arr3c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#3a332a"/></marker></defs>
+      <rect x="295" y="10" width="270" height="40" rx="8" fill="#fef0b3" stroke="#2b2b2b" stroke-width="1.6"/>
+      <text x="430" y="34" text-anchor="middle" font-size="11.5" font-weight="700">BI Client / Dashboard (MDX Query)</text>
+
+      <path d="M 355 50 L 145 84" stroke="#3a332a" stroke-width="1.5" marker-end="url(#arr3c)"/>
+      <path d="M 430 50 L 430 84" stroke="#3a332a" stroke-width="1.5" marker-end="url(#arr3c)"/>
+      <path d="M 505 50 L 715 84" stroke="#3a332a" stroke-width="1.5" marker-end="url(#arr3c)"/>
+
+      <!-- ROLAP -->
+      <rect x="18" y="84" width="256" height="126" rx="9" fill="#eef6ff" stroke="#7fb0df" stroke-width="1.6"/>
+      <text x="146" y="106" text-anchor="middle" font-size="12" font-weight="700" fill="#1e5282">1. ROLAP (Relational)</text>
+      <rect x="44" y="118" width="204" height="36" rx="6" fill="#d6ecff" stroke="#2b2b2b" stroke-width="1.3"/>
+      <text x="146" y="140" text-anchor="middle" font-size="10.2" font-weight="600">Relational DW (Star/Snowflake)</text>
+      <text x="146" y="174" text-anchor="middle" font-size="9.4" fill="#334c66">Dịch sang SQL động (GROUP BY, CUBE)</text>
+      <text x="146" y="190" text-anchor="middle" font-size="9.4" fill="#334c66">Scalability cao, real-time, join chậm hơn</text>
+
+      <!-- MOLAP -->
+      <rect x="302" y="84" width="256" height="126" rx="9" fill="#eaf8f1" stroke="#6fad8e" stroke-width="1.6"/>
+      <text x="430" y="106" text-anchor="middle" font-size="12" font-weight="700" fill="#1d5c3e">2. MOLAP (Multidimensional)</text>
+      <rect x="328" y="118" width="204" height="36" rx="6" fill="#d4f1e4" stroke="#2b2b2b" stroke-width="1.3"/>
+      <text x="430" y="140" text-anchor="middle" font-size="10.2" font-weight="600">Compressed Array Cube Engine</text>
+      <text x="430" y="174" text-anchor="middle" font-size="9.4" fill="#23543d">Tính sẵn ô tổng hợp trong mảng nén</text>
+      <text x="430" y="190" text-anchor="middle" font-size="9.4" fill="#23543d">Siêu nhanh, tốn dung lượng &amp; nạp lâu</text>
+
+      <!-- HOLAP -->
+      <rect x="586" y="84" width="256" height="126" rx="9" fill="#f2edff" stroke="#a690df" stroke-width="1.6"/>
+      <text x="714" y="106" text-anchor="middle" font-size="12" font-weight="700" fill="#462d88">3. HOLAP (Hybrid)</text>
+      <rect x="606" y="118" width="102" height="36" rx="6" fill="#d4f1e4" stroke="#2b2b2b" stroke-width="1.2"/>
+      <text x="657" y="140" text-anchor="middle" font-size="9.2" font-weight="700">MOLAP Sum</text>
+      <rect x="720" y="118" width="102" height="36" rx="6" fill="#d6ecff" stroke="#2b2b2b" stroke-width="1.2"/>
+      <text x="771" y="140" text-anchor="middle" font-size="9.2" font-weight="700">ROLAP Detail</text>
+      <path d="M708 136 L720 136" stroke="#3a332a" stroke-width="1.4"/>
+      <text x="714" y="174" text-anchor="middle" font-size="9.4" fill="#442d7f">Tóm tắt nhanh + drill-through chi tiết</text>
+      <text x="714" y="190" text-anchor="middle" font-size="9.4" fill="#442d7f">Độ phức tạp kiến trúc cao nhất</text>
+    </svg>
+    <div class="diagram-caption">Hình 3.3: Ba kiến trúc OLAP Server phổ biến nhất.</div>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Tiêu chí (Criterion)</th><th>ROLAP</th><th>MOLAP</th><th>HOLAP</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Query Performance</strong></td><td>Chậm hơn (dynamic SQL joins)</td><td>Rất nhanh (pre-calculated arrays)</td><td>Nhanh (MOLAP summary + ROLAP detail)</td></tr>
+        <tr><td><strong>Data Scalability</strong></td><td>Cao (terabytes+)</td><td>Thấp đến Trung bình</td><td>Trung bình đến Cao</td></tr>
+        <tr><td><strong>Storage Efficiency</strong></td><td>Gọn (không trùng file cube)</td><td>Tốn nhiều dung lượng (pre-aggregates)</td><td>Cân bằng / Trung bình</td></tr>
+        <tr><td><strong>System Complexity</strong></td><td>Thấp</td><td>Cao</td><td>Rất cao</td></tr>
+        <tr><td><strong>Implementation Cost</strong></td><td>Thấp</td><td>Cao</td><td>Trung bình</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="section-card tilted-r" id="sec4">
+  <div class="washi-top" style="--tape-bg:#ffe3c8;--tape-tilt:1.8deg;"></div>
+  <h2 class="sec-title"><span class="sec-num">4</span> Năm phép toán OLAP cốt lõi trên Data Cube</h2>
+  <ul class="step-list">
+    <li><span class="step-num">1</span><div><strong>Roll-up (Consolidation / “Zoom Out”):</strong> Tổng hợp lên mức cao hơn trong phân cấp (hoặc bỏ hẳn 1 chiều). <em>Vd:</em> <code>Chicago, New York, Toronto, Vancouver</code> → <code>USA, Canada</code>; hoặc <code>Day → Week → Month → Quarter → Year</code>.</div></li>
+    <li><span class="step-num">2</span><div><strong>Drill-down (“Zoom In”):</strong> Ngược lại với Roll-up — đi sâu xuống chi tiết để tìm nguyên nhân gốc. Có <strong>3 biến thể</strong>: <em>Step-by-step Drill-down</em> (<code>Q1 → Jan, Feb, Mar</code>), <em>Drill-through</em> (nhảy thẳng xuống dòng giao dịch gốc trong RDBMS), và <em>Drill-across</em> (chuyển sang chiều/fact liên quan cùng độ chi tiết).</div></li>
+    <li><span class="step-num">3</span><div><strong>Slice:</strong> Cố định <strong>1 chiều duy nhất</strong> tại 1 giá trị để cắt ra mặt phẳng 2D (<code>(n-1)</code>-dimensional sub-cube). <em>Vd:</em> <code>Time = "Q1"</code>.</div></li>
+    <li><span class="step-num">4</span><div><strong>Dice:</strong> Lọc giá trị cụ thể trên <strong>từ 2 chiều trở lên</strong> để cắt sub-cube nhỏ. <em>Vd:</em> <code>(Toronto ∨ Vancouver) ∧ (Q1 ∨ Q2) ∧ (Mobile ∨ Modem)</code> tạo sub-cube <code>2 × 2 × 2</code>.</div></li>
+    <li><span class="step-num">5</span><div><strong>Pivot (Rotate):</strong> Xoay góc nhìn bằng cách hoán đổi chiều trên hàng, cột, trang mà không đổi con số gốc (vd đổi <code>Rows: Product, Cols: Time</code> ↔ <code>Rows: Time, Cols: Product</code>).</div></li>
+  </ul>
+
+  <div class="diagram-card">
+    <svg viewBox="0 0 860 95" width="860" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Quy trình điều tra kết hợp 5 phép toán OLAP">
+      <defs><marker id="arr3d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#3a332a"/></marker></defs>
+      <rect x="8" y="16" width="146" height="62" rx="7" fill="#d4f1e4" stroke="#2b2b2b" stroke-width="1.3"/><text x="81" y="38" text-anchor="middle" font-size="10.2" font-weight="700">1. Roll-up</text><text x="81" y="54" text-anchor="middle" font-size="8.6">Thấy Q4 tụt doanh thu</text><text x="81" y="66" text-anchor="middle" font-size="8.6">ở mức năm/quý</text>
+      <path d="M154 47L176 47" stroke="#3a332a" stroke-width="1.5" marker-end="url(#arr3d)"/>
+      <rect x="176" y="16" width="150" height="62" rx="7" fill="#d6ecff" stroke="#2b2b2b" stroke-width="1.3"/><text x="251" y="38" text-anchor="middle" font-size="10.2" font-weight="700">2. Drill-down</text><text x="251" y="54" text-anchor="middle" font-size="8.6">Q4 → Tháng → Tuần</text><text x="251" y="66" text-anchor="middle" font-size="8.6">tìm ra Tuần 50</text>
+      <path d="M326 47L348 47" stroke="#3a332a" stroke-width="1.5" marker-end="url(#arr3d)"/>
+      <rect x="348" y="16" width="148" height="62" rx="7" fill="#fef0b3" stroke="#2b2b2b" stroke-width="1.3"/><text x="422" y="38" text-anchor="middle" font-size="10.2" font-weight="700">3. Slice</text><text x="422" y="54" text-anchor="middle" font-size="8.6">Cố định Time='Dec'</text><text x="422" y="66" text-anchor="middle" font-size="8.6">cô lập tháng lỗi</text>
+      <path d="M496 47L518 47" stroke="#3a332a" stroke-width="1.5" marker-end="url(#arr3d)"/>
+      <rect x="518" y="16" width="156" height="62" rx="7" fill="#ffe3c8" stroke="#2b2b2b" stroke-width="1.3"/><text x="596" y="38" text-anchor="middle" font-size="10.2" font-weight="700">4. Dice</text><text x="596" y="54" text-anchor="middle" font-size="8.6">Lọc Top 3 SP ×</text><text x="596" y="66" text-anchor="middle" font-size="8.6">HN &amp; HCMC</text>
+      <path d="M674 47L696 47" stroke="#3a332a" stroke-width="1.5" marker-end="url(#arr3d)"/>
+      <rect x="696" y="16" width="156" height="62" rx="7" fill="#e6dcff" stroke="#2b2b2b" stroke-width="1.3"/><text x="774" y="38" text-anchor="middle" font-size="10.2" font-weight="700">5. Pivot</text><text x="774" y="54" text-anchor="middle" font-size="8.6">Hoán trục SP ↔ Vùng</text><text x="774" y="66" text-anchor="middle" font-size="8.6">để so song song</text>
+    </svg>
+    <div class="diagram-caption">Hình 3.4: Chuỗi phối hợp cả 5 phép toán OLAP trong một cuộc điều tra sự cố doanh thu.</div>
+  </div>
+</section>
+
+<section class="section-card tilted-l" id="sec5">
+  <div class="washi-top" style="--tape-bg:#d6ecff;--tape-tilt:-1.6deg;"></div>
+  <h2 class="sec-title"><span class="sec-num">5</span> Multidimensional Expressions (MDX)</h2>
+  <p>Mọi thao tác kéo-thả trên giao diện BI đều được dịch ngầm thành <strong>MDX</strong> — ngôn ngữ truy vấn chuẩn cho Data Cube (tương tự SQL với bảng quan hệ). Khác với SQL trả về dòng/cột phẳng, MDX ánh xạ tập members lên các <strong>axes</strong> (<code>COLUMNS</code>, <code>ROWS</code>, <code>PAGES</code>) từ một Cube, và dùng <code>WHERE</code> như bộ cắt <strong>slicer</strong>.</p>
+
+  <div class="code-card">
+    <div class="code-header"><span>MDX — Cú pháp cốt lõi</span><button class="copy-btn" type="button">Copy</button></div>
+    <pre>SELECT
+    [Dimension].[Hierarchy].[Level] ON COLUMNS,
+    [Dimension].[Hierarchy].[Level] ON ROWS
+FROM [Cube_Name]
+WHERE ([Dimension].[Member], [Measures].[Measure_Name])</pre>
+  </div>
+
+  <div class="mini-grid-2">
+    <div class="code-card" style="margin:0;">
+      <div class="code-header"><span>Ví dụ 1 — Doanh thu theo Category &amp; 4 Quý (VN 2023)</span><button class="copy-btn" type="button">Copy</button></div>
+      <pre>SELECT
+    [Time].[Year].[2023].Children ON COLUMNS,
+    [Product].[Category].Members ON ROWS
+FROM [Sales_Cube]
+WHERE ([Geography].[Country].[Vietnam],
+       [Measures].[Sales_Amount])</pre>
+    </div>
+    <div class="code-card" style="margin:0;">
+      <div class="code-header"><span>Ví dụ 2 — Trộn cấp phân cấp trên cùng 1 trục</span><button class="copy-btn" type="button">Copy</button></div>
+      <pre>SELECT
+    { [Geography].[Paris], [Geography].[Berlin] } ON ROWS,
+    { [Time].[Q1], [Time].[Q2].Children } ON COLUMNS
+FROM [CubeSales]
+WHERE ( [Measures].[SalesAmount],
+        [Time].[2014], [Product].[Product] )</pre>
+    </div>
+  </div>
+  <div class="note-box note-tip">
+    <span class="note-head">Mẹo hay với Sparse Cube: <code>NON EMPTY</code></span>
+    Vì Data Cube thực tế rất thưa, dùng <code>.Members</code> dễ sinh hàng loạt dòng toàn <code>NULL</code>. Thêm từ khóa <code>NON EMPTY</code> trước định nghĩa trục (vd <code>NON EMPTY [Time].[Year].Members ON ROWS</code>) để ẩn hoàn toàn các dòng/cột trống.
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Nhóm hàm (Category)</th><th>Hàm MDX tiêu biểu</th><th>Mục đích phân tích</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Navigation Functions</strong></td><td><code>.Children</code>, <code>.Parent</code>, <code>.Descendants()</code>, <code>.Ancestors()</code>, <code>.Members</code></td><td>Di chuyển lên/xuống cây hierarchy động (Drill-down / Roll-up).</td></tr>
+        <tr><td><strong>Time Intelligence</strong></td><td><code>YTD()</code>, <code>QTD()</code>, <code>ParallelPeriod()</code>, <code>PeriodsToDate()</code></td><td>Tính lũy kế đầu năm/đầu quý và so sánh cùng kỳ năm trước.</td></tr>
+        <tr><td><strong>Aggregation &amp; Math</strong></td><td><code>Sum()</code>, <code>Avg()</code>, <code>Count()</code>, <code>Growth()</code></td><td>Tính tổng tùy biến, trung bình, đếm phần tử và tốc độ tăng trưởng.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="lab-card">
+    <span class="lab-badge">Interactive Lab 3</span>
+    <h3 class="lab-title">Mini OLAP Cube Playground (Tự sinh MDX!) + Sparsity Calculator</h3>
+    <p style="font-size:0.86rem;color:#39526c;">Tương tác trực tiếp với khối bán hàng 3D của OmniShop (<code>Time × Product × City</code>, đơn vị: triệu VND): bấm <strong>Roll-up / Drill-down</strong>, <strong>Slice</strong>, <strong>Dice</strong> và <strong>Pivot</strong> để xem bảng dữ liệu lẫn câu <strong>MDX</strong> tự cập nhật!</p>
+    <div class="lab-controls">
+      <div class="lab-field">
+        <label>Mức Time (Roll-up / Drill-down)</label>
+        <select id="olapTimeLvl">
+          <option value="quarter">Roll-up: Theo Quý (Q1, Q2)</option>
+          <option value="month" selected>Drill-down: Theo Tháng (T1–T6)</option>
+        </select>
+      </div>
+      <div class="lab-field">
+        <label>Slice — Thành phố</label>
+        <select id="olapCity">
+          <option value="ALL">Tất cả (All Cities)</option>
+          <option value="Hanoi">Slice: Hanoi</option>
+          <option value="Da Nang">Slice: Da Nang</option>
+          <option value="HCMC">Slice: HCMC</option>
+        </select>
+      </div>
+      <div class="lab-field">
+        <label>Dice — Lọc sản phẩm</label>
+        <div style="display:flex;gap:0.5rem;padding-top:0.35rem;font-size:0.84rem;">
+          <label style="font-weight:500;"><input type="checkbox" class="dice-prod" value="Laptop" checked/> Laptop</label>
+          <label style="font-weight:500;"><input type="checkbox" class="dice-prod" value="Phone" checked/> Phone</label>
+          <label style="font-weight:500;"><input type="checkbox" class="dice-prod" value="Audio" checked/> Audio</label>
+        </div>
+      </div>
+      <div class="lab-field">
+        <label>Pivot (Xoay trục)</label>
+        <button type="button" class="lab-btn" id="pivotBtn" style="width:100%;">⇄ Xoay trục Rows ↔ Columns</button>
+      </div>
+    </div>
+    <div class="lab-output" id="olapGridOut"></div>
+    <div class="code-card" style="margin-top:0.75rem;margin-bottom:0.9rem;">
+      <div class="code-header"><span>Truy vấn MDX tự sinh tương ứng</span><button class="copy-btn" type="button">Copy</button></div>
+      <pre id="olapMdxOut"></pre>
+    </div>
+
+    <hr style="border:none;border-top:1px dashed #a9c7e4;margin:1rem 0;">
+    <p style="font-size:0.86rem;color:#39526c;"><strong>Máy tính bùng nổ số chiều (Dimensionality Explosion):</strong></p>
+    <div class="lab-controls">
+      <div class="lab-field"><label>Số chiều (Dimensions): <span id="spDVal">4</span></label><input type="range" id="spD" min="2" max="6" value="4"/></div>
+      <div class="lab-field"><label>Members mỗi chiều: <span id="spMVal">100</span></label><input type="range" id="spM" min="5" max="200" step="5" value="100"/></div>
+      <div class="lab-field"><label>Số giao dịch thực có</label><input type="number" id="spTx" value="50000" min="1"/></div>
+    </div>
+    <div class="lab-output" id="sparsityOut"></div>
+  </div>
+</section>
+
+<section class="section-card tilted-r" id="sec6">
+  <div class="washi-top" style="--tape-bg:#fef0b3;--tape-tilt:1.6deg;"></div>
+  <h2 class="sec-title"><span class="sec-num">6</span> Kiến trúc triển khai 5 lớp &amp; Vòng đời 6 pha</h2>
+
+  <div class="diagram-card">
+    <svg viewBox="0 0 860 92" width="860" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kiến trúc OLAP 5 lớp">
+      <defs><marker id="arr3e" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#3a332a"/></marker></defs>
+      <rect x="10" y="18" width="146" height="54" rx="7" fill="#ffe3c8" stroke="#2b2b2b" stroke-width="1.3"/><text x="83" y="42" text-anchor="middle" font-size="10.2" font-weight="700">1. Data Sources</text><text x="83" y="57" text-anchor="middle" font-size="8.8">OLTP DBs, Files, APIs</text>
+      <path d="M156 45L180 45" stroke="#3a332a" stroke-width="1.5" marker-end="url(#arr3e)"/>
+      <rect x="180" y="18" width="148" height="54" rx="7" fill="#d6ecff" stroke="#2b2b2b" stroke-width="1.3"/><text x="254" y="42" text-anchor="middle" font-size="10.2" font-weight="700">2. ETL Pipeline</text><text x="254" y="57" text-anchor="middle" font-size="8.8">Cleanse &amp; Validate</text>
+      <path d="M328 45L352 45" stroke="#3a332a" stroke-width="1.5" marker-end="url(#arr3e)"/>
+      <rect x="352" y="18" width="152" height="54" rx="7" fill="#d4f1e4" stroke="#2b2b2b" stroke-width="1.3"/><text x="428" y="42" text-anchor="middle" font-size="10.2" font-weight="700">3. Data Warehouse</text><text x="428" y="57" text-anchor="middle" font-size="8.8">Star / Snowflake</text>
+      <path d="M504 45L528 45" stroke="#3a332a" stroke-width="1.5" marker-end="url(#arr3e)"/>
+      <rect x="528" y="18" width="150" height="54" rx="7" fill="#fef0b3" stroke="#2b2b2b" stroke-width="1.3"/><text x="603" y="42" text-anchor="middle" font-size="10.2" font-weight="700">4. OLAP Server</text><text x="603" y="57" text-anchor="middle" font-size="8.8">Cubes &amp; MDX</text>
+      <path d="M678 45L702 45" stroke="#3a332a" stroke-width="1.5" marker-end="url(#arr3e)"/>
+      <rect x="702" y="18" width="148" height="54" rx="7" fill="#e6dcff" stroke="#2b2b2b" stroke-width="1.3"/><text x="776" y="42" text-anchor="middle" font-size="10.2" font-weight="700">5. Client BI Tools</text><text x="776" y="57" text-anchor="middle" font-size="8.8">Dashboards &amp; Ad-Hoc</text>
+    </svg>
+    <div class="diagram-caption">Hình 3.5: Kiến trúc hệ thống OLAP doanh nghiệp gồm 5 lớp liên tiếp.</div>
+  </div>
+
+  <h3 class="sub-title">6.1. Nền tảng OLAP phổ biến</h3>
+  <ul>
+    <li><strong>Microsoft SQL Server Analysis Services (SSAS):</strong> Gắn chặt hệ sinh thái MS BI (SQL Server, SSIS, Power BI, Excel), hỗ trợ cả <strong>MOLAP</strong> (Multidimensional) lẫn <strong>ROLAP/In-Memory</strong> (Tabular).</li>
+    <li><strong>Oracle OLAP:</strong> Nhúng trực tiếp trong Oracle DB cho dataset doanh nghiệp khổng lồ, throughput cao, có Java OLAP API.</li>
+    <li><strong>IBM Cognos Analytics:</strong> Bộ BI toàn diện tích hợp OLAP modeling, self-service exploration và AI-assisted insights.</li>
+    <li><strong>Pentaho / Mondrian:</strong> Máy chủ <strong>ROLAP</strong> mã nguồn mở dịch MDX thành SQL, tối ưu chi phí cho SME.</li>
+  </ul>
+
+  <h3 class="sub-title">6.2. Vòng đời triển khai OLAP 6 pha</h3>
+  <div class="mini-grid">
+    <div class="polaroid-mini" style="--card-accent:#d4f1e4;"><h4>Pha 1: Requirement Analysis</h4><p>Thu thập câu hỏi nghiệp vụ, chốt KPI, dimensions, hierarchies và measures.</p></div>
+    <div class="polaroid-mini" style="--card-accent:#d6ecff;"><h4>Pha 2: Data Modeling</h4><p>Thiết kế Star/Snowflake schema, xác định grain bảng fact và conformed dims.</p></div>
+    <div class="polaroid-mini" style="--card-accent:#fef0b3;"><h4>Pha 3: ETL Development</h4><p>Xây pipeline ETL tự động, tra surrogate key và kiểm tra chất lượng.</p></div>
+    <div class="polaroid-mini" style="--card-accent:#ffe3c8;"><h4>Pha 4: Cube Design</h4><p>Cấu hình cube, hierarchy, calculated measures (MDX) và chọn MOLAP/ROLAP/HOLAP.</p></div>
+    <div class="polaroid-mini" style="--card-accent:#ffd6d6;"><h4>Pha 5: Testing &amp; Deployment</h4><p>Đối chiếu số liệu với nguồn, benchmark độ trễ đồng thời rồi deploy production.</p></div>
+    <div class="polaroid-mini" style="--card-accent:#e6dcff;"><h4>Pha 6: Training &amp; Maintenance</h4><p>Đào tạo analyst thao tác slice/dice/drill và đặt lịch refresh cube định kỳ.</p></div>
+  </div>
+
+  <div class="note-box note-source">
+    <strong>Nguồn &amp; phạm vi:</strong> <em>MIS3009 – Kho và Khai phá Dữ liệu</em>, Chương 3: <em>Phân tích Trực tuyến (OLAP)</em>, TS. Phan Đình Vấn, DUE. Bổ trợ: Codd et al. (1993), <em>Providing OLAP to User-Analysts</em>; Kimball &amp; Ross (2013). MDX nâng cao (<code>WITH MEMBER</code>, <code>CROSSJOIN</code>) và thuật toán Data Mining tiếp tục ở Chương 4–7.
+  </div>
+</section>
+
+
+    <nav class="chapter-nav" aria-label="Chuyển chương">
+      <a class="nav-card prev" href="./chapter-2-data-warehouse-schemas.html"><div class="nav-dir">← Chương trước</div><div class="nav-title">Chapter 02: Data Warehouse Schemas</div></a>
+      <a class="nav-card next" href="./chapter-4-overview-of-data-mining.html"><div class="nav-dir">Chương tiếp theo →</div><div class="nav-title">Chapter 04: Overview of Data Mining</div></a>
+    </nav>
+  </main>
+
+  <button class="to-top" id="toTopBtn" type="button" title="Lên đầu trang" aria-label="Lên đầu trang">↑</button>
+
+  <footer>
+    MIS3009 — Data Warehousing &amp; Data Mining • Scrapbook Study Guide (Việt hóa giữ thuật ngữ chuyên ngành)
+  </footer>
+
+  <script>
+    
+const STORAGE_KEY = "scrapbook_dwdm_7chapters_progress_v1";
+
+function loadProgress() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); }
+  catch { return {}; }
+}
+function saveProgress(obj) {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(obj)); }
+  catch {}
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  // Done toggle synced with index.html
+  const chk = document.getElementById("chapterDoneChk");
+  const lbl = document.getElementById("doneToggleLabel");
+  const chId = document.body.dataset.chapterId;
+  if (chk && chId) {
+    const state = loadProgress();
+    const syncUI = (val) => {
+      chk.checked = val;
+      if (lbl) lbl.classList.toggle("checked", val);
+      const txt = lbl ? lbl.querySelector("span") : null;
+      if (txt) txt.textContent = val ? "Đã đọc xong" : "Đánh dấu đã đọc";
+    };
+    syncUI(Boolean(state[chId]));
+    chk.addEventListener("change", (e) => {
+      const s = loadProgress();
+      s[chId] = e.target.checked;
+      saveProgress(s);
+      syncUI(e.target.checked);
+    });
+  }
+
+  // Scroll progress bar & back to top
+  const bar = document.getElementById("scrollProgressBar");
+  const topBtn = document.getElementById("toTopBtn");
+  const onScroll = () => {
+    const doc = document.documentElement;
+    const max = doc.scrollHeight - doc.clientHeight;
+    const pct = max > 0 ? (window.scrollY / max) * 100 : 0;
+    if (bar) bar.style.width = `${Math.min(100, Math.max(0, pct))}%`;
+    if (topBtn) topBtn.classList.toggle("show", window.scrollY > 360);
+  };
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+  if (topBtn) topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+  // Copy buttons for code cards
+  document.querySelectorAll(".copy-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const pre = btn.closest(".code-card")?.querySelector("pre");
+      if (!pre) return;
+      navigator.clipboard?.writeText(pre.textContent).then(() => {
+        const orig = btn.textContent;
+        btn.textContent = "Đã copy!";
+        setTimeout(() => (btn.textContent = orig), 1400);
+      }).catch(() => {
+        btn.textContent = "Lỗi copy";
+      });
+    });
+  });
+});
+
+    
+// Sample 3D Sales Cube (millions VND)
+const cubeData = [
+  {q:"Q1", m:"Jan", city:"Hanoi",   prod:"Laptop", v:120},
+  {q:"Q1", m:"Jan", city:"Hanoi",   prod:"Phone",  v:95},
+  {q:"Q1", m:"Jan", city:"Hanoi",   prod:"Audio",  v:30},
+  {q:"Q1", m:"Jan", city:"Da Nang", prod:"Laptop", v:60},
+  {q:"Q1", m:"Jan", city:"Da Nang", prod:"Phone",  v:45},
+  {q:"Q1", m:"Jan", city:"Da Nang", prod:"Audio",  v:18},
+  {q:"Q1", m:"Jan", city:"HCMC",    prod:"Laptop", v:150},
+  {q:"Q1", m:"Jan", city:"HCMC",    prod:"Phone",  v:115},
+  {q:"Q1", m:"Jan", city:"HCMC",    prod:"Audio",  v:40},
+
+  {q:"Q1", m:"Feb", city:"Hanoi",   prod:"Laptop", v:105},
+  {q:"Q1", m:"Feb", city:"Hanoi",   prod:"Phone",  v:80},
+  {q:"Q1", m:"Feb", city:"Hanoi",   prod:"Audio",  v:24},
+  {q:"Q1", m:"Feb", city:"Da Nang", prod:"Laptop", v:55},
+  {q:"Q1", m:"Feb", city:"Da Nang", prod:"Phone",  v:48},
+  {q:"Q1", m:"Feb", city:"Da Nang", prod:"Audio",  v:15},
+  {q:"Q1", m:"Feb", city:"HCMC",    prod:"Laptop", v:138},
+  {q:"Q1", m:"Feb", city:"HCMC",    prod:"Phone",  v:102},
+  {q:"Q1", m:"Feb", city:"HCMC",    prod:"Audio",  v:32},
+
+  {q:"Q1", m:"Mar", city:"Hanoi",   prod:"Laptop", v:132},
+  {q:"Q1", m:"Mar", city:"Hanoi",   prod:"Phone",  v:98},
+  {q:"Q1", m:"Mar", city:"Hanoi",   prod:"Audio",  v:36},
+  {q:"Q1", m:"Mar", city:"Da Nang", prod:"Laptop", v:70},
+  {q:"Q1", m:"Mar", city:"Da Nang", prod:"Phone",  v:52},
+  {q:"Q1", m:"Mar", city:"Da Nang", prod:"Audio",  v:21},
+  {q:"Q1", m:"Mar", city:"HCMC",    prod:"Laptop", v:165},
+  {q:"Q1", m:"Mar", city:"HCMC",    prod:"Phone",  v:126},
+  {q:"Q1", m:"Mar", city:"HCMC",    prod:"Audio",  v:44},
+
+  {q:"Q2", m:"Apr", city:"Hanoi",   prod:"Laptop", v:115},
+  {q:"Q2", m:"Apr", city:"Hanoi",   prod:"Phone",  v:90},
+  {q:"Q2", m:"Apr", city:"Hanoi",   prod:"Audio",  v:28},
+  {q:"Q2", m:"Apr", city:"Da Nang", prod:"Laptop", v:68},
+  {q:"Q2", m:"Apr", city:"Da Nang", prod:"Phone",  v:50},
+  {q:"Q2", m:"Apr", city:"Da Nang", prod:"Audio",  v:19},
+  {q:"Q2", m:"Apr", city:"HCMC",    prod:"Laptop", v:144},
+  {q:"Q2", m:"Apr", city:"HCMC",    prod:"Phone",  v:118},
+  {q:"Q2", m:"Apr", city:"HCMC",    prod:"Audio",  v:35},
+
+  {q:"Q2", m:"May", city:"Hanoi",   prod:"Laptop", v:128},
+  {q:"Q2", m:"May", city:"Hanoi",   prod:"Phone",  v:104},
+  {q:"Q2", m:"May", city:"Hanoi",   prod:"Audio",  v:33},
+  {q:"Q2", m:"May", city:"Da Nang", prod:"Laptop", v:74},
+  {q:"Q2", m:"May", city:"Da Nang", prod:"Phone",  v:58},
+  {q:"Q2", m:"May", city:"Da Nang", prod:"Audio",  v:22},
+  {q:"Q2", m:"May", city:"HCMC",    prod:"Laptop", v:160},
+  {q:"Q2", m:"May", city:"HCMC",    prod:"Phone",  v:130},
+  {q:"Q2", m:"May", city:"HCMC",    prod:"Audio",  v:42},
+
+  {q:"Q2", m:"Jun", city:"Hanoi",   prod:"Laptop", v:140},
+  {q:"Q2", m:"Jun", city:"Hanoi",   prod:"Phone",  v:112},
+  {q:"Q2", m:"Jun", city:"Hanoi",   prod:"Audio",  v:38},
+  {q:"Q2", m:"Jun", city:"Da Nang", prod:"Laptop", v:80},
+  {q:"Q2", m:"Jun", city:"Da Nang", prod:"Phone",  v:64},
+  {q:"Q2", m:"Jun", city:"Da Nang", prod:"Audio",  v:25},
+  {q:"Q2", m:"Jun", city:"HCMC",    prod:"Laptop", v:178},
+  {q:"Q2", m:"Jun", city:"HCMC",    prod:"Phone",  v:142},
+  {q:"Q2", m:"Jun", city:"HCMC",    prod:"Audio",  v:48},
+];
+let pivoted = false;
+
+function renderOlap() {
+  const timeLvl = document.getElementById("olapTimeLvl").value;
+  const city = document.getElementById("olapCity").value;
+  const prods = [...document.querySelectorAll(".dice-prod:checked")].map(x => x.value);
+  if (prods.length === 0) {
+    document.getElementById("olapGridOut").innerHTML = "<p>Hãy chọn ít nhất 1 sản phẩm để xem sub-cube!</p>";
+    return;
+  }
+  const tKeys = timeLvl === "quarter" ? ["Q1","Q2"] : ["Jan","Feb","Mar","Apr","May","Jun"];
+  const filtered = cubeData.filter(d => (city === "ALL" || d.city === city) && prods.includes(d.prod));
+
+  const sumCell = (t, p) => filtered
+    .filter(d => (timeLvl === "quarter" ? d.q === t : d.m === t) && d.prod === p)
+    .reduce((a, b) => a + b.v, 0);
+
+  const rowKeys = pivoted ? tKeys : prods;
+  const colKeys = pivoted ? prods : tKeys;
+
+  let html = `<div class="table-wrap" style="margin:0;"><table><thead><tr><th>${pivoted ? "Time \\ Product" : "Product \\ Time"}</th>`;
+  colKeys.forEach(c => html += `<th>${c}</th>`);
+  html += `<th>Tổng</th></tr></thead><tbody>`;
+  rowKeys.forEach(r => {
+    let rowSum = 0;
+    html += `<tr><td><strong>${r}</strong></td>`;
+    colKeys.forEach(c => {
+      const val = pivoted ? sumCell(r, c) : sumCell(c, r);
+      rowSum += val;
+      html += `<td>${val}</td>`;
+    });
+    html += `<td style="background:#f5edd6;"><strong>${rowSum}</strong></td></tr>`;
+  });
+  html += `</tbody></table></div>`;
+  document.getElementById("olapGridOut").innerHTML = html;
+
+  const tExpr = timeLvl === "quarter" ? "{ [Time].[Q1], [Time].[Q2] }" : "{ [Time].[Q1].Children, [Time].[Q2].Children }";
+  const pExpr = `{ ${prods.map(p => `[Product].[${p}]`).join(", ")} }`;
+  const onCols = pivoted ? pExpr : tExpr;
+  const onRows = pivoted ? tExpr : pExpr;
+  const whereParts = ["[Measures].[Sales_Amount]"];
+  if (city !== "ALL") whereParts.push(`[Geography].[City].[${city}]`);
+  document.getElementById("olapMdxOut").textContent =
+`SELECT
+    ${onCols} ON COLUMNS,
+    ${onRows} ON ROWS
+FROM [OmniShop_Cube]
+WHERE ( ${whereParts.join(", ")} )`;
+}
+
+function updateSparsity() {
+  const D = +document.getElementById("spD").value;
+  const M = +document.getElementById("spM").value;
+  const tx = Math.max(1, +document.getElementById("spTx").value || 1);
+  document.getElementById("spDVal").textContent = D;
+  document.getElementById("spMVal").textContent = M;
+  const cells = Math.pow(M, D);
+  const density = Math.min(100, (tx / cells) * 100);
+  const sparsity = Math.max(0, 100 - density);
+  const cellsStr = cells >= 1e9 ? cells.toExponential(2) : Math.round(cells).toLocaleString("en-US");
+  document.getElementById("sparsityOut").innerHTML = `
+    <div class="kpi-strip">
+      <div class="kpi-box"><div class="kpi-val" style="font-size:1.25rem;">${cellsStr}</div><div class="kpi-lbl">Tổng số ô lý thuyết (${M}<sup>${D}</sup>)</div></div>
+      <div class="kpi-box" style="background:${sparsity>90?'#fff0ed':'#e8f8f0'};"><div class="kpi-val" style="color:${sparsity>90?'#b02f2f':'#1e6b48'};">${sparsity.toFixed(4)}%</div><div class="kpi-lbl">Tỷ lệ ô trống (Sparsity)</div></div>
+      <div class="kpi-box"><div class="kpi-val">${sparsity > 80 ? "Sparse Cube" : "Dense Cube"}</div><div class="kpi-lbl">Phân loại lưu trữ</div></div>
+    </div>`;
+}
+
+document.getElementById("olapTimeLvl").addEventListener("change", renderOlap);
+document.getElementById("olapCity").addEventListener("change", renderOlap);
+document.querySelectorAll(".dice-prod").forEach(el => el.addEventListener("change", renderOlap));
+document.getElementById("pivotBtn").addEventListener("click", () => { pivoted = !pivoted; renderOlap(); });
+["spD","spM","spTx"].forEach(id => document.getElementById(id).addEventListener("input", updateSparsity));
+renderOlap();
+updateSparsity();
+
+  </script>
+</body>
+</html>

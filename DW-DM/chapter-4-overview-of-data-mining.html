@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 04: Overview of Data Mining — MIS3009 Study Scrapbook</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Patrick+Hand&display=swap" rel="stylesheet" />
+  <style>
+    
+:root {
+  --paper: #fbf8f1;
+  --paper-alt: #f4efe6;
+  --paper-card: #fffdf9;
+  --ink: #2b2b2b;
+  --ink-muted: #5a554c;
+  --line: #ddd5c4;
+  --dot: rgba(130, 118, 96, 0.22);
+
+  --mint: #d4f1e4;
+  --mint-dark: #256f50;
+  --butter: #fef0b3;
+  --butter-dark: #806312;
+  --coral: #ffd6d6;
+  --coral-dark: #9c2b2b;
+  --sky: #d6ecff;
+  --sky-dark: #1d5d96;
+  --lavender: #e6dcff;
+  --lavender-dark: #4f319e;
+  --peach: #ffe3c8;
+  --peach-dark: #9a4b14;
+  --sage: #e2f0cb;
+  --sage-dark: #3f6a1a;
+
+  --pin-red: #d94f4f;
+  --pin-blue: #3b82c4;
+  --pin-green: #3f9c6d;
+  --pin-amber: #c98a1c;
+
+  --shadow-card: 0 6px 16px rgba(64, 52, 34, 0.08), 0 2px 4px rgba(64, 52, 34, 0.05);
+  --shadow-hover: 0 12px 26px rgba(64, 52, 34, 0.13), 0 4px 10px rgba(64, 52, 34, 0.07);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(var(--dot) 1.25px, transparent 1.25px),
+    linear-gradient(to bottom, rgba(255,255,255,0.45), rgba(244,239,230,0.4));
+  background-size: 24px 24px, 100% 100%;
+  color: var(--ink);
+  line-height: 1.68;
+  min-height: 100vh;
+}
+
+/* Sticky ribbon */
+.ribbon {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(251, 248, 241, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1.5px dashed var(--line);
+  padding: 0.55rem 1rem;
+}
+.ribbon-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+.ribbon-left {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+.back-home {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1rem;
+  text-decoration: none;
+  color: var(--ink);
+  background: var(--butter);
+  border: 1px solid #e2cc6f;
+  padding: 0.18rem 0.7rem;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.back-home:hover { transform: translateY(-1px); box-shadow: 0 3px 6px rgba(0,0,0,0.08); }
+.ribbon-brand {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--ink);
+}
+.ribbon-brand .dot-badge {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent-dot, var(--pin-red));
+  display: inline-block;
+  box-shadow: inset -1.5px -1.5px 0 rgba(0,0,0,0.18);
+}
+.ribbon-right {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+.done-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  cursor: pointer;
+  background: var(--paper-card);
+  border: 1px solid var(--line);
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  user-select: none;
+  transition: all 0.2s;
+}
+.done-toggle.checked {
+  background: var(--mint);
+  border-color: #82cca7;
+  color: var(--mint-dark);
+}
+.done-toggle input { accent-color: var(--pin-green); cursor: pointer; }
+.nav-mini {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 0.95rem;
+  text-decoration: none;
+  color: var(--ink-muted);
+  background: var(--paper-card);
+  border: 1px solid var(--line);
+  padding: 0.16rem 0.6rem;
+  border-radius: 999px;
+  transition: all 0.18s ease;
+}
+.nav-mini:hover { color: var(--ink); border-color: var(--ink); }
+.scroll-progress-wrap {
+  width: 100%;
+  height: 3px;
+  background: transparent;
+  position: absolute;
+  left: 0;
+  bottom: -1.5px;
+}
+.scroll-progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #7ec8a0, #5b9bd5, #d9825c);
+  transition: width 0.08s linear;
+}
+
+/* Container */
+.container {
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 3.5rem;
+}
+
+/* TOC Pills */
+.toc-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0 0 1.8rem;
+  padding: 0.75rem 0.9rem;
+  background: rgba(255, 253, 249, 0.82);
+  border: 1px dashed #cfc5b0;
+  border-radius: 8px;
+  align-items: center;
+}
+.toc-label {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1rem;
+  color: var(--ink-muted);
+  margin-right: 0.25rem;
+}
+.toc-bar a {
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-decoration: none;
+  color: var(--ink);
+  background: var(--paper-alt);
+  border: 1px solid var(--line);
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  transition: all 0.15s ease;
+}
+.toc-bar a:hover {
+  background: var(--ch-color, var(--butter));
+  border-color: rgba(43,43,43,0.2);
+  transform: translateY(-1px);
+}
+
+/* Hero Banner */
+.hero {
+  position: relative;
+  background: var(--paper-card);
+  border: 1.5px solid var(--line);
+  border-radius: 6px;
+  padding: 2.35rem 1.9rem 2rem;
+  margin-bottom: 1.6rem;
+  box-shadow: var(--shadow-card);
+  transform: rotate(-0.35deg);
+}
+.hero::before, .hero::after {
+  content: "";
+  position: absolute;
+  width: 112px;
+  height: 26px;
+  top: -13px;
+  opacity: 0.82;
+  border-left: 2px dotted rgba(255,255,255,0.75);
+  border-right: 2px dotted rgba(255,255,255,0.75);
+  box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+  pointer-events: none;
+}
+.hero::before { left: 6%; background: var(--tape-1, var(--butter)); transform: rotate(-4deg); }
+.hero::after { right: 6%; background: var(--tape-2, var(--mint)); transform: rotate(3.5deg); }
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  margin-bottom: 0.7rem;
+}
+.ch-tag {
+  display: inline-block;
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.05rem;
+  background: var(--ch-color, var(--mint));
+  color: var(--ink);
+  padding: 0.18rem 0.85rem;
+  border-radius: 4px;
+  transform: rotate(-1deg);
+  border: 1px solid rgba(43,43,43,0.1);
+}
+.course-tag {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  background: var(--paper-alt);
+  padding: 0.18rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+}
+.hero h1 {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: clamp(2rem, 4.5vw, 2.95rem);
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--ink);
+  margin-bottom: 0.5rem;
+}
+.hero-subtitle {
+  font-size: 0.98rem;
+  color: var(--ink-muted);
+  max-width: 780px;
+}
+
+/* Section cards */
+.section-card {
+  position: relative;
+  background: var(--paper-card);
+  border: 1.5px solid var(--line);
+  border-radius: 6px;
+  padding: 1.8rem 1.75rem 1.7rem;
+  margin-bottom: 2rem;
+  box-shadow: var(--shadow-card);
+}
+.section-card.tilted-l { transform: rotate(-0.25deg); }
+.section-card.tilted-r { transform: rotate(0.25deg); }
+.section-card.tilted-l:hover, .section-card.tilted-r:hover { transform: rotate(0deg); }
+.washi-top {
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  width: 96px;
+  height: 22px;
+  transform: translateX(-50%) rotate(var(--tape-tilt, -1.5deg));
+  background: var(--tape-bg, var(--butter));
+  opacity: 0.85;
+  border-left: 2px dotted rgba(255,255,255,0.75);
+  border-right: 2px dotted rgba(255,255,255,0.75);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+  pointer-events: none;
+}
+
+h2.sec-title {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: clamp(1.55rem, 3vw, 2rem);
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--ink);
+  padding-bottom: 0.45rem;
+  margin-bottom: 1rem;
+  border-bottom: 1.5px dashed var(--line);
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+.sec-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  height: 30px;
+  padding: 0 0.4rem;
+  border-radius: 6px;
+  background: var(--ch-color, var(--mint));
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.15rem;
+  border: 1px solid rgba(43,43,43,0.12);
+}
+h3.sub-title {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.38rem;
+  font-weight: 400;
+  color: var(--ink);
+  margin: 1.4rem 0 0.55rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+h3.sub-title::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--ch-color, var(--butter));
+  border: 1.5px solid rgba(43,43,43,0.35);
+  display: inline-block;
+  flex-shrink: 0;
+}
+h4.mini-title {
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 1rem 0 0.4rem;
+}
+p { margin-bottom: 0.85rem; font-size: 0.94rem; }
+p:last-child { margin-bottom: 0; }
+ul, ol { margin: 0.5rem 0 0.95rem 1.35rem; font-size: 0.93rem; }
+li { margin-bottom: 0.42rem; }
+li:last-child { margin-bottom: 0; }
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.84em;
+  background: #f1eadc;
+  color: #3a2d1b;
+  padding: 0.08rem 0.35rem;
+  border-radius: 4px;
+  border: 1px solid #e2d8c5;
+}
+
+/* Sticky notes / Callouts */
+.note-box {
+  position: relative;
+  border-radius: 4px;
+  padding: 1.05rem 1.25rem 1.05rem 1.3rem;
+  margin: 1.15rem 0;
+  box-shadow: 0 4px 12px rgba(64, 52, 34, 0.07);
+  font-size: 0.91rem;
+}
+.note-box::before {
+  content: "";
+  position: absolute;
+  top: -7px;
+  left: 26px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.22), inset -2px -2px 0 rgba(0,0,0,0.18);
+}
+.note-box .note-head {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.18rem;
+  font-weight: 400;
+  margin-bottom: 0.3rem;
+  display: block;
+}
+.note-abstract { background: #eef6ff; border: 1px solid #b8d6f3; border-left: 4px solid #3b82c4; }
+.note-abstract::before { background: var(--pin-blue); }
+.note-tip { background: #e8f8f0; border: 1px solid #a9dec2; border-left: 4px solid #3f9c6d; }
+.note-tip::before { background: var(--pin-green); }
+.note-warning { background: #fff0ed; border: 1px solid #f0b8ae; border-left: 4px solid #d94f4f; }
+.note-warning::before { background: var(--pin-red); }
+.note-example { background: #fff7cf; border: 1px solid #e7d478; border-left: 4px solid #c9971c; }
+.note-example::before { background: var(--pin-amber); }
+.note-source { background: #f4f1ea; border: 1px dashed #c4bba8; font-size: 0.85rem; color: var(--ink-muted); }
+.note-source::before { display: none; }
+
+/* Ruled notebook tables */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 1rem 0 1.2rem;
+  border-radius: 6px;
+  border: 1.5px solid #d5cab4;
+  background: #fffdf8;
+  box-shadow: 0 3px 8px rgba(64, 52, 34, 0.05);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  text-align: left;
+}
+thead th {
+  background: var(--ch-color, #efe6d4);
+  color: var(--ink);
+  font-weight: 700;
+  padding: 0.65rem 0.8rem;
+  border-bottom: 2px solid #c9bda5;
+  white-space: nowrap;
+}
+tbody td {
+  padding: 0.58rem 0.8rem;
+  border-bottom: 1px dashed #e2dac9;
+  vertical-align: top;
+}
+tbody tr:nth-child(even) { background: rgba(244, 239, 230, 0.42); }
+tbody tr:last-child td { border-bottom: none; }
+tbody tr.row-keep { background: rgba(212, 241, 228, 0.45); }
+tbody tr.row-prune { background: rgba(255, 214, 214, 0.35); color: #6e4545; }
+tbody tr.row-highlight { background: rgba(254, 240, 179, 0.55); font-weight: 600; }
+
+/* Diagram frames */
+.diagram-card {
+  background: #fdfbf5;
+  background-image: linear-gradient(rgba(160,148,125,0.08) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(160,148,125,0.08) 1px, transparent 1px);
+  background-size: 20px 20px;
+  border: 1.5px dashed #c8bca4;
+  border-radius: 8px;
+  padding: 1rem 0.85rem 0.75rem;
+  margin: 1.15rem 0 1.25rem;
+  text-align: center;
+  overflow-x: auto;
+}
+.diagram-card svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+  font-family: "Be Vietnam Pro", sans-serif;
+}
+.diagram-caption {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1rem;
+  color: var(--ink-muted);
+  margin-top: 0.55rem;
+}
+
+/* Grids & Pillar cards */
+.mini-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin: 1rem 0 1.2rem;
+}
+.mini-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+  margin: 1rem 0 1.2rem;
+}
+.polaroid-mini {
+  background: #fffdf9;
+  border: 1.5px solid var(--line);
+  border-radius: 6px;
+  padding: 1rem 1.05rem;
+  box-shadow: 0 3px 9px rgba(64, 52, 34, 0.06);
+  position: relative;
+  border-top: 5px solid var(--card-accent, var(--ch-color, var(--butter)));
+}
+.polaroid-mini h4 {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.22rem;
+  font-weight: 400;
+  margin-bottom: 0.35rem;
+  color: var(--ink);
+}
+.polaroid-mini p, .polaroid-mini ul { font-size: 0.87rem; color: var(--ink-muted); margin-bottom: 0; }
+
+/* Math formulas */
+.math-block {
+  background: #faf5e8;
+  border: 1.5px solid #dfd3ba;
+  border-left: 4px solid #7c6742;
+  border-radius: 6px;
+  padding: 0.85rem 1.1rem;
+  margin: 0.85rem 0 1rem;
+  overflow-x: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  font-family: "Cambria Math", "Times New Roman", Georgia, serif;
+  font-size: 1.06rem;
+  color: #241f18;
+}
+.math-inline {
+  font-family: "Cambria Math", "Times New Roman", Georgia, serif;
+  font-style: italic;
+  font-size: 1.02em;
+}
+.frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: middle;
+  margin: 0 0.22rem;
+  line-height: 1.15;
+  font-size: 0.92em;
+}
+.frac > span:first-child {
+  border-bottom: 1.4px solid currentColor;
+  padding: 0 0.3rem 0.1rem;
+}
+.frac > span:last-child { padding: 0.1rem 0.3rem 0; }
+
+/* Code snippets */
+.code-card {
+  position: relative;
+  background: #272822;
+  color: #f4f1ea;
+  border-radius: 8px;
+  margin: 1rem 0 1.2rem;
+  overflow: hidden;
+  border: 1.5px solid #3f3d36;
+  box-shadow: 0 5px 14px rgba(0,0,0,0.12);
+}
+.code-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.42rem 0.85rem;
+  background: #33322c;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.76rem;
+  color: #ddd6c5;
+}
+.copy-btn {
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: #fff;
+  font-family: "Be Vietnam Pro", sans-serif;
+  font-size: 0.74rem;
+  padding: 0.18rem 0.55rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.copy-btn:hover { background: rgba(255,255,255,0.24); }
+.code-card pre {
+  margin: 0;
+  padding: 0.9rem 1rem;
+  overflow-x: auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.82rem;
+  line-height: 1.55;
+}
+
+/* Badges */
+.badge {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 0.12rem 0.48rem;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+.badge-keep { background: var(--mint); color: var(--mint-dark); border: 1px solid #9bd8ba; }
+.badge-prune { background: var(--coral); color: var(--coral-dark); border: 1px solid #efb0b0; }
+.badge-info { background: var(--sky); color: var(--sky-dark); border: 1px solid #a8d2f7; }
+.badge-warn { background: var(--butter); color: var(--butter-dark); border: 1px solid #e6cd6e; }
+
+/* Collapsible details */
+details.folder-toggle {
+  background: #faf6ec;
+  border: 1.5px solid #d5cab4;
+  border-radius: 6px;
+  margin: 1rem 0;
+  overflow: hidden;
+}
+details.folder-toggle summary {
+  cursor: pointer;
+  padding: 0.65rem 1rem;
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.15rem;
+  background: #f2ead8;
+  color: var(--ink);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  user-select: none;
+}
+details.folder-toggle summary::before {
+  content: "▸";
+  display: inline-block;
+  transition: transform 0.2s;
+  font-size: 0.95rem;
+}
+details.folder-toggle[open] summary::before { transform: rotate(90deg); }
+details.folder-toggle .folder-body {
+  padding: 0.9rem 1.1rem;
+  border-top: 1px dashed #d5cab4;
+  font-size: 0.91rem;
+}
+
+/* Interactive Lab */
+.lab-card {
+  position: relative;
+  background: #f7fbff;
+  border: 2px solid #9cc2e5;
+  border-radius: 8px;
+  padding: 1.35rem 1.35rem 1.25rem;
+  margin: 1.35rem 0;
+  box-shadow: 0 6px 16px rgba(34, 72, 112, 0.08);
+}
+.lab-badge {
+  position: absolute;
+  top: -12px;
+  left: 18px;
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 0.98rem;
+  background: #3b82c4;
+  color: #fff;
+  padding: 0.1rem 0.75rem;
+  border-radius: 999px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.12);
+}
+.lab-title {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.4rem;
+  color: #1d4e7d;
+  margin: 0.2rem 0 0.55rem;
+}
+.lab-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0.85rem;
+  margin: 0.85rem 0 1rem;
+}
+.lab-field label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #2b3f54;
+  margin-bottom: 0.25rem;
+}
+.lab-field input[type="range"] { width: 100%; accent-color: #3b82c4; }
+.lab-field input[type="number"],
+.lab-field input[type="text"],
+.lab-field select,
+.lab-field textarea {
+  width: 100%;
+  padding: 0.42rem 0.6rem;
+  font-family: inherit;
+  font-size: 0.86rem;
+  border: 1.5px solid #b6cde3;
+  border-radius: 6px;
+  background: #fff;
+  color: var(--ink);
+}
+.lab-btn {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.02rem;
+  background: #3b82c4;
+  color: #fff;
+  border: none;
+  padding: 0.38rem 0.9rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: transform 0.12s, background 0.15s;
+}
+.lab-btn:hover { background: #2c6aa3; transform: translateY(-1px); }
+.lab-btn.secondary {
+  background: #fff;
+  color: #24517d;
+  border: 1.5px solid #9cc2e5;
+}
+.lab-btn.secondary.active {
+  background: #1d4e7d;
+  color: #fff;
+  border-color: #1d4e7d;
+}
+.btn-row { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 0.55rem 0 0.8rem; }
+.lab-output {
+  background: #fff;
+  border: 1.5px dashed #9cc2e5;
+  border-radius: 6px;
+  padding: 0.9rem 1rem;
+  font-size: 0.9rem;
+}
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+  gap: 0.65rem;
+  margin: 0.65rem 0;
+}
+.kpi-box {
+  background: #f4f8fc;
+  border: 1px solid #c6dcf0;
+  border-radius: 6px;
+  padding: 0.55rem 0.65rem;
+  text-align: center;
+}
+.kpi-box .kpi-val {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.55rem;
+  color: #1c4e80;
+  line-height: 1.15;
+}
+.kpi-box .kpi-lbl { font-size: 0.75rem; color: var(--ink-muted); font-weight: 600; }
+
+/* Timeline / Steps */
+.step-list { list-style: none; margin: 0.8rem 0 1rem; padding: 0; }
+.step-list li {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  margin-bottom: 0.72rem;
+  padding: 0.62rem 0.8rem;
+  background: #faf6ed;
+  border: 1px solid #e3dac7;
+  border-radius: 6px;
+}
+.step-num {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--ch-color, var(--butter));
+  border: 1.5px solid rgba(43,43,43,0.2);
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.05rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+}
+
+/* Prev/Next Nav */
+.chapter-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 2.2rem;
+  padding-top: 1.4rem;
+  border-top: 1.5px dashed var(--line);
+  flex-wrap: wrap;
+}
+.nav-card {
+  flex: 1 1 240px;
+  text-decoration: none;
+  color: var(--ink);
+  background: var(--paper-card);
+  border: 1.5px solid var(--line);
+  border-radius: 6px;
+  padding: 0.85rem 1.1rem;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.nav-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); border-color: #b8aa8f; }
+.nav-card .nav-dir { font-size: 0.76rem; font-weight: 700; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.nav-card .nav-title { font-family: "Patrick Hand", cursive, sans-serif; font-size: 1.3rem; margin-top: 0.1rem; }
+.nav-card.next { text-align: right; }
+
+footer {
+  text-align: center;
+  padding: 1.4rem 1rem 2rem;
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.02rem;
+  color: var(--ink-muted);
+  border-top: 1.5px dashed var(--line);
+}
+
+/* Back to top */
+.to-top {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1.5px solid #c7ba9f;
+  background: var(--butter);
+  color: var(--ink);
+  font-size: 1.15rem;
+  cursor: pointer;
+  box-shadow: var(--shadow-card);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+  z-index: 45;
+}
+.to-top.show { opacity: 1; pointer-events: auto; }
+.to-top:hover { transform: translateY(-3px); }
+
+@media (max-width: 640px) {
+  .container { padding: 1.35rem 0.9rem 2.8rem; }
+  .hero, .section-card { padding: 1.35rem 1.05rem; transform: none !important; }
+  .section-card.tilted-l, .section-card.tilted-r { transform: none !important; }
+  .nav-card.next { text-align: left; }
+}
+
+    :root {
+      --ch-color: #ffd6d6;
+      --tape-1: #d4f1e4;
+      --tape-2: #fef0b3;
+      --accent-dot: #d94f4f;
+    }
+  </style>
+</head>
+<body data-chapter-id="ch4">
+  <nav class="ribbon" aria-label="Điều hướng chương học">
+    <div class="ribbon-inner">
+      <div class="ribbon-left">
+        <a class="back-home" href="../index.html">← Mục lục</a>
+        <div class="ribbon-brand">
+          <span class="dot-badge" aria-hidden="true"></span>
+          <span>Chapter 04 • Overview of Data Mining</span>
+        </div>
+      </div>
+      <div class="ribbon-right">
+        <a class="nav-mini" href="chapter-3-olap.html">← Ch 03</a>
+        <a class="nav-mini" href="chapter-5-data-classification.html">Ch 05 →</a>
+        <label class="done-toggle" id="doneToggleLabel">
+          <input type="checkbox" id="chapterDoneChk" />
+          <span>Đánh dấu đã đọc</span>
+        </label>
+      </div>
+    </div>
+    <div class="scroll-progress-wrap"><div class="scroll-progress-bar" id="scrollProgressBar"></div></div>
+  </nav>
+
+  <main class="container">
+    <header class="hero">
+      <div class="hero-meta">
+        <span class="ch-tag">Chapter 04</span>
+        <span class="course-tag">MIS3009 • Data Mining (Part II)</span>
+      </div>
+      <h1>Overview of Data Mining</h1>
+      <p class="hero-subtitle">Nền tảng liên ngành, tác vụ Predictive vs. Descriptive, quy trình chuẩn CRISP-DM 6 pha, tiền xử lý dữ liệu (Cleaning, Integration, Transformation, Reduction) và tiêu chí chọn công cụ.</p>
+    </header>
+
+    <nav class="toc-bar" aria-label="Mục lục nhanh">
+      <span class="toc-label">Mục lục:</span>
+      <a href="#sec1">1. Big Picture</a><a href="#sec2">2. Foundations</a><a href="#sec3">3. Tasks & Cases</a><a href="#sec4">4. CRISP-DM</a><a href="#sec5">5. Preprocessing & Lab</a><a href="#sec6">6. Tools</a>
+    </nav>
+
+    
+<div class="note-box note-abstract">
+  <span class="note-head">Tổng quan chương học (Chapter Overview)</span>
+  <p><strong>Câu hỏi trung tâm:</strong> Làm thế nào <strong>Data Mining</strong> tự động khai phá tri thức ẩn, mang tính dự báo và hành động được từ khối dữ liệu doanh nghiệp khổng lồ, nhiễu — và quy trình kỹ thuật chuẩn nào biến dữ liệu thô thành mô hình production đáng tin cậy?</p>
+  <p><strong>Kiến thức nền cần có:</strong> Lược đồ Data Warehouse (Star/Snowflake), nền tảng ETL và truy vấn đa chiều OLAP từ Chương 1–3.</p>
+  <ul>
+    <li>Định nghĩa <strong>Data Mining</strong>, đặc trưng, gốc rễ liên ngành và sự cần thiết trong kỷ nguyên số (<code>LO1</code>).</li>
+    <li>Phân biệt nhóm tác vụ <strong>Predictive</strong> (Classification, Regression, Time Series, Prediction) với <strong>Descriptive</strong> (Clustering, Summarization, Association Rules, Sequence Discovery) (<code>LO1</code>).</li>
+    <li>Thực thi 6 pha lặp của vòng đời chuẩn <strong>CRISP-DM</strong> từ Business Understanding đến Deployment (<code>LO2, LO3</code>).</li>
+    <li>Chẩn đoán 6 tiêu chí chất lượng dữ liệu và áp dụng <strong>Data Preprocessing</strong>: Cleaning (missing, IQR/Z-score, binning), Integration, Transformation (Min-Max, Z-score) và Reduction (PCA/LDA, sampling, aggregation) (<code>LO2, LO3</code>).</li>
+    <li>So sánh công cụ mã nguồn mở vs. thương mại theo 6 tiêu chí lựa chọn (<code>LO3</code>).</li>
+  </ul>
+</div>
+
+<section class="section-card tilted-l" id="sec1">
+  <div class="washi-top" style="--tape-bg:#d4f1e4;--tape-tilt:-2deg;"></div>
+  <h2 class="sec-title"><span class="sec-num">1</span> Bức tranh toàn cảnh (The Big Picture)</h2>
+  <p>Ở Chương 2–3, con người vẫn phải tự biết <em>cần hỏi gì</em> và <em>kéo chiều nào</em> trên OLAP cube. Trong khi đó, mỗi ngày thế giới sinh ra khoảng <strong>2.5 × 10<sup>18</sup> bytes (2.5 quintillion bytes)</strong> dữ liệu từ thương mại điện tử, mạng xã hội và cảm biến IoT — nhưng gần <strong>80%</strong> vẫn ở dạng “dầu thô số” chưa tinh luyện.</p>
+  <p><strong>Data Mining</strong> bước xa hơn truy vấn thủ công bằng <strong>khám phá do thuật toán dẫn dắt (algorithm-driven discovery)</strong>: kết hợp machine learning, thống kê và hệ cơ sở dữ liệu để tự động tìm mẫu ẩn, phân khúc khách hàng, phát hiện bất thường và dự báo tương lai.</p>
+  <div class="diagram-card">
+    <svg viewBox="0 0 860 112" width="860" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Lộ trình chương 4 Overview of Data Mining">
+      <defs><marker id="arr4a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#3a332a"/></marker></defs>
+      <rect x="12" y="24" width="136" height="62" rx="7" fill="#ffd6d6" stroke="#2b2b2b" stroke-width="1.3"/><text x="80" y="50" text-anchor="middle" font-size="10.2" font-weight="700">1. Foundations</text><text x="80" y="66" text-anchor="middle" font-size="9">5 Disciplines</text>
+      <path d="M148 55L176 55" stroke="#3a332a" stroke-width="1.5" marker-end="url(#arr4a)"/>
+      <rect x="176" y="24" width="144" height="62" rx="7" fill="#fef0b3" stroke="#2b2b2b" stroke-width="1.3"/><text x="248" y="50" text-anchor="middle" font-size="10.2" font-weight="700">2. Capabilities</text><text x="248" y="66" text-anchor="middle" font-size="9">Predictive vs Desc.</text>
+      <path d="M320 55L348 55" stroke="#3a332a" stroke-width="1.5" marker-end="url(#arr4a)"/>
+      <rect x="348" y="24" width="138" height="62" rx="7" fill="#d4f1e4" stroke="#2b2b2b" stroke-width="1.3"/><text x="417" y="50" text-anchor="middle" font-size="10.2" font-weight="700">3. CRISP-DM</text><text x="417" y="66" text-anchor="middle" font-size="9">6 Iterative Phases</text>
+      <path d="M486 55L514 55" stroke="#3a332a" stroke-width="1.5" marker-end="url(#arr4a)"/>
+      <rect x="514" y="24" width="166" height="62" rx="7" fill="#d6ecff" stroke="#2b2b2b" stroke-width="1.4"/><text x="597" y="50" text-anchor="middle" font-size="10.2" font-weight="700">4. Preprocessing</text><text x="597" y="66" text-anchor="middle" font-size="8.8">Clean • Integ • Trans • Red</text>
+      <path d="M680 55L708 55" stroke="#3a332a" stroke-width="1.5" marker-end="url(#arr4a)"/>
+      <rect x="708" y="24" width="140" height="62" rx="7" fill="#e6dcff" stroke="#2b2b2b" stroke-width="1.3"/><text x="778" y="50" text-anchor="middle" font-size="10.2" font-weight="700">5. Tooling</text><text x="778" y="66" text-anchor="middle" font-size="9">6 Selection Criteria</text>
+    </svg>
+    <div class="diagram-caption">Hình 4.1: Tiến trình kiến thức Chương 4 từ khái niệm đến tiền xử lý và chọn công cụ.</div>
+  </div>
+</section>
+
+<section class="section-card tilted-r" id="sec2">
+  <div class="washi-top" style="--tape-bg:#fef0b3;--tape-tilt:1.8deg;"></div>
+  <h2 class="sec-title"><span class="sec-num">2</span> Nền tảng &amp; Tính cấp thiết của Data Mining</h2>
+  <p>Theo <strong>Fayyad, Piatetsky-Shapiro &amp; Smyth</strong>: <em>“Data Mining is the process of discovering interesting and useful patterns from large datasets, using automated or semi-automated algorithms to extract knowledge that can be used in decision-making.”</em></p>
+  <p>Bốn đặc trưng cốt lõi: <strong>Automation</strong> (tự động hóa phát hiện mẫu tinh vi), <strong>Knowledge Discovery</strong> (rút tri thức ẩn không hiển nhiên), <strong>Massive Scale Processing</strong> (hàng triệu dòng × hàng trăm cột), và <strong>Decision Support</strong> (thông tin hành động được).</p>
+
+  <div class="diagram-card">
+    <svg viewBox="0 0 760 220" width="760" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Giao thoa 5 lĩnh vực của Data Mining">
+      <line x1="380" y1="110" x2="155" y2="55" stroke="#6d6250" stroke-width="1.6" stroke-dasharray="4,3"/>
+      <line x1="380" y1="110" x2="605" y2="55" stroke="#6d6250" stroke-width="1.6" stroke-dasharray="4,3"/>
+      <line x1="380" y1="110" x2="145" y2="170" stroke="#6d6250" stroke-width="1.6" stroke-dasharray="4,3"/>
+      <line x1="380" y1="110" x2="615" y2="170" stroke="#6d6250" stroke-width="1.6" stroke-dasharray="4,3"/>
+      <line x1="380" y1="110" x2="380" y2="195" stroke="#6d6250" stroke-width="1.6" stroke-dasharray="4,3"/>
+
+      <circle cx="380" cy="106" r="46" fill="#ffd6d6" stroke="#2b2b2b" stroke-width="2"/>
+      <text x="380" y="102" text-anchor="middle" font-size="12.5" font-weight="700">Data</text>
+      <text x="380" y="119" text-anchor="middle" font-size="12.5" font-weight="700">Mining</text>
+
+      <rect x="30" y="24" width="215" height="54" rx="8" fill="#d6ecff" stroke="#2b2b2b" stroke-width="1.4"/>
+      <text x="137" y="46" text-anchor="middle" font-size="10.8" font-weight="700">Artificial Intelligence</text>
+      <text x="137" y="63" text-anchor="middle" font-size="9.2">Machine learning &amp; pattern rec.</text>
+
+      <rect x="515" y="24" width="215" height="54" rx="8" fill="#d4f1e4" stroke="#2b2b2b" stroke-width="1.4"/>
+      <text x="622" y="46" text-anchor="middle" font-size="10.8" font-weight="700">Statistics</text>
+      <text x="622" y="63" text-anchor="middle" font-size="9.2">Math &amp; hypothesis testing</text>
+
+      <rect x="26" y="142" width="215" height="54" rx="8" fill="#fef0b3" stroke="#2b2b2b" stroke-width="1.4"/>
+      <text x="133" y="164" text-anchor="middle" font-size="10.8" font-weight="700">Database Systems</text>
+      <text x="133" y="181" text-anchor="middle" font-size="9.2">Scalable storage &amp; indexing</text>
+
+      <rect x="520" y="142" width="215" height="54" rx="8" fill="#e6dcff" stroke="#2b2b2b" stroke-width="1.4"/>
+      <text x="627" y="164" text-anchor="middle" font-size="10.8" font-weight="700">Data Visualization</text>
+      <text x="627" y="181" text-anchor="middle" font-size="9.2">Visual communication</text>
+
+      <rect x="275" y="168" width="210" height="44" rx="8" fill="#ffe3c8" stroke="#2b2b2b" stroke-width="1.4"/>
+      <text x="380" y="187" text-anchor="middle" font-size="10.5" font-weight="700">Business Analytics</text>
+      <text x="380" y="201" text-anchor="middle" font-size="8.8">Domain framing &amp; ROI</text>
+    </svg>
+    <div class="diagram-caption">Hình 4.2: Data Mining nằm ở giao điểm của 5 ngành khoa học &amp; kinh doanh cốt lõi.</div>
+  </div>
+  <div class="mini-grid-2">
+    <div class="polaroid-mini" style="--card-accent:#ffd6d6;">
+      <h4>3 Nút thắt của phân tích truyền thống</h4>
+      <ul>
+        <li><strong>Overwhelming Volume:</strong> Không thể duyệt tay hàng triệu giao dịch/ngày.</li>
+        <li><strong>Slow Processing Speed:</strong> Thống kê thủ công nghẽn cổ chai trước Big Data.</li>
+        <li><strong>Hidden High-Dim Patterns:</strong> Tương tác đa biến vượt quá trực giác mắt thường.</li>
+      </ul>
+    </div>
+    <div class="polaroid-mini" style="--card-accent:#d4f1e4;">
+      <h4>4 Động lực thị trường &amp; công nghệ</h4>
+      <ul>
+        <li><strong>Intense Competition:</strong> Cần insight nhanh để bảo vệ biên lợi nhuận.</li>
+        <li><strong>Elevated Expectations:</strong> Khách hàng kỳ vọng siêu cá nhân hóa.</li>
+        <li><strong>Declining Storage Costs:</strong> Cloud lưu trữ lịch sử nhiều năm rẻ hơn.</li>
+        <li><strong>Algorithmic &amp; HW Advances:</strong> AI/ML &amp; xử lý song song trưởng thành.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section-card tilted-l" id="sec3">
+  <div class="washi-top" style="--tape-bg:#d6ecff;--tape-tilt:-1.6deg;"></div>
+  <h2 class="sec-title"><span class="sec-num">3</span> Năng lực cốt lõi &amp; Ứng dụng thực tế</h2>
+
+  <h3 class="sub-title">3.1. Predictive vs. Descriptive Data Mining</h3>
+  <div class="diagram-card">
+    <svg viewBox="0 0 860 205" width="860" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Phân nhánh Predictive vs Descriptive Data Mining">
+      <rect x="330" y="12" width="200" height="36" rx="7" fill="#fef0b3" stroke="#2b2b2b" stroke-width="1.6"/>
+      <text x="430" y="34" text-anchor="middle" font-size="11.5" font-weight="700">Data Mining Capabilities</text>
+      <path d="M385 48 L215 78 M475 48 L645 78" stroke="#3a332a" stroke-width="1.6"/>
+
+      <rect x="105" y="76" width="220" height="40" rx="7" fill="#d6ecff" stroke="#2b2b2b" stroke-width="1.5"/>
+      <text x="215" y="94" text-anchor="middle" font-size="11" font-weight="700">Predictive Modeling</text>
+      <text x="215" y="109" text-anchor="middle" font-size="8.8">Dự báo kết quả chưa biết</text>
+
+      <rect x="535" y="76" width="220" height="40" rx="7" fill="#d4f1e4" stroke="#2b2b2b" stroke-width="1.5"/>
+      <text x="645" y="94" text-anchor="middle" font-size="11" font-weight="700">Descriptive Modeling</text>
+      <text x="645" y="109" text-anchor="middle" font-size="8.8">Khám phá cấu trúc &amp; mẫu ẩn</text>
+
+      <!-- Pred leaves -->
+      <path d="M215 116 L215 130 M68 130 L362 130 M68 130 L68 144 M166 130 L166 144 M264 130 L264 144 M362 130 L362 144" stroke="#3a332a" stroke-width="1.3"/>
+      <rect x="20" y="144" width="96" height="46" rx="6" fill="#eef6ff" stroke="#2b2b2b" stroke-width="1.2"/><text x="68" y="164" text-anchor="middle" font-size="9.5" font-weight="700">Classification</text><text x="68" y="179" text-anchor="middle" font-size="8">Nhãn rời rạc</text>
+      <rect x="120" y="144" width="92" height="46" rx="6" fill="#eef6ff" stroke="#2b2b2b" stroke-width="1.2"/><text x="166" y="164" text-anchor="middle" font-size="9.5" font-weight="700">Regression</text><text x="166" y="179" text-anchor="middle" font-size="8">Giá trị liên tục</text>
+      <rect x="216" y="144" width="96" height="46" rx="6" fill="#eef6ff" stroke="#2b2b2b" stroke-width="1.2"/><text x="264" y="164" text-anchor="middle" font-size="9.5" font-weight="700">Time Series</text><text x="264" y="179" text-anchor="middle" font-size="8">Xu hướng thời gian</text>
+      <rect x="316" y="144" width="92" height="46" rx="6" fill="#eef6ff" stroke="#2b2b2b" stroke-width="1.2"/><text x="362" y="164" text-anchor="middle" font-size="9.5" font-weight="700">Prediction</text><text x="362" y="179" text-anchor="middle" font-size="8">Ước lượng tương lai</text>
+
+      <!-- Desc leaves -->
+      <path d="M645 116 L645 130 M498 130 L792 130 M498 130 L498 144 M596 130 L596 144 M694 130 L694 144 M792 130 L792 144" stroke="#3a332a" stroke-width="1.3"/>
+      <rect x="450" y="144" width="96" height="46" rx="6" fill="#eaf8f1" stroke="#2b2b2b" stroke-width="1.2"/><text x="498" y="164" text-anchor="middle" font-size="9.5" font-weight="700">Clustering</text><text x="498" y="179" text-anchor="middle" font-size="8">Nhóm tương đồng</text>
+      <rect x="550" y="144" width="92" height="46" rx="6" fill="#eaf8f1" stroke="#2b2b2b" stroke-width="1.2"/><text x="596" y="164" text-anchor="middle" font-size="9.5" font-weight="700">Summarization</text><text x="596" y="179" text-anchor="middle" font-size="8">Hồ sơ tóm tắt</text>
+      <rect x="646" y="144" width="96" height="46" rx="6" fill="#eaf8f1" stroke="#2b2b2b" stroke-width="1.2"/><text x="694" y="164" text-anchor="middle" font-size="9.5" font-weight="700">Assoc. Rules</text><text x="694" y="179" text-anchor="middle" font-size="8">Đồng xuất hiện</text>
+      <rect x="746" y="144" width="94" height="46" rx="6" fill="#eaf8f1" stroke="#2b2b2b" stroke-width="1.2"/><text x="793" y="164" text-anchor="middle" font-size="9.5" font-weight="700">Sequence</text><text x="793" y="179" text-anchor="middle" font-size="8">Chuỗi sự kiện</text>
+    </svg>
+    <div class="diagram-caption">Hình 4.3: Hai nhánh tác vụ chính của Data Mining: Predictive và Descriptive.</div>
+  </div>
+
+  <ul>
+    <li><strong>1. Predictive Modeling (Supervised Learning):</strong> Học từ nhãn lịch sử. <em>Classification</em> dự báo nhãn rời rạc (Spam/Not Spam, Churn Yes/No, Credit Risk); <em>Regression</em> dự báo số liên tục (giá, sản lượng). Thuật toán: Decision Trees, Random Forest, SVM, Neural Networks, Linear/Logistic Regression. Ứng dụng dự báo churn có thể giúp giảm churn <strong>15–25%</strong>.</li>
+    <li><strong>2. Database Segmentation / Clustering (Unsupervised Learning):</strong> Không cần nhãn. Quy trình <strong>K-Means</strong>: (1) chọn K → (2) khởi tạo ngẫu nhiên K centroid → (3) gán điểm vào centroid gần nhất (Euclidean) → (4) cập nhật centroid bằng trung bình nhóm → (5) lặp bước 3–4 đến hội tụ. (Chi tiết ở Chương 6).</li>
+    <li><strong>3. Association Discovery (Market Basket Analysis):</strong> Tìm luật <code>A ⇒ B</code> (vd bia ⇒ tã) qua 3 chỉ số (chi tiết ở Chương 7):
+      <div class="math-block">
+        <span>Support(A ⇒ B) = P(A ∪ B) =</span>
+        <span class="frac"><span>Tx có cả A và B</span><span>Tổng Tx</span></span>
+        <span style="margin-left:1rem;">Confidence = P(B | A) =</span>
+        <span class="frac"><span>Support(A ∪ B)</span><span>Support(A)</span></span>
+        <span style="margin-left:1rem;">Lift =</span>
+        <span class="frac"><span>Confidence(A ⇒ B)</span><span>Support(B)</span></span>
+      </div>
+    </li>
+    <li><strong>4. Deviation / Anomaly Detection:</strong> Bắt bất thường cho fraud, cybersecurity, QC. Gồm 3 loại: <em>Point anomalies</em> (1 điểm cực trị), <em>Contextual anomalies</em> (bất thường theo ngữ cảnh, vd bật sưởi cao tháng 7), <em>Collective anomalies</em> (nhóm sự kiện báo hiệu tấn công). Kỹ thuật: Z-score, IQR, cluster distance, ML.</li>
+  </ul>
+
+  <h3 class="sub-title">3.2. Bảng ứng dụng đa ngành &amp; 2 Case Study kinh điển</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Ngành (Industry)</th><th>Bài toán Data Mining tiêu biểu</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Retail &amp; E-Commerce</strong></td><td>Recommendation engine, market basket cross-selling, tối ưu tồn kho, dynamic pricing, cá nhân hóa storefront.</td></tr>
+        <tr><td><strong>Banking &amp; Finance</strong></td><td>Phát hiện gian lận thẻ real-time, credit risk scoring, algorithmic trading, mô hình CLV.</td></tr>
+        <tr><td><strong>Telecommunications</strong></td><td>Dự báo thuê bao rời mạng (churn), chẩn đoán chất lượng mạng, tối ưu gói cước, lọc spam/robocall.</td></tr>
+        <tr><td><strong>Healthcare</strong></td><td>Hỗ trợ chẩn đoán triệu chứng, phát hiện dịch bệnh bùng phát, phân tích hiệu quả thuốc, khai phá bệnh án.</td></tr>
+        <tr><td><strong>Marketing</strong></td><td>Phân khúc nhân khẩu/hành vi, targeting cá nhân hóa, attribution ROI, phân tích cảm xúc (sentiment analysis).</td></tr>
+        <tr><td><strong>Supply Chain</strong></td><td>Dự báo nhu cầu mùa vụ/sự kiện, tối ưu tuyến giao hàng, bố trí kho, chấm điểm nhà cung cấp.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="mini-grid-2">
+    <div class="note-box note-example" style="margin:0;">
+      <span class="note-head">Case Study 1: Amazon Recommendation Engine</span>
+      Kết hợp <strong>Collaborative Filtering</strong>, <strong>Content-Based Filtering</strong> và <strong>Hybrid Models</strong> → tạo khoảng <strong>35% tổng doanh thu</strong> của Amazon và tăng tỷ lệ chuyển đổi (conversion rate) thêm <strong>20–30%</strong>.
+    </div>
+    <div class="note-box note-example" style="margin:0;">
+      <span class="note-head">Case Study 2: Real-Time Fraud Detection (5 bước)</span>
+      (1) <strong>Data Collection</strong> (log, hành vi, device fingerprint) → (2) <strong>Feature Engineering</strong> (tốc độ giao dịch xuyên biên giới) → (3) <strong>Model Training</strong> → (4) <strong>Real-Time Scoring</strong> → (5) <strong>Alert &amp; Review</strong> (tự chặn rủi ro cao / chuyển analyst duyệt).
+    </div>
+  </div>
+</section>
+
+<section class="section-card tilted-r" id="sec4">
+  <div class="washi-top" style="--tape-bg:#e6dcff;--tape-tilt:1.8deg;"></div>
+  <h2 class="sec-title"><span class="sec-num">4</span> Vòng đời chuẩn Data Mining: CRISP-DM</h2>
+  <p><strong>CRISP-DM (Cross-Industry Standard Process for Data Mining)</strong> không phải thác nước một chiều mà là <strong>chu trình lặp (iterative cycle)</strong> gồm 6 pha xoay quanh dữ liệu:</p>
+  <div class="diagram-card">
+    <svg viewBox="0 0 860 165" width="860" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Chu trình 6 pha CRISP-DM">
+      <defs><marker id="arr4b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#3a332a"/></marker></defs>
+      <rect x="12" y="24" width="128" height="72" rx="8" fill="#ffd6d6" stroke="#2b2b2b" stroke-width="1.4"/><text x="76" y="48" text-anchor="middle" font-size="10" font-weight="700">1. Business</text><text x="76" y="62" text-anchor="middle" font-size="10" font-weight="700">Understanding</text><text x="76" y="80" text-anchor="middle" font-size="8.2">80% fail nếu bỏ qua!</text>
+      <path d="M140 60L160 60" stroke="#3a332a" stroke-width="1.5" marker-start="url(#arr4b)" marker-end="url(#arr4b)"/>
+
+      <rect x="160" y="24" width="124" height="72" rx="8" fill="#ffe3c8" stroke="#2b2b2b" stroke-width="1.4"/><text x="222" y="48" text-anchor="middle" font-size="10" font-weight="700">2. Data</text><text x="222" y="62" text-anchor="middle" font-size="10" font-weight="700">Understanding</text><text x="222" y="80" text-anchor="middle" font-size="8.2">EDA &amp; quality check</text>
+      <path d="M284 60L304 60" stroke="#3a332a" stroke-width="1.5" marker-end="url(#arr4b)"/>
+
+      <rect x="304" y="20" width="136" height="80" rx="8" fill="#fef0b3" stroke="#2b2b2b" stroke-width="2"/><text x="372" y="46" text-anchor="middle" font-size="10.2" font-weight="700">3. Data Prep</text><text x="372" y="63" text-anchor="middle" font-size="8.5" font-weight="700" fill="#805b10">(60–80% effort!)</text><text x="372" y="80" text-anchor="middle" font-size="8.1">Select, Clean, Integ</text>
+      <path d="M440 60L460 60" stroke="#3a332a" stroke-width="1.5" marker-start="url(#arr4b)" marker-end="url(#arr4b)"/>
+
+      <rect x="460" y="24" width="118" height="72" rx="8" fill="#d4f1e4" stroke="#2b2b2b" stroke-width="1.4"/><text x="519" y="54" text-anchor="middle" font-size="10.2" font-weight="700">4. Modeling</text><text x="519" y="72" text-anchor="middle" font-size="8.2">Tune &amp; cross-val</text>
+      <path d="M578 60L598 60" stroke="#3a332a" stroke-width="1.5" marker-end="url(#arr4b)"/>
+
+      <rect x="598" y="24" width="118" height="72" rx="8" fill="#d6ecff" stroke="#2b2b2b" stroke-width="1.4"/><text x="657" y="52" text-anchor="middle" font-size="10.2" font-weight="700">5. Evaluation</text><text x="657" y="70" text-anchor="middle" font-size="8.2">Acc/F1/AUC &amp; ROI</text>
+      <path d="M716 60L736 60" stroke="#3a332a" stroke-width="1.5" marker-end="url(#arr4b)"/>
+
+      <rect x="736" y="24" width="114" height="72" rx="8" fill="#e6dcff" stroke="#2b2b2b" stroke-width="1.4"/><text x="793" y="52" text-anchor="middle" font-size="10.2" font-weight="700">6. Deployment</text><text x="793" y="70" text-anchor="middle" font-size="8.2">API &amp; monitor drift</text>
+
+      <!-- Loop back arrow -->
+      <path d="M 657 96 L 657 136 L 76 136 L 76 98" stroke="#9c2b2b" stroke-width="1.6" stroke-dasharray="5,4" fill="none" marker-end="url(#arr4b)"/>
+      <text x="366" y="152" text-anchor="middle" font-size="9.5" font-weight="600" fill="#9c2b2b">Chưa đạt tiêu chí nghiệp vụ → Quay lại Business Understanding để tinh chỉnh!</text>
+    </svg>
+    <div class="diagram-caption">Hình 4.4: Chu trình lặp CRISP-DM với vòng phản hồi từ Evaluation về Business Understanding.</div>
+  </div>
+  <ol>
+    <li><strong>Business Understanding:</strong> Dịch mục tiêu kinh doanh (ROI, giảm chi phí) thành bài toán DM và tiêu chí thành công. <em>Thống kê quan trọng:</em> ~<strong>80% dự án thất bại</strong> do làm sai bài toán ngay từ bước này.</li>
+    <li><strong>Data Understanding:</strong> Thu thập dữ liệu (DB, API, files, scraping), mô tả schema, chạy <strong>EDA</strong> và kiểm tra chất lượng nền.</li>
+    <li><strong>Data Preparation (chiếm 60–80% thời gian!):</strong> Gồm 5 tác vụ: <em>Select Data</em>, <em>Clean Data</em>, <em>Construct Data</em> (feature engineering), <em>Integrate Data</em>, và <em>Format Data</em>.</li>
+    <li><strong>Modeling:</strong> Chọn nhiều thuật toán ứng viên, tune hyperparameters, cross-validation và chống overfitting.</li>
+    <li><strong>Evaluation:</strong> Đánh giá chỉ số kỹ thuật (<code>Accuracy, Precision, Recall, F1-score, AUC</code>), rà soát leakage/bias trước khi chốt deploy hay lặp lại.</li>
+    <li><strong>Deployment:</strong> Đưa lên production/API, bàn giao tài liệu, giám sát data drift và suy giảm hiệu năng theo thời gian.</li>
+  </ol>
+</section>
+
+<section class="section-card tilted-l" id="sec5">
+  <div class="washi-top" style="--tape-bg:#fef0b3;--tape-tilt:-1.8deg;"></div>
+  <h2 class="sec-title"><span class="sec-num">5</span> Chất lượng &amp; Tiền xử lý dữ liệu (Data Preprocessing)</h2>
+
+  <h3 class="sub-title">5.1. Sáu tiêu chí chất lượng dữ liệu</h3>
+  <div class="mini-grid">
+    <div class="polaroid-mini" style="--card-accent:#d4f1e4;"><h4>1. Accuracy</h4><p>Phản ánh chính xác thực tế gốc.</p></div>
+    <div class="polaroid-mini" style="--card-accent:#d6ecff;"><h4>2. Timeliness</h4><p>Đủ mới, không lỗi thời với quyết định.</p></div>
+    <div class="polaroid-mini" style="--card-accent:#fef0b3;"><h4>3. Completeness</h4><p>Đủ thuộc tính và bản ghi quan trọng.</p></div>
+    <div class="polaroid-mini" style="--card-accent:#ffe3c8;"><h4>4. Consistency</h4><p>Nhất quán giữa các bảng và hệ thống.</p></div>
+    <div class="polaroid-mini" style="--card-accent:#ffd6d6;"><h4>5. Integrity</h4><p>Khóa quan hệ khớp sạch, không mồ côi.</p></div>
+    <div class="polaroid-mini" style="--card-accent:#e6dcff;"><h4>6. Relevance</h4><p>Biến được chọn phục vụ trực tiếp mục tiêu.</p></div>
+  </div>
+
+  <h3 class="sub-title">5.2. Bốn trụ cột của Data Preprocessing</h3>
+  <h4 class="mini-title">1. Data Cleaning (Làm sạch dữ liệu)</h4>
+  <ul>
+    <li><strong>Missing Values (<code>NaN/NULL</code>):</strong> <em>Deletion</em> (xóa cột nếu thiếu quá nhiều vd 1,700/2,000 dòng không quan trọng; xóa dòng nếu rất ít vd 2/2,000); <em>Statistical Imputation</em> bằng <strong>mean</strong> (phân phối đối xứng) hoặc <strong>median</strong> (bị lệch); <em>Time-Series Imputation</em> bằng <strong>Forward-fill</strong> hoặc <strong>Linear Interpolation</strong>.</li>
+    <li><strong>Outliers (Giá trị ngoại lai):</strong> Phát hiện trực quan (Sorting, Scatterplot, Boxplot) hoặc quy tắc toán:
+      <ul>
+        <li><strong>IQR Rule:</strong> Ngoài khoảng <code>[Q1 − 1.5 × IQR, Q3 + 1.5 × IQR]</code> với <code>IQR = Q3 − Q1</code>.</li>
+        <li><strong>Z-Score Rule:</strong> Dưới phân phối chuẩn, <strong>68%</strong> nằm trong <code>±1σ</code>, <strong>95%</strong> trong <code>±2σ</code>, <strong>99.7%</strong> trong <code>±3σ</code>; điểm có <code>|Z| &gt; 3</code> là extreme outlier.</li>
+      </ul>
+    </li>
+    <li><strong>Smoothing Noisy Data (Ví dụ Binning):</strong> Với chuỗi giá đã sắp <code>4, 8, 15, 21, 21, 24, 25, 28, 34</code> chia 3 equal-frequency bins:
+      <ul>
+        <li><strong>Bin 1</strong> <code>[4, 8, 15]</code> → Bin Means: <code>[9, 9, 9]</code> | Bin Boundaries: <code>[4, 4, 15]</code></li>
+        <li><strong>Bin 2</strong> <code>[21, 21, 24]</code> → Bin Means: <code>[22, 22, 22]</code> | Bin Boundaries: <code>[21, 21, 24]</code></li>
+        <li><strong>Bin 3</strong> <code>[25, 28, 34]</code> → Bin Means: <code>[29, 29, 29]</code> | Bin Boundaries: <code>[25, 25, 34]</code></li>
+      </ul>
+    </li>
+  </ul>
+
+  <h4 class="mini-title">2. Data Integration &amp; 3. Data Transformation</h4>
+  <ul>
+    <li><strong>Data Integration:</strong> Ghép đa nguồn, xử lý Schema matching (<code>SRC A.delivery.when</code> ↔ <code>SRC B.deliveries.where/when</code>), xung đột đơn vị/tiền tệ và dư thừa (vd cả <code>Year of Birth</code> lẫn <code>Age</code> → phát hiện bằng correlation analysis).</li>
+    <li><strong>Feature Construction &amp; Aggregation:</strong> Tạo <code>Age</code> từ ngày sinh, tách <code>Month/Day of Week</code>; cuộn chi phí quý <code>Q1–Q4</code> lên năm.</li>
+    <li><strong>Normalization (Feature Scaling):</strong> Bắt buộc để đặc trưng biên độ lớn không áp đảo thuật toán khoảng cách (K-Means, SVM):</li>
+  </ul>
+  <div class="math-block">
+    <span><strong>Min-Max:</strong> &nbsp; x' =</span>
+    <span class="frac"><span>x − min(X)</span><span>max(X) − min(X)</span></span>
+    <span style="margin-left:1.5rem;"><strong>Z-Score:</strong> &nbsp; z =</span>
+    <span class="frac"><span>x − μ</span><span>σ</span></span>
+  </div>
+
+  <h4 class="mini-title">4. Data Reduction (Giảm dữ liệu)</h4>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Chiến lược (Strategy)</th><th>Cơ chế</th><th>Kỹ thuật tiêu biểu</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Dimensionality Reduction</strong></td><td>Giảm số cột (features)</td><td><em>Feature Selection</em> (Correlation, Chi-Square, Information Gain, RFE); <em>Feature Extraction</em> (<strong>PCA</strong>, <strong>LDA</strong>).</td></tr>
+        <tr><td><strong>Numerosity Reduction</strong></td><td>Giảm số dòng (records)</td><td><strong>Sampling</strong> (Simple Random, Stratified), <strong>Clustering</strong> (thay cụm bằng centroid), <strong>Aggregation</strong> (ngày → tháng).</td></tr>
+        <tr><td><strong>Data Compression</strong></td><td>Giảm dung lượng vật lý</td><td>Lossless (ZIP) và Lossy (JPEG / matrix factorization).</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="lab-card">
+    <span class="lab-badge">Interactive Lab 4</span>
+    <h3 class="lab-title">Data Preprocessing Sandbox: Binning • IQR Outlier • Min-Max • Z-Score</h3>
+    <p style="font-size:0.86rem;color:#39526c;">Nhập dãy số bất kỳ (mặc định là ví dụ Binning trong bài: <code>4, 8, 15, 21, 21, 24, 25, 28, 34</code> — thử thêm số <code>100</code> vào cuối để test Outlier IQR!).</p>
+    <div class="lab-controls">
+      <div class="lab-field" style="grid-column:span 2;">
+        <label>Dữ liệu đầu vào (phân cách bởi dấu phẩy)</label>
+        <input type="text" id="ppInput" value="4, 8, 15, 21, 21, 24, 25, 28, 34"/>
+      </div>
+      <div class="lab-field">
+        <label>Số bins (Equal-Frequency): <span id="binKVal">3</span></label>
+        <input type="range" id="binK" min="2" max="5" value="3"/>
+      </div>
+    </div>
+    <div class="lab-output" id="ppOut"></div>
+  </div>
+</section>
+
+<section class="section-card tilted-r" id="sec6">
+  <div class="washi-top" style="--tape-bg:#d4f1e4;--tape-tilt:1.6deg;"></div>
+  <h2 class="sec-title"><span class="sec-num">6</span> Công cụ Data Mining &amp; 6 tiêu chí lựa chọn</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Nhóm (Category)</th><th>Công cụ đại diện</th><th>Điểm mạnh nổi bật</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Open-Source Tools</strong></td><td><strong>Python</strong> (<code>scikit-learn, pandas, numpy</code>), <strong>R</strong> (<code>caret, randomForest, e1071</code>), <strong>Weka</strong>, <strong>Orange</strong>, <strong>KNIME</strong>, <strong>Apache Mahout</strong></td><td>Miễn phí bản quyền, cập nhật thuật toán nhanh, cộng đồng lớn, tùy biến lập trình tối đa.</td></tr>
+        <tr><td><strong>Commercial Tools</strong></td><td><strong>SAS Enterprise Miner</strong>, <strong>IBM SPSS Modeler</strong>, <strong>RapidMiner</strong>, <strong>MS SSAS</strong>, <strong>Oracle Data Mining</strong>, <strong>Teradata</strong>, <strong>Tableau</strong></td><td>Kéo-thả trực quan, SLA hỗ trợ doanh nghiệp, tích hợp DB sẵn và kiểm soát governance mạnh.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><strong>6 tiêu chí đánh giá nền tảng:</strong> (1) <strong>Cost</strong> (license, cloud, đào tạo) • (2) <strong>Ease of Use</strong> (GUI vs code, learning curve) • (3) <strong>Support</strong> (cộng đồng vs SLA) • (4) <strong>Scalability</strong> (big data / song song) • (5) <strong>Integration</strong> (DW, REST API, production) • (6) <strong>Algorithm Coverage</strong> (độ phủ supervised/unsupervised/association/anomaly).</p>
+  <div class="note-box note-source">
+    <strong>Nguồn &amp; phạm vi:</strong> <em>MIS3009 – Kho và Khai phá Dữ liệu</em>, Chương 4: <em>Tổng quan về Khai phá Dữ liệu</em>, TS. Phan Đình Vấn, DUE. Bổ trợ: Fayyad et al. (1996); Chapman et al. (2000) <em>CRISP-DM 1.0</em>; Han, Kamber &amp; Pei (2011). Các thuật toán cụ thể tiếp nối ở Chương 5–7.
+  </div>
+</section>
+
+
+    <nav class="chapter-nav" aria-label="Chuyển chương">
+      <a class="nav-card prev" href="./chapter-3-olap.html"><div class="nav-dir">← Chương trước</div><div class="nav-title">Chapter 03: Online Analytical Processing (OLAP)</div></a>
+      <a class="nav-card next" href="./chapter-5-data-classification.html"><div class="nav-dir">Chương tiếp theo →</div><div class="nav-title">Chapter 05: Data Classification</div></a>
+    </nav>
+  </main>
+
+  <button class="to-top" id="toTopBtn" type="button" title="Lên đầu trang" aria-label="Lên đầu trang">↑</button>
+
+  <footer>
+    MIS3009 — Data Warehousing &amp; Data Mining • Scrapbook Study Guide (Việt hóa giữ thuật ngữ chuyên ngành)
+  </footer>
+
+  <script>
+    
+const STORAGE_KEY = "scrapbook_dwdm_7chapters_progress_v1";
+
+function loadProgress() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); }
+  catch { return {}; }
+}
+function saveProgress(obj) {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(obj)); }
+  catch {}
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  // Done toggle synced with index.html
+  const chk = document.getElementById("chapterDoneChk");
+  const lbl = document.getElementById("doneToggleLabel");
+  const chId = document.body.dataset.chapterId;
+  if (chk && chId) {
+    const state = loadProgress();
+    const syncUI = (val) => {
+      chk.checked = val;
+      if (lbl) lbl.classList.toggle("checked", val);
+      const txt = lbl ? lbl.querySelector("span") : null;
+      if (txt) txt.textContent = val ? "Đã đọc xong" : "Đánh dấu đã đọc";
+    };
+    syncUI(Boolean(state[chId]));
+    chk.addEventListener("change", (e) => {
+      const s = loadProgress();
+      s[chId] = e.target.checked;
+      saveProgress(s);
+      syncUI(e.target.checked);
+    });
+  }
+
+  // Scroll progress bar & back to top
+  const bar = document.getElementById("scrollProgressBar");
+  const topBtn = document.getElementById("toTopBtn");
+  const onScroll = () => {
+    const doc = document.documentElement;
+    const max = doc.scrollHeight - doc.clientHeight;
+    const pct = max > 0 ? (window.scrollY / max) * 100 : 0;
+    if (bar) bar.style.width = `${Math.min(100, Math.max(0, pct))}%`;
+    if (topBtn) topBtn.classList.toggle("show", window.scrollY > 360);
+  };
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+  if (topBtn) topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+  // Copy buttons for code cards
+  document.querySelectorAll(".copy-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const pre = btn.closest(".code-card")?.querySelector("pre");
+      if (!pre) return;
+      navigator.clipboard?.writeText(pre.textContent).then(() => {
+        const orig = btn.textContent;
+        btn.textContent = "Đã copy!";
+        setTimeout(() => (btn.textContent = orig), 1400);
+      }).catch(() => {
+        btn.textContent = "Lỗi copy";
+      });
+    });
+  });
+});
+
+    
+function quantile(sorted, p) {
+  const idx = (sorted.length - 1) * p;
+  const lo = Math.floor(idx), hi = Math.ceil(idx);
+  return sorted[lo] + (sorted[hi] - sorted[lo]) * (idx - lo);
+}
+function runPreproc() {
+  const raw = document.getElementById("ppInput").value
+    .split(/[\s,;]+/).map(Number).filter(n => !isNaN(n));
+  const k = +document.getElementById("binK").value;
+  document.getElementById("binKVal").textContent = k;
+  if (raw.length < 3) {
+    document.getElementById("ppOut").innerHTML = "<p>Nhập ít nhất 3 số hợp lệ.</p>";
+    return;
+  }
+  const s = [...raw].sort((a,b) => a - b);
+  const n = s.length;
+  const mean = s.reduce((a,b)=>a+b,0) / n;
+  const std = Math.sqrt(s.reduce((a,b)=>a+(b-mean)**2,0) / n) || 1;
+  const q1 = quantile(s, 0.25), q3 = quantile(s, 0.75);
+  const iqr = q3 - q1;
+  const loF = q1 - 1.5 * iqr, hiF = q3 + 1.5 * iqr;
+  const outliers = s.filter(x => x < loF || x > hiF);
+
+  // Equal-freq bins
+  const binSize = Math.ceil(n / k);
+  let binsHtml = "";
+  for (let i = 0; i < n; i += binSize) {
+    const b = s.slice(i, i + binSize);
+    const bm = b.reduce((a,c)=>a+c,0) / b.length;
+    const minB = b[0], maxB = b[b.length - 1];
+    const bMeans = b.map(() => Math.round(bm * 100)/100);
+    const bBounds = b.map(x => (x - minB <= maxB - x ? minB : maxB));
+    binsHtml += `<li><strong>Bin ${Math.floor(i/binSize)+1}</strong> <code>[${b.join(", ")}]</code> → Means: <code>[${bMeans.join(", ")}]</code> | Boundaries: <code>[${bBounds.join(", ")}]</code></li>`;
+  }
+
+  const mn = s[0], mx = s[n - 1], rng = (mx - mn) || 1;
+  const rows = s.map(x => {
+    const mm = ((x - mn) / rng).toFixed(3);
+    const z = ((x - mean) / std).toFixed(3);
+    const isOut = x < loF || x > hiF;
+    return `<tr class="${isOut?'row-prune':''}"><td>${x}</td><td>${mm}</td><td>${z}</td><td>${isOut?'<span class="badge badge-prune">Outlier (IQR)</span>':'<span class="badge badge-keep">Bình thường</span>'}</td></tr>`;
+  }).join("");
+
+  document.getElementById("ppOut").innerHTML = `
+    <div class="kpi-strip">
+      <div class="kpi-box"><div class="kpi-val">${mean.toFixed(2)}</div><div class="kpi-lbl">Mean (μ)</div></div>
+      <div class="kpi-box"><div class="kpi-val">${std.toFixed(2)}</div><div class="kpi-lbl">Std Dev (σ)</div></div>
+      <div class="kpi-box"><div class="kpi-val">${q1.toFixed(2)} / ${q3.toFixed(2)}</div><div class="kpi-lbl">Q1 / Q3 (IQR=${iqr.toFixed(2)})</div></div>
+      <div class="kpi-box" style="background:${outliers.length?'#fff0ed':'#e8f8f0'};"><div class="kpi-val" style="font-size:1.18rem;color:${outliers.length?'#b02f2f':'#1e6b48'};">[${loF.toFixed(1)}, ${hiF.toFixed(1)}]</div><div class="kpi-lbl">${outliers.length} Outliers</div></div>
+    </div>
+    <p style="margin:0.5rem 0 0.25rem;"><strong>Kết quả Smoothing bằng Binning:</strong></p>
+    <ul style="margin:0 0 0.7rem 1.2rem;font-size:0.84rem;">${binsHtml}</ul>
+    <div class="table-wrap" style="margin:0;max-height:220px;overflow-y:auto;">
+      <table><thead><tr><th>Giá trị x</th><th>Min-Max [0,1]</th><th>Z-Score (μ=0, σ=1)</th><th>Trạng thái IQR</th></tr></thead><tbody>${rows}</tbody></table>
+    </div>`;
+}
+document.getElementById("ppInput").addEventListener("input", runPreproc);
+document.getElementById("binK").addEventListener("input", runPreproc);
+runPreproc();
+
+  </script>
+</body>
+</html>

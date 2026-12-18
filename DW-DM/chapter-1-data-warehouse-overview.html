@@ -1,0 +1,1492 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 01: Data Warehouse Overview — MIS3009 Study Scrapbook</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Patrick+Hand&display=swap" rel="stylesheet" />
+  <style>
+    
+:root {
+  --paper: #fbf8f1;
+  --paper-alt: #f4efe6;
+  --paper-card: #fffdf9;
+  --ink: #2b2b2b;
+  --ink-muted: #5a554c;
+  --line: #ddd5c4;
+  --dot: rgba(130, 118, 96, 0.22);
+
+  --mint: #d4f1e4;
+  --mint-dark: #256f50;
+  --butter: #fef0b3;
+  --butter-dark: #806312;
+  --coral: #ffd6d6;
+  --coral-dark: #9c2b2b;
+  --sky: #d6ecff;
+  --sky-dark: #1d5d96;
+  --lavender: #e6dcff;
+  --lavender-dark: #4f319e;
+  --peach: #ffe3c8;
+  --peach-dark: #9a4b14;
+  --sage: #e2f0cb;
+  --sage-dark: #3f6a1a;
+
+  --pin-red: #d94f4f;
+  --pin-blue: #3b82c4;
+  --pin-green: #3f9c6d;
+  --pin-amber: #c98a1c;
+
+  --shadow-card: 0 6px 16px rgba(64, 52, 34, 0.08), 0 2px 4px rgba(64, 52, 34, 0.05);
+  --shadow-hover: 0 12px 26px rgba(64, 52, 34, 0.13), 0 4px 10px rgba(64, 52, 34, 0.07);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(var(--dot) 1.25px, transparent 1.25px),
+    linear-gradient(to bottom, rgba(255,255,255,0.45), rgba(244,239,230,0.4));
+  background-size: 24px 24px, 100% 100%;
+  color: var(--ink);
+  line-height: 1.68;
+  min-height: 100vh;
+}
+
+/* Sticky ribbon */
+.ribbon {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(251, 248, 241, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1.5px dashed var(--line);
+  padding: 0.55rem 1rem;
+}
+.ribbon-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+.ribbon-left {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+.back-home {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1rem;
+  text-decoration: none;
+  color: var(--ink);
+  background: var(--butter);
+  border: 1px solid #e2cc6f;
+  padding: 0.18rem 0.7rem;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.back-home:hover { transform: translateY(-1px); box-shadow: 0 3px 6px rgba(0,0,0,0.08); }
+.ribbon-brand {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--ink);
+}
+.ribbon-brand .dot-badge {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent-dot, var(--pin-red));
+  display: inline-block;
+  box-shadow: inset -1.5px -1.5px 0 rgba(0,0,0,0.18);
+}
+.ribbon-right {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+.done-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  cursor: pointer;
+  background: var(--paper-card);
+  border: 1px solid var(--line);
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  user-select: none;
+  transition: all 0.2s;
+}
+.done-toggle.checked {
+  background: var(--mint);
+  border-color: #82cca7;
+  color: var(--mint-dark);
+}
+.done-toggle input { accent-color: var(--pin-green); cursor: pointer; }
+.nav-mini {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 0.95rem;
+  text-decoration: none;
+  color: var(--ink-muted);
+  background: var(--paper-card);
+  border: 1px solid var(--line);
+  padding: 0.16rem 0.6rem;
+  border-radius: 999px;
+  transition: all 0.18s ease;
+}
+.nav-mini:hover { color: var(--ink); border-color: var(--ink); }
+.scroll-progress-wrap {
+  width: 100%;
+  height: 3px;
+  background: transparent;
+  position: absolute;
+  left: 0;
+  bottom: -1.5px;
+}
+.scroll-progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #7ec8a0, #5b9bd5, #d9825c);
+  transition: width 0.08s linear;
+}
+
+/* Container */
+.container {
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 3.5rem;
+}
+
+/* TOC Pills */
+.toc-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0 0 1.8rem;
+  padding: 0.75rem 0.9rem;
+  background: rgba(255, 253, 249, 0.82);
+  border: 1px dashed #cfc5b0;
+  border-radius: 8px;
+  align-items: center;
+}
+.toc-label {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1rem;
+  color: var(--ink-muted);
+  margin-right: 0.25rem;
+}
+.toc-bar a {
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-decoration: none;
+  color: var(--ink);
+  background: var(--paper-alt);
+  border: 1px solid var(--line);
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  transition: all 0.15s ease;
+}
+.toc-bar a:hover {
+  background: var(--ch-color, var(--butter));
+  border-color: rgba(43,43,43,0.2);
+  transform: translateY(-1px);
+}
+
+/* Hero Banner */
+.hero {
+  position: relative;
+  background: var(--paper-card);
+  border: 1.5px solid var(--line);
+  border-radius: 6px;
+  padding: 2.35rem 1.9rem 2rem;
+  margin-bottom: 1.6rem;
+  box-shadow: var(--shadow-card);
+  transform: rotate(-0.35deg);
+}
+.hero::before, .hero::after {
+  content: "";
+  position: absolute;
+  width: 112px;
+  height: 26px;
+  top: -13px;
+  opacity: 0.82;
+  border-left: 2px dotted rgba(255,255,255,0.75);
+  border-right: 2px dotted rgba(255,255,255,0.75);
+  box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+  pointer-events: none;
+}
+.hero::before { left: 6%; background: var(--tape-1, var(--butter)); transform: rotate(-4deg); }
+.hero::after { right: 6%; background: var(--tape-2, var(--mint)); transform: rotate(3.5deg); }
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  margin-bottom: 0.7rem;
+}
+.ch-tag {
+  display: inline-block;
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.05rem;
+  background: var(--ch-color, var(--mint));
+  color: var(--ink);
+  padding: 0.18rem 0.85rem;
+  border-radius: 4px;
+  transform: rotate(-1deg);
+  border: 1px solid rgba(43,43,43,0.1);
+}
+.course-tag {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  background: var(--paper-alt);
+  padding: 0.18rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+}
+.hero h1 {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: clamp(2rem, 4.5vw, 2.95rem);
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--ink);
+  margin-bottom: 0.5rem;
+}
+.hero-subtitle {
+  font-size: 0.98rem;
+  color: var(--ink-muted);
+  max-width: 780px;
+}
+
+/* Section cards */
+.section-card {
+  position: relative;
+  background: var(--paper-card);
+  border: 1.5px solid var(--line);
+  border-radius: 6px;
+  padding: 1.8rem 1.75rem 1.7rem;
+  margin-bottom: 2rem;
+  box-shadow: var(--shadow-card);
+}
+.section-card.tilted-l { transform: rotate(-0.25deg); }
+.section-card.tilted-r { transform: rotate(0.25deg); }
+.section-card.tilted-l:hover, .section-card.tilted-r:hover { transform: rotate(0deg); }
+.washi-top {
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  width: 96px;
+  height: 22px;
+  transform: translateX(-50%) rotate(var(--tape-tilt, -1.5deg));
+  background: var(--tape-bg, var(--butter));
+  opacity: 0.85;
+  border-left: 2px dotted rgba(255,255,255,0.75);
+  border-right: 2px dotted rgba(255,255,255,0.75);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+  pointer-events: none;
+}
+
+h2.sec-title {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: clamp(1.55rem, 3vw, 2rem);
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--ink);
+  padding-bottom: 0.45rem;
+  margin-bottom: 1rem;
+  border-bottom: 1.5px dashed var(--line);
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+.sec-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  height: 30px;
+  padding: 0 0.4rem;
+  border-radius: 6px;
+  background: var(--ch-color, var(--mint));
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.15rem;
+  border: 1px solid rgba(43,43,43,0.12);
+}
+h3.sub-title {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.38rem;
+  font-weight: 400;
+  color: var(--ink);
+  margin: 1.4rem 0 0.55rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+h3.sub-title::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--ch-color, var(--butter));
+  border: 1.5px solid rgba(43,43,43,0.35);
+  display: inline-block;
+  flex-shrink: 0;
+}
+h4.mini-title {
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 1rem 0 0.4rem;
+}
+p { margin-bottom: 0.85rem; font-size: 0.94rem; }
+p:last-child { margin-bottom: 0; }
+ul, ol { margin: 0.5rem 0 0.95rem 1.35rem; font-size: 0.93rem; }
+li { margin-bottom: 0.42rem; }
+li:last-child { margin-bottom: 0; }
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.84em;
+  background: #f1eadc;
+  color: #3a2d1b;
+  padding: 0.08rem 0.35rem;
+  border-radius: 4px;
+  border: 1px solid #e2d8c5;
+}
+
+/* Sticky notes / Callouts */
+.note-box {
+  position: relative;
+  border-radius: 4px;
+  padding: 1.05rem 1.25rem 1.05rem 1.3rem;
+  margin: 1.15rem 0;
+  box-shadow: 0 4px 12px rgba(64, 52, 34, 0.07);
+  font-size: 0.91rem;
+}
+.note-box::before {
+  content: "";
+  position: absolute;
+  top: -7px;
+  left: 26px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.22), inset -2px -2px 0 rgba(0,0,0,0.18);
+}
+.note-box .note-head {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.18rem;
+  font-weight: 400;
+  margin-bottom: 0.3rem;
+  display: block;
+}
+.note-abstract { background: #eef6ff; border: 1px solid #b8d6f3; border-left: 4px solid #3b82c4; }
+.note-abstract::before { background: var(--pin-blue); }
+.note-tip { background: #e8f8f0; border: 1px solid #a9dec2; border-left: 4px solid #3f9c6d; }
+.note-tip::before { background: var(--pin-green); }
+.note-warning { background: #fff0ed; border: 1px solid #f0b8ae; border-left: 4px solid #d94f4f; }
+.note-warning::before { background: var(--pin-red); }
+.note-example { background: #fff7cf; border: 1px solid #e7d478; border-left: 4px solid #c9971c; }
+.note-example::before { background: var(--pin-amber); }
+.note-source { background: #f4f1ea; border: 1px dashed #c4bba8; font-size: 0.85rem; color: var(--ink-muted); }
+.note-source::before { display: none; }
+
+/* Ruled notebook tables */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 1rem 0 1.2rem;
+  border-radius: 6px;
+  border: 1.5px solid #d5cab4;
+  background: #fffdf8;
+  box-shadow: 0 3px 8px rgba(64, 52, 34, 0.05);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  text-align: left;
+}
+thead th {
+  background: var(--ch-color, #efe6d4);
+  color: var(--ink);
+  font-weight: 700;
+  padding: 0.65rem 0.8rem;
+  border-bottom: 2px solid #c9bda5;
+  white-space: nowrap;
+}
+tbody td {
+  padding: 0.58rem 0.8rem;
+  border-bottom: 1px dashed #e2dac9;
+  vertical-align: top;
+}
+tbody tr:nth-child(even) { background: rgba(244, 239, 230, 0.42); }
+tbody tr:last-child td { border-bottom: none; }
+tbody tr.row-keep { background: rgba(212, 241, 228, 0.45); }
+tbody tr.row-prune { background: rgba(255, 214, 214, 0.35); color: #6e4545; }
+tbody tr.row-highlight { background: rgba(254, 240, 179, 0.55); font-weight: 600; }
+
+/* Diagram frames */
+.diagram-card {
+  background: #fdfbf5;
+  background-image: linear-gradient(rgba(160,148,125,0.08) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(160,148,125,0.08) 1px, transparent 1px);
+  background-size: 20px 20px;
+  border: 1.5px dashed #c8bca4;
+  border-radius: 8px;
+  padding: 1rem 0.85rem 0.75rem;
+  margin: 1.15rem 0 1.25rem;
+  text-align: center;
+  overflow-x: auto;
+}
+.diagram-card svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+  font-family: "Be Vietnam Pro", sans-serif;
+}
+.diagram-caption {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1rem;
+  color: var(--ink-muted);
+  margin-top: 0.55rem;
+}
+
+/* Grids & Pillar cards */
+.mini-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin: 1rem 0 1.2rem;
+}
+.mini-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+  margin: 1rem 0 1.2rem;
+}
+.polaroid-mini {
+  background: #fffdf9;
+  border: 1.5px solid var(--line);
+  border-radius: 6px;
+  padding: 1rem 1.05rem;
+  box-shadow: 0 3px 9px rgba(64, 52, 34, 0.06);
+  position: relative;
+  border-top: 5px solid var(--card-accent, var(--ch-color, var(--butter)));
+}
+.polaroid-mini h4 {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.22rem;
+  font-weight: 400;
+  margin-bottom: 0.35rem;
+  color: var(--ink);
+}
+.polaroid-mini p, .polaroid-mini ul { font-size: 0.87rem; color: var(--ink-muted); margin-bottom: 0; }
+
+/* Math formulas */
+.math-block {
+  background: #faf5e8;
+  border: 1.5px solid #dfd3ba;
+  border-left: 4px solid #7c6742;
+  border-radius: 6px;
+  padding: 0.85rem 1.1rem;
+  margin: 0.85rem 0 1rem;
+  overflow-x: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  font-family: "Cambria Math", "Times New Roman", Georgia, serif;
+  font-size: 1.06rem;
+  color: #241f18;
+}
+.math-inline {
+  font-family: "Cambria Math", "Times New Roman", Georgia, serif;
+  font-style: italic;
+  font-size: 1.02em;
+}
+.frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: middle;
+  margin: 0 0.22rem;
+  line-height: 1.15;
+  font-size: 0.92em;
+}
+.frac > span:first-child {
+  border-bottom: 1.4px solid currentColor;
+  padding: 0 0.3rem 0.1rem;
+}
+.frac > span:last-child { padding: 0.1rem 0.3rem 0; }
+
+/* Code snippets */
+.code-card {
+  position: relative;
+  background: #272822;
+  color: #f4f1ea;
+  border-radius: 8px;
+  margin: 1rem 0 1.2rem;
+  overflow: hidden;
+  border: 1.5px solid #3f3d36;
+  box-shadow: 0 5px 14px rgba(0,0,0,0.12);
+}
+.code-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.42rem 0.85rem;
+  background: #33322c;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.76rem;
+  color: #ddd6c5;
+}
+.copy-btn {
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: #fff;
+  font-family: "Be Vietnam Pro", sans-serif;
+  font-size: 0.74rem;
+  padding: 0.18rem 0.55rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.copy-btn:hover { background: rgba(255,255,255,0.24); }
+.code-card pre {
+  margin: 0;
+  padding: 0.9rem 1rem;
+  overflow-x: auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.82rem;
+  line-height: 1.55;
+}
+
+/* Badges */
+.badge {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 0.12rem 0.48rem;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+.badge-keep { background: var(--mint); color: var(--mint-dark); border: 1px solid #9bd8ba; }
+.badge-prune { background: var(--coral); color: var(--coral-dark); border: 1px solid #efb0b0; }
+.badge-info { background: var(--sky); color: var(--sky-dark); border: 1px solid #a8d2f7; }
+.badge-warn { background: var(--butter); color: var(--butter-dark); border: 1px solid #e6cd6e; }
+
+/* Collapsible details */
+details.folder-toggle {
+  background: #faf6ec;
+  border: 1.5px solid #d5cab4;
+  border-radius: 6px;
+  margin: 1rem 0;
+  overflow: hidden;
+}
+details.folder-toggle summary {
+  cursor: pointer;
+  padding: 0.65rem 1rem;
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.15rem;
+  background: #f2ead8;
+  color: var(--ink);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  user-select: none;
+}
+details.folder-toggle summary::before {
+  content: "▸";
+  display: inline-block;
+  transition: transform 0.2s;
+  font-size: 0.95rem;
+}
+details.folder-toggle[open] summary::before { transform: rotate(90deg); }
+details.folder-toggle .folder-body {
+  padding: 0.9rem 1.1rem;
+  border-top: 1px dashed #d5cab4;
+  font-size: 0.91rem;
+}
+
+/* Interactive Lab */
+.lab-card {
+  position: relative;
+  background: #f7fbff;
+  border: 2px solid #9cc2e5;
+  border-radius: 8px;
+  padding: 1.35rem 1.35rem 1.25rem;
+  margin: 1.35rem 0;
+  box-shadow: 0 6px 16px rgba(34, 72, 112, 0.08);
+}
+.lab-badge {
+  position: absolute;
+  top: -12px;
+  left: 18px;
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 0.98rem;
+  background: #3b82c4;
+  color: #fff;
+  padding: 0.1rem 0.75rem;
+  border-radius: 999px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.12);
+}
+.lab-title {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.4rem;
+  color: #1d4e7d;
+  margin: 0.2rem 0 0.55rem;
+}
+.lab-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0.85rem;
+  margin: 0.85rem 0 1rem;
+}
+.lab-field label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #2b3f54;
+  margin-bottom: 0.25rem;
+}
+.lab-field input[type="range"] { width: 100%; accent-color: #3b82c4; }
+.lab-field input[type="number"],
+.lab-field input[type="text"],
+.lab-field select,
+.lab-field textarea {
+  width: 100%;
+  padding: 0.42rem 0.6rem;
+  font-family: inherit;
+  font-size: 0.86rem;
+  border: 1.5px solid #b6cde3;
+  border-radius: 6px;
+  background: #fff;
+  color: var(--ink);
+}
+.lab-btn {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.02rem;
+  background: #3b82c4;
+  color: #fff;
+  border: none;
+  padding: 0.38rem 0.9rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: transform 0.12s, background 0.15s;
+}
+.lab-btn:hover { background: #2c6aa3; transform: translateY(-1px); }
+.lab-btn.secondary {
+  background: #fff;
+  color: #24517d;
+  border: 1.5px solid #9cc2e5;
+}
+.lab-btn.secondary.active {
+  background: #1d4e7d;
+  color: #fff;
+  border-color: #1d4e7d;
+}
+.btn-row { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 0.55rem 0 0.8rem; }
+.lab-output {
+  background: #fff;
+  border: 1.5px dashed #9cc2e5;
+  border-radius: 6px;
+  padding: 0.9rem 1rem;
+  font-size: 0.9rem;
+}
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+  gap: 0.65rem;
+  margin: 0.65rem 0;
+}
+.kpi-box {
+  background: #f4f8fc;
+  border: 1px solid #c6dcf0;
+  border-radius: 6px;
+  padding: 0.55rem 0.65rem;
+  text-align: center;
+}
+.kpi-box .kpi-val {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.55rem;
+  color: #1c4e80;
+  line-height: 1.15;
+}
+.kpi-box .kpi-lbl { font-size: 0.75rem; color: var(--ink-muted); font-weight: 600; }
+
+/* Timeline / Steps */
+.step-list { list-style: none; margin: 0.8rem 0 1rem; padding: 0; }
+.step-list li {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  margin-bottom: 0.72rem;
+  padding: 0.62rem 0.8rem;
+  background: #faf6ed;
+  border: 1px solid #e3dac7;
+  border-radius: 6px;
+}
+.step-num {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--ch-color, var(--butter));
+  border: 1.5px solid rgba(43,43,43,0.2);
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.05rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+}
+
+/* Prev/Next Nav */
+.chapter-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 2.2rem;
+  padding-top: 1.4rem;
+  border-top: 1.5px dashed var(--line);
+  flex-wrap: wrap;
+}
+.nav-card {
+  flex: 1 1 240px;
+  text-decoration: none;
+  color: var(--ink);
+  background: var(--paper-card);
+  border: 1.5px solid var(--line);
+  border-radius: 6px;
+  padding: 0.85rem 1.1rem;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.nav-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); border-color: #b8aa8f; }
+.nav-card .nav-dir { font-size: 0.76rem; font-weight: 700; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.nav-card .nav-title { font-family: "Patrick Hand", cursive, sans-serif; font-size: 1.3rem; margin-top: 0.1rem; }
+.nav-card.next { text-align: right; }
+
+footer {
+  text-align: center;
+  padding: 1.4rem 1rem 2rem;
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.02rem;
+  color: var(--ink-muted);
+  border-top: 1.5px dashed var(--line);
+}
+
+/* Back to top */
+.to-top {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1.5px solid #c7ba9f;
+  background: var(--butter);
+  color: var(--ink);
+  font-size: 1.15rem;
+  cursor: pointer;
+  box-shadow: var(--shadow-card);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+  z-index: 45;
+}
+.to-top.show { opacity: 1; pointer-events: auto; }
+.to-top:hover { transform: translateY(-3px); }
+
+@media (max-width: 640px) {
+  .container { padding: 1.35rem 0.9rem 2.8rem; }
+  .hero, .section-card { padding: 1.35rem 1.05rem; transform: none !important; }
+  .section-card.tilted-l, .section-card.tilted-r { transform: none !important; }
+  .nav-card.next { text-align: left; }
+}
+
+    :root {
+      --ch-color: #d4f1e4;
+      --tape-1: #fef0b3;
+      --tape-2: #d6ecff;
+      --accent-dot: #3f9c6d;
+    }
+  </style>
+</head>
+<body data-chapter-id="ch1">
+  <nav class="ribbon" aria-label="Điều hướng chương học">
+    <div class="ribbon-inner">
+      <div class="ribbon-left">
+        <a class="back-home" href="../index.html">← Mục lục</a>
+        <div class="ribbon-brand">
+          <span class="dot-badge" aria-hidden="true"></span>
+          <span>Chapter 01 • Data Warehouse Overview</span>
+        </div>
+      </div>
+      <div class="ribbon-right">
+        <a class="nav-mini" href="chapter-2-data-warehouse-schemas.html">Ch 02 →</a>
+        <label class="done-toggle" id="doneToggleLabel">
+          <input type="checkbox" id="chapterDoneChk" />
+          <span>Đánh dấu đã đọc</span>
+        </label>
+      </div>
+    </div>
+    <div class="scroll-progress-wrap"><div class="scroll-progress-bar" id="scrollProgressBar"></div></div>
+  </nav>
+
+  <main class="container">
+    <header class="hero">
+      <div class="hero-meta">
+        <span class="ch-tag">Chapter 01</span>
+        <span class="course-tag">MIS3009 • Data Warehousing (Part I)</span>
+      </div>
+      <h1>Data Warehouse Overview</h1>
+      <p class="hero-subtitle">Hành trình biến dữ liệu giao dịch rời rạc (OLTP) thành nền tảng phân tích tích hợp qua ODS, pipeline ETL, Enterprise Data Warehouse và Data Marts.</p>
+    </header>
+
+    <nav class="toc-bar" aria-label="Mục lục nhanh">
+      <span class="toc-label">Mục lục:</span>
+      <a href="#sec1">1. Big Picture</a><a href="#sec2">2. ODS & Latency Classes</a><a href="#sec3">3. ETL Pipeline</a><a href="#sec4">4. Enterprise DW</a><a href="#sec5">5. Data Marts</a><a href="#sec6">6. Tổng hợp & Lab</a>
+    </nav>
+
+    
+<div class="note-box note-abstract">
+  <span class="note-head">Tổng quan chương học (Chapter Overview)</span>
+  <p><strong>Câu hỏi trung tâm:</strong> Làm thế nào một tổ chức chuyển hóa dữ liệu giao dịch hàng ngày vốn rời rạc thành nền tảng tích hợp, đáng tin cậy cho cả báo cáo vận hành thời gian thực lẫn phân tích chiến lược dài hạn?</p>
+  <p><strong>Kiến thức nền cần có:</strong> Khái niệm cơ sở dữ liệu quan hệ (tables, primary/foreign keys, chuẩn hóa như <strong>3NF</strong>) và truy vấn <strong>SQL</strong> cơ bản.</p>
+  <p><strong>Sau chương này, bạn có thể:</strong></p>
+  <ul>
+    <li>Chẩn đoán vì sao <strong>operational databases</strong> truyền thống thất bại khi dùng trực tiếp cho enterprise reporting và analytics.</li>
+    <li>Giải thích vai trò, kiến trúc 4 lớp và ba cấp độ độ trễ (<strong>Class I, II, III</strong>) của một <strong>Operational Data Store (ODS)</strong>.</li>
+    <li>Đi xuyên suốt pipeline <strong>Extract, Transform, Load (ETL)</strong> và xử lý các nút thắt cốt lõi.</li>
+    <li>Đối chiếu Operational Database với <strong>Data Warehouse (DW)</strong> qua 4 đặc trưng của <strong>Bill Inmon</strong> và kiến trúc 3 tầng.</li>
+    <li>Lựa chọn giữa các kiến trúc <strong>Dependent</strong>, <strong>Independent</strong> và <strong>Hybrid Data Mart</strong> theo đánh đổi thực tế của tổ chức.</li>
+  </ul>
+</div>
+
+<section class="section-card tilted-l" id="sec1">
+  <div class="washi-top" style="--tape-bg:#fef0b3;--tape-tilt:-2deg;"></div>
+  <h2 class="sec-title"><span class="sec-num">1</span> Bức tranh toàn cảnh (The Big Picture)</h2>
+  <p>Hãy hình dung một doanh nghiệp bán lẻ tăng trưởng nhanh là <strong>OmniShop</strong>, vận hành đồng thời cửa hàng vật lý, website và mobile app. OmniShop ghi nhận giao dịch bán hàng (POS) trong <strong>Oracle</strong>, quản lý hồ sơ khách hàng trong <strong>Salesforce CRM</strong>, theo dõi tồn kho trong <strong>SAP ERP</strong> và lưu phiếu giao hàng từ nhà cung cấp bằng file <strong>CSV</strong> phẳng. Từng hệ thống chạy rất mượt cho công việc thường ngày riêng của nó.</p>
+  <p>Tuy nhiên, khi ban lãnh đạo đặt ra một câu hỏi tưởng chừng đơn giản — <em>“Những khách hàng trung thành nào đã mua thiết bị điện tử biên lợi nhuận cao trong quý trước, và chương trình flash sale hôm nay đang ảnh hưởng thế nào đến tồn kho còn lại?”</em> — đội dữ liệu lập tức vấp phải rào cản.</p>
+  <p>Chạy truy vấn phân tích nặng trực tiếp trên production database đang phục vụ khách sẽ làm chậm thanh toán. Tệ hơn, <code>CustomerID</code> không khớp nhau giữa CRM và POS, còn POS lại ghi đè giá sản phẩm cũ làm mất bối cảnh lịch sử. Để giải quyết mà không gián đoạn vận hành, doanh nghiệp xây dựng một pipeline dữ liệu phân tích chuyên biệt nhằm tách rời xử lý giao dịch hằng ngày (OLTP) khỏi báo cáo và phân tích dài hạn.</p>
+
+  <div class="diagram-card">
+    <svg viewBox="0 0 880 260" width="880" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sơ đồ kiến trúc tổng quan từ Operational Sources qua ETL, ODS, Data Warehouse, Data Marts đến BI">
+      <defs>
+        <marker id="arr1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#4a4236"/>
+        </marker>
+      </defs>
+      <!-- Group boxes -->
+      <rect x="12" y="18" width="160" height="224" rx="10" fill="#fff4e6" stroke="#c9a87a" stroke-width="1.6" stroke-dasharray="5,4"/>
+      <text x="92" y="39" text-anchor="middle" font-size="11.5" font-weight="700" fill="#6b4a1e">1. Operational Sources</text>
+
+      <rect x="200" y="18" width="136" height="224" rx="10" fill="#eef6ff" stroke="#85b4df" stroke-width="1.6" stroke-dasharray="5,4"/>
+      <text x="268" y="39" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e5383">2. Data Integration</text>
+
+      <rect x="364" y="18" width="290" height="224" rx="10" fill="#eaf8f1" stroke="#78b897" stroke-width="1.6" stroke-dasharray="5,4"/>
+      <text x="509" y="39" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1f6142">3. Analytical Storage Layers</text>
+
+      <rect x="684" y="18" width="184" height="224" rx="10" fill="#f2edff" stroke="#a690df" stroke-width="1.6" stroke-dasharray="5,4"/>
+      <text x="776" y="39" text-anchor="middle" font-size="11.5" font-weight="700" fill="#462d88">4. Presentation &amp; Analytics</text>
+
+      <!-- Sources -->
+      <rect x="28" y="60" width="128" height="44" rx="7" fill="#ffe3c8" stroke="#2b2b2b" stroke-width="1.5"/>
+      <text x="92" y="86" text-anchor="middle" font-size="12" font-weight="600" fill="#2b2b2b">ERP / SAP</text>
+
+      <rect x="28" y="118" width="128" height="44" rx="7" fill="#ffe3c8" stroke="#2b2b2b" stroke-width="1.5"/>
+      <text x="92" y="144" text-anchor="middle" font-size="12" font-weight="600" fill="#2b2b2b">CRM / Sales</text>
+
+      <rect x="28" y="176" width="128" height="44" rx="7" fill="#ffe3c8" stroke="#2b2b2b" stroke-width="1.5"/>
+      <text x="92" y="202" text-anchor="middle" font-size="12" font-weight="600" fill="#2b2b2b">Flat Files / APIs</text>
+
+      <!-- ETL -->
+      <rect x="216" y="106" width="104" height="68" rx="8" fill="#d6ecff" stroke="#2b2b2b" stroke-width="1.6"/>
+      <text x="268" y="137" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1d4e7d">ETL Pipeline</text>
+      <text x="268" y="155" text-anchor="middle" font-size="10" fill="#3b5e7f">Extract • Transform • Load</text>
+
+      <!-- Storage -->
+      <rect x="384" y="60" width="136" height="58" rx="8" fill="#d4f1e4" stroke="#2b2b2b" stroke-width="1.5"/>
+      <text x="452" y="82" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2b2b2b">ODS</text>
+      <text x="452" y="98" text-anchor="middle" font-size="9.5" fill="#3d5247">Current &amp; Near Real-Time</text>
+
+      <rect x="384" y="156" width="136" height="64" rx="8" fill="#fef0b3" stroke="#2b2b2b" stroke-width="1.5"/>
+      <text x="452" y="178" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2b2b2b">Enterprise DW</text>
+      <text x="452" y="194" text-anchor="middle" font-size="9.5" fill="#594a1f">Historical &amp; Integrated</text>
+      <text x="452" y="208" text-anchor="middle" font-size="9" fill="#594a1f">(5–10 years)</text>
+
+      <rect x="546" y="106" width="96" height="68" rx="8" fill="#ffd6d6" stroke="#2b2b2b" stroke-width="1.5"/>
+      <text x="594" y="133" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2b2b2b">Data Marts</text>
+      <text x="594" y="150" text-anchor="middle" font-size="9.5" fill="#633333">Department-</text>
+      <text x="594" y="162" text-anchor="middle" font-size="9.5" fill="#633333">Specific</text>
+
+      <!-- BI -->
+      <rect x="702" y="96" width="148" height="88" rx="8" fill="#e6dcff" stroke="#2b2b2b" stroke-width="1.6"/>
+      <text x="776" y="128" text-anchor="middle" font-size="12" font-weight="700" fill="#3c2675">BI Dashboards,</text>
+      <text x="776" y="146" text-anchor="middle" font-size="12" font-weight="700" fill="#3c2675">OLAP &amp;</text>
+      <text x="776" y="164" text-anchor="middle" font-size="12" font-weight="700" fill="#3c2675">Data Mining</text>
+
+      <!-- Arrows -->
+      <path d="M 156 82 L 216 125" stroke="#4a4236" stroke-width="1.6" fill="none" marker-end="url(#arr1)"/>
+      <path d="M 156 140 L 216 140" stroke="#4a4236" stroke-width="1.6" fill="none" marker-end="url(#arr1)"/>
+      <path d="M 156 198 L 216 155" stroke="#4a4236" stroke-width="1.6" fill="none" marker-end="url(#arr1)"/>
+      <path d="M 320 128 L 384 92" stroke="#4a4236" stroke-width="1.7" fill="none" marker-end="url(#arr1)"/>
+      <path d="M 452 118 L 452 156" stroke="#4a4236" stroke-width="1.7" fill="none" marker-end="url(#arr1)"/>
+      <text x="415" y="141" font-size="8.8" fill="#334">Batch ETL</text>
+      <path d="M 520 89 L 546 122" stroke="#4a4236" stroke-width="1.5" stroke-dasharray="4,3" fill="none" marker-end="url(#arr1)"/>
+      <path d="M 520 186 L 546 156" stroke="#4a4236" stroke-width="1.5" fill="none" marker-end="url(#arr1)"/>
+      <path d="M 520 74 Q 618 48 702 115" stroke="#4a4236" stroke-width="1.4" fill="none" marker-end="url(#arr1)"/>
+      <path d="M 642 140 L 702 140" stroke="#4a4236" stroke-width="1.6" fill="none" marker-end="url(#arr1)"/>
+      <path d="M 520 206 Q 620 232 702 165" stroke="#4a4236" stroke-width="1.4" fill="none" marker-end="url(#arr1)"/>
+    </svg>
+    <div class="diagram-caption">Hình 1.1: Luồng dữ liệu phân tích end-to-end từ hệ thống giao dịch nguồn đến BI, OLAP &amp; Data Mining.</div>
+  </div>
+  <p>Trong chương này, chúng ta lần lượt theo chân dữ liệu OmniShop: từ lý do hệ thống vận hành không phù hợp cho analytics → giải pháp <strong>ODS</strong> cho báo cáo tức thời → pipeline <strong>ETL</strong> làm sạch và đồng bộ → <strong>Enterprise Data Warehouse (DW)</strong> lưu trữ lịch sử nhiều năm → và <strong>Data Marts</strong> tối ưu riêng cho từng phòng ban.</p>
+</section>
+
+<section class="section-card tilted-r" id="sec2">
+  <div class="washi-top" style="--tape-bg:#d4f1e4;--tape-tilt:1.8deg;"></div>
+  <h2 class="sec-title"><span class="sec-num">2</span> Operational Data Store (ODS) &amp; Báo cáo cận thời gian thực</h2>
+
+  <h3 class="sub-title">2.1. Hạn chế của Operational Databases (OLTP)</h3>
+  <p><strong>Operational databases</strong> — thiết kế cho <strong>Online Transaction Processing (OLTP)</strong> — tối ưu cho hàng nghìn giao dịch đọc/ghi nhỏ và nhanh mỗi giây (tạo đơn hàng mới, trừ tồn kho). Khi chạy truy vấn phân tích phức tạp trực tiếp lên chúng, ba lỗi cấu trúc sẽ xảy ra:</p>
+  <div class="mini-grid">
+    <div class="polaroid-mini" style="--card-accent:#ffd6d6;">
+      <h4>1. Data Fragmentation</h4>
+      <p>Dữ liệu khách hàng, sản phẩm và giao dịch nằm cô lập ở nhiều silo (ERP, CRM, POS). Báo cáo tổng hợp đòi hỏi <code>JOIN</code> chéo hệ thống cực kỳ tốn kém.</p>
+    </div>
+    <div class="polaroid-mini" style="--card-accent:#ffe3c8;">
+      <h4>2. Query Performance Degradation</h4>
+      <p>Truy vấn phân tích quét hàng triệu dòng và tính tổng hợp nặng gây lock bảng, ngốn CPU/I/O, trực tiếp làm chậm quá trình checkout của khách hàng.</p>
+    </div>
+    <div class="polaroid-mini" style="--card-accent:#e6dcff;">
+      <h4>3. Lack of Historical Depth</h4>
+      <p>Hệ thống OLTP ghi đè bản ghi để phản ánh <em>trạng thái hiện tại</em> (đổi địa chỉ giao hàng, số dư mới), xóa mất dấu vết lịch sử cho phân tích xu hướng nhiều năm.</p>
+    </div>
+  </div>
+
+  <h3 class="sub-title">2.2. Vai trò &amp; Kiến trúc 4 lớp của ODS</h3>
+  <p>Về trực giác, <strong>Operational Data Store (ODS)</strong> giống như một “tháp điều khiển” (control tower) sống động, hợp nhất bản sao dữ liệu vận hành hiện hành từ nhiều nguồn về một nơi sạch sẽ. Về hình thức, <strong>ODS</strong> là cơ sở dữ liệu <em>subject-oriented</em>, <em>integrated</em>, cập nhật liên tục, lưu trữ dữ liệu chi tiết có giá trị hiện tại (current-valued) nhằm phục vụ báo cáo vận hành <em>near real-time</em> và ra quyết định chiến thuật.</p>
+  <ul class="step-list">
+    <li><span class="step-num">1</span><div><strong>Operational Data Sources:</strong> Các hệ thống thượng nguồn không đồng nhất gồm ERP, CRM, POS (Oracle, SAP, IMS, CICS) và flat files.</div></li>
+    <li><span class="step-num">2</span><div><strong>Data Integration Layer:</strong> Các tiến trình ETL tự động thực hiện nạp hàng loạt ban đầu (<em>initial bulk loading</em>) và làm mới tăng dần liên tục (<em>incremental refreshing</em>).</div></li>
+    <li><span class="step-num">3</span><div><strong>ODS Repository:</strong> Cơ sở dữ liệu quan hệ tập trung lưu các bản ghi vận hành chi tiết đã được làm sạch và tích hợp.</div></li>
+    <li><span class="step-num">4</span><div><strong>Access Layer:</strong> Giao diện cung cấp dữ liệu thống nhất cho công cụ báo cáo quản trị, ứng dụng vận hành web và pipeline nạp sang Data Warehouse ở hạ nguồn.</div></li>
+  </ul>
+  <p>Với OmniShop, ODS hợp nhất log thanh toán từ POS với hạng khách hàng từ CRM. Quản lý cửa hàng truy vấn ODS mỗi 15 phút để theo dõi tồn kho flash sale mà không hề đụng vào máy chủ checkout thật.</p>
+
+  <div class="note-box note-tip">
+    <span class="note-head">Mẹo nhớ: Single Source of Operational Truth</span>
+    Hãy hình dung ODS giống như màn hình theo dõi bệnh nhân trực tiếp trong bệnh viện: nó gom chỉ số từ nhiều cảm biến (nhịp tim, huyết áp, oxy) lên cùng một màn hình để bác sĩ hành động ngay theo tình trạng <em>hiện tại</em> của bệnh nhân, thay vì chờ báo cáo hồ sơ y tế thường niên.
+  </div>
+
+  <h3 class="sub-title">2.3. Ba cấp độ độ trễ của ODS (Class I, II và III)</h3>
+  <p>Không phải báo cáo nào cũng cần cập nhật dưới 1 giây, và độ trễ càng thấp thì chi phí hạ tầng càng cao. ODS được chia thành 3 lớp dựa trên tần suất đồng bộ:</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Đặc điểm (Characteristic)</th>
+          <th>Class I ODS</th>
+          <th>Class II ODS</th>
+          <th>Class III ODS</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Update Frequency</strong></td>
+          <td>Batch updates (thường hàng ngày hoặc hàng tuần)</td>
+          <td>Near real-time (vài phút đến vài giờ)</td>
+          <td>Real-time (đồng bộ, cập nhật tức thời)</td>
+        </tr>
+        <tr>
+          <td><strong>Technical Complexity</strong></td>
+          <td>Thấp (Low)</td>
+          <td>Trung bình (Moderate)</td>
+          <td>Cao (High)</td>
+        </tr>
+        <tr>
+          <td><strong>Implementation Cost</strong></td>
+          <td>Thấp (Low)</td>
+          <td>Trung bình (Moderate)</td>
+          <td>Cao (High)</td>
+        </tr>
+        <tr>
+          <td><strong>Primary Use Cases</strong></td>
+          <td>Báo cáo vận hành định kỳ và xem lại lịch sử gần</td>
+          <td>Dashboard quản trị trực tiếp &amp; quyết định chiến thuật trong ngày</td>
+          <td>Hệ thống cảnh báo trọng yếu (fraud detection, định tuyến logistics trực tiếp)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p><em>Ví dụ OmniShop:</em> Dùng <strong>Class II ODS</strong> (15 phút/lần) cho dashboard tồn kho cửa hàng, còn dịch vụ phát hiện gian lận thanh toán bắt buộc dùng <strong>Class III ODS</strong> để gắn cờ giao dịch đáng ngờ ngay khoảnh khắc phát sinh.</p>
+</section>
+
+<section class="section-card tilted-l" id="sec3">
+  <div class="washi-top" style="--tape-bg:#d6ecff;--tape-tilt:-1.6deg;"></div>
+  <h2 class="sec-title"><span class="sec-num">3</span> Tích hợp dữ liệu qua Pipeline ETL</h2>
+
+  <h3 class="sub-title">3.1. Ba giai đoạn cốt lõi của ETL</h3>
+  <p>ODS hay Data Warehouse chỉ đáng tin cậy ngang với dữ liệu được nạp vào nó. Vì hệ thống nguồn có schema, quy tắc đặt tên và định dạng không tương thích, dữ liệu thô không thể copy trực tiếp. Doanh nghiệp dựa vào <strong>ETL (Extraction, Transformation, Loading)</strong>.</p>
+  <div class="diagram-card">
+    <svg viewBox="0 0 820 130" width="820" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sơ đồ 3 bước ETL">
+      <defs>
+        <marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#2b2b2b"/>
+        </marker>
+      </defs>
+      <rect x="16" y="25" width="160" height="80" rx="8" fill="#ffe3c8" stroke="#2b2b2b" stroke-width="1.5"/>
+      <text x="96" y="58" text-anchor="middle" font-size="12" font-weight="700">Source Systems</text>
+      <text x="96" y="77" text-anchor="middle" font-size="10.5" fill="#5a452d">DBs, Flat Files, APIs</text>
+
+      <path d="M 176 65 L 234 65" stroke="#2b2b2b" stroke-width="1.8" marker-end="url(#arr2)"/>
+      <text x="205" y="54" text-anchor="middle" font-size="10" font-weight="700" fill="#1d5d96">1. Extract</text>
+
+      <rect x="234" y="25" width="160" height="80" rx="8" fill="#d6ecff" stroke="#2b2b2b" stroke-width="1.5"/>
+      <text x="314" y="58" text-anchor="middle" font-size="12" font-weight="700">Staging Area</text>
+      <text x="314" y="77" text-anchor="middle" font-size="10.5" fill="#254c73">Raw Data Profiling</text>
+
+      <path d="M 394 65 L 456 65" stroke="#2b2b2b" stroke-width="1.8" marker-end="url(#arr2)"/>
+      <text x="425" y="54" text-anchor="middle" font-size="10" font-weight="700" fill="#9a4b14">2. Transform</text>
+
+      <rect x="456" y="25" width="168" height="80" rx="8" fill="#fef0b3" stroke="#2b2b2b" stroke-width="1.5"/>
+      <text x="540" y="54" text-anchor="middle" font-size="11.5" font-weight="700">Cleansing, Deduplication</text>
+      <text x="540" y="72" text-anchor="middle" font-size="11" font-weight="600">&amp; Schema Alignment</text>
+      <text x="540" y="89" text-anchor="middle" font-size="9.5" fill="#5e4b17">Cust_ID → ClientCode</text>
+
+      <path d="M 624 65 L 672 65" stroke="#2b2b2b" stroke-width="1.8" marker-end="url(#arr2)"/>
+      <text x="648" y="54" text-anchor="middle" font-size="10" font-weight="700" fill="#256f50">3. Load</text>
+
+      <rect x="672" y="25" width="132" height="80" rx="8" fill="#d4f1e4" stroke="#2b2b2b" stroke-width="1.5"/>
+      <text x="738" y="58" text-anchor="middle" font-size="12" font-weight="700">Target Repo</text>
+      <text x="738" y="77" text-anchor="middle" font-size="10.5" fill="#1f5c41">ODS / Data Warehouse</text>
+    </svg>
+    <div class="diagram-caption">Hình 1.2: Ba giai đoạn tuần tự của ETL: Extract → Transform (trong Staging Area) → Load.</div>
+  </div>
+  <ol>
+    <li><strong>Extraction:</strong> Connector chuyên dụng đọc dữ liệu từ nhiều nguồn (relational DBs, flat files, APIs), xử lý khác biệt giao thức mạng/encoding mà không làm quá tải nguồn.</li>
+    <li><strong>Transformation:</strong> Trong <strong>staging area</strong> tách biệt, áp dụng business logic để kiểm tra kiểu dữ liệu, loại trùng lặp (<strong>deduplication</strong>), chuẩn hóa định dạng (ví dụ <code>MM/DD/YYYY</code> và <code>YYYY-MM-DD</code>), và giải quyết xung đột ngữ nghĩa (<code>Cust_ID</code> của CRM ↔ <code>ClientCode</code> của ERP).</li>
+    <li><strong>Loading:</strong> Ghi dữ liệu sạch vào ODS hoặc DW theo lịch batch hoặc streaming liên tục, đồng thời áp dụng indexing và partitioning để tối ưu tốc độ truy vấn hạ nguồn.</li>
+  </ol>
+
+  <h3 class="sub-title">3.2. Quy trình 5 bước thực thi &amp; Truy vết SSIS Pipeline</h3>
+  <ol>
+    <li><strong>Data Profiling:</strong> Khảo sát schema nguồn, phân phối giá trị và bất thường trước khi viết logic chuyển đổi.</li>
+    <li><strong>Data Extraction:</strong> Trích xuất toàn bộ hoặc phần thay đổi qua connector tối ưu.</li>
+    <li><strong>Data Cleansing:</strong> Xử lý missing/null values, sửa lỗi định dạng và xóa bản ghi trùng lặp.</li>
+    <li><strong>Data Integration:</strong> Ghép bản ghi đa nguồn, hòa giải xung đột cấu trúc (schema) và ngữ nghĩa (semantic).</li>
+    <li><strong>Data Loading:</strong> Nạp dữ liệu đã kiểm chứng vào bảng đích và cập nhật indexes.</li>
+  </ol>
+
+  <div class="note-box note-example">
+    <span class="note-head">Truy vết thực tế: SSIS ETL Pipeline trên dữ liệu OmniShop</span>
+    <p>Tích hợp 3 nguồn Excel/vận hành — <strong>Order</strong> (<code>1,226</code> dòng), <strong>Product</strong> (<code>8</code> dòng) và <strong>Customer</strong> (<code>30</code> dòng) bằng <strong>SQL Server Integration Services (SSIS)</strong>:</p>
+    <ol>
+      <li>Mỗi luồng đi qua bước <strong>Sort</strong> (<code>Sort</code>, <code>Sort 1</code>, <code>Sort 2</code>) theo khóa join (<code>ProductID</code>, <code>CustomerID</code>) — điều kiện bắt buộc trước khi dùng Merge Join.</li>
+      <li><strong>Merge Join</strong> nối <code>1,226</code> dòng Order đã sắp xếp với <code>8</code> dòng Product, làm giàu thuộc tính sản phẩm nhưng vẫn giữ nguyên đủ <code>1,226</code> dòng.</li>
+      <li>Luồng kết quả được sắp lại theo <code>CustomerID</code> (<code>Sort 3</code>) và nối với <code>30</code> bản ghi Customer qua <strong>Merge Join 1</strong> → tạo ra <code>1,226</code> dòng đơn hàng đầy đủ thông tin.</li>
+      <li><strong>Derived Column</strong> tính chỉ số nghiệp vụ (như <code>LineTotal = Quantity * UnitPrice</code>), sau đó <strong>OLE DB Destination</strong> nạp toàn bộ <code>1,226</code> dòng vào bảng đích.</li>
+    </ol>
+  </div>
+
+  <div class="note-box note-warning">
+    <span class="note-head">Cẩn trọng: 3 điểm lỗi ETL thường gặp</span>
+    <ul>
+      <li><strong>Data Quality Issues:</strong> Giá trị <code>NULL</code> bất ngờ, trùng primary key hoặc lệch định dạng ngày/tiền tệ khiến job ETL crash hoặc làm sai lệch báo cáo.</li>
+      <li><strong>Performance Bottlenecks:</strong> Xử lý dữ liệu lớn trong batch window hẹp dễ nghẽn vì độ trễ mạng, lock ở DB nguồn hoặc thiếu RAM/CPU khi chạy sort và join lớn.</li>
+      <li><strong>Schema Evolution:</strong> Khi đội ứng dụng thượng nguồn thêm cột, đổi kiểu dữ liệu hoặc đổi quy tắc nghiệp vụ mà không báo cho data engineers, mapping ETL cứng sẽ sập ngay lập tức.</li>
+    </ul>
+  </div>
+
+  <h3 class="sub-title">3.3. Hệ sinh thái công cụ ETL doanh nghiệp</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>ETL Tool</th><th>Ecosystem &amp; Licensing</th><th>Điểm mạnh nổi bật</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Informatica PowerCenter</strong></td><td>Commercial / Enterprise</td><td>Khả năng mở rộng volume lớn cấp doanh nghiệp, quản lý metadata mạnh, thiết kế pipeline kéo-thả trực quan.</td></tr>
+        <tr><td><strong>Microsoft SSIS</strong></td><td>Commercial (đi kèm SQL Server)</td><td>Tích hợp chặt với hệ sinh thái Microsoft SQL Server; tối ưu chi phí cho tổ chức dùng Windows/SQL Server.</td></tr>
+        <tr><td><strong>Talend</strong></td><td>Open-source (có bản commercial)</td><td>Bản community miễn phí, connector big-data mạnh và tích hợp cloud linh hoạt.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="sub-title">3.4. Vì sao ODS vẫn chưa đủ?</h3>
+  <p>Dù có pipeline ETL sạch nuôi một ODS chạy nhanh, OmniShop vẫn vấp phải giới hạn cốt lõi: <strong>ODS mang tính biến động (volatile)</strong>. Vì phản ánh trạng thái vận hành hiện tại, bản ghi liên tục bị ghi đè/xóa định kỳ để giữ hiệu năng nhanh. Khi ban lãnh đạo muốn so sánh doanh số mùa lễ hội suốt <strong>5 năm qua</strong>, ODS không thể trả lời. Ta cần một kho lưu trữ lịch sử vĩnh viễn chuyên cho phân tích sâu.</p>
+</section>
+
+<section class="section-card tilted-r" id="sec4">
+  <div class="washi-top" style="--tape-bg:#ffd6d6;--tape-tilt:2.2deg;"></div>
+  <h2 class="sec-title"><span class="sec-num">4</span> Enterprise Data Warehouse (DW)</h2>
+
+  <h3 class="sub-title">4.1. Định nghĩa Bill Inmon &amp; 4 đặc trưng cốt lõi</h3>
+  <p>Theo <strong>Bill Inmon</strong>: <em>“A data warehouse is a subject-oriented, integrated, time-variant, and non-volatile collection of data in support of management's decision-making process.”</em></p>
+  <div class="mini-grid">
+    <div class="polaroid-mini" style="--card-accent:#d4f1e4;">
+      <h4>1. Subject-Oriented</h4>
+      <p>Tổ chức theo chủ đề nghiệp vụ cốt lõi (<em>Customer</em>, <em>Product</em>, <em>Sales</em>) thay vì theo từng ứng dụng (Order Entry App, Billing System).</p>
+    </div>
+    <div class="polaroid-mini" style="--card-accent:#d6ecff;">
+      <h4>2. Integrated</h4>
+      <p>Chuẩn hóa dữ liệu từ mọi nguồn nội bộ và bên ngoài về một định dạng thống nhất: quy tắc đặt tên, đơn vị đo, mã hóa nhất quán.</p>
+    </div>
+    <div class="polaroid-mini" style="--card-accent:#fef0b3;">
+      <h4>3. Time-Variant</h4>
+      <p>Mọi bản ghi đều gắn với một mốc/kỳ thời gian (ngày, tháng, quý). Lưu trữ <strong>5–10 năm</strong> lịch sử để phân tích xu hướng và so sánh kỳ này – kỳ trước.</p>
+    </div>
+    <div class="polaroid-mini" style="--card-accent:#e6dcff;">
+      <h4>4. Non-Volatile</h4>
+      <p>Khi đã kiểm duyệt và nạp vào DW, dữ liệu không bị người dùng cuối ghi đè hay xóa; dữ liệu mới chỉ <em>append</em> thêm để đảm bảo hồ sơ kiểm toán ổn định.</p>
+    </div>
+  </div>
+
+  <h3 class="sub-title">4.2. So sánh Operational Database (OLTP) vs. Data Warehouse (OLAP)</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Khía cạnh (Dimension)</th><th>Operational Database (OLTP)</th><th>Data Warehouse (OLAP)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Primary Purpose</strong></td><td>Hỗ trợ giao dịch nghiệp vụ hàng ngày</td><td>Hỗ trợ báo cáo phân tích &amp; quyết định chiến lược</td></tr>
+        <tr><td><strong>Schema Design</strong></td><td>Chuẩn hóa (thường <strong>3NF</strong>) tránh dư thừa, tăng tốc ghi</td><td>Phi chuẩn hóa (<strong>Star</strong> / <strong>Snowflake</strong>) giảm join, tăng tốc đọc</td></tr>
+        <tr><td><strong>Data Scope</strong></td><td>Chỉ trạng thái vận hành hiện tại</td><td>Dữ liệu lịch sử nhiều năm</td></tr>
+        <tr><td><strong>Query Workload</strong></td><td>Đọc/ghi đơn giản, ngắn, tần suất rất cao</td><td>Tổng hợp phức tạp, ad-hoc, đọc nặng (read-heavy)</td></tr>
+        <tr><td><strong>Target Users</strong></td><td>Nhân viên vận hành, thu ngân, ứng dụng khách</td><td>Data analysts, đội BI, ban điều hành</td></tr>
+        <tr><td><strong>Update Mechanism</strong></td><td>Cập nhật liên tục từng dòng theo thời gian thực</td><td>Nạp theo lô định kỳ (batch, ví dụ nightly loads)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="sub-title">4.3. Kiến trúc Data Warehouse 3 tầng (Three-Tier Architecture)</h3>
+  <div class="diagram-card">
+    <svg viewBox="0 0 880 230" width="880" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kiến trúc 3 tầng của Data Warehouse">
+      <defs>
+        <marker id="arr3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#3a332a"/>
+        </marker>
+      </defs>
+      <!-- Bottom tier -->
+      <rect x="14" y="18" width="490" height="194" rx="10" fill="#eaf8f1" stroke="#6fad8e" stroke-width="1.6" stroke-dasharray="5,4"/>
+      <text x="259" y="38" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e5c3e">Bottom Tier (Data &amp; Storage)</text>
+
+      <rect x="28" y="64" width="120" height="62" rx="7" fill="#ffe3c8" stroke="#2b2b2b" stroke-width="1.4"/>
+      <text x="88" y="90" text-anchor="middle" font-size="10.5" font-weight="700">Internal, Op &amp;</text>
+      <text x="88" y="106" text-anchor="middle" font-size="10.5" font-weight="700">External Sources</text>
+
+      <rect x="178" y="64" width="120" height="62" rx="7" fill="#d6ecff" stroke="#2b2b2b" stroke-width="1.4"/>
+      <text x="238" y="90" text-anchor="middle" font-size="10.5" font-weight="700">Data Staging</text>
+      <text x="238" y="106" text-anchor="middle" font-size="10.5">&amp; ETL Process</text>
+
+      <rect x="330" y="58" width="156" height="72" rx="8" fill="#fef0b3" stroke="#2b2b2b" stroke-width="1.5"/>
+      <text x="408" y="88" text-anchor="middle" font-size="11" font-weight="700">Enterprise DW</text>
+      <text x="408" y="105" text-anchor="middle" font-size="10">&amp; Data Marts</text>
+
+      <rect x="330" y="150" width="156" height="46" rx="7" fill="#ffd6d6" stroke="#2b2b2b" stroke-width="1.4"/>
+      <text x="408" y="170" text-anchor="middle" font-size="10.5" font-weight="700">Metadata Repository</text>
+      <text x="408" y="185" text-anchor="middle" font-size="9" fill="#613333">Definitions &amp; Data Lineage</text>
+
+      <path d="M 148 95 L 178 95" stroke="#3a332a" stroke-width="1.5" marker-end="url(#arr3)"/>
+      <path d="M 298 95 L 330 95" stroke="#3a332a" stroke-width="1.5" marker-end="url(#arr3)"/>
+      <path d="M 408 130 L 408 150" stroke="#3a332a" stroke-width="1.4" marker-start="url(#arr3)" marker-end="url(#arr3)"/>
+
+      <!-- Middle tier -->
+      <rect x="526" y="18" width="160" height="194" rx="10" fill="#eef6ff" stroke="#7fb0df" stroke-width="1.6" stroke-dasharray="5,4"/>
+      <text x="606" y="38" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e5282">Middle Tier</text>
+      <rect x="544" y="64" width="124" height="72" rx="8" fill="#d6ecff" stroke="#2b2b2b" stroke-width="1.5"/>
+      <text x="606" y="92" text-anchor="middle" font-size="11.5" font-weight="700">OLAP Server</text>
+      <text x="606" y="110" text-anchor="middle" font-size="9.5" fill="#294e73">Multidimensional</text>
+      <text x="606" y="123" text-anchor="middle" font-size="9.5" fill="#294e73">Cubes</text>
+
+      <!-- Top tier -->
+      <rect x="708" y="18" width="158" height="194" rx="10" fill="#f2edff" stroke="#a690df" stroke-width="1.6" stroke-dasharray="5,4"/>
+      <text x="787" y="38" text-anchor="middle" font-size="11.5" font-weight="700" fill="#462d88">Top Tier</text>
+      <rect x="724" y="64" width="126" height="72" rx="8" fill="#e6dcff" stroke="#2b2b2b" stroke-width="1.5"/>
+      <text x="787" y="88" text-anchor="middle" font-size="10.5" font-weight="700">OLAP, Reporting,</text>
+      <text x="787" y="104" text-anchor="middle" font-size="10.5" font-weight="700">Statistical &amp;</text>
+      <text x="787" y="120" text-anchor="middle" font-size="10.5" font-weight="700">Data Mining Tools</text>
+
+      <path d="M 486 95 L 544 95" stroke="#3a332a" stroke-width="1.7" marker-end="url(#arr3)"/>
+      <path d="M 668 95 L 724 95" stroke="#3a332a" stroke-width="1.7" marker-end="url(#arr3)"/>
+    </svg>
+    <div class="diagram-caption">Hình 1.3: Kiến trúc 3 tầng của Enterprise Data Warehouse cùng Metadata Repository.</div>
+  </div>
+  <ul>
+    <li><strong>Bottom Tier (Data Sources, Staging &amp; Warehouse Storage):</strong> Trích xuất nguồn vào Staging Area để ETL làm sạch → nạp vào Core Enterprise DW → quản trị bởi <strong>Metadata Repository</strong> (“dữ liệu về dữ liệu”, lưu định nghĩa bảng, business rules, lịch ETL và <strong>data lineage</strong> — truy vết xuất xứ và lịch sử biến đổi của từng trường dữ liệu).</li>
+    <li><strong>Middle Tier (OLAP Server):</strong> Máy chủ <strong>Online Analytical Processing (OLAP)</strong> đứng giữa kho quan hệ và công cụ người dùng cuối, biểu diễn dữ liệu dạng khối đa chiều (cubes) để slice, dice, drill down, roll up tức thì theo time, region, product category.</li>
+    <li><strong>Top Tier (Front-End Presentation):</strong> Tầng ứng dụng client chứa BI dashboards, báo cáo ad-hoc, công cụ thống kê và data mining phục vụ ra quyết định.</li>
+  </ul>
+</section>
+
+<section class="section-card tilted-l" id="sec5">
+  <div class="washi-top" style="--tape-bg:#e6dcff;--tape-tilt:-2deg;"></div>
+  <h2 class="sec-title"><span class="sec-num">5</span> Data Marts: Mở rộng phân tích tới từng phòng ban</h2>
+
+  <h3 class="sub-title">5.1. Vì sao cần Data Marts?</h3>
+  <p>Khi Enterprise DW của OmniShop phình lên hàng chục terabyte (Finance, Marketing, Sales, Supply Chain), hai vấn đề xuất hiện: (1) xây dựng toàn bộ DW doanh nghiệp tốn nhiều tháng/năm và vốn lớn; (2) khi Marketing chỉ cần phân khúc khách hàng, việc quét cả kho khổng lồ vừa chậm vừa khiến họ phải bơi trong hàng trăm bảng kế toán/logistics không liên quan.</p>
+  <p><strong>Data Mart</strong> là tập con tập trung của Data Warehouse — giống như một “mini data warehouse” — thiết kế tối ưu cho một phòng ban hoặc nhóm người dùng cụ thể (Sales, Finance, HR). Bốn lợi ích chính: <strong>Subject-Specific Focus</strong>, <strong>Departmental Ownership</strong>, <strong>Optimized Query Performance</strong> (GB đến vài TB), và <strong>Cost-Effective &amp; Rapid Deployment</strong> (vài tuần thay vì nhiều năm).</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Khía cạnh (Aspect)</th><th>Enterprise Data Warehouse (DW)</th><th>Data Mart</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Scope</strong></td><td>Toàn doanh nghiệp qua mọi phòng ban</td><td>Một phòng ban hoặc chủ đề nghiệp vụ cụ thể</td></tr>
+        <tr><td><strong>Data Size</strong></td><td>Rất lớn (Terabytes đến Petabytes)</td><td>Nhỏ hơn (Gigabytes đến vài Terabytes)</td></tr>
+        <tr><td><strong>Implementation Cost</strong></td><td>Đầu tư vốn ban đầu cao</td><td>Chi phí thấp hơn, triển khai từng bước</td></tr>
+        <tr><td><strong>Implementation Time</strong></td><td>Nhiều tháng đến nhiều năm</td><td>Vài tuần đến vài tháng</td></tr>
+        <tr><td><strong>Target Audience</strong></td><td>Analysts và lãnh đạo toàn doanh nghiệp</td><td>Nhóm người dùng thuộc phòng ban cụ thể</td></tr>
+        <tr><td><strong>Architectural Complexity</strong></td><td>Cao (High)</td><td>Trung bình (Moderate)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="sub-title">5.2. Dependent, Independent và Hybrid Data Marts</h3>
+  <div class="diagram-card">
+    <svg viewBox="0 0 880 230" width="880" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="So sánh 3 kiến trúc Data Mart">
+      <defs>
+        <marker id="arr4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#3b342b"/>
+        </marker>
+      </defs>
+      <!-- 1. Dependent -->
+      <rect x="14" y="14" width="272" height="202" rx="9" fill="#eaf8f1" stroke="#76b695" stroke-width="1.5" stroke-dasharray="5,4"/>
+      <text x="150" y="34" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1d5b3d">1. Dependent (Top-Down)</text>
+      <rect x="76" y="48" width="148" height="32" rx="6" fill="#ffe3c8" stroke="#2b2b2b" stroke-width="1.3"/>
+      <text x="150" y="68" text-anchor="middle" font-size="10.5" font-weight="600">Operational Systems</text>
+      <rect x="76" y="102" width="148" height="34" rx="6" fill="#fef0b3" stroke="#2b2b2b" stroke-width="1.4"/>
+      <text x="150" y="123" text-anchor="middle" font-size="10.5" font-weight="700">Central Data Warehouse</text>
+      <rect x="28" y="160" width="114" height="36" rx="6" fill="#d4f1e4" stroke="#2b2b2b" stroke-width="1.3"/>
+      <text x="85" y="182" text-anchor="middle" font-size="10" font-weight="600">Marketing Mart</text>
+      <rect x="158" y="160" width="114" height="36" rx="6" fill="#d4f1e4" stroke="#2b2b2b" stroke-width="1.3"/>
+      <text x="215" y="182" text-anchor="middle" font-size="10" font-weight="600">Sales Mart</text>
+      <path d="M 150 80 L 150 102" stroke="#3b342b" stroke-width="1.5" marker-end="url(#arr4)"/>
+      <path d="M 122 136 L 85 160" stroke="#3b342b" stroke-width="1.5" marker-end="url(#arr4)"/>
+      <path d="M 178 136 L 215 160" stroke="#3b342b" stroke-width="1.5" marker-end="url(#arr4)"/>
+
+      <!-- 2. Independent -->
+      <rect x="304" y="14" width="272" height="202" rx="9" fill="#fff2ee" stroke="#dc9a8e" stroke-width="1.5" stroke-dasharray="5,4"/>
+      <text x="440" y="34" text-anchor="middle" font-size="11.5" font-weight="700" fill="#8f2f21">2. Independent (Bottom-Up)</text>
+      <rect x="366" y="48" width="148" height="32" rx="6" fill="#ffe3c8" stroke="#2b2b2b" stroke-width="1.3"/>
+      <text x="440" y="68" text-anchor="middle" font-size="10.5" font-weight="600">Operational Systems</text>
+      <rect x="318" y="106" width="114" height="36" rx="6" fill="#ffd6d6" stroke="#2b2b2b" stroke-width="1.3"/>
+      <text x="375" y="128" text-anchor="middle" font-size="10" font-weight="600">Marketing Mart</text>
+      <rect x="448" y="106" width="114" height="36" rx="6" fill="#ffd6d6" stroke="#2b2b2b" stroke-width="1.3"/>
+      <text x="505" y="128" text-anchor="middle" font-size="10" font-weight="600">Sales Mart</text>
+      <rect x="366" y="164" width="148" height="34" rx="6" fill="#f7e5c3" stroke="#2b2b2b" stroke-width="1.3" stroke-dasharray="4,3"/>
+      <text x="440" y="185" text-anchor="middle" font-size="10" font-weight="600">Data Warehouse (Later)</text>
+      <path d="M 412 80 L 375 106" stroke="#3b342b" stroke-width="1.5" marker-end="url(#arr4)"/>
+      <path d="M 468 80 L 505 106" stroke="#3b342b" stroke-width="1.5" marker-end="url(#arr4)"/>
+      <path d="M 375 142 L 418 164" stroke="#7a645a" stroke-width="1.3" stroke-dasharray="4,3" marker-end="url(#arr4)"/>
+      <path d="M 505 142 L 462 164" stroke="#7a645a" stroke-width="1.3" stroke-dasharray="4,3" marker-end="url(#arr4)"/>
+
+      <!-- 3. Hybrid -->
+      <rect x="594" y="14" width="272" height="202" rx="9" fill="#eef6ff" stroke="#7eb0de" stroke-width="1.5" stroke-dasharray="5,4"/>
+      <text x="730" y="34" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e5382">3. Hybrid Data Mart</text>
+      <rect x="656" y="48" width="148" height="32" rx="6" fill="#ffe3c8" stroke="#2b2b2b" stroke-width="1.3"/>
+      <text x="730" y="68" text-anchor="middle" font-size="10.5" font-weight="600">Operational Systems</text>
+      <rect x="614" y="108" width="122" height="34" rx="6" fill="#fef0b3" stroke="#2b2b2b" stroke-width="1.4"/>
+      <text x="675" y="129" text-anchor="middle" font-size="10" font-weight="700">Enterprise DW</text>
+      <rect x="688" y="164" width="146" height="34" rx="6" fill="#d6ecff" stroke="#2b2b2b" stroke-width="1.4"/>
+      <text x="761" y="185" text-anchor="middle" font-size="10" font-weight="700">Departmental Mart</text>
+      <path d="M 702 80 L 675 108" stroke="#3b342b" stroke-width="1.5" marker-end="url(#arr4)"/>
+      <path d="M 768 80 Q 810 120 790 164" stroke="#1e5382" stroke-width="1.5" marker-end="url(#arr4)"/>
+      <text x="822" y="126" text-anchor="middle" font-size="8.6" fill="#1e5382">Direct</text>
+      <text x="822" y="137" text-anchor="middle" font-size="8.6" fill="#1e5382">Feed</text>
+      <path d="M 675 142 L 725 164" stroke="#3b342b" stroke-width="1.5" marker-end="url(#arr4)"/>
+    </svg>
+    <div class="diagram-caption">Hình 1.4: Ba mô hình triển khai Data Mart: Dependent (Top-Down), Independent (Bottom-Up) và Hybrid.</div>
+  </div>
+  <div class="mini-grid">
+    <div class="polaroid-mini" style="--card-accent:#d4f1e4;">
+      <h4>Dependent (Top-Down)</h4>
+      <p>Nguồn → Central DW → Data Marts. Đảm bảo <em>single version of the truth</em> và governance chặt chẽ. Đánh đổi: đầu tư ban đầu cao, chờ xây DW xong mới dùng.</p>
+    </div>
+    <div class="polaroid-mini" style="--card-accent:#ffd6d6;">
+      <h4>Independent (Bottom-Up)</h4>
+      <p>Từng phòng ban xây thẳng từ hệ thống nguồn. Triển khai rất nhanh, chi phí thấp ban đầu. Đánh đổi: lệch định nghĩa KPI (vd “Active Customer”), trùng lặp ETL, cực khó hợp nhất sau này.</p>
+    </div>
+    <div class="polaroid-mini" style="--card-accent:#d6ecff;">
+      <h4>Hybrid Data Mart</h4>
+      <p>Lấy dữ liệu lịch sử chuẩn từ Enterprise DW kết hợp luồng nhanh trực tiếp từ Operational/ODS. Cân bằng governance và agility nhưng đòi hỏi phối hợp kiến trúc kỹ để tránh lệch chỉ số.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section-card tilted-r" id="sec6">
+  <div class="washi-top" style="--tape-bg:#fef0b3;--tape-tilt:1.5deg;"></div>
+  <h2 class="sec-title"><span class="sec-num">6</span> Tổng hợp: Hành trình dữ liệu OmniShop</h2>
+  <p>Quay lại câu hỏi ban đầu của ban lãnh đạo: <em>“Khách hàng trung thành nào đã mua điện tử biên lợi nhuận cao quý trước, và flash sale hôm nay ảnh hưởng thế nào đến tồn kho?”</em></p>
+  <ul class="step-list">
+    <li><span class="step-num">1</span><div><strong>Daily Capture (Operational Systems):</strong> Oracle POS, SAP ERP, Salesforce CRM ghi giao dịch đơn lẻ vào bảng 3NF với độ trễ cực thấp.</div></li>
+    <li><span class="step-num">2</span><div><strong>Intraday Visibility (ETL → Class II ODS):</strong> Mỗi 15 phút, ETL lấy đơn mới &amp; biến động kho, làm sạch ở staging area và nạp vào <strong>Class II ODS</strong>. Quản lý cửa hàng xem tồn kho flash sale ngay mà không làm chậm checkout.</div></li>
+    <li><span class="step-num">3</span><div><strong>Historical Consolidation (ODS → Enterprise DW):</strong> Ban đêm, batch ETL chuyển giao dịch đã chốt sang <strong>Enterprise Data Warehouse</strong>, nối tiếp vào 5 năm lịch sử <em>non-volatile, time-variant</em> dưới sự quản lý của Metadata Repository.</div></li>
+    <li><span class="step-num">4</span><div><strong>Departmental Analysis (DW → Dependent Data Mart → OLAP):</strong> <strong>Sales &amp; Marketing Dependent Data Mart</strong> refresh qua đêm; công cụ <strong>OLAP</strong> cắt lát doanh số quý trước theo loyalty tier &amp; product margin chỉ trong vài giây.</div></li>
+  </ul>
+
+  <div class="lab-card">
+    <span class="lab-badge">Interactive Lab 1</span>
+    <h3 class="lab-title">Bộ gợi ý kiến trúc ODS Latency &amp; Data Mart</h3>
+    <p style="font-size:0.86rem;color:#39526c;">Chọn yêu cầu nghiệp vụ của tổ chức để xem khuyến nghị <strong>ODS Class</strong> và mô hình <strong>Data Mart</strong> phù hợp cùng lý do kỹ thuật.</p>
+    <div class="lab-controls">
+      <div class="lab-field">
+        <label>Yêu cầu độ tươi dữ liệu (Latency)</label>
+        <select id="odsLat">
+          <option value="batch">Hàng ngày / Hàng tuần (Batch)</option>
+          <option value="near" selected>Mỗi vài phút đến vài giờ (Intraday)</option>
+          <option value="real">Tức thời / Dưới giây (Mission-critical)</option>
+        </select>
+      </div>
+      <div class="lab-field">
+        <label>Ưu tiên triển khai Data Mart</label>
+        <select id="dmPrio">
+          <option value="gov" selected>Nhất quán toàn doanh nghiệp (Governance)</option>
+          <option value="fast">Ra nhanh cho 1 phòng ban, ngân sách thấp</option>
+          <option value="both">Cần cả lịch sử chuẩn DW lẫn luồng nóng</option>
+        </select>
+      </div>
+    </div>
+    <div class="lab-output" id="archOutput"></div>
+  </div>
+
+  <div class="note-box note-source">
+    <strong>Nguồn &amp; phạm vi:</strong> <em>MIS3009 – Kho và Khai phá Dữ liệu (Data Warehousing and Data Mining)</em>, Chương 1: <em>Tổng quan về Kho dữ liệu</em>, TS. Phan Đình Vấn, Trường Đại học Kinh tế – ĐH Đà Nẵng (DUE). Tài liệu bổ trợ: Inmon (2005), <em>Building the Data Warehouse</em> (4th ed.); Kimball &amp; Ross (2013), <em>The Data Warehouse Toolkit</em> (3rd ed.). Thiết kế lược đồ vật lý Star/Snowflake và truy vấn OLAP/MDX sẽ học ở Chương 2–3.
+  </div>
+</section>
+
+
+    <nav class="chapter-nav" aria-label="Chuyển chương">
+      <a class="nav-card prev" href="../index.html"><div class="nav-dir">← Trang chủ</div><div class="nav-title">Quay lại mục lục 7 chương</div></a>
+      <a class="nav-card next" href="./chapter-2-data-warehouse-schemas.html"><div class="nav-dir">Chương tiếp theo →</div><div class="nav-title">Chapter 02: Data Warehouse Schemas</div></a>
+    </nav>
+  </main>
+
+  <button class="to-top" id="toTopBtn" type="button" title="Lên đầu trang" aria-label="Lên đầu trang">↑</button>
+
+  <footer>
+    MIS3009 — Data Warehousing &amp; Data Mining • Scrapbook Study Guide (Việt hóa giữ thuật ngữ chuyên ngành)
+  </footer>
+
+  <script>
+    
+const STORAGE_KEY = "scrapbook_dwdm_7chapters_progress_v1";
+
+function loadProgress() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); }
+  catch { return {}; }
+}
+function saveProgress(obj) {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(obj)); }
+  catch {}
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  // Done toggle synced with index.html
+  const chk = document.getElementById("chapterDoneChk");
+  const lbl = document.getElementById("doneToggleLabel");
+  const chId = document.body.dataset.chapterId;
+  if (chk && chId) {
+    const state = loadProgress();
+    const syncUI = (val) => {
+      chk.checked = val;
+      if (lbl) lbl.classList.toggle("checked", val);
+      const txt = lbl ? lbl.querySelector("span") : null;
+      if (txt) txt.textContent = val ? "Đã đọc xong" : "Đánh dấu đã đọc";
+    };
+    syncUI(Boolean(state[chId]));
+    chk.addEventListener("change", (e) => {
+      const s = loadProgress();
+      s[chId] = e.target.checked;
+      saveProgress(s);
+      syncUI(e.target.checked);
+    });
+  }
+
+  // Scroll progress bar & back to top
+  const bar = document.getElementById("scrollProgressBar");
+  const topBtn = document.getElementById("toTopBtn");
+  const onScroll = () => {
+    const doc = document.documentElement;
+    const max = doc.scrollHeight - doc.clientHeight;
+    const pct = max > 0 ? (window.scrollY / max) * 100 : 0;
+    if (bar) bar.style.width = `${Math.min(100, Math.max(0, pct))}%`;
+    if (topBtn) topBtn.classList.toggle("show", window.scrollY > 360);
+  };
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+  if (topBtn) topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+  // Copy buttons for code cards
+  document.querySelectorAll(".copy-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const pre = btn.closest(".code-card")?.querySelector("pre");
+      if (!pre) return;
+      navigator.clipboard?.writeText(pre.textContent).then(() => {
+        const orig = btn.textContent;
+        btn.textContent = "Đã copy!";
+        setTimeout(() => (btn.textContent = orig), 1400);
+      }).catch(() => {
+        btn.textContent = "Lỗi copy";
+      });
+    });
+  });
+});
+
+    
+function updateArchLab() {
+  const lat = document.getElementById("odsLat").value;
+  const dm = document.getElementById("dmPrio").value;
+  const odsMap = {
+    batch: { cls: "Class I ODS", cost: "Thấp", ex: "Báo cáo vận hành định kỳ, rà soát lịch sử gần." },
+    near:  { cls: "Class II ODS", cost: "Trung bình", ex: "Dashboard tồn kho flash sale mỗi 15 phút (OmniShop)." },
+    real:  { cls: "Class III ODS", cost: "Cao", ex: "Phát hiện gian lận thanh toán (fraud detection), định tuyến logistics trực tiếp." }
+  };
+  const dmMap = {
+    gov:  { name: "Dependent Data Mart (Top-Down)", note: "Xây Enterprise DW trước rồi rút Data Mart con → đảm bảo Single Version of the Truth, tránh lệch định nghĩa KPI." },
+    fast: { name: "Independent Data Mart (Bottom-Up)", note: "Triển khai trực tiếp từ nguồn để có ROI nhanh; lưu ý rủi ro trùng lặp ETL và xung đột định nghĩa giữa các phòng ban." },
+    both: { name: "Hybrid Data Mart", note: "Kết hợp dữ liệu lịch sử chuẩn từ DW với direct feed nóng từ ODS/Operational; cần kiểm soát kỹ để không lệch metric." }
+  };
+  const o = odsMap[lat], d = dmMap[dm];
+  document.getElementById("archOutput").innerHTML = `
+    <div class="kpi-strip">
+      <div class="kpi-box"><div class="kpi-val" style="font-size:1.3rem;">${o.cls}</div><div class="kpi-lbl">Khuyến nghị ODS (Chi phí: ${o.cost})</div></div>
+      <div class="kpi-box"><div class="kpi-val" style="font-size:1.18rem;">${d.name}</div><div class="kpi-lbl">Kiến trúc Data Mart</div></div>
+    </div>
+    <p style="margin:0.4rem 0 0.25rem;"><strong>Ứng dụng ODS tiêu biểu:</strong> ${o.ex}</p>
+    <p style="margin:0;"><strong>Lý do chọn Data Mart:</strong> ${d.note}</p>
+  `;
+}
+document.getElementById("odsLat").addEventListener("change", updateArchLab);
+document.getElementById("dmPrio").addEventListener("change", updateArchLab);
+updateArchLab();
+
+  </script>
+</body>
+</html>

@@ -1,0 +1,1254 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Study Scrapbook — 3 Môn học • 19 Chapters</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Patrick+Hand&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --paper: #fbf8f1;
+        --paper-card: #fffdf9;
+        --ink: #2b2b2b;
+        --ink-muted: #5f5b52;
+        --line: #ddd5c4;
+        --dot: rgba(130, 118, 96, 0.22);
+
+        --mint: #d4f1e4;
+        --butter: #fef0b3;
+        --coral: #ffd6d6;
+        --sky: #d6ecff;
+        --lavender: #e6dcff;
+        --peach: #ffe3c8;
+        --sage: #e2f0cb;
+
+        --pin-red: #d94f4f;
+        --pin-blue: #3b82c4;
+        --pin-green: #3f9c6d;
+
+        --shadow-card:
+          0 6px 16px rgba(64, 52, 34, 0.09), 0 2px 4px rgba(64, 52, 34, 0.05);
+        --shadow-hover:
+          0 14px 28px rgba(64, 52, 34, 0.14), 0 4px 10px rgba(64, 52, 34, 0.08);
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family:
+          "Be Vietnam Pro",
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+        background-color: var(--paper);
+        background-image:
+          radial-gradient(var(--dot) 1.25px, transparent 1.25px),
+          linear-gradient(
+            to bottom,
+            rgba(255, 255, 255, 0.4),
+            rgba(244, 239, 230, 0.35)
+          );
+        background-size:
+          24px 24px,
+          100% 100%;
+        color: var(--ink);
+        line-height: 1.6;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .ribbon {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        background: rgba(251, 248, 241, 0.92);
+        backdrop-filter: blur(8px);
+        border-bottom: 1.5px dashed var(--line);
+        padding: 0.65rem 1.25rem;
+      }
+
+      .ribbon-inner {
+        max-width: 1080px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+
+      .ribbon-brand {
+        font-family: "Patrick Hand", cursive, sans-serif;
+        font-size: 1.35rem;
+        letter-spacing: 0.02em;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .ribbon-brand .dot-badge {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: var(--pin-red);
+        box-shadow: inset -2px -2px 0 rgba(0, 0, 0, 0.15);
+        display: inline-block;
+      }
+
+      .progress-wrap {
+        display: flex;
+        align-items: center;
+        gap: 0.7rem;
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--ink-muted);
+      }
+
+      .progress-track {
+        width: 130px;
+        height: 10px;
+        background: #ebe4d6;
+        border-radius: 999px;
+        border: 1px solid #d5ccb8;
+        overflow: hidden;
+      }
+
+      .progress-fill {
+        height: 100%;
+        width: 0%;
+        background: repeating-linear-gradient(
+          -45deg,
+          #7ec8a0,
+          #7ec8a0 8px,
+          #66b58b 8px,
+          #66b58b 16px
+        );
+        transition: width 0.3s ease;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 2.5rem 1.5rem 3rem;
+        flex: 1;
+      }
+
+      .hero {
+        position: relative;
+        background: var(--paper-card);
+        border: 1.5px solid var(--line);
+        border-radius: 6px;
+        padding: 2.6rem 2rem 2.2rem;
+        margin-bottom: 2.2rem;
+        box-shadow: var(--shadow-card);
+        text-align: center;
+        transform: rotate(-0.4deg);
+      }
+
+      .hero::before,
+      .hero::after {
+        content: "";
+        position: absolute;
+        width: 110px;
+        height: 26px;
+        top: -13px;
+        opacity: 0.8;
+        border-left: 2px dotted rgba(255, 255, 255, 0.7);
+        border-right: 2px dotted rgba(255, 255, 255, 0.7);
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+      }
+
+      .hero::before {
+        left: 8%;
+        background: rgba(254, 240, 179, 0.88);
+        transform: rotate(-4deg);
+      }
+
+      .hero::after {
+        right: 8%;
+        background: rgba(212, 241, 228, 0.88);
+        transform: rotate(3.5deg);
+      }
+
+      .hero-tag {
+        display: inline-block;
+        font-family: "Patrick Hand", cursive, sans-serif;
+        font-size: 1.05rem;
+        background: var(--butter);
+        color: var(--ink);
+        padding: 0.2rem 0.9rem;
+        border-radius: 3px;
+        transform: rotate(-1.2deg);
+        margin-bottom: 0.8rem;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.06);
+      }
+
+      .hero h1 {
+        font-family: "Patrick Hand", cursive, sans-serif;
+        font-size: clamp(2rem, 5vw, 3.05rem);
+        font-weight: 400;
+        line-height: 1.15;
+        color: var(--ink);
+        margin-bottom: 0.65rem;
+      }
+
+      .hero p {
+        max-width: 720px;
+        margin: 0 auto 1.35rem;
+        color: var(--ink-muted);
+        font-size: 0.96rem;
+      }
+
+      .subject-progress {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.85rem;
+        max-width: 820px;
+        margin: 0 auto 1.4rem;
+        text-align: left;
+      }
+
+      .sp-item {
+        background: var(--paper);
+        border: 1.5px dashed var(--line);
+        border-radius: 6px;
+        padding: 0.65rem 0.85rem;
+      }
+
+      .sp-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 0.5rem;
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: var(--ink-muted);
+        margin-bottom: 0.35rem;
+      }
+
+      .sp-name {
+        color: var(--ink);
+      }
+
+      .sp-bar {
+        height: 8px;
+        background: #ebe4d6;
+        border: 1px solid #d5ccb8;
+        border-radius: 999px;
+        overflow: hidden;
+      }
+
+      .sp-fill {
+        height: 100%;
+        width: 0%;
+        border-radius: 999px;
+        transition: width 0.3s ease;
+      }
+
+      .sp-item[data-subject="dwdm"] .sp-fill {
+        background: #66b58b;
+      }
+      .sp-item[data-subject="dt"] .sp-fill {
+        background: #e8a24a;
+      }
+      .sp-item[data-subject="da"] .sp-fill {
+        background: #5b9bd5;
+      }
+
+      .roadmap-strip {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 0.45rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .part-pill {
+        font-size: 0.79rem;
+        font-weight: 600;
+        padding: 0.25rem 0.75rem;
+        border-radius: 999px;
+        border: 1px solid rgba(43, 43, 43, 0.12);
+      }
+      .part-dw {
+        background: var(--mint);
+        color: #1f5c41;
+      }
+      .part-dm {
+        background: var(--lavender);
+        color: #472d8f;
+      }
+      .part-dt {
+        background: var(--butter);
+        color: #6b5305;
+      }
+      .part-da {
+        background: var(--sky);
+        color: #1d5d96;
+      }
+
+      .controls {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      .search-box {
+        position: relative;
+        width: 100%;
+        max-width: 470px;
+      }
+
+      .search-input {
+        width: 100%;
+        padding: 0.7rem 1rem 0.7rem 2.6rem;
+        font-family: inherit;
+        font-size: 0.94rem;
+        color: var(--ink);
+        background: var(--paper);
+        border: 1.5px solid #cfc5b0;
+        border-bottom: 2.5px solid #b8ab92;
+        border-radius: 8px;
+        outline: none;
+        transition:
+          border-color 0.2s,
+          box-shadow 0.2s;
+      }
+
+      .search-input:focus {
+        border-color: var(--pin-blue);
+        box-shadow: 0 0 0 3px rgba(59, 130, 196, 0.14);
+      }
+
+      .search-icon {
+        position: absolute;
+        left: 0.85rem;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 17px;
+        height: 17px;
+        color: var(--ink-muted);
+        pointer-events: none;
+      }
+
+      .filter-row {
+        display: flex;
+        gap: 0.45rem;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .filter-btn {
+        font-family: "Patrick Hand", cursive, sans-serif;
+        font-size: 1rem;
+        padding: 0.28rem 0.9rem;
+        border-radius: 999px;
+        border: 1.5px solid var(--line);
+        background: var(--paper);
+        color: var(--ink-muted);
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+
+      .filter-btn:hover {
+        border-color: var(--ink);
+        color: var(--ink);
+      }
+      .filter-btn.active {
+        background: var(--ink);
+        color: var(--paper-card);
+        border-color: var(--ink);
+      }
+
+      .divider {
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+        margin: 2rem 0 1.8rem;
+        color: var(--ink-muted);
+        font-family: "Patrick Hand", cursive, sans-serif;
+        font-size: 1.15rem;
+      }
+      .divider::before,
+      .divider::after {
+        content: "";
+        flex: 1;
+        border-top: 1.5px dashed var(--line);
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
+        gap: 2rem 1.5rem;
+      }
+
+      .polaroid {
+        position: relative;
+        background: var(--paper-card);
+        border: 1.5px solid var(--line);
+        border-radius: 4px;
+        padding: 1.65rem 1.35rem 1.25rem;
+        box-shadow: var(--shadow-card);
+        display: flex;
+        flex-direction: column;
+        transform: rotate(var(--tilt, 0deg));
+        transition:
+          transform 0.24s ease,
+          box-shadow 0.24s ease,
+          border-color 0.24s ease;
+      }
+
+      .polaroid:hover {
+        transform: rotate(0deg) translateY(-6px);
+        box-shadow: var(--shadow-hover);
+        border-color: #c2b69d;
+        z-index: 5;
+      }
+
+      .polaroid.done {
+        opacity: 0.92;
+      }
+
+      .washi {
+        position: absolute;
+        top: -11px;
+        left: 50%;
+        width: 96px;
+        height: 22px;
+        transform: translateX(-50%) rotate(var(--tape-tilt, -2deg));
+        background: var(--tape-color, var(--butter));
+        opacity: 0.85;
+        border-left: 2px dotted rgba(255, 255, 255, 0.75);
+        border-right: 2px dotted rgba(255, 255, 255, 0.75);
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+        pointer-events: none;
+      }
+
+      .card-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 0.65rem;
+        gap: 0.4rem;
+      }
+
+      .pills-group {
+        display: flex;
+        align-items: center;
+        gap: 0.35rem;
+        flex-wrap: wrap;
+      }
+
+      .chapter-pill {
+        font-family: "Patrick Hand", cursive, sans-serif;
+        font-size: 0.98rem;
+        padding: 0.14rem 0.62rem;
+        border-radius: 4px;
+        background: var(--pill-bg, var(--mint));
+        color: var(--ink);
+        border: 1px solid rgba(43, 43, 43, 0.08);
+      }
+
+      .part-badge {
+        font-size: 0.68rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+        padding: 0.12rem 0.45rem;
+        border-radius: 4px;
+        background: #f4efe4;
+        color: var(--ink-muted);
+        border: 1px solid #dfd6c5;
+      }
+
+      .check-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.32rem;
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: var(--ink-muted);
+        cursor: pointer;
+        user-select: none;
+        flex-shrink: 0;
+      }
+
+      .check-label input {
+        accent-color: var(--pin-green);
+        width: 15px;
+        height: 15px;
+        cursor: pointer;
+      }
+
+      .polaroid.done .check-label {
+        color: var(--pin-green);
+      }
+
+      .card-link {
+        text-decoration: none;
+        color: inherit;
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+      }
+
+      .card-title {
+        font-family: "Patrick Hand", cursive, sans-serif;
+        font-size: 1.52rem;
+        font-weight: 400;
+        line-height: 1.2;
+        margin-bottom: 0.48rem;
+        color: var(--ink);
+      }
+
+      .card-desc {
+        font-size: 0.89rem;
+        color: var(--ink-muted);
+        flex: 1;
+        padding-top: 0.5rem;
+        border-top: 1px dashed #e5decf;
+        margin-bottom: 0.75rem;
+      }
+
+      .card-lab-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.25rem;
+        font-size: 0.74rem;
+        font-weight: 600;
+        color: #1d5d96;
+        background: #eef6ff;
+        border: 1px solid #bed9f3;
+        padding: 0.16rem 0.5rem;
+        border-radius: 4px;
+        margin-bottom: 0.9rem;
+        align-self: flex-start;
+      }
+
+      .card-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        font-size: 0.85rem;
+        font-weight: 600;
+      }
+
+      .card-file {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 0.7rem;
+        color: var(--ink-muted);
+        background: #f4efe4;
+        padding: 0.15rem 0.45rem;
+        border-radius: 4px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        max-width: 72%;
+      }
+
+      .card-cta {
+        color: var(--ink);
+        display: inline-flex;
+        align-items: center;
+        gap: 0.25rem;
+        padding: 0.2rem 0.6rem;
+        border-radius: 4px;
+        background: var(--pill-bg, var(--butter));
+        flex-shrink: 0;
+        transition: transform 0.2s ease;
+      }
+
+      .polaroid:hover .card-cta {
+        transform: translateX(3px);
+      }
+
+      .sticky-note {
+        position: relative;
+        max-width: 760px;
+        margin: 3rem auto 0;
+        background: #fff6c2;
+        border: 1px solid #ead882;
+        border-radius: 3px;
+        padding: 1.25rem 1.5rem 1.25rem 1.65rem;
+        box-shadow: 0 8px 18px rgba(80, 68, 28, 0.1);
+        transform: rotate(0.6deg);
+        font-size: 0.9rem;
+      }
+
+      .sticky-note::before {
+        content: "";
+        position: absolute;
+        top: -8px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background: var(--pin-red);
+        box-shadow:
+          0 3px 5px rgba(0, 0, 0, 0.22),
+          inset -2px -2px 0 rgba(0, 0, 0, 0.18);
+      }
+
+      .sticky-note strong {
+        font-family: "Patrick Hand", cursive, sans-serif;
+        font-size: 1.2rem;
+        font-weight: 400;
+        display: block;
+        margin-bottom: 0.25rem;
+      }
+
+      .sticky-note code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 0.82rem;
+        background: rgba(255, 255, 255, 0.65);
+        padding: 0.08rem 0.35rem;
+        border-radius: 3px;
+      }
+
+      .empty-state {
+        display: none;
+        text-align: center;
+        padding: 2.5rem 1rem;
+        font-family: "Patrick Hand", cursive, sans-serif;
+        font-size: 1.35rem;
+        color: var(--ink-muted);
+      }
+
+      footer {
+        text-align: center;
+        padding: 1.5rem;
+        font-family: "Patrick Hand", cursive, sans-serif;
+        font-size: 1.05rem;
+        color: var(--ink-muted);
+        border-top: 1.5px dashed var(--line);
+      }
+
+      @media (max-width: 600px) {
+        .hero {
+          padding: 2rem 1.25rem 1.75rem;
+          transform: none;
+        }
+        .polaroid,
+        .sticky-note {
+          transform: none;
+        }
+        .subject-progress {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="ribbon" aria-label="Thanh tiến độ học tập">
+      <div class="ribbon-inner">
+        <div class="ribbon-brand">
+          <span class="dot-badge" aria-hidden="true"></span>
+          <span>Study Scrapbook • 3 Môn</span>
+        </div>
+        <div class="progress-wrap">
+          <span id="progressText">Đã xem 0 / 19 chapters</span>
+          <div
+            class="progress-track"
+            role="progressbar"
+            aria-valuemin="0"
+            aria-valuemax="19"
+            aria-valuenow="0"
+            id="progressBar"
+          >
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <main class="container">
+      <header class="hero">
+        <span class="hero-tag">Sổ tay học tập • 3 môn học • 19 Chapters</span>
+        <h1>Study Scrapbook</h1>
+
+        <div class="subject-progress" aria-label="Tiến độ theo môn">
+          <div class="sp-item" data-subject="dwdm">
+            <div class="sp-top">
+              <span class="sp-name">MIS3009 • DW &amp; DM</span
+              ><span id="spCount-dwdm">0 / 7</span>
+            </div>
+            <div class="sp-bar">
+              <div class="sp-fill" id="spFill-dwdm"></div>
+            </div>
+          </div>
+          <div class="sp-item" data-subject="dt">
+            <div class="sp-top">
+              <span class="sp-name">Chuyển đổi số</span
+              ><span id="spCount-dt">0 / 5</span>
+            </div>
+            <div class="sp-bar"><div class="sp-fill" id="spFill-dt"></div></div>
+          </div>
+          <div class="sp-item" data-subject="da">
+            <div class="sp-top">
+              <span class="sp-name">Python for Data Analysis</span
+              ><span id="spCount-da">0 / 7</span>
+            </div>
+            <div class="sp-bar"><div class="sp-fill" id="spFill-da"></div></div>
+          </div>
+        </div>
+
+        <div class="roadmap-strip">
+          <span class="part-pill part-dw"
+            >Phần I: Data Warehousing &amp; OLAP (DW-DM • Ch 1–3)</span
+          >
+          <span class="part-pill part-dm"
+            >Phần II: Data Mining (DW-DM • Ch 4–7)</span
+          >
+          <span class="part-pill part-dt">Chuyển đổi số (DT • 5 chương)</span>
+          <span class="part-pill part-da"
+            >Phân tích dữ liệu bằng Python (DA • 7 chương)</span
+          >
+        </div>
+
+        <div class="controls">
+          <div class="search-box">
+            <svg
+              class="search-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input
+              id="searchInput"
+              class="search-input"
+              type="search"
+              placeholder="Tìm chapter (ví dụ: Star Schema, MDX, K-Means, Apriori, ARIMA)..."
+              aria-label="Tìm chapter"
+            />
+          </div>
+
+          <div class="filter-row" role="group" aria-label="Lọc chapters">
+            <button class="filter-btn active" data-filter="all" type="button">
+              Tất cả (19)
+            </button>
+            <button class="filter-btn" data-filter="dwdm" type="button">
+              DW &amp; DM (7)
+            </button>
+            <button class="filter-btn" data-filter="dt" type="button">
+              Chuyển đổi số (5)
+            </button>
+            <button class="filter-btn" data-filter="da" type="button">
+              Python DA (7)
+            </button>
+            <button class="filter-btn" data-filter="todo" type="button">
+              Chưa đọc
+            </button>
+            <button class="filter-btn" data-filter="done" type="button">
+              Đã đọc
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div class="divider">Danh sách 19 chương học</div>
+
+      <section
+        id="chapterGrid"
+        class="grid"
+        aria-label="Danh sách 19 chapters"
+      ></section>
+      <div id="emptyState" class="empty-state">
+        Không tìm thấy chapter nào khớp với bộ lọc hiện tại.
+      </div>
+
+      <aside class="sticky-note">
+        <strong>Ghi chú đồng bộ tiến độ &amp; GitHub Pages</strong>
+        Trạng thái <em>“Đã đọc”</em> được lưu trong
+        <code>localStorage</code> theo từng môn
+        (<code>scrapbook_dwdm_7chapters_progress_v1</code>,
+        <code>scrapbook_digital_transformation_5ch_progress_v1</code>,
+        <code>scrapbook_da_python_7ch_progress_v1</code>) và tự động đồng bộ
+        giữa trang chủ <code>index.html</code> với nút đánh dấu ở thanh điều
+        hướng bên trong từng chương. Tất cả 20 trang HTML (1 mục lục + 19
+        chương) đều dùng sơ đồ SVG nội tuyến và CSS/JS tự gói nên hoạt động tốt
+        ngay cả khi mở offline. Khi push lên GitHub Pages, đợi 1–2 phút rồi nhấn
+        <code>Ctrl + F5</code> (hoặc <code>Cmd + Shift + R</code> trên Mac) để
+        tải bản mới nhất.
+      </aside>
+    </main>
+
+    <footer>
+      Study Scrapbook • MIS3009 — Kho và Khai phá Dữ liệu (DUE) • Chuyển đổi số
+      • Phân tích dữ liệu bằng Python • GitHub Pages
+    </footer>
+
+    <script>
+      const STORAGE_KEYS = {
+        dwdm: "scrapbook_dwdm_7chapters_progress_v1",
+        dt: "scrapbook_digital_transformation_5ch_progress_v1",
+        da: "scrapbook_da_python_7ch_progress_v1",
+      };
+
+      const SUBJECTS = {
+        dwdm: { label: "MIS3009 • DW & DM", total: 7 },
+        dt: { label: "Chuyển đổi số", total: 5 },
+        da: { label: "Python for Data Analysis", total: 7 },
+      };
+
+      const chapters = [
+        // ---------- MIS3009: Data Warehousing & Data Mining (DW-DM) ----------
+        {
+          id: "ch1",
+          subject: "dwdm",
+          number: "Chapter 01",
+          partLabel: "DW • Ch 1",
+          title: "Data Warehouse Overview",
+          description:
+            "Từ hạn chế của OLTP đến vai trò Operational Data Store (ODS Class I/II/III), pipeline ETL & SSIS, 4 đặc trưng Data Warehouse của Inmon, kiến trúc 3 tầng và 3 mô hình Data Mart.",
+          lab: "Lab: ODS & Data Mart Selector + OmniShop Tracer",
+          href: "./DW-DM/chapter-1-data-warehouse-overview.html",
+          color: "#d4f1e4",
+          tapeColor: "#fef0b3",
+          tilt: "-1.1deg",
+          tapeTilt: "-3deg",
+        },
+        {
+          id: "ch2",
+          subject: "dwdm",
+          number: "Chapter 02",
+          partLabel: "DW • Ch 2",
+          title: "Data Warehouse Schemas",
+          description:
+            "Dimensions, Hierarchies, Measures (Additive / Semi / Non-Additive), 3 loại Fact Table, mô hình hóa Star, Snowflake, Galaxy Schema, case ABC Retail và luồng nạp SSIS.",
+          lab: "Lab: Additivity Checker & Star vs Snowflake Estimator",
+          href: "./DW-DM/chapter-2-data-warehouse-schemas.html",
+          color: "#d6ecff",
+          tapeColor: "#ffd6d6",
+          tilt: "0.9deg",
+          tapeTilt: "2.5deg",
+        },
+        {
+          id: "ch3",
+          subject: "dwdm",
+          number: "Chapter 03",
+          partLabel: "DW • Ch 3",
+          title: "Online Analytical Processing (OLAP)",
+          description:
+            "Định nghĩa OLAP, so sánh với OLTP & Data Mining, Data Cube (Sparse vs Dense), kiến trúc ROLAP/MOLAP/HOLAP, 5 phép toán Roll-up/Drill-down/Slice/Dice/Pivot, MDX và vòng đời 6 pha.",
+          lab: "Lab: Mini Cube Playground (sinh MDX) & Sparsity Calc",
+          href: "./DW-DM/chapter-3-olap.html",
+          color: "#fef0b3",
+          tapeColor: "#e6dcff",
+          tilt: "-0.7deg",
+          tapeTilt: "-1.8deg",
+        },
+        {
+          id: "ch4",
+          subject: "dwdm",
+          number: "Chapter 04",
+          partLabel: "DM • Ch 4",
+          title: "Overview of Data Mining",
+          description:
+            "Nền tảng liên ngành của Data Mining, tác vụ Predictive vs Descriptive, quy trình chuẩn CRISP-DM 6 pha, 6 tiêu chí chất lượng dữ liệu, tiền xử lý (Cleaning, Integration, Transformation, Reduction) và chọn công cụ.",
+          lab: "Lab: Binning / IQR Outlier / Min-Max & Z-Score Calc",
+          href: "./DW-DM/chapter-4-overview-of-data-mining.html",
+          color: "#ffd6d6",
+          tapeColor: "#d4f1e4",
+          tilt: "1.2deg",
+          tapeTilt: "3deg",
+        },
+        {
+          id: "ch5",
+          subject: "dwdm",
+          number: "Chapter 05",
+          partLabel: "DM • Ch 5",
+          title: "Data Classification",
+          description:
+            "Học có giám sát Binary/Multi-class, Decision Tree ID3 (Entropy, Information Gain, Play Tennis, Pruning), Confusion Matrix/Fβ/ROC-AUC, Random Forest, KNN và Naïve Bayes với Laplace Smoothing.",
+          lab: "Lab: ID3 Entropy • Confusion Matrix Fβ • KNN • Bayes",
+          href: "./DW-DM/chapter-5-data-classification.html",
+          color: "#e6dcff",
+          tapeColor: "#ffe3c8",
+          tilt: "-0.9deg",
+          tapeTilt: "-2.5deg",
+        },
+        {
+          id: "ch6",
+          subject: "dwdm",
+          number: "Chapter 06",
+          partLabel: "DM • Ch 6",
+          title: "Data Clustering",
+          description:
+            "Phân cụm không giám sát, các thước đo Euclidean/Manhattan/Chebyshev/Cosine/Jaccard, thuật toán K-Means (hand trace 20 điểm, Elbow WSS/BSS, Silhouette), Hierarchical Clustering & Dendrogram, Iris với Weka/Orange3/Python.",
+          lab: "Lab: Distance Calc • Dendrogram Cut • K-Means Simulator",
+          href: "./DW-DM/chapter-6-data-clustering.html",
+          color: "#ffe3c8",
+          tapeColor: "#d6ecff",
+          tilt: "0.7deg",
+          tapeTilt: "2deg",
+        },
+        {
+          id: "ch7",
+          subject: "dwdm",
+          number: "Chapter 07",
+          partLabel: "DM • Ch 7",
+          title: "Association Rules",
+          description:
+            "Biểu diễn Transaction/Itemset, luật kết hợp X → Y, Closed/Maximal itemsets, Support/Confidence/Lift, nguyên lý Downward Closure, truy vết tay Apriori (Ck → Lk), Orange3 & Python mlxtend.",
+          lab: "Lab: Live Apriori Rule Miner (chỉnh minsup/minconf)",
+          href: "./DW-DM/chapter-7-association-rules.html",
+          color: "#e2f0cb",
+          tapeColor: "#fef0b3",
+          tilt: "-1deg",
+          tapeTilt: "-2deg",
+        },
+
+        // ---------- Digital Transformation (DT) ----------
+        {
+          id: "ch1",
+          subject: "dt",
+          number: "Chapter 01",
+          partLabel: "DT • Ch 1",
+          title: "Overview of Digital Transformation",
+          description:
+            "Từ mua công nghệ rời rạc đến hệ sinh thái dữ liệu: phân biệt Digitization / Digitalization / Digital Transformation, 4 trụ cột, công nghệ Industry 4.0, lợi ích, 7 yếu tố thúc đẩy và 8 rào cản.",
+          lab: "Lab: 4 Pillars Simulator • Barrier Audit • Order Tracer",
+          href: "./Digital-Transformation/chapter-1-overview-of-digital-transformation.html",
+          color: "#d4f1e4",
+          tapeColor: "#fef0b3",
+          tilt: "1deg",
+          tapeTilt: "2.4deg",
+        },
+        {
+          id: "ch2",
+          subject: "dt",
+          number: "Chapter 02",
+          partLabel: "DT • Ch 2",
+          title: "Digital Transformation Strategy",
+          description:
+            "Biến tham vọng thành kế hoạch ưu tiên: các trường phái chiến lược, mục tiêu SMART, đánh giá ROI 6 tiêu chí, văn hóa đổi mới và hệ sinh thái công cụ.",
+          lab: "Lab: Strategy Coherence • ROI Prioritizer • Culture Readiness",
+          href: "./Digital-Transformation/chapter-2-digital-transformation-strategy.html",
+          color: "#fef0b3",
+          tapeColor: "#ffd6d6",
+          tilt: "-1.1deg",
+          tapeTilt: "-2.8deg",
+        },
+        {
+          id: "ch3",
+          subject: "dt",
+          number: "Chapter 03",
+          partLabel: "DT • Ch 3",
+          title: "The Digital Transformation Roadmap",
+          description:
+            "Lộ trình Chuyển đổi số của Rogers (2023): đánh giá hiện trạng, xác định ưu tiên, thiết kế giải pháp, thí điểm và mở rộng quy mô.",
+          lab: "Lab: Vision Map • P/O Statement Builder • 4-Gate Validation",
+          href: "./Digital-Transformation/chapter-3-digital-transformation-roadmap.html",
+          color: "#d6ecff",
+          tapeColor: "#e6dcff",
+          tilt: "0.8deg",
+          tapeTilt: "2deg",
+        },
+        {
+          id: "ch4",
+          subject: "dt",
+          number: "Chapter 04",
+          partLabel: "DT • Ch 4",
+          title: "Digital Maturity Assessment",
+          description:
+            "Đánh giá mức độ trưởng thành số: các mô hình DMM, MAX DMM, chỉ số DBI Việt Nam, khung năng lực DTC và công cụ tự đánh giá.",
+          lab: "Lab: DBI Calculator & Radar • MAX DMM Ladder • VRIO",
+          href: "./Digital-Transformation/chapter-4-digital-maturity-assessment.html",
+          color: "#e6dcff",
+          tapeColor: "#ffe3c8",
+          tilt: "-0.8deg",
+          tapeTilt: "-2.2deg",
+        },
+        {
+          id: "ch5",
+          subject: "dt",
+          number: "Chapter 05",
+          partLabel: "DT • Ch 5",
+          title: "Digitization & Internal Process Digitalization",
+          description:
+            "Số hóa dữ liệu (Digitization) và số hóa quy trình nội bộ (Internal Process Digitalization): từ tín hiệu tương tự đến tự động hóa back-office và OM 4.0.",
+          lab: "Lab: ADC Wave Simulator • Binary Text Encoder • Back-Office Mapper",
+          href: "./Digital-Transformation/chapter-5-digitization-and-internal-process-digitalization.html",
+          color: "#ffe3c8",
+          tapeColor: "#d6ecff",
+          tilt: "1deg",
+          tapeTilt: "2.6deg",
+        },
+
+        // ---------- Python for Data Analysis (DA) ----------
+        {
+          id: "ch1",
+          subject: "da",
+          number: "Chapter 01",
+          partLabel: "DA • Ch 1",
+          title: "Business Analytics",
+          description:
+            "Từ dữ liệu vận hành thô đến quyết định tối ưu cùng FreshMart: Business Analytics vs Business Analysis, Descriptive / Predictive / Prescriptive, 4 giai đoạn ra quyết định và 3 trụ cột tổ chức.",
+          lab: "Lab: FreshMart Forecast Simulator • Make-vs-Buy Break-Even",
+          href: "./DA-with-Python/chapter-1-business-analytics.html",
+          color: "#d6ecff",
+          tapeColor: "#fef0b3",
+          tilt: "-0.9deg",
+          tapeTilt: "-2.4deg",
+        },
+        {
+          id: "ch2",
+          subject: "da",
+          number: "Chapter 02",
+          partLabel: "DA • Ch 2",
+          title: "NumPy — Numerical Python",
+          description:
+            "Mảng đa chiều ndarray, vectorization, broadcasting, slicing/fancy indexing, ufunc, đại số tuyến tính và mô phỏng Monte Carlo hiệu năng cao.",
+          lab: "Lab: Broadcasting Checker • Axis Aggregation • Monte Carlo",
+          href: "./DA-with-Python/chapter-2-numpy.html",
+          color: "#d4f1e4",
+          tapeColor: "#ffd6d6",
+          tilt: "1deg",
+          tapeTilt: "2.4deg",
+        },
+        {
+          id: "ch3",
+          subject: "da",
+          number: "Chapter 03",
+          partLabel: "DA • Ch 3",
+          title: "Pandas — Tabular Data Analysis",
+          description:
+            "Quản lý bảng dữ liệu có nhãn (Series, DataFrame), .loc vs .iloc, groupby/merge/pivot, xử lý chuỗi thời gian và phân loại tồn kho ABC Analysis.",
+          lab: "Lab: .loc vs .iloc Explorer • Live ABC Inventory Classifier",
+          href: "./DA-with-Python/chapter-3-pandas.html",
+          color: "#fef0b3",
+          tapeColor: "#e6dcff",
+          tilt: "-1.1deg",
+          tapeTilt: "-2.8deg",
+        },
+        {
+          id: "ch4",
+          subject: "da",
+          number: "Chapter 04",
+          partLabel: "DA • Ch 4",
+          title: "Data Preprocessing",
+          description:
+            "Chẩn đoán chất lượng dữ liệu, thống kê mô tả, xử lý missing values, ngoại lệ IQR/Z-Score, quy tắc thực nghiệm 68–95–99.7 và chuẩn hóa Min-Max/Z-Score.",
+          lab: "Lab: IQR Box Plot • Empirical Rule Curve • Normalization",
+          href: "./DA-with-Python/chapter-4-data-preprocessing.html",
+          color: "#ffd6d6",
+          tapeColor: "#d4f1e4",
+          tilt: "0.8deg",
+          tapeTilt: "2.2deg",
+        },
+        {
+          id: "ch5",
+          subject: "da",
+          number: "Chapter 05",
+          partLabel: "DA • Ch 5",
+          title: "Tests of Hypothesis",
+          description:
+            "Kiểm định giả thuyết 1 mẫu & 2 mẫu, Z-Test / t-Test, paired test, One-Way ANOVA, hậu kiểm Tukey's HSD và cách đọc p-value.",
+          lab: "Lab: One-Sample Z-Test • Two-Sample Z-Test • One-Way ANOVA",
+          href: "./DA-with-Python/chapter-5-tests-of-hypothesis.html",
+          color: "#e6dcff",
+          tapeColor: "#ffe3c8",
+          tilt: "-0.8deg",
+          tapeTilt: "-2.2deg",
+        },
+        {
+          id: "ch6",
+          subject: "da",
+          number: "Chapter 06",
+          partLabel: "DA • Ch 6",
+          title: "Data Mining & Regression",
+          description:
+            "Association Rules (Apriori), K-Means Clustering, Decision Trees (Entropy/Gini, ID3/C4.5/CART), hồi quy OLS và Logistic Regression với ví dụ bài giảng.",
+          lab: "Lab: Apriori Explorer • K-Means Step-by-Step • Regression & Logistic",
+          href: "./DA-with-Python/chapter-6-data-mining-regression.html",
+          color: "#ffe3c8",
+          tapeColor: "#d6ecff",
+          tilt: "1deg",
+          tapeTilt: "2.6deg",
+        },
+        {
+          id: "ch7",
+          subject: "da",
+          number: "Chapter 07",
+          partLabel: "DA • Ch 7",
+          title: "Time-Series Analysis and Forecasting",
+          description:
+            "Làm mượt MA/EMA, đo độ chính xác dự báo, xu hướng tuyến tính, kiểm định tính dừng, ARIMA/Box-Jenkins (Differencing, AR, MA), dự báo mùa vụ và đánh giá sai số.",
+          lab: "Lab: Forecast Accuracy • Smoothing • Differencing & AR(1) • Seasonality",
+          href: "./DA-with-Python/chapter-7-time-series-forecasting.html",
+          color: "#e2f0cb",
+          tapeColor: "#fef0b3",
+          tilt: "-0.9deg",
+          tapeTilt: "-2.4deg",
+        },
+      ];
+
+      const grid = document.getElementById("chapterGrid");
+      const emptyState = document.getElementById("emptyState");
+      const searchInput = document.getElementById("searchInput");
+      const progressText = document.getElementById("progressText");
+      const progressFill = document.getElementById("progressFill");
+      const progressBar = document.getElementById("progressBar");
+      const filterButtons = document.querySelectorAll(".filter-btn");
+
+      let currentFilter = "all";
+      let progress = {
+        dwdm: loadProgress("dwdm"),
+        dt: loadProgress("dt"),
+        da: loadProgress("da"),
+      };
+
+      function loadProgress(subject) {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEYS[subject]);
+          return raw ? JSON.parse(raw) : {};
+        } catch {
+          return {};
+        }
+      }
+
+      function saveProgress(subject) {
+        try {
+          localStorage.setItem(
+            STORAGE_KEYS[subject],
+            JSON.stringify(progress[subject]),
+          );
+        } catch {}
+      }
+
+      function isDone(ch) {
+        return Boolean(progress[ch.subject] && progress[ch.subject][ch.id]);
+      }
+
+      function updateProgressUI() {
+        const doneCount = chapters.filter(isDone).length;
+        const pct = Math.round((doneCount / chapters.length) * 100);
+        progressText.textContent = `Đã xem ${doneCount} / ${chapters.length} chapters`;
+        progressFill.style.width = `${pct}%`;
+        progressBar.setAttribute("aria-valuenow", String(doneCount));
+
+        Object.keys(SUBJECTS).forEach((subject) => {
+          const total = SUBJECTS[subject].total;
+          const done = chapters.filter(
+            (ch) => ch.subject === subject && isDone(ch),
+          ).length;
+          const countEl = document.getElementById(`spCount-${subject}`);
+          const fillEl = document.getElementById(`spFill-${subject}`);
+          if (countEl) countEl.textContent = `${done} / ${total}`;
+          if (fillEl)
+            fillEl.style.width = `${total ? Math.round((done / total) * 100) : 0}%`;
+        });
+      }
+
+      function render() {
+        const keyword = searchInput.value.trim().toLowerCase();
+        const filtered = chapters.filter((ch) => {
+          const done = isDone(ch);
+          if (currentFilter === "done" && !done) return false;
+          if (currentFilter === "todo" && done) return false;
+          if (currentFilter === "dwdm" && ch.subject !== "dwdm") return false;
+          if (currentFilter === "dt" && ch.subject !== "dt") return false;
+          if (currentFilter === "da" && ch.subject !== "da") return false;
+          if (!keyword) return true;
+          return (
+            ch.number.toLowerCase().includes(keyword) ||
+            ch.title.toLowerCase().includes(keyword) ||
+            ch.description.toLowerCase().includes(keyword) ||
+            ch.lab.toLowerCase().includes(keyword) ||
+            ch.href.toLowerCase().includes(keyword) ||
+            SUBJECTS[ch.subject].label.toLowerCase().includes(keyword)
+          );
+        });
+
+        grid.innerHTML = "";
+        if (filtered.length === 0) {
+          emptyState.style.display = "block";
+          return;
+        }
+        emptyState.style.display = "none";
+
+        filtered.forEach((ch) => {
+          const done = isDone(ch);
+          const card = document.createElement("article");
+          card.className = `polaroid${done ? " done" : ""}`;
+          card.style.setProperty("--tilt", ch.tilt);
+          card.style.setProperty("--tape-tilt", ch.tapeTilt);
+          card.style.setProperty("--tape-color", ch.tapeColor);
+          card.style.setProperty("--pill-bg", ch.color);
+
+          const relHref = ch.href.replace("./", "");
+
+          card.innerHTML = `
+          <div class="washi" aria-hidden="true"></div>
+          <div class="card-top">
+            <div class="pills-group">
+              <span class="chapter-pill">${ch.number}</span>
+              <span class="part-badge">${ch.partLabel}</span>
+            </div>
+            <label class="check-label">
+              <input type="checkbox" data-subject="${ch.subject}" data-id="${ch.id}" ${done ? "checked" : ""} />
+              <span>${done ? "Đã đọc" : "Đánh dấu"}</span>
+            </label>
+          </div>
+          <a class="card-link" href="${ch.href}">
+            <h2 class="card-title">${ch.title}</h2>
+            <p class="card-desc">${ch.description}</p>
+            <div class="card-lab-tag">${ch.lab}</div>
+            <div class="card-footer">
+              <span class="card-file" title="${relHref}">${relHref}</span>
+              <span class="card-cta">Mở →</span>
+            </div>
+          </a>
+        `;
+
+          const checkbox = card.querySelector("input[type='checkbox']");
+          checkbox.addEventListener("change", (event) => {
+            const subject = event.target.dataset.subject;
+            const id = event.target.dataset.id;
+            progress[subject][id] = event.target.checked;
+            saveProgress(subject);
+            updateProgressUI();
+            render();
+          });
+
+          grid.appendChild(card);
+        });
+      }
+
+      searchInput.addEventListener("input", render);
+      filterButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          filterButtons.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          currentFilter = btn.dataset.filter;
+          render();
+        });
+      });
+
+      updateProgressUI();
+      render();
+    </script>
+  </body>
+</html>

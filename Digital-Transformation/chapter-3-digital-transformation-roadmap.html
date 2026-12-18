@@ -1,0 +1,1528 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 03: The Digital Transformation Roadmap — Digital Transformation Scrapbook</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Patrick+Hand&display=swap" rel="stylesheet" />
+  <style>
+
+:root {
+  --paper: #fbf8f1;
+  --paper-card: #fffdf9;
+  --paper-soft: #f5efe3;
+  --ink: #2b2b2b;
+  --ink-muted: #5f5b52;
+  --line: #ddd5c4;
+  --line-strong: #c2b69d;
+  --dot: rgba(130, 118, 96, 0.21);
+
+  --mint: #d4f1e4;
+  --butter: #fef0b3;
+  --coral: #ffd6d6;
+  --sky: #d6ecff;
+  --lavender: #e6dcff;
+  --peach: #ffe3c8;
+  --sage: #e2f0cb;
+
+  --pin-red: #d94f4f;
+  --pin-blue: #3b82c4;
+  --pin-green: #3f9c6d;
+  --pin-amber: #d49617;
+
+  --shadow-card: 0 6px 16px rgba(64, 52, 34, 0.09), 0 2px 4px rgba(64, 52, 34, 0.05);
+  --shadow-hover: 0 12px 24px rgba(64, 52, 34, 0.13), 0 3px 8px rgba(64, 52, 34, 0.07);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(var(--dot) 1.2px, transparent 1.2px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.42), rgba(244, 239, 230, 0.38));
+  background-size: 24px 24px, 100% 100%;
+  color: var(--ink);
+  line-height: 1.68;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Sticky top navigation ribbon */
+.top-ribbon {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: rgba(251, 248, 241, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1.5px dashed var(--line);
+}
+.scroll-track {
+  height: 3.5px;
+  width: 100%;
+  background: rgba(221, 213, 196, 0.45);
+}
+.scroll-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--ch-accent-dark, #1f5c41);
+  transition: width 0.08s linear;
+}
+.ribbon-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0.55rem 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+.ribbon-left {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
+}
+.home-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  text-decoration: none;
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.04rem;
+  color: var(--ink);
+  background: var(--paper-card);
+  border: 1.5px solid var(--line);
+  border-radius: 6px;
+  padding: 0.22rem 0.68rem;
+  white-space: nowrap;
+  transition: background 0.18s, border-color 0.18s;
+}
+.home-btn:hover { background: var(--ch-accent, var(--butter)); border-color: var(--ink); }
+.ribbon-title {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.2rem;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ribbon-right {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.done-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--paper-card);
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  padding: 0.26rem 0.75rem;
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.2s;
+}
+.done-toggle input {
+  accent-color: var(--pin-green);
+  width: 14px;
+  height: 14px;
+  cursor: pointer;
+}
+.done-toggle.is-done {
+  background: var(--mint);
+  border-color: var(--pin-green);
+  color: #1f5c41;
+}
+.nav-mini {
+  text-decoration: none;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  padding: 0.24rem 0.55rem;
+  border-radius: 5px;
+  border: 1px solid transparent;
+  transition: all 0.15s;
+}
+.nav-mini:hover { color: var(--ink); background: var(--paper-soft); border-color: var(--line); }
+
+/* Floating ToC pill bar */
+.toc-bar {
+  position: sticky;
+  top: 49px;
+  z-index: 45;
+  background: rgba(255, 253, 249, 0.9);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid rgba(221, 213, 196, 0.75);
+}
+.toc-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0.42rem 1.2rem;
+  display: flex;
+  gap: 0.38rem;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.toc-pill {
+  flex-shrink: 0;
+  text-decoration: none;
+  font-size: 0.77rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  transition: all 0.18s;
+  white-space: nowrap;
+}
+.toc-pill:hover { color: var(--ink); background: var(--paper-soft); }
+.toc-pill.active {
+  color: var(--ch-accent-dark, var(--ink));
+  background: var(--ch-accent, var(--butter));
+  border-color: rgba(43, 43, 43, 0.16);
+}
+
+/* Main container */
+.page-wrap {
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 2.3rem 1.35rem 3.5rem;
+  flex: 1;
+}
+
+/* Hero Card */
+.hero-card {
+  position: relative;
+  background: var(--paper-card);
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
+  padding: 2.4rem 2.2rem 2rem;
+  margin-bottom: 2.2rem;
+  box-shadow: var(--shadow-card);
+  transform: rotate(-0.35deg);
+  transition: transform 0.25s ease;
+}
+.hero-card:hover { transform: rotate(0deg); }
+.hero-card::before, .hero-card::after {
+  content: "";
+  position: absolute;
+  top: -12px;
+  width: 112px;
+  height: 24px;
+  opacity: 0.86;
+  border-left: 2px dotted rgba(255, 255, 255, 0.82);
+  border-right: 2px dotted rgba(255, 255, 255, 0.82);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+  pointer-events: none;
+}
+.hero-card::before { left: 7%; background: var(--ch-tape, var(--butter)); transform: rotate(-3.5deg); }
+.hero-card::after { right: 7%; background: var(--ch-accent, var(--mint)); transform: rotate(3.2deg); }
+
+.hero-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  margin-bottom: 0.85rem;
+}
+.badge-hand {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.02rem;
+  background: var(--ch-accent, var(--mint));
+  color: var(--ch-accent-dark, var(--ink));
+  padding: 0.18rem 0.82rem;
+  border-radius: 4px;
+  border: 1px solid rgba(43, 43, 43, 0.1);
+}
+.badge-course {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  background: var(--paper-soft);
+  border: 1px solid var(--line);
+  padding: 0.18rem 0.65rem;
+  border-radius: 999px;
+}
+.hero-card h1 {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: clamp(2rem, 4.6vw, 2.9rem);
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--ink);
+  margin-bottom: 0.3rem;
+}
+.hero-sub {
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: var(--ch-accent-dark, var(--ink-muted));
+  margin-bottom: 1.15rem;
+}
+
+/* Abstract Overview Box */
+.abstract-box {
+  background: #f4f9fd;
+  border: 1.5px solid #c5dcf0;
+  border-left: 5px solid var(--pin-blue);
+  border-radius: 6px;
+  padding: 1.15rem 1.35rem;
+  margin-top: 1rem;
+  font-size: 0.92rem;
+}
+.abstract-box h3 {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.24rem;
+  font-weight: 400;
+  color: #1c4e80;
+  margin-bottom: 0.45rem;
+}
+.abstract-meta p { margin-bottom: 0.45rem; }
+.goal-list {
+  list-style: none;
+  margin-top: 0.5rem;
+  display: grid;
+  gap: 0.38rem;
+}
+.goal-list label {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  cursor: pointer;
+  line-height: 1.48;
+}
+.goal-list input[type="checkbox"] {
+  margin-top: 0.25rem;
+  accent-color: var(--pin-green);
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+.goal-list input:checked + span {
+  text-decoration: line-through;
+  color: var(--ink-muted);
+}
+
+/* Section blocks */
+.chapter-section {
+  scroll-margin-top: 104px;
+  margin-bottom: 2.6rem;
+}
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1.1rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 2px dashed var(--line);
+}
+.section-num {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.22rem;
+  background: var(--ch-accent, var(--butter));
+  color: var(--ch-accent-dark, var(--ink));
+  padding: 0.12rem 0.65rem;
+  border-radius: 6px;
+  border: 1px solid rgba(43, 43, 43, 0.12);
+  flex-shrink: 0;
+}
+.section-header h2 {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: clamp(1.5rem, 3vw, 1.92rem);
+  font-weight: 400;
+  color: var(--ink);
+  line-height: 1.2;
+}
+h3.sub-heading {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.38rem;
+  font-weight: 400;
+  color: var(--ink);
+  margin: 1.4rem 0 0.55rem;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+h3.sub-heading::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ch-accent-dark, var(--pin-blue));
+  flex-shrink: 0;
+}
+p.lead { font-size: 0.96rem; margin-bottom: 0.85rem; }
+ul.clean-list, ol.clean-list {
+  margin: 0.5rem 0 0.9rem 1.35rem;
+  font-size: 0.94rem;
+}
+ul.clean-list li, ol.clean-list li { margin-bottom: 0.42rem; }
+
+/* Scrapbook Paper Cards & Polaroids */
+.paper-card {
+  position: relative;
+  background: var(--paper-card);
+  border: 1.5px solid var(--line);
+  border-radius: 7px;
+  padding: 1.35rem 1.45rem;
+  box-shadow: var(--shadow-card);
+  margin-bottom: 1.2rem;
+}
+.paper-card.tape-top { padding-top: 1.65rem; margin-top: 1.15rem; }
+.washi-strip {
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  transform: translateX(-50%) rotate(var(--wtilt, -2deg));
+  width: 100px;
+  height: 22px;
+  background: var(--wcolor, var(--butter));
+  opacity: 0.85;
+  border-left: 2px dotted rgba(255, 255, 255, 0.78);
+  border-right: 2px dotted rgba(255, 255, 255, 0.78);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+  pointer-events: none;
+}
+
+.card-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+  gap: 1.15rem;
+  margin: 0.9rem 0 1.2rem;
+}
+.card-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.05rem;
+  margin: 0.9rem 0 1.2rem;
+}
+.card-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+  gap: 0.95rem;
+  margin: 0.9rem 0 1.2rem;
+}
+.mini-card {
+  position: relative;
+  background: var(--paper-card);
+  border: 1.5px solid var(--line);
+  border-top: 5px solid var(--mc-top, var(--butter));
+  border-radius: 6px;
+  padding: 1rem 1.05rem;
+  box-shadow: 0 3px 10px rgba(64, 52, 34, 0.06);
+  transition: transform 0.2s, box-shadow 0.2s;
+  font-size: 0.89rem;
+}
+.mini-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-hover);
+}
+.mini-card h4 {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.2rem;
+  font-weight: 400;
+  color: var(--ink);
+  margin-bottom: 0.35rem;
+  line-height: 1.22;
+}
+.mini-card .mc-tag {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding: 0.1rem 0.42rem;
+  border-radius: 4px;
+  background: var(--mc-top, var(--butter));
+  color: var(--ink);
+  margin-bottom: 0.38rem;
+}
+
+/* Sticky Notes & Callouts */
+.sticky {
+  position: relative;
+  border-radius: 4px;
+  padding: 1.08rem 1.25rem 1.05rem 1.3rem;
+  margin: 1.15rem 0 1.35rem;
+  font-size: 0.91rem;
+  box-shadow: 0 6px 14px rgba(70, 56, 30, 0.09);
+}
+.sticky::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: 24px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.24), inset -2px -2px 0 rgba(0, 0, 0, 0.18);
+}
+.sticky-title {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.18rem;
+  font-weight: 400;
+  margin-bottom: 0.25rem;
+  display: block;
+}
+.sticky.warning {
+  background: #fff1f1;
+  border: 1.5px solid #f2b7b7;
+  transform: rotate(-0.35deg);
+}
+.sticky.warning::before { background: var(--pin-red); }
+.sticky.warning .sticky-title { color: #8a2323; }
+
+.sticky.tip {
+  background: #fff9d6;
+  border: 1.5px solid #ecd982;
+  transform: rotate(0.35deg);
+}
+.sticky.tip::before { background: var(--pin-amber); }
+.sticky.tip .sticky-title { color: #6e4f05; }
+
+.sticky.info {
+  background: #eef9f3;
+  border: 1.5px solid #b5e0c9;
+  transform: rotate(-0.25deg);
+}
+.sticky.info::before { background: var(--pin-green); }
+.sticky.info .sticky-title { color: #1f5c41; }
+
+.sticky.note-sources {
+  background: #f5f2fc;
+  border: 1.5px solid #d5c7f2;
+  transform: rotate(0deg);
+}
+.sticky.note-sources::before { background: #6b4cb5; }
+.sticky.note-sources .sticky-title { color: #472d8f; }
+
+.sticky:hover { transform: rotate(0deg); transition: transform 0.2s; }
+
+/* Ruled Notebook Tables */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 0.9rem 0 1.25rem;
+  border-radius: 7px;
+  border: 1.5px solid var(--line);
+  background: var(--paper-card);
+  box-shadow: 0 4px 12px rgba(64, 52, 34, 0.06);
+}
+table.notebook-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.87rem;
+  min-width: 580px;
+}
+table.notebook-table thead th {
+  background: var(--ch-accent, var(--butter));
+  color: var(--ink);
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.07rem;
+  font-weight: 400;
+  text-align: left;
+  padding: 0.68rem 0.85rem;
+  border-bottom: 2px solid var(--line-strong);
+  letter-spacing: 0.01em;
+}
+table.notebook-table tbody td {
+  padding: 0.62rem 0.85rem;
+  border-bottom: 1px dashed #e2dac9;
+  vertical-align: top;
+}
+table.notebook-table tbody tr:nth-child(even) td {
+  background: rgba(251, 248, 241, 0.62);
+}
+table.notebook-table tbody tr:last-child td { border-bottom: none; }
+table.notebook-table tbody tr:hover td {
+  background: rgba(254, 240, 179, 0.22);
+}
+
+/* Diagram Frames */
+.diagram-frame {
+  position: relative;
+  background: #ffffff;
+  background-image:
+    linear-gradient(to right, rgba(221, 213, 196, 0.25) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(221, 213, 196, 0.25) 1px, transparent 1px);
+  background-size: 20px 20px;
+  border: 1.5px solid var(--line);
+  border-radius: 7px;
+  padding: 1.45rem 1rem 0.9rem;
+  margin: 1.15rem 0 1.4rem;
+  box-shadow: var(--shadow-card);
+  text-align: center;
+}
+.diagram-frame .diag-badge {
+  position: absolute;
+  top: -11px;
+  left: 16px;
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 0.94rem;
+  background: var(--ch-tape, var(--butter));
+  color: var(--ink);
+  padding: 0.08rem 0.68rem;
+  border-radius: 4px;
+  border: 1px solid rgba(43, 43, 43, 0.14);
+  transform: rotate(-1.5deg);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.07);
+}
+.diagram-frame svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+  max-width: 940px;
+}
+.diagram-caption {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 0.96rem;
+  color: var(--ink-muted);
+  margin-top: 0.55rem;
+}
+
+/* Formula Showcase */
+.formula-card {
+  background: #fffdf5;
+  border: 2px dashed var(--ch-accent-dark, #3b82c4);
+  border-radius: 8px;
+  padding: 1.15rem 1.4rem;
+  margin: 1rem 0 1.25rem;
+  text-align: center;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: clamp(0.95rem, 2.2vw, 1.18rem);
+  font-weight: 700;
+  color: var(--ch-accent-dark, var(--ink));
+}
+.formula-card small {
+  display: block;
+  font-family: "Be Vietnam Pro", sans-serif;
+  font-weight: 500;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  margin-top: 0.35rem;
+}
+
+/* Interactive Lab Box */
+.lab-box {
+  position: relative;
+  background: #fffef9;
+  border: 2px solid var(--ch-accent-dark, #3b82c4);
+  border-radius: 10px;
+  padding: 1.75rem 1.4rem 1.35rem;
+  margin: 1.4rem 0 1.8rem;
+  box-shadow: 0 8px 20px rgba(43, 43, 43, 0.08);
+}
+.lab-ribbon {
+  position: absolute;
+  top: -13px;
+  left: 18px;
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.05rem;
+  background: var(--ch-accent-dark, #1f5c41);
+  color: #fff;
+  padding: 0.14rem 0.88rem;
+  border-radius: 999px;
+  letter-spacing: 0.02em;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.16);
+}
+.lab-box h3 {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.45rem;
+  font-weight: 400;
+  margin-bottom: 0.25rem;
+  color: var(--ink);
+}
+.lab-desc {
+  font-size: 0.87rem;
+  color: var(--ink-muted);
+  margin-bottom: 1rem;
+}
+.btn-chip {
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 0.38rem 0.78rem;
+  border-radius: 6px;
+  border: 1.5px solid var(--line-strong);
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.btn-chip:hover { background: var(--ch-accent, var(--butter)); border-color: var(--ink); }
+.btn-chip.active, .btn-chip.primary {
+  background: var(--ch-accent-dark, var(--ink));
+  color: #fff;
+  border-color: var(--ch-accent-dark, var(--ink));
+}
+.btn-row { display: flex; flex-wrap: wrap; gap: 0.48rem; margin-bottom: 0.85rem; }
+
+.lab-output {
+  background: var(--paper-soft);
+  border: 1.5px dashed var(--line-strong);
+  border-radius: 7px;
+  padding: 0.95rem 1.05rem;
+  font-size: 0.89rem;
+}
+.slider-row {
+  display: grid;
+  grid-template-columns: 190px 1fr 62px;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 0.55rem;
+  font-size: 0.85rem;
+}
+.slider-row input[type="range"] {
+  width: 100%;
+  accent-color: var(--ch-accent-dark, #3b82c4);
+  cursor: pointer;
+}
+.slider-val {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-weight: 700;
+  text-align: right;
+  font-size: 0.83rem;
+}
+@media (max-width: 600px) {
+  .slider-row { grid-template-columns: 1fr 56px; }
+  .slider-row label { grid-column: 1 / -1; margin-bottom: -0.35rem; }
+}
+
+/* Status Pill */
+.status-pill {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.18rem 0.62rem;
+  border-radius: 999px;
+}
+.sp-good { background: #d4f1e4; color: #1f5c41; border: 1px solid #8fd1b2; }
+.sp-warn { background: #fef0b3; color: #6e5307; border: 1px solid #e6c656; }
+.sp-bad  { background: #ffd6d6; color: #8a2323; border: 1px solid #eb9f9f; }
+.sp-info { background: #d6ecff; color: #1b4f82; border: 1px solid #96c5f2; }
+
+/* Collapsible Details */
+details.note-fold {
+  background: var(--paper-card);
+  border: 1.5px solid var(--line);
+  border-radius: 7px;
+  margin: 0.85rem 0 1.1rem;
+  overflow: hidden;
+  box-shadow: 0 2px 7px rgba(64, 52, 34, 0.05);
+}
+details.note-fold summary {
+  cursor: pointer;
+  padding: 0.72rem 1.05rem;
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.14rem;
+  background: var(--paper-soft);
+  color: var(--ink);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+details.note-fold summary::-webkit-details-marker { display: none; }
+details.note-fold summary::after {
+  content: "+";
+  font-family: ui-monospace, monospace;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--ch-accent-dark, var(--ink-muted));
+}
+details.note-fold[open] summary::after { content: "−"; }
+details.note-fold .fold-body {
+  padding: 0.9rem 1.1rem 1rem;
+  border-top: 1px dashed var(--line);
+  font-size: 0.9rem;
+}
+
+/* Case Story Timeline Strip */
+.case-steps {
+  display: grid;
+  gap: 0.7rem;
+  margin: 0.8rem 0 1rem;
+}
+.case-step {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: 0.75rem;
+  align-items: start;
+  background: var(--paper-card);
+  border: 1.5px solid var(--line);
+  border-radius: 7px;
+  padding: 0.82rem 1rem;
+}
+.step-circle {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--ch-accent, var(--butter));
+  border: 1.5px solid var(--ch-accent-dark, var(--ink));
+  color: var(--ch-accent-dark, var(--ink));
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.12rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* Bottom chapter nav */
+.chapter-footer-nav {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.9rem;
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 2px dashed var(--line);
+}
+.nav-card {
+  text-decoration: none;
+  background: var(--paper-card);
+  border: 1.5px solid var(--line);
+  border-radius: 7px;
+  padding: 0.9rem 1.1rem;
+  color: var(--ink);
+  box-shadow: 0 3px 8px rgba(64, 52, 34, 0.06);
+  transition: transform 0.18s, border-color 0.18s, background 0.18s;
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+}
+.nav-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--ch-accent-dark, var(--ink));
+  background: var(--ch-accent, var(--butter));
+}
+.nav-card.center { text-align: center; justify-content: center; }
+.nav-card.right { text-align: right; }
+.nav-card span.label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+}
+.nav-card strong {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.2rem;
+  font-weight: 400;
+}
+
+footer.site-footer {
+  text-align: center;
+  padding: 1.35rem 1rem 1.8rem;
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.02rem;
+  color: var(--ink-muted);
+  border-top: 1.5px dashed var(--line);
+}
+
+code.inline-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.84em;
+  background: #f0e9db;
+  padding: 0.1rem 0.36rem;
+  border-radius: 4px;
+}
+
+.mark-next-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.8rem;
+  background: var(--ch-accent-dark, #1f5c41);
+  color: #fff;
+  border: none;
+  border-radius: 7px;
+  padding: 0.55rem 1.1rem;
+  font-family: inherit;
+  font-size: 0.87rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.14);
+  transition: transform 0.15s, opacity 0.15s;
+}
+.mark-next-btn:hover { transform: translateY(-2px); opacity: 0.94; }
+
+@media (max-width: 720px) {
+  .hero-card { padding: 1.9rem 1.2rem 1.5rem; transform: none; }
+  .sticky { transform: none; }
+  .ribbon-title { display: none; }
+  .toc-bar { top: 47px; }
+  .page-wrap { padding: 1.6rem 0.95rem 2.8rem; }
+}
+@media print {
+  .top-ribbon, .toc-bar, .lab-box, .chapter-footer-nav { display: none !important; }
+  body { background: #fff; }
+  .paper-card, .hero-card, .diagram-frame { box-shadow: none; transform: none; }
+}
+
+    :root {
+      --ch-accent: #fef0b3;
+      --ch-accent-dark: #6e5307;
+      --ch-tape: #e6dcff;
+    }
+
+  </style>
+</head>
+<body>
+  <header class="top-ribbon">
+    <div class="scroll-track"><div class="scroll-fill" id="scrollProgressFill"></div></div>
+    <div class="ribbon-inner">
+      <div class="ribbon-left">
+        <a class="home-btn" href="../index.html">← Trang chủ</a>
+        <span class="ribbon-title">Chapter 03 • Lộ trình Chuyển đổi số</span>
+      </div>
+      <div class="ribbon-right">
+        <a class="nav-mini" href="./chapter-2-digital-transformation-strategy.html">← Ch 02</a>
+        <a class="nav-mini" href="./chapter-4-digital-maturity-assessment.html">Ch 04 →</a>
+        <label class="done-toggle" id="chapterDoneLabel">
+          <input type="checkbox" id="chapterDoneCheck" />
+          <span id="chapterDoneText">Đánh dấu đã đọc</span>
+        </label>
+      </div>
+    </div>
+  </header>
+
+  <nav class="toc-bar" aria-label="Mục lục nhanh chương">
+    <div class="toc-inner">
+      <a class="toc-pill" href="#ch3-s1">1. Big Picture</a>
+<a class="toc-pill" href="#ch3-s2">2. Shared Vision</a>
+<a class="toc-pill" href="#ch3-lab1">Lab: Vision Map</a>
+<a class="toc-pill" href="#ch3-s3">3. Priorities & P/O</a>
+<a class="toc-pill" href="#ch3-lab2">Lab: P/O Builder</a>
+<a class="toc-pill" href="#ch3-s4">4. Venture Validation</a>
+<a class="toc-pill" href="#ch3-lab3">Lab: 4-Gate Sim</a>
+<a class="toc-pill" href="#ch3-s5">5. Governance</a>
+<a class="toc-pill" href="#ch3-s6">6. Tech/Talent/Culture</a>
+<a class="toc-pill" href="#ch3-s7">7. Putting It Together</a>
+<a class="toc-pill" href="#ch3-sources">Sources</a>
+    </div>
+  </nav>
+
+  <main class="page-wrap">
+    
+<section class="hero-card">
+  <div class="hero-badges">
+    <span class="badge-hand">Chapter 03 • Lộ trình</span>
+    <span class="badge-course">Digital Transformation • DUE (2026)</span>
+  </div>
+  <h1>The Digital Transformation Roadmap</h1>
+  <div class="hero-sub">Lộ trình Chuyển đổi số — Khung 5 bước thực thi an toàn của Rogers (2023)</div>
+
+  <div class="abstract-box">
+    <h3>📌 Chapter Overview (Tóm lược chương)</h3>
+    <div class="abstract-meta">
+      <p><strong>Central Question:</strong> Làm thế nào tổ chức chuyển hóa chiến lược chuyển đổi số thành một lộ trình từng bước, giảm thiểu rủi ro để mở rộng các ý tưởng đã kiểm chứng và xây dựng năng lực số lâu dài?</p>
+      <p><strong>You should already know:</strong> Thành phần của chiến lược chuyển đổi số, 5 strategic shifts, quy trình lập kế hoạch 6 bước, văn hóa tổ chức số và hệ sinh thái công cụ (từ Chương 1–2).</p>
+      <p><strong>By the end, you can:</strong></p>
+    </div>
+    <ul class="goal-list">
+      <li><label><input type="checkbox" data-goal="g1" /><span>Giải thích vì sao tổ chức cần <strong>digital transformation roadmap</strong> để vượt qua <em>organizational inertia</em> (sức ì tổ chức) và giảm rủi ro.</span></label></li>
+      <li><label><input type="checkbox" data-goal="g2" /><span>Xây dựng <strong>Shared Vision Map</strong> nối <em>future landscape</em>, <em>right to win</em>, <em>North Star impact</em> và <em>business theory</em>.</span></label></li>
+      <li><label><input type="checkbox" data-goal="g3" /><span>Áp dụng <strong>Problem Lens</strong> và <strong>Opportunity Lens</strong> để viết <strong>P/O statements</strong> sắc bén, đo lường được.</span></label></li>
+      <li><label><input type="checkbox" data-goal="g4" /><span>Đưa một sáng kiến qua 4 cổng <strong>venture validation</strong> (<em>Problem, Solution, Product/MVP, Business</em>) trước khi mở rộng.</span></label></li>
+      <li><label><input type="checkbox" data-goal="g5" /><span>Thiết kế <strong>governance</strong> và <strong>3 trụ cột năng lực</strong> (<em>Technology, Talent, Culture</em>) cho tăng trưởng bền vững quy mô lớn.</span></label></li>
+    </ul>
+  </div>
+</section>
+
+    
+<section id="ch3-s1" class="chapter-section">
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <h2>The Big Picture — Vượt qua sức ì tổ chức (Organizational Inertia)</h2>
+  </div>
+  <div class="paper-card tape-top" style="--wcolor:#e6dcff; --wtilt:-1.5deg;">
+    <div class="washi-strip"></div>
+    <p class="lead">Ở Chương 2, <strong>Hoi An Roasters</strong> <em>(giả định)</em> đã chốt chiến lược: ưu tiên đặt hàng mobile nhanh, cá nhân hóa trên 20 quán. Nhưng chiến lược không tự chỉ ra <em>cách thực thi an toàn</em> trong 2 năm tới. Các dự án tham vọng mang rủi ro lớn và thói quen cũ — gọi là <strong>organizational inertia (sức ì tổ chức)</strong> — có thể kéo tiến độ chậm lại như bò.</p>
+    <p class="lead" style="margin-bottom:0;"><strong>Digital Transformation Roadmap</strong> giúp tổ chức di chuyển có chủ đích từ <code class="inline-code">Current State → Direction → Lasting Impact</code> qua <strong>5 bước</strong> (điều chỉnh từ Rogers, 2023):</p>
+  </div>
+
+  <div class="diagram-frame">
+    <span class="diag-badge">Sơ đồ 3.1 • 5-Step Digital Transformation Roadmap (Rogers, 2023)</span>
+    <svg viewBox="0 0 900 148" role="img" aria-label="Lộ trình chuyển đổi số 5 bước">
+      <defs><marker id="rmArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#6e5307"/></marker></defs>
+      <g font-family="Be Vietnam Pro, sans-serif">
+        <rect x="6" y="18" width="162" height="106" rx="8" fill="#fef0b3" stroke="#6e5307" stroke-width="1.6"/>
+        <text x="87" y="42" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="14" fill="#6e5307">Step 1: Shared Vision</text>
+        <text x="87" y="64" text-anchor="middle" font-size="9.6">Future Landscape,</text>
+        <text x="87" y="79" text-anchor="middle" font-size="9.6">Right to Win, North Star,</text>
+        <text x="87" y="94" text-anchor="middle" font-size="9.6">Business Theory</text>
+        <line x1="170" y1="71" x2="184" y2="71" stroke="#6e5307" stroke-width="2" marker-end="url(#rmArr)"/>
+
+        <rect x="187" y="18" width="162" height="106" rx="8" fill="#d6ecff" stroke="#1b4f82" stroke-width="1.6"/>
+        <text x="268" y="42" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="14" fill="#1b4f82">Step 2: Priorities</text>
+        <text x="268" y="64" text-anchor="middle" font-size="9.6">Problem &amp; Opportunity</text>
+        <text x="268" y="79" text-anchor="middle" font-size="9.6">Lenses, P/O Statements,</text>
+        <text x="268" y="94" text-anchor="middle" font-size="9.6">Project Backlog</text>
+        <line x1="351" y1="71" x2="365" y2="71" stroke="#6e5307" stroke-width="2" marker-end="url(#rmArr)"/>
+
+        <rect x="368" y="18" width="162" height="106" rx="8" fill="#d4f1e4" stroke="#1f5c41" stroke-width="1.6"/>
+        <text x="449" y="42" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="14" fill="#1f5c41">Step 3: Validation</text>
+        <text x="449" y="64" text-anchor="middle" font-size="9.6">Problem → Solution →</text>
+        <text x="449" y="79" text-anchor="middle" font-size="9.6">Product (MVP) →</text>
+        <text x="449" y="94" text-anchor="middle" font-size="9.6">Business Validation</text>
+        <line x1="532" y1="71" x2="546" y2="71" stroke="#6e5307" stroke-width="2" marker-end="url(#rmArr)"/>
+
+        <rect x="549" y="18" width="162" height="106" rx="8" fill="#ffe3c8" stroke="#8a4b14" stroke-width="1.6"/>
+        <text x="630" y="42" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="14" fill="#8a4b14">Step 4: Governance</text>
+        <text x="630" y="64" text-anchor="middle" font-size="9.6">Scale Proven Models,</text>
+        <text x="630" y="79" text-anchor="middle" font-size="9.6">4 Growth Factors,</text>
+        <text x="630" y="94" text-anchor="middle" font-size="9.6">Continuous Loop</text>
+        <line x1="713" y1="71" x2="727" y2="71" stroke="#6e5307" stroke-width="2" marker-end="url(#rmArr)"/>
+
+        <rect x="730" y="18" width="164" height="106" rx="8" fill="#e6dcff" stroke="#472d8f" stroke-width="1.6"/>
+        <text x="812" y="42" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="14" fill="#472d8f">Step 5: Capabilities</text>
+        <text x="812" y="64" text-anchor="middle" font-size="9.6">Technology Platform,</text>
+        <text x="812" y="79" text-anchor="middle" font-size="9.6">Digital Talent,</text>
+        <text x="812" y="94" text-anchor="middle" font-size="9.6">Sustainable Culture</text>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<section id="ch3-s2" class="chapter-section">
+  <div class="section-header">
+    <span class="section-num">02</span>
+    <h2>Step 1: Defining a Shared Vision</h2>
+  </div>
+  <p class="lead">Một <strong>shared vision (tầm nhìn chung)</strong> ngăn chặn nỗ lực rời rạc qua 3 vai trò: <strong>inspiring</strong> (truyền cảm hứng), <strong>aligning direction</strong> (đồng bộ định hướng) và <strong>creating opportunities for change</strong> (mở cơ hội thay đổi). Trước khi điền <strong>Shared Vision Map</strong>, lãnh đạo cần <em>set the scope</em> (chốt đơn vị kinh doanh, thị trường và khung thời gian).</p>
+
+  <div class="table-wrap">
+    <table class="notebook-table">
+      <thead>
+        <tr><th style="width:22%;">Shared Vision Map Block</th><th style="width:36%;">Key Question &amp; What to Analyze</th><th style="width:42%;">Example at Hoi An Roasters <em>(giả định)</em></th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>1. Future Landscape</strong></td><td><em>Ngành sẽ đi về đâu?</em> Dịch chuyển về khách hàng, công nghệ, cạnh tranh &amp; xu hướng cấu trúc</td><td>Người đi làm đô thị ngày càng kỳ vọng đặt trước qua mobile, nhận không chạm &amp; tích điểm cá nhân hóa.</td></tr>
+        <tr><td><strong>2. Right to Win</strong></td><td><em>Vai trò độc đáo nào thuộc về ta?</em> Lợi thế khác biệt &amp; ranh giới chiến lược</td><td>Di sản rang xay địa phương mạnh &amp; cộng đồng quán quen trung thành, nhưng ngân sách nhỏ hơn chuỗi toàn cầu.</td></tr>
+        <tr><td><strong>3. North Star Impact</strong></td><td><em>Tác động dài hạn nào ta muốn tạo?</em> Câu hỏi khung, impact statement &amp; định nghĩa thành công</td><td><em>“Khiến nghi thức cà phê sáng trở nên nhẹ nhàng và cá nhân hóa”</em> — nhận món dưới 2 phút &amp; tăng quay lại hàng tuần.</td></tr>
+        <tr><td><strong>4. Business Theory</strong></td><td><em>Tạo giá trị &amp; thu lợi nhuận thế nào?</em> Động lực giá trị &amp; logic nhân-quả</td><td>Đặt hàng nhanh &amp; cá nhân hóa → tăng tần suất mua lại + giá trị đơn TB → tái đầu tư đổi mới quán.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="ch3-lab1" class="chapter-section">
+  <div class="lab-box">
+    <span class="lab-ribbon">🧪 Interactive Lab 3.1</span>
+    <h3>Shared Vision Map Scratchpad</h3>
+    <p class="lab-desc">Xem mẫu <strong>Hoi An Roasters</strong> hoặc tự soạn bản <em>Shared Vision Map</em> cho dự án của bạn (tự động lưu trong trình duyệt).</p>
+    <div class="btn-row">
+      <button type="button" class="btn-chip primary" onclick="loadVisionPreset('har')">Nạp mẫu: Hoi An Roasters</button>
+      <button type="button" class="btn-chip" onclick="loadVisionPreset('clear')">Xóa để tự viết</button>
+    </div>
+    <div class="card-grid-2" style="gap:0.75rem;">
+      <div><label style="font-size:0.8rem;font-weight:700;">1. Future Landscape</label><textarea id="vm1" rows="3" style="width:100%;padding:0.5rem;border:1.5px solid #ddd5c4;border-radius:6px;font-family:inherit;font-size:0.83rem;"></textarea></div>
+      <div><label style="font-size:0.8rem;font-weight:700;">2. Right to Win</label><textarea id="vm2" rows="3" style="width:100%;padding:0.5rem;border:1.5px solid #ddd5c4;border-radius:6px;font-family:inherit;font-size:0.83rem;"></textarea></div>
+      <div><label style="font-size:0.8rem;font-weight:700;">3. North Star Impact</label><textarea id="vm3" rows="3" style="width:100%;padding:0.5rem;border:1.5px solid #ddd5c4;border-radius:6px;font-family:inherit;font-size:0.83rem;"></textarea></div>
+      <div><label style="font-size:0.8rem;font-weight:700;">4. Business Theory</label><textarea id="vm4" rows="3" style="width:100%;padding:0.5rem;border:1.5px solid #ddd5c4;border-radius:6px;font-family:inherit;font-size:0.83rem;"></textarea></div>
+    </div>
+  </div>
+</section>
+
+<section id="ch3-s3" class="chapter-section">
+  <div class="section-header">
+    <span class="section-num">03</span>
+    <h2>Step 2: Choosing the Most Important Priorities</h2>
+  </div>
+  <div class="diagram-frame">
+    <span class="diag-badge">Sơ đồ 3.2 • Prioritization Funnel</span>
+    <svg viewBox="0 0 780 96" role="img" aria-label="Phễu ưu tiên sáng kiến số">
+      <defs><marker id="fnArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#1b4f82"/></marker></defs>
+      <g font-family="Be Vietnam Pro, sans-serif">
+        <polygon points="10,10 190,10 170,84 30,84" fill="#d6ecff" stroke="#1b4f82" stroke-width="1.6"/>
+        <text x="100" y="45" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1b4f82">Many Digital</text><text x="100" y="61" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1b4f82">Ideas</text>
+        <line x1="186" y1="47" x2="218" y2="47" stroke="#1b4f82" stroke-width="2" marker-end="url(#fnArr)"/>
+        <polygon points="222,18 390,18 375,76 237,76" fill="#fef0b3" stroke="#6e5307" stroke-width="1.6"/>
+        <text x="306" y="45" text-anchor="middle" font-size="11" font-weight="700" fill="#6e5307">Screening &amp;</text><text x="306" y="60" text-anchor="middle" font-size="11" font-weight="700" fill="#6e5307">Filtering</text>
+        <line x1="388" y1="47" x2="420" y2="47" stroke="#1b4f82" stroke-width="2" marker-end="url(#fnArr)"/>
+        <rect x="424" y="24" width="150" height="46" rx="8" fill="#ffe3c8" stroke="#8a4b14" stroke-width="1.6"/>
+        <text x="499" y="52" text-anchor="middle" font-size="11" font-weight="700" fill="#8a4b14">Critical Priorities</text>
+        <line x1="576" y1="47" x2="608" y2="47" stroke="#1b4f82" stroke-width="2" marker-end="url(#fnArr)"/>
+        <rect x="612" y="24" width="158" height="46" rx="8" fill="#d4f1e4" stroke="#1f5c41" stroke-width="1.6"/>
+        <text x="691" y="52" text-anchor="middle" font-size="11" font-weight="700" fill="#1f5c41">Long-Term Impact</text>
+      </g>
+    </svg>
+  </div>
+
+  <h3 class="sub-heading">3.1. Two Complementary Lenses</h3>
+  <div class="card-grid-2">
+    <div class="mini-card" style="--mc-top:#ffd6d6;">
+      <span class="mc-tag">Problem Lens</span>
+      <h4>“Fall in love with the problem, not the solution”</h4>
+      <p>Lấy con người làm trung tâm, tập trung gỡ các điểm nghẽn đau đớn nhất. <strong>Hạn chế:</strong> Nếu chỉ dùng lăng kính này, công ty dễ bị kẹt trong việc sửa lỗi cho khách hàng hiện tại mà bỏ lỡ hướng tăng trưởng mới.</p>
+    </div>
+    <div class="mini-card" style="--mc-top:#d4f1e4;">
+      <span class="mc-tag">Opportunity Lens</span>
+      <h4>Tạo giá trị mới &amp; mở không gian cạnh tranh</h4>
+      <p>Thúc đẩy tổ chức nghĩ khác hoàn toàn, nhìn vượt khỏi vận hành hiện tại. Một cơ hội chiến lược không chỉ là con số tài chính mà là ý tưởng sắc nét về <em>giá trị nào cần tạo</em> và <em>cạnh tranh ở đâu</em>.</p>
+    </div>
+  </div>
+
+  <h3 class="sub-heading">3.2. Writing Strong Problem/Opportunity (P/O) Statements</h3>
+  <p class="lead">Tập trung trả lời <strong>“what”</strong> trước khi nhảy sang <strong>“how”</strong> theo chuỗi: <code class="inline-code">Problem → Opportunity → P/O Statement → Solution Ideas</code>. Một <strong>P/O statement</strong> chuẩn gồm <strong>8 đặc điểm cốt lõi</strong>:</p>
+  <div class="card-grid-2">
+    <ol class="clean-list" style="margin-top:0;">
+      <li><strong>Phrased as a question:</strong> Thường mở bằng <em>“How might we...?”</em></li>
+      <li><strong>Important problem/opportunity:</strong> Nhắm đến giá trị có ý nghĩa rõ rệt.</li>
+      <li><strong>Customer or business perspective:</strong> Dựa trên nhu cầu thật thay vì suy đoán nội bộ.</li>
+      <li><strong>Outcome-focused:</strong> Mô tả kết quả mong muốn, không áp đặt sẵn giải pháp.</li>
+    </ol>
+    <ol class="clean-list" start="5" style="margin-top:0;">
+      <li><strong>Open enough:</strong> Mở ra nhiều phương án giải pháp sáng tạo.</li>
+      <li><strong>Narrow enough:</strong> Đủ cụ thể để định hướng hành động.</li>
+      <li><strong>Focused scope:</strong> Tránh ôm đồm làm mọi thứ cùng lúc.</li>
+      <li><strong>Measurable success:</strong> Có định nghĩa thành công đo được.</li>
+    </ol>
+  </div>
+
+  <div class="sticky tip">
+    <span class="sticky-title">💡 So sánh Weak vs Strong P/O Statement (Hoi An Roasters)</span>
+    <strong>❌ Weak (thiên kiến giải pháp):</strong> <em>“Build a mobile app with AI recommendations.”</em><br/>
+    <strong>✅ Strong P/O statement:</strong> <em>“How might we help busy morning commuters in Da Nang and Hoi An receive their exact favorite coffee in under 2 minutes, increasing repeat weekly orders by 25%?”</em>
+  </div>
+</section>
+
+<section id="ch3-lab2" class="chapter-section">
+  <div class="lab-box">
+    <span class="lab-ribbon">🧪 Interactive Lab 3.2</span>
+    <h3>P/O Statement Builder &amp; 8-Criteria Evaluator</h3>
+    <p class="lab-desc">Soạn thử câu P/O Statement và tick kiểm chứng 8 tiêu chí chuẩn mực để xem điểm chất lượng trước khi đưa vào <em>project backlog</em>.</p>
+    <div class="btn-row">
+      <button type="button" class="btn-chip" onclick="loadPOPreset('weak')">Mẫu yếu (Weak)</button>
+      <button type="button" class="btn-chip primary" onclick="loadPOPreset('strong')">Mẫu chuẩn (Strong — Hoi An Roasters)</button>
+    </div>
+    <textarea id="poText" rows="2" style="width:100%;padding:0.6rem;border:1.5px solid #c2b69d;border-radius:6px;font-family:inherit;font-size:0.9rem;margin-bottom:0.65rem;"></textarea>
+    <div id="poChecks" class="card-grid-2" style="gap:0.42rem;margin-bottom:0.8rem;"></div>
+    <div class="lab-output" id="poScoreOut"></div>
+  </div>
+</section>
+
+<section id="ch3-s4" class="chapter-section">
+  <div class="section-header">
+    <span class="section-num">04</span>
+    <h2>Step 3: Validating New Ventures (4 Cổng kiểm chứng)</h2>
+  </div>
+  <p class="lead">Không phải ý tưởng hay nào cũng nên xây ngay. <strong>Validation</strong> giảm rủi ro qua từng bước có bằng chứng thực nghiệm trước khi giải ngân lớn:</p>
+
+  <div class="diagram-frame">
+    <span class="diag-badge">Sơ đồ 3.3 • 4-Gate Venture Validation Flow</span>
+    <svg viewBox="0 0 900 102" role="img" aria-label="Quy trình kiểm chứng 4 cổng từ ý tưởng đến mở rộng">
+      <defs><marker id="vArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#1f5c41"/></marker></defs>
+      <g font-family="Be Vietnam Pro, sans-serif">
+        <rect x="6" y="22" width="114" height="58" rx="29" fill="#f5efe3" stroke="#5f5b52" stroke-width="1.5"/>
+        <text x="63" y="48" text-anchor="middle" font-size="10.5" font-weight="700">1. New</text><text x="63" y="62" text-anchor="middle" font-size="10.5" font-weight="700">Idea</text>
+        <line x1="122" y1="51" x2="140" y2="51" stroke="#1f5c41" stroke-width="2" marker-end="url(#vArr)"/>
+        <rect x="143" y="18" width="134" height="66" rx="8" fill="#ffd6d6" stroke="#8a2936" stroke-width="1.6"/>
+        <text x="210" y="45" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="13.5" fill="#8a2936">2. Problem</text><text x="210" y="64" text-anchor="middle" font-size="10">Validation</text>
+        <line x1="279" y1="51" x2="297" y2="51" stroke="#1f5c41" stroke-width="2" marker-end="url(#vArr)"/>
+        <rect x="300" y="18" width="134" height="66" rx="8" fill="#fef0b3" stroke="#6e5307" stroke-width="1.6"/>
+        <text x="367" y="45" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="13.5" fill="#6e5307">3. Solution</text><text x="367" y="64" text-anchor="middle" font-size="10">Prototype</text>
+        <line x1="436" y1="51" x2="454" y2="51" stroke="#1f5c41" stroke-width="2" marker-end="url(#vArr)"/>
+        <rect x="457" y="18" width="134" height="66" rx="8" fill="#d6ecff" stroke="#1b4f82" stroke-width="1.6"/>
+        <text x="524" y="45" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="13.5" fill="#1b4f82">4. Product</text><text x="524" y="64" text-anchor="middle" font-size="10">MVP Test</text>
+        <line x1="593" y1="51" x2="611" y2="51" stroke="#1f5c41" stroke-width="2" marker-end="url(#vArr)"/>
+        <rect x="614" y="18" width="134" height="66" rx="8" fill="#e6dcff" stroke="#472d8f" stroke-width="1.6"/>
+        <text x="681" y="45" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="13.5" fill="#472d8f">5. Business</text><text x="681" y="64" text-anchor="middle" font-size="10">Profitability</text>
+        <line x1="750" y1="51" x2="768" y2="51" stroke="#1f5c41" stroke-width="2" marker-end="url(#vArr)"/>
+        <rect x="771" y="22" width="122" height="58" rx="29" fill="#d4f1e4" stroke="#1f5c41" stroke-width="1.8"/>
+        <text x="832" y="48" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1f5c41">Scale</text><text x="832" y="62" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1f5c41">Rollout</text>
+      </g>
+    </svg>
+  </div>
+
+  <div class="table-wrap">
+    <table class="notebook-table">
+      <thead>
+        <tr><th style="width:19%;">Validation Stage</th><th style="width:23%;">Core Question</th><th style="width:33%;">Key Steps</th><th style="width:25%;">Risk If Skipped</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>1. Problem Validation</strong></td><td><em>Ta thực sự giải quyết vấn đề gì và nó có quan trọng không?</em></td><td>Lắng nghe nhu cầu thật → Xác nhận vấn đề tồn tại → Đánh giá mức ưu tiên chiến lược</td><td>Giải sai bài toán làm mọi giải pháp phía sau đều trật hướng.</td></tr>
+        <tr><td><strong>2. Solution Validation</strong></td><td><em>Cách tiếp cận đề xuất có tạo giá trị thật?</em></td><td>Khớp ý tưởng với vấn đề → Làm prototype nhanh → Thu feedback → Điều chỉnh</td><td>Đổ tiền xây tính năng không mang lại giá trị thực.</td></tr>
+        <tr><td><strong>3. Product Validation</strong></td><td><em>Người dùng có thực sự dùng &amp; quay lại?</em></td><td>Thiết kế ban đầu → Xây <strong>MVP (Minimum Viable Product)</strong> → Cho dùng thực tế → Đo hài lòng, tỷ lệ quay lại &amp; giới thiệu → Lặp lại</td><td>Tung sản phẩm không ai cần trước khi học từ hành vi thật.</td></tr>
+        <tr><td><strong>4. Business Validation</strong></td><td><em>Có tạo giá trị bền vững &amp; mở rộng được?</em></td><td>Tinh chỉnh giải pháp → Test khả năng chi trả → Kiểm chứng mô hình doanh thu/vận hành → Check khả năng scale chi phí → Xác nhận bền vững</td><td>Nhân rộng mô hình lỗ quá sớm và đốt sạch tiền mặt.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="lead">Tại <strong>Hoi An Roasters</strong>, nhóm chỉ thí điểm <em>mobile pre-order</em> ở <strong>2 quán pilot</strong>: phỏng vấn khách (<em>Problem</em>) → phác thảo màn hình giấy (<em>Solution</em>) → mở web form đặt hàng đơn giản làm <strong>MVP</strong> (<em>Product</em>) → xác minh biên lợi nhuận và tốc độ pha chế của barista (<em>Business</em>). Xong mới nhân rộng!</p>
+</section>
+
+<section id="ch3-lab3" class="chapter-section">
+  <div class="lab-box">
+    <span class="lab-ribbon">🧪 Interactive Lab 3.3</span>
+    <h3>4-Gate Venture Validation Simulator</h3>
+    <p class="lab-desc">Điều hành thí điểm <strong>2 quán cà phê</strong> tại Hoi An Roasters. Với mỗi cổng, chọn <em>“Kiểm chứng đạt”</em> hoặc <em>“Bỏ qua cổng (Skip)”</em> để thấy rủi ro tức thì!</p>
+    <div id="gateControls" style="display:grid;gap:0.55rem;margin-bottom:0.85rem;"></div>
+    <div class="lab-output" id="gateOut"></div>
+  </div>
+</section>
+
+<section id="ch3-s5" class="chapter-section">
+  <div class="section-header">
+    <span class="section-num">05</span>
+    <h2>Step 4: Governing Large-Scale Growth</h2>
+  </div>
+  <div class="card-grid-2">
+    <div class="mini-card" style="--mc-top:#d4f1e4;">
+      <span class="mc-tag">5.1 • Scaling Stages</span>
+      <h4>4 Giai đoạn mở rộng có kỷ luật</h4>
+      <ol class="clean-list" style="margin-bottom:0;">
+        <li><strong>Small Experiment:</strong> Thử nhỏ để học nhanh, chi phí thấp.</li>
+        <li><strong>Verify Value:</strong> Đo kết quả thực tế xác nhận giá trị.</li>
+        <li><strong>Scale Up:</strong> Nhân rộng (2 quán → 10 quán → 20 quán).</li>
+        <li><strong>Enterprise-Wide Impact:</strong> Tích hợp sâu toàn tổ chức.</li>
+      </ol>
+    </div>
+    <div class="mini-card" style="--mc-top:#d6ecff;">
+      <span class="mc-tag">5.2 • 4 Growth Factors</span>
+      <h4>4 Yếu tố đồng bộ khi scale</h4>
+      <ul class="clean-list" style="margin-bottom:0;">
+        <li><strong>People:</strong> Đủ năng lực, vai trò rõ, tư duy số.</li>
+        <li><strong>Processes:</strong> Quy trình chuẩn hóa, phối hợp mượt.</li>
+        <li><strong>Technology:</strong> Hạ tầng tin cậy, dễ mở rộng &amp; tích hợp.</li>
+        <li><strong>Data:</strong> Đo lường chính xác, cải tiến dựa trên dữ liệu.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="diagram-frame">
+    <span class="diag-badge">Sơ đồ 3.4 • 5.3 Continuous Improvement Loop</span>
+    <svg viewBox="0 0 640 205" role="img" aria-label="Vòng lặp cải tiến liên tục 4 bước">
+      <defs><marker id="lpArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#8a4b14"/></marker></defs>
+      <g font-family="Be Vietnam Pro, sans-serif">
+        <rect x="200" y="10" width="240" height="46" rx="10" fill="#fef0b3" stroke="#6e5307" stroke-width="1.6"/>
+        <text x="320" y="31" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="14" fill="#6e5307">1. Continuous Innovation</text>
+        <text x="320" y="47" text-anchor="middle" font-size="9.5">(Tìm cơ hội giá trị mới)</text>
+
+        <rect x="430" y="80" width="194" height="46" rx="10" fill="#d6ecff" stroke="#1b4f82" stroke-width="1.6"/>
+        <text x="527" y="101" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="14" fill="#1b4f82">2. Measure Results</text>
+        <text x="527" y="117" text-anchor="middle" font-size="9.5">(Theo dõi tác động)</text>
+
+        <rect x="200" y="150" width="240" height="46" rx="10" fill="#d4f1e4" stroke="#1f5c41" stroke-width="1.6"/>
+        <text x="320" y="171" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="14" fill="#1f5c41">3. Optimize</text>
+        <text x="320" y="187" text-anchor="middle" font-size="9.5">(Tinh chỉnh quy trình &amp; giải pháp)</text>
+
+        <rect x="16" y="80" width="194" height="46" rx="10" fill="#e6dcff" stroke="#472d8f" stroke-width="1.6"/>
+        <text x="113" y="101" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="14" fill="#472d8f">4. Sustainable Growth</text>
+        <text x="113" y="117" text-anchor="middle" font-size="9.5">(Mở rộng giá trị dài hạn)</text>
+
+        <path d="M 442 33 Q 527 33 527 76" fill="none" stroke="#8a4b14" stroke-width="2" marker-end="url(#lpArr)"/>
+        <path d="M 527 128 Q 527 173 444 173" fill="none" stroke="#8a4b14" stroke-width="2" marker-end="url(#lpArr)"/>
+        <path d="M 198 173 Q 113 173 113 130" fill="none" stroke="#8a4b14" stroke-width="2" marker-end="url(#lpArr)"/>
+        <path d="M 113 78 Q 113 33 196 33" fill="none" stroke="#8a4b14" stroke-width="2" marker-end="url(#lpArr)"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="sticky warning">
+    <span class="sticky-title">⚠️ Avoid the “launch and forget” trap</span>
+    Coi việc ra mắt hệ thống số là đích đến IT một lần duy nhất sẽ khiến hiệu quả suy giảm khi thói quen khách hàng đổi khác. <strong>Governance</strong> giữ cho vòng lặp đo lường và tối ưu luôn quay.
+  </div>
+</section>
+
+<section id="ch3-s6" class="chapter-section">
+  <div class="section-header">
+    <span class="section-num">06</span>
+    <h2>Step 5: Developing Technology, Talent &amp; Culture</h2>
+  </div>
+
+  <h3 class="sub-heading">6.1. Technology — 5-Layer Flexible Digital Platform</h3>
+  <div class="diagram-frame">
+    <span class="diag-badge">Sơ đồ 3.5 • 5-Layer Technology Stack</span>
+    <svg viewBox="0 0 680 206" role="img" aria-label="Kiến trúc nền tảng công nghệ 5 tầng">
+      <g font-family="Be Vietnam Pro, sans-serif">
+        <rect x="60" y="10" width="560" height="32" rx="6" fill="#fef0b3" stroke="#6e5307" stroke-width="1.5"/>
+        <text x="340" y="30" text-anchor="middle" font-size="11.5" font-weight="700" fill="#6e5307">5. Business Value — Operational agility, efficiency &amp; measurable growth</text>
+        <rect x="60" y="48" width="560" height="32" rx="6" fill="#d4f1e4" stroke="#1f5c41" stroke-width="1.5"/>
+        <text x="340" y="68" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1f5c41">4. Applications — AI, automation &amp; customer-facing digital services</text>
+        <rect x="60" y="86" width="560" height="32" rx="6" fill="#e6dcff" stroke="#472d8f" stroke-width="1.5"/>
+        <text x="340" y="106" text-anchor="middle" font-size="11.5" font-weight="700" fill="#472d8f">3. Data Layer — Collecting, storing &amp; analyzing unified data</text>
+        <rect x="60" y="124" width="560" height="32" rx="6" fill="#d6ecff" stroke="#1b4f82" stroke-width="1.5"/>
+        <text x="340" y="144" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1b4f82">2. Digital Platforms — Core systems, APIs, integration &amp; connectivity</text>
+        <rect x="60" y="162" width="560" height="32" rx="6" fill="#f5efe3" stroke="#5f5b52" stroke-width="1.5"/>
+        <text x="340" y="182" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2b2b2b">1. Infrastructure — Servers, networks &amp; cloud computing</text>
+      </g>
+    </svg>
+    <div class="diagram-caption">3 phẩm chất cốt lõi: <strong>Readiness</strong> (sẵn sàng), <strong>Integrated Connectivity</strong> (kết nối liên thông) và <strong>Adaptability</strong> (dễ thích nghi mở rộng).</div>
+  </div>
+
+  <div class="card-grid-2">
+    <div class="mini-card" style="--mc-top:#d6ecff;">
+      <span class="mc-tag">6.2 • Digital Talent</span>
+      <h4>4 Bước phát triển nhân lực số</h4>
+      <ol class="clean-list" style="margin-bottom:0.4rem;">
+        <li><strong>Assess Capabilities</strong> (đánh giá khoảng trống kỹ năng)</li>
+        <li><strong>Upskill Digital Fluency</strong> (công nghệ, dữ liệu, cộng tác số)</li>
+        <li><strong>Cultivate Innovation Mindset</strong> (tò mò, sáng tạo, thích nghi)</li>
+        <li><strong>Transformation-Ready Workforce</strong> (3 phẩm chất: <em>digital skills, adaptability, guiding leadership</em>)</li>
+      </ol>
+    </div>
+    <div class="mini-card" style="--mc-top:#ffd6d6;">
+      <span class="mc-tag">6.3 • Sustainable Culture</span>
+      <h4>4 Hành vi củng cố lẫn nhau</h4>
+      <ul class="clean-list" style="margin-bottom:0;">
+        <li><strong>Openness to Change:</strong> Đón nhận cách làm mới.</li>
+        <li><strong>Collaboration &amp; Sharing:</strong> Chia sẻ dữ liệu liên phòng ban.</li>
+        <li><strong>Continuous Learning:</strong> Học từ phản hồi thực tế.</li>
+        <li><strong>Relentless Innovation:</strong> Thử nghiệm an toàn &amp; cải tiến liên tục.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="ch3-s7" class="chapter-section">
+  <div class="section-header">
+    <span class="section-num">07</span>
+    <h2>Putting It All Together — Roadmap của Hoi An Roasters</h2>
+  </div>
+  <div class="case-steps">
+    <div class="case-step"><div class="step-circle">1</div><div><strong>Shared Vision:</strong> Điền <em>Shared Vision Map</em> hướng tới nghi thức cà phê sáng dưới 2 phút, dựa trên lợi thế rang xay địa phương trong ngân sách SME.</div></div>
+    <div class="case-step"><div class="step-circle">2</div><div><strong>Priorities:</strong> Kết hợp <em>Problem Lens</em> (xếp hàng lâu) và <em>Opportunity Lens</em> (gói subscription) để viết P/O statement đo được tốc độ nhận đồ và đơn hàng lặp lại.</div></div>
+    <div class="case-step"><div class="step-circle">3</div><div><strong>Validation:</strong> Kiểm chứng <em>problem</em> → test màn hình giấy (<em>solution</em>) → thí điểm web form MVP tại 2 quán (<em>product</em>) → chứng minh lợi nhuận &amp; công suất barista (<em>business</em>).</div></div>
+    <div class="case-step"><div class="step-circle">4</div><div><strong>Governance:</strong> Sau khi chứng minh giá trị, đồng bộ <em>people, processes, technology, data</em> để nhân rộng 2 → 20 quán kèm vòng lặp đo lường hằng tháng.</div></div>
+    <div class="case-step"><div class="step-circle">5</div><div><strong>Capabilities:</strong> Song song nâng cấp <em>cloud &amp; data platform</em>, đào tạo <em>digital fluency &amp; data literacy</em> cho barista/quản lý, và thưởng cho phản hồi liên quán + thử nghiệm nhỏ.</div></div>
+  </div>
+</section>
+
+<section id="ch3-sources" class="chapter-section">
+  <div class="sticky note-sources">
+    <span class="sticky-title">📚 Sources &amp; Scope</span>
+    <ul class="clean-list" style="margin-bottom:0;">
+      <li><strong>Primary source:</strong> <em>Chương 3: Lộ trình chuyển đổi số</em> (Faculty of Business Administration, University of Economics – University of Danang, DUE, 2026).</li>
+      <li><strong>Referenced readings:</strong> Rogers, D. (2023), <em>The Digital Transformation Roadmap</em> (Columbia University Press); Raut, S. (2025), <em>Digital Transformation Best Practices</em> (BPB); Ris, K., &amp; Puvača, M. (2023), <em>Digital Transformation Handbook</em> (CRC Press).</li>
+      <li><strong>Limitations:</strong> Case <em>Hoi An Roasters</em> là tình huống giả định nối tiếp từ Chương 1–2.</li>
+    </ul>
+  </div>
+</section>
+
+
+    <div style="text-align:center; margin-top: 1.4rem;">
+      <button type="button" class="mark-next-btn" id="markAndNextBtn" data-next="./chapter-4-digital-maturity-assessment.html">
+        ✓ Đánh dấu đã đọc &amp; sang Ch 04 →
+      </button>
+    </div>
+
+    <nav class="chapter-footer-nav" aria-label="Điều hướng chương">
+      <a class="nav-card" href="./chapter-2-digital-transformation-strategy.html"><span class="label">← Chương trước</span><strong>Chapter 02: Digital Transformation Strategy</strong></a>
+      <a class="nav-card center" href="../index.html">
+        <span class="label">Mục lục tổng hợp</span>
+        <strong>🏠 Digital Transformation (5 Chapters)</strong>
+      </a>
+      <a class="nav-card right" href="./chapter-4-digital-maturity-assessment.html"><span class="label">Chương tiếp theo →</span><strong>Chapter 04: Digital Maturity Assessment</strong></a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    Digital Transformation Study Scrapbook (DUE, 2026) • Chapter 03: The Digital Transformation Roadmap • Self-contained Offline HTML
+  </footer>
+
+  <script>
+
+(function() {
+  const STORAGE_KEY = "scrapbook_digital_transformation_5ch_progress_v1";
+  const CHAPTER_ID = "ch3";
+
+  function loadProgress() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); }
+    catch { return {}; }
+  }
+  function saveProgress(data) {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); }
+    catch {}
+  }
+
+  // Sync "mark as read" checkbox
+  const toggle = document.getElementById("chapterDoneCheck");
+  const toggleWrap = document.getElementById("chapterDoneLabel");
+  const toggleText = document.getElementById("chapterDoneText");
+
+  function syncDoneUI(isDone) {
+    if (!toggle || !toggleWrap || !toggleText) return;
+    toggle.checked = isDone;
+    toggleWrap.classList.toggle("is-done", isDone);
+    toggleText.textContent = isDone ? "Đã đọc ✓" : "Đánh dấu đã đọc";
+  }
+
+  const prog = loadProgress();
+  syncDoneUI(Boolean(prog[CHAPTER_ID]));
+
+  if (toggle) {
+    toggle.addEventListener("change", () => {
+      const p = loadProgress();
+      p[CHAPTER_ID] = toggle.checked;
+      saveProgress(p);
+      syncDoneUI(toggle.checked);
+    });
+  }
+
+  const markNextBtn = document.getElementById("markAndNextBtn");
+  if (markNextBtn) {
+    markNextBtn.addEventListener("click", () => {
+      const p = loadProgress();
+      p[CHAPTER_ID] = true;
+      saveProgress(p);
+      syncDoneUI(true);
+      const href = markNextBtn.dataset.next;
+      if (href) window.location.href = href;
+    });
+  }
+
+  // Persist chapter learning goal checkboxes
+  document.querySelectorAll("[data-goal]").forEach((cb) => {
+    const key = STORAGE_KEY + "_goals_" + CHAPTER_ID + "_" + cb.dataset.goal;
+    try { cb.checked = localStorage.getItem(key) === "1"; } catch {}
+    cb.addEventListener("change", () => {
+      try { localStorage.setItem(key, cb.checked ? "1" : "0"); } catch {}
+    });
+  });
+
+  // Scroll progress bar
+  const fill = document.getElementById("scrollProgressFill");
+  function updateScroll() {
+    const doc = document.documentElement;
+    const max = doc.scrollHeight - doc.clientHeight;
+    const pct = max > 0 ? Math.min(100, Math.max(0, (doc.scrollTop / max) * 100)) : 0;
+    if (fill) fill.style.width = pct.toFixed(1) + "%";
+  }
+  window.addEventListener("scroll", updateScroll, { passive: true });
+  updateScroll();
+
+  // Scroll-spy for ToC pills
+  const pills = Array.from(document.querySelectorAll(".toc-pill"));
+  const sections = pills
+    .map((p) => document.querySelector(p.getAttribute("href")))
+    .filter(Boolean);
+
+  if ("IntersectionObserver" in window && sections.length) {
+    const io = new IntersectionObserver((entries) => {
+      const visible = entries.filter((e) => e.isIntersecting)
+        .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+      if (!visible.length) return;
+      const id = "#" + visible[0].target.id;
+      pills.forEach((p) => p.classList.toggle("active", p.getAttribute("href") === id));
+    }, { rootMargin: "-115px 0px -65% 0px", threshold: 0.01 });
+    sections.forEach((s) => io.observe(s));
+  }
+})();
+
+
+// Lab 3.1: Shared Vision Map Scratchpad
+const VM_KEY = "dt_ch3_vision_map_v1";
+const vmPresets = {
+  har: [
+    "Khách đi làm đô thị kỳ vọng đặt trước qua mobile, nhận không chạm và tích điểm cá nhân hóa.",
+    "Di sản rang xay địa phương mạnh & quán quen trung thành; giới hạn ngân sách so với chuỗi lớn.",
+    "Nghi thức cà phê sáng nhẹ nhàng & cá nhân hóa — nhận món dưới 2 phút, tăng đơn lặp lại hàng tuần.",
+    "Đặt nhanh & cá nhân hóa → tăng tần suất quay lại & giá trị đơn TB → tái đầu tư đổi mới."
+  ],
+  clear: ["", "", "", ""]
+};
+function loadVisionPreset(type) {
+  const arr = vmPresets[type];
+  [vm1, vm2, vm3, vm4].forEach((el, i) => { el.value = arr[i]; });
+  saveVM();
+}
+function saveVM() {
+  try { localStorage.setItem(VM_KEY, JSON.stringify([vm1.value, vm2.value, vm3.value, vm4.value])); } catch {}
+}
+try {
+  const saved = JSON.parse(localStorage.getItem(VM_KEY) || "null");
+  if (saved && saved.length === 4 && saved.some(Boolean)) [vm1, vm2, vm3, vm4].forEach((el, i) => el.value = saved[i]);
+  else loadVisionPreset("har");
+} catch { loadVisionPreset("har"); }
+[vm1, vm2, vm3, vm4].forEach(el => el.addEventListener("input", saveVM));
+
+// Lab 3.2: P/O Statement Builder
+const poCriteria = [
+  "1. Phrased as a question ('How might we...?')",
+  "2. Focused on an important problem/opportunity",
+  "3. Reflects customer or business perspective",
+  "4. Outcome-focused (không áp đặt sẵn giải pháp)",
+  "5. Open enough (mở cho nhiều giải pháp)",
+  "6. Narrow enough (cụ thể, khả thi)",
+  "7. Focused scope (không ôm đồm)",
+  "8. Measurable success (có KPI đo lường)"
+];
+const poWrap = document.getElementById("poChecks");
+poCriteria.forEach((c, idx) => {
+  const lbl = document.createElement("label");
+  lbl.style.cssText = "display:flex;gap:0.45rem;align-items:flex-start;background:#fbf8f1;border:1px solid #ddd5c4;padding:0.4rem 0.58rem;border-radius:6px;cursor:pointer;font-size:0.79rem;";
+  lbl.innerHTML = `<input type="checkbox" data-po="${idx}" style="margin-top:2px;accent-color:#1f5c41;" /><span>${c}</span>`;
+  poWrap.appendChild(lbl);
+});
+function loadPOPreset(kind) {
+  const checks = Array.from(poWrap.querySelectorAll("input"));
+  if (kind === "weak") {
+    poText.value = "Build a mobile app with AI recommendations.";
+    checks.forEach((cb, i) => cb.checked = (i === 1));
+  } else {
+    poText.value = "How might we help busy morning commuters in Da Nang and Hoi An receive their exact favorite coffee in under 2 minutes, increasing repeat weekly orders by 25%?";
+    checks.forEach(cb => cb.checked = true);
+  }
+  updatePOScore();
+}
+function updatePOScore() {
+  const checked = poWrap.querySelectorAll("input:checked").length;
+  let cls = "sp-bad", label = "Weak P/O — Dễ thiên kiến giải pháp";
+  if (checked >= 7) { cls = "sp-good"; label = "Strong P/O Statement!"; }
+  else if (checked >= 4) { cls = "sp-warn"; label = "Developing — Cần làm rõ KPI hoặc bỏ solution bias"; }
+  poScoreOut.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.4rem;">
+    <strong>Đạt ${checked} / 8 tiêu chí</strong><span class="status-pill ${cls}">${label}</span></div>`;
+}
+poWrap.addEventListener("change", updatePOScore);
+loadPOPreset("strong");
+
+// Lab 3.3: 4-Gate Venture Validation Simulator
+const gates = [
+  { name: "Gate 1: Problem Validation", state: "pass", risk: "Giải sai bài toán làm mọi giải pháp phía sau trật hướng (khách không thực sự thấy phiền vì chờ!).", ok: "Đã phỏng vấn khách đi làm buổi sáng & xác nhận hàng chờ >7 phút là điểm đau thật." },
+  { name: "Gate 2: Solution Validation", state: "pass", risk: "Đổ tiền code app phức tạp nhưng tính năng lại khó dùng hoặc không giải quyết điểm nghẽn.", ok: "Thử nghiệm luồng đặt trên màn hình giấy nhận phản hồi tốt từ khách & barista." },
+  { name: "Gate 3: Product Validation (MVP)", state: "pass", risk: "Tung sản phẩm hoàn chỉnh không ai muốn dùng trước khi đo hành vi quay lại thực tế.", ok: "Web form MVP tại 2 quán đạt tỷ lệ hài lòng & đặt lại cao." },
+  { name: "Gate 4: Business Validation", state: "pass", risk: "Nhân rộng mô hình lỗ quá sớm và đốt sạch tiền mặt khi mở ra 20 quán.", ok: "Xác nhận biên lợi nhuận ly cà phê & năng suất pha chế ổn định khi mở rộng." },
+];
+const gc = document.getElementById("gateControls");
+function renderGates() {
+  gc.innerHTML = "";
+  let skipped = [];
+  gates.forEach((g, idx) => {
+    if (g.state === "skip") skipped.push(g);
+    const row = document.createElement("div");
+    row.style.cssText = "display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;background:#fbf8f1;border:1px solid #ddd5c4;border-radius:7px;padding:0.55rem 0.78rem;";
+    row.innerHTML = `<strong style="font-size:0.86rem;">${g.name}</strong>
+      <div style="display:flex;gap:0.35rem;">
+        <button type="button" class="btn-chip ${g.state === 'pass' ? 'primary' : ''}" onclick="setGate(${idx},'pass')">✓ Đã kiểm chứng</button>
+        <button type="button" class="btn-chip ${g.state === 'skip' ? 'active' : ''}" style="${g.state === 'skip' ? 'background:#8a2936;border-color:#8a2936;color:#fff;' : ''}" onclick="setGate(${idx},'skip')">⚠ Bỏ qua (Skip)</button>
+      </div>`;
+    gc.appendChild(row);
+  });
+  if (!skipped.length) {
+    gateOut.innerHTML = `<span class="status-pill sp-good">Sẵn sàng Scale Rollout (2 → 10 → 20 quán)!</span><p style="margin-top:0.35rem;margin-bottom:0;">Cả 4 cổng đều có bằng chứng thực nghiệm. Rủi ro đã được giảm tối đa trước khi giải ngân lớn.</p>`;
+  } else {
+    gateOut.innerHTML = `<span class="status-pill sp-bad">Cảnh báo: Bỏ qua ${skipped.length} cổng kiểm chứng!</span><ul class="clean-list" style="margin-top:0.4rem;margin-bottom:0;">` +
+      skipped.map(s => `<li><strong>${s.name}:</strong> ${s.risk}</li>`).join("") + `</ul>`;
+  }
+}
+window.setGate = function(idx, st) { gates[idx].state = st; renderGates(); };
+renderGates();
+
+  </script>
+</body>
+</html>

@@ -1,0 +1,1488 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 05: Digitization & Internal Process Digitalization — Digital Transformation Scrapbook</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Patrick+Hand&display=swap" rel="stylesheet" />
+  <style>
+
+:root {
+  --paper: #fbf8f1;
+  --paper-card: #fffdf9;
+  --paper-soft: #f5efe3;
+  --ink: #2b2b2b;
+  --ink-muted: #5f5b52;
+  --line: #ddd5c4;
+  --line-strong: #c2b69d;
+  --dot: rgba(130, 118, 96, 0.21);
+
+  --mint: #d4f1e4;
+  --butter: #fef0b3;
+  --coral: #ffd6d6;
+  --sky: #d6ecff;
+  --lavender: #e6dcff;
+  --peach: #ffe3c8;
+  --sage: #e2f0cb;
+
+  --pin-red: #d94f4f;
+  --pin-blue: #3b82c4;
+  --pin-green: #3f9c6d;
+  --pin-amber: #d49617;
+
+  --shadow-card: 0 6px 16px rgba(64, 52, 34, 0.09), 0 2px 4px rgba(64, 52, 34, 0.05);
+  --shadow-hover: 0 12px 24px rgba(64, 52, 34, 0.13), 0 3px 8px rgba(64, 52, 34, 0.07);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(var(--dot) 1.2px, transparent 1.2px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.42), rgba(244, 239, 230, 0.38));
+  background-size: 24px 24px, 100% 100%;
+  color: var(--ink);
+  line-height: 1.68;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Sticky top navigation ribbon */
+.top-ribbon {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: rgba(251, 248, 241, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1.5px dashed var(--line);
+}
+.scroll-track {
+  height: 3.5px;
+  width: 100%;
+  background: rgba(221, 213, 196, 0.45);
+}
+.scroll-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--ch-accent-dark, #1f5c41);
+  transition: width 0.08s linear;
+}
+.ribbon-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0.55rem 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+.ribbon-left {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
+}
+.home-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  text-decoration: none;
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.04rem;
+  color: var(--ink);
+  background: var(--paper-card);
+  border: 1.5px solid var(--line);
+  border-radius: 6px;
+  padding: 0.22rem 0.68rem;
+  white-space: nowrap;
+  transition: background 0.18s, border-color 0.18s;
+}
+.home-btn:hover { background: var(--ch-accent, var(--butter)); border-color: var(--ink); }
+.ribbon-title {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.2rem;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ribbon-right {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.done-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--paper-card);
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  padding: 0.26rem 0.75rem;
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.2s;
+}
+.done-toggle input {
+  accent-color: var(--pin-green);
+  width: 14px;
+  height: 14px;
+  cursor: pointer;
+}
+.done-toggle.is-done {
+  background: var(--mint);
+  border-color: var(--pin-green);
+  color: #1f5c41;
+}
+.nav-mini {
+  text-decoration: none;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  padding: 0.24rem 0.55rem;
+  border-radius: 5px;
+  border: 1px solid transparent;
+  transition: all 0.15s;
+}
+.nav-mini:hover { color: var(--ink); background: var(--paper-soft); border-color: var(--line); }
+
+/* Floating ToC pill bar */
+.toc-bar {
+  position: sticky;
+  top: 49px;
+  z-index: 45;
+  background: rgba(255, 253, 249, 0.9);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid rgba(221, 213, 196, 0.75);
+}
+.toc-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0.42rem 1.2rem;
+  display: flex;
+  gap: 0.38rem;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.toc-pill {
+  flex-shrink: 0;
+  text-decoration: none;
+  font-size: 0.77rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  transition: all 0.18s;
+  white-space: nowrap;
+}
+.toc-pill:hover { color: var(--ink); background: var(--paper-soft); }
+.toc-pill.active {
+  color: var(--ch-accent-dark, var(--ink));
+  background: var(--ch-accent, var(--butter));
+  border-color: rgba(43, 43, 43, 0.16);
+}
+
+/* Main container */
+.page-wrap {
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 2.3rem 1.35rem 3.5rem;
+  flex: 1;
+}
+
+/* Hero Card */
+.hero-card {
+  position: relative;
+  background: var(--paper-card);
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
+  padding: 2.4rem 2.2rem 2rem;
+  margin-bottom: 2.2rem;
+  box-shadow: var(--shadow-card);
+  transform: rotate(-0.35deg);
+  transition: transform 0.25s ease;
+}
+.hero-card:hover { transform: rotate(0deg); }
+.hero-card::before, .hero-card::after {
+  content: "";
+  position: absolute;
+  top: -12px;
+  width: 112px;
+  height: 24px;
+  opacity: 0.86;
+  border-left: 2px dotted rgba(255, 255, 255, 0.82);
+  border-right: 2px dotted rgba(255, 255, 255, 0.82);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+  pointer-events: none;
+}
+.hero-card::before { left: 7%; background: var(--ch-tape, var(--butter)); transform: rotate(-3.5deg); }
+.hero-card::after { right: 7%; background: var(--ch-accent, var(--mint)); transform: rotate(3.2deg); }
+
+.hero-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  margin-bottom: 0.85rem;
+}
+.badge-hand {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.02rem;
+  background: var(--ch-accent, var(--mint));
+  color: var(--ch-accent-dark, var(--ink));
+  padding: 0.18rem 0.82rem;
+  border-radius: 4px;
+  border: 1px solid rgba(43, 43, 43, 0.1);
+}
+.badge-course {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  background: var(--paper-soft);
+  border: 1px solid var(--line);
+  padding: 0.18rem 0.65rem;
+  border-radius: 999px;
+}
+.hero-card h1 {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: clamp(2rem, 4.6vw, 2.9rem);
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--ink);
+  margin-bottom: 0.3rem;
+}
+.hero-sub {
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: var(--ch-accent-dark, var(--ink-muted));
+  margin-bottom: 1.15rem;
+}
+
+/* Abstract Overview Box */
+.abstract-box {
+  background: #f4f9fd;
+  border: 1.5px solid #c5dcf0;
+  border-left: 5px solid var(--pin-blue);
+  border-radius: 6px;
+  padding: 1.15rem 1.35rem;
+  margin-top: 1rem;
+  font-size: 0.92rem;
+}
+.abstract-box h3 {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.24rem;
+  font-weight: 400;
+  color: #1c4e80;
+  margin-bottom: 0.45rem;
+}
+.abstract-meta p { margin-bottom: 0.45rem; }
+.goal-list {
+  list-style: none;
+  margin-top: 0.5rem;
+  display: grid;
+  gap: 0.38rem;
+}
+.goal-list label {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  cursor: pointer;
+  line-height: 1.48;
+}
+.goal-list input[type="checkbox"] {
+  margin-top: 0.25rem;
+  accent-color: var(--pin-green);
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+.goal-list input:checked + span {
+  text-decoration: line-through;
+  color: var(--ink-muted);
+}
+
+/* Section blocks */
+.chapter-section {
+  scroll-margin-top: 104px;
+  margin-bottom: 2.6rem;
+}
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1.1rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 2px dashed var(--line);
+}
+.section-num {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.22rem;
+  background: var(--ch-accent, var(--butter));
+  color: var(--ch-accent-dark, var(--ink));
+  padding: 0.12rem 0.65rem;
+  border-radius: 6px;
+  border: 1px solid rgba(43, 43, 43, 0.12);
+  flex-shrink: 0;
+}
+.section-header h2 {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: clamp(1.5rem, 3vw, 1.92rem);
+  font-weight: 400;
+  color: var(--ink);
+  line-height: 1.2;
+}
+h3.sub-heading {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.38rem;
+  font-weight: 400;
+  color: var(--ink);
+  margin: 1.4rem 0 0.55rem;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+h3.sub-heading::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ch-accent-dark, var(--pin-blue));
+  flex-shrink: 0;
+}
+p.lead { font-size: 0.96rem; margin-bottom: 0.85rem; }
+ul.clean-list, ol.clean-list {
+  margin: 0.5rem 0 0.9rem 1.35rem;
+  font-size: 0.94rem;
+}
+ul.clean-list li, ol.clean-list li { margin-bottom: 0.42rem; }
+
+/* Scrapbook Paper Cards & Polaroids */
+.paper-card {
+  position: relative;
+  background: var(--paper-card);
+  border: 1.5px solid var(--line);
+  border-radius: 7px;
+  padding: 1.35rem 1.45rem;
+  box-shadow: var(--shadow-card);
+  margin-bottom: 1.2rem;
+}
+.paper-card.tape-top { padding-top: 1.65rem; margin-top: 1.15rem; }
+.washi-strip {
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  transform: translateX(-50%) rotate(var(--wtilt, -2deg));
+  width: 100px;
+  height: 22px;
+  background: var(--wcolor, var(--butter));
+  opacity: 0.85;
+  border-left: 2px dotted rgba(255, 255, 255, 0.78);
+  border-right: 2px dotted rgba(255, 255, 255, 0.78);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+  pointer-events: none;
+}
+
+.card-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+  gap: 1.15rem;
+  margin: 0.9rem 0 1.2rem;
+}
+.card-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.05rem;
+  margin: 0.9rem 0 1.2rem;
+}
+.card-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+  gap: 0.95rem;
+  margin: 0.9rem 0 1.2rem;
+}
+.mini-card {
+  position: relative;
+  background: var(--paper-card);
+  border: 1.5px solid var(--line);
+  border-top: 5px solid var(--mc-top, var(--butter));
+  border-radius: 6px;
+  padding: 1rem 1.05rem;
+  box-shadow: 0 3px 10px rgba(64, 52, 34, 0.06);
+  transition: transform 0.2s, box-shadow 0.2s;
+  font-size: 0.89rem;
+}
+.mini-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-hover);
+}
+.mini-card h4 {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.2rem;
+  font-weight: 400;
+  color: var(--ink);
+  margin-bottom: 0.35rem;
+  line-height: 1.22;
+}
+.mini-card .mc-tag {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding: 0.1rem 0.42rem;
+  border-radius: 4px;
+  background: var(--mc-top, var(--butter));
+  color: var(--ink);
+  margin-bottom: 0.38rem;
+}
+
+/* Sticky Notes & Callouts */
+.sticky {
+  position: relative;
+  border-radius: 4px;
+  padding: 1.08rem 1.25rem 1.05rem 1.3rem;
+  margin: 1.15rem 0 1.35rem;
+  font-size: 0.91rem;
+  box-shadow: 0 6px 14px rgba(70, 56, 30, 0.09);
+}
+.sticky::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: 24px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.24), inset -2px -2px 0 rgba(0, 0, 0, 0.18);
+}
+.sticky-title {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.18rem;
+  font-weight: 400;
+  margin-bottom: 0.25rem;
+  display: block;
+}
+.sticky.warning {
+  background: #fff1f1;
+  border: 1.5px solid #f2b7b7;
+  transform: rotate(-0.35deg);
+}
+.sticky.warning::before { background: var(--pin-red); }
+.sticky.warning .sticky-title { color: #8a2323; }
+
+.sticky.tip {
+  background: #fff9d6;
+  border: 1.5px solid #ecd982;
+  transform: rotate(0.35deg);
+}
+.sticky.tip::before { background: var(--pin-amber); }
+.sticky.tip .sticky-title { color: #6e4f05; }
+
+.sticky.info {
+  background: #eef9f3;
+  border: 1.5px solid #b5e0c9;
+  transform: rotate(-0.25deg);
+}
+.sticky.info::before { background: var(--pin-green); }
+.sticky.info .sticky-title { color: #1f5c41; }
+
+.sticky.note-sources {
+  background: #f5f2fc;
+  border: 1.5px solid #d5c7f2;
+  transform: rotate(0deg);
+}
+.sticky.note-sources::before { background: #6b4cb5; }
+.sticky.note-sources .sticky-title { color: #472d8f; }
+
+.sticky:hover { transform: rotate(0deg); transition: transform 0.2s; }
+
+/* Ruled Notebook Tables */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 0.9rem 0 1.25rem;
+  border-radius: 7px;
+  border: 1.5px solid var(--line);
+  background: var(--paper-card);
+  box-shadow: 0 4px 12px rgba(64, 52, 34, 0.06);
+}
+table.notebook-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.87rem;
+  min-width: 580px;
+}
+table.notebook-table thead th {
+  background: var(--ch-accent, var(--butter));
+  color: var(--ink);
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.07rem;
+  font-weight: 400;
+  text-align: left;
+  padding: 0.68rem 0.85rem;
+  border-bottom: 2px solid var(--line-strong);
+  letter-spacing: 0.01em;
+}
+table.notebook-table tbody td {
+  padding: 0.62rem 0.85rem;
+  border-bottom: 1px dashed #e2dac9;
+  vertical-align: top;
+}
+table.notebook-table tbody tr:nth-child(even) td {
+  background: rgba(251, 248, 241, 0.62);
+}
+table.notebook-table tbody tr:last-child td { border-bottom: none; }
+table.notebook-table tbody tr:hover td {
+  background: rgba(254, 240, 179, 0.22);
+}
+
+/* Diagram Frames */
+.diagram-frame {
+  position: relative;
+  background: #ffffff;
+  background-image:
+    linear-gradient(to right, rgba(221, 213, 196, 0.25) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(221, 213, 196, 0.25) 1px, transparent 1px);
+  background-size: 20px 20px;
+  border: 1.5px solid var(--line);
+  border-radius: 7px;
+  padding: 1.45rem 1rem 0.9rem;
+  margin: 1.15rem 0 1.4rem;
+  box-shadow: var(--shadow-card);
+  text-align: center;
+}
+.diagram-frame .diag-badge {
+  position: absolute;
+  top: -11px;
+  left: 16px;
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 0.94rem;
+  background: var(--ch-tape, var(--butter));
+  color: var(--ink);
+  padding: 0.08rem 0.68rem;
+  border-radius: 4px;
+  border: 1px solid rgba(43, 43, 43, 0.14);
+  transform: rotate(-1.5deg);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.07);
+}
+.diagram-frame svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+  max-width: 940px;
+}
+.diagram-caption {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 0.96rem;
+  color: var(--ink-muted);
+  margin-top: 0.55rem;
+}
+
+/* Formula Showcase */
+.formula-card {
+  background: #fffdf5;
+  border: 2px dashed var(--ch-accent-dark, #3b82c4);
+  border-radius: 8px;
+  padding: 1.15rem 1.4rem;
+  margin: 1rem 0 1.25rem;
+  text-align: center;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: clamp(0.95rem, 2.2vw, 1.18rem);
+  font-weight: 700;
+  color: var(--ch-accent-dark, var(--ink));
+}
+.formula-card small {
+  display: block;
+  font-family: "Be Vietnam Pro", sans-serif;
+  font-weight: 500;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  margin-top: 0.35rem;
+}
+
+/* Interactive Lab Box */
+.lab-box {
+  position: relative;
+  background: #fffef9;
+  border: 2px solid var(--ch-accent-dark, #3b82c4);
+  border-radius: 10px;
+  padding: 1.75rem 1.4rem 1.35rem;
+  margin: 1.4rem 0 1.8rem;
+  box-shadow: 0 8px 20px rgba(43, 43, 43, 0.08);
+}
+.lab-ribbon {
+  position: absolute;
+  top: -13px;
+  left: 18px;
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.05rem;
+  background: var(--ch-accent-dark, #1f5c41);
+  color: #fff;
+  padding: 0.14rem 0.88rem;
+  border-radius: 999px;
+  letter-spacing: 0.02em;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.16);
+}
+.lab-box h3 {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.45rem;
+  font-weight: 400;
+  margin-bottom: 0.25rem;
+  color: var(--ink);
+}
+.lab-desc {
+  font-size: 0.87rem;
+  color: var(--ink-muted);
+  margin-bottom: 1rem;
+}
+.btn-chip {
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 0.38rem 0.78rem;
+  border-radius: 6px;
+  border: 1.5px solid var(--line-strong);
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.btn-chip:hover { background: var(--ch-accent, var(--butter)); border-color: var(--ink); }
+.btn-chip.active, .btn-chip.primary {
+  background: var(--ch-accent-dark, var(--ink));
+  color: #fff;
+  border-color: var(--ch-accent-dark, var(--ink));
+}
+.btn-row { display: flex; flex-wrap: wrap; gap: 0.48rem; margin-bottom: 0.85rem; }
+
+.lab-output {
+  background: var(--paper-soft);
+  border: 1.5px dashed var(--line-strong);
+  border-radius: 7px;
+  padding: 0.95rem 1.05rem;
+  font-size: 0.89rem;
+}
+.slider-row {
+  display: grid;
+  grid-template-columns: 190px 1fr 62px;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 0.55rem;
+  font-size: 0.85rem;
+}
+.slider-row input[type="range"] {
+  width: 100%;
+  accent-color: var(--ch-accent-dark, #3b82c4);
+  cursor: pointer;
+}
+.slider-val {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-weight: 700;
+  text-align: right;
+  font-size: 0.83rem;
+}
+@media (max-width: 600px) {
+  .slider-row { grid-template-columns: 1fr 56px; }
+  .slider-row label { grid-column: 1 / -1; margin-bottom: -0.35rem; }
+}
+
+/* Status Pill */
+.status-pill {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.18rem 0.62rem;
+  border-radius: 999px;
+}
+.sp-good { background: #d4f1e4; color: #1f5c41; border: 1px solid #8fd1b2; }
+.sp-warn { background: #fef0b3; color: #6e5307; border: 1px solid #e6c656; }
+.sp-bad  { background: #ffd6d6; color: #8a2323; border: 1px solid #eb9f9f; }
+.sp-info { background: #d6ecff; color: #1b4f82; border: 1px solid #96c5f2; }
+
+/* Collapsible Details */
+details.note-fold {
+  background: var(--paper-card);
+  border: 1.5px solid var(--line);
+  border-radius: 7px;
+  margin: 0.85rem 0 1.1rem;
+  overflow: hidden;
+  box-shadow: 0 2px 7px rgba(64, 52, 34, 0.05);
+}
+details.note-fold summary {
+  cursor: pointer;
+  padding: 0.72rem 1.05rem;
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.14rem;
+  background: var(--paper-soft);
+  color: var(--ink);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+details.note-fold summary::-webkit-details-marker { display: none; }
+details.note-fold summary::after {
+  content: "+";
+  font-family: ui-monospace, monospace;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--ch-accent-dark, var(--ink-muted));
+}
+details.note-fold[open] summary::after { content: "−"; }
+details.note-fold .fold-body {
+  padding: 0.9rem 1.1rem 1rem;
+  border-top: 1px dashed var(--line);
+  font-size: 0.9rem;
+}
+
+/* Case Story Timeline Strip */
+.case-steps {
+  display: grid;
+  gap: 0.7rem;
+  margin: 0.8rem 0 1rem;
+}
+.case-step {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: 0.75rem;
+  align-items: start;
+  background: var(--paper-card);
+  border: 1.5px solid var(--line);
+  border-radius: 7px;
+  padding: 0.82rem 1rem;
+}
+.step-circle {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--ch-accent, var(--butter));
+  border: 1.5px solid var(--ch-accent-dark, var(--ink));
+  color: var(--ch-accent-dark, var(--ink));
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.12rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* Bottom chapter nav */
+.chapter-footer-nav {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.9rem;
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 2px dashed var(--line);
+}
+.nav-card {
+  text-decoration: none;
+  background: var(--paper-card);
+  border: 1.5px solid var(--line);
+  border-radius: 7px;
+  padding: 0.9rem 1.1rem;
+  color: var(--ink);
+  box-shadow: 0 3px 8px rgba(64, 52, 34, 0.06);
+  transition: transform 0.18s, border-color 0.18s, background 0.18s;
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+}
+.nav-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--ch-accent-dark, var(--ink));
+  background: var(--ch-accent, var(--butter));
+}
+.nav-card.center { text-align: center; justify-content: center; }
+.nav-card.right { text-align: right; }
+.nav-card span.label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+}
+.nav-card strong {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.2rem;
+  font-weight: 400;
+}
+
+footer.site-footer {
+  text-align: center;
+  padding: 1.35rem 1rem 1.8rem;
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.02rem;
+  color: var(--ink-muted);
+  border-top: 1.5px dashed var(--line);
+}
+
+code.inline-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.84em;
+  background: #f0e9db;
+  padding: 0.1rem 0.36rem;
+  border-radius: 4px;
+}
+
+.mark-next-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.8rem;
+  background: var(--ch-accent-dark, #1f5c41);
+  color: #fff;
+  border: none;
+  border-radius: 7px;
+  padding: 0.55rem 1.1rem;
+  font-family: inherit;
+  font-size: 0.87rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.14);
+  transition: transform 0.15s, opacity 0.15s;
+}
+.mark-next-btn:hover { transform: translateY(-2px); opacity: 0.94; }
+
+@media (max-width: 720px) {
+  .hero-card { padding: 1.9rem 1.2rem 1.5rem; transform: none; }
+  .sticky { transform: none; }
+  .ribbon-title { display: none; }
+  .toc-bar { top: 47px; }
+  .page-wrap { padding: 1.6rem 0.95rem 2.8rem; }
+}
+@media print {
+  .top-ribbon, .toc-bar, .lab-box, .chapter-footer-nav { display: none !important; }
+  body { background: #fff; }
+  .paper-card, .hero-card, .diagram-frame { box-shadow: none; transform: none; }
+}
+
+    :root {
+      --ch-accent: #e6dcff;
+      --ch-accent-dark: #472d8f;
+      --ch-tape: #ffe3c8;
+    }
+
+  </style>
+</head>
+<body>
+  <header class="top-ribbon">
+    <div class="scroll-track"><div class="scroll-fill" id="scrollProgressFill"></div></div>
+    <div class="ribbon-inner">
+      <div class="ribbon-left">
+        <a class="home-btn" href="../index.html">← Trang chủ</a>
+        <span class="ribbon-title">Chapter 05 • Số hóa & Số hóa quy trình nội bộ</span>
+      </div>
+      <div class="ribbon-right">
+        <a class="nav-mini" href="./chapter-4-digital-maturity-assessment.html">← Ch 04</a>
+        
+        <label class="done-toggle" id="chapterDoneLabel">
+          <input type="checkbox" id="chapterDoneCheck" />
+          <span id="chapterDoneText">Đánh dấu đã đọc</span>
+        </label>
+      </div>
+    </div>
+  </header>
+
+  <nav class="toc-bar" aria-label="Mục lục nhanh chương">
+    <div class="toc-inner">
+      <a class="toc-pill" href="#ch5-s1">1. Big Picture</a>
+<a class="toc-pill" href="#ch5-s2">2. Digitization & ADC</a>
+<a class="toc-pill" href="#ch5-lab1">Lab: ADC Simulator</a>
+<a class="toc-pill" href="#ch5-lab2">Lab: Binary Text</a>
+<a class="toc-pill" href="#ch5-s3">3. OM 4.0</a>
+<a class="toc-pill" href="#ch5-s4">4. Core Functions</a>
+<a class="toc-pill" href="#ch5-lab3">Lab: Back-Office</a>
+<a class="toc-pill" href="#ch5-s5">5. Putting It Together</a>
+<a class="toc-pill" href="#ch5-sources">Sources</a>
+    </div>
+  </nav>
+
+  <main class="page-wrap">
+    
+<section class="hero-card">
+  <div class="hero-badges">
+    <span class="badge-hand">Chapter 05 • Số hóa &amp; OM 4.0</span>
+    <span class="badge-course">Digital Transformation • DUE (2026)</span>
+  </div>
+  <h1>Digitization &amp; Internal Process Digitalization</h1>
+  <div class="hero-sub">Số hóa dữ liệu và Số hóa quy trình quản trị nội bộ — Từ tín hiệu tương tự đến OM 4.0</div>
+
+  <div class="abstract-box">
+    <h3>📌 Chapter Overview (Tóm lược chương)</h3>
+    <div class="abstract-meta">
+      <p><strong>Central Question:</strong> Làm thế nào tổ chức chuyển hồ sơ giấy và tín hiệu tương tự thành dữ liệu số có cấu trúc — rồi tái thiết kế các hoạt động nội bộ cốt lõi (<em>production, supply chain, HR, accounting &amp; finance, customer experience</em>) cho kỷ nguyên số?</p>
+      <p><strong>You should already know:</strong> Các cấp độ trưởng thành số, DMMs (<em>MAX DMM, Vietnam DBI</em>) và cách nguồn lực hữu hình/vô hình/nhân lực kết hợp thành DTC (từ Chương 1–4).</p>
+      <p><strong>By the end, you can:</strong></p>
+    </div>
+    <ul class="goal-list">
+      <li><label><input type="checkbox" data-goal="g1" /><span>Giải thích <strong>digitization</strong>, luồng <strong>Analog-to-Digital Conversion (ADC)</strong>, 4 loại dữ liệu số hóa, cùng lợi ích &amp; rủi ro đi kèm.</span></label></li>
+      <li><label><input type="checkbox" data-goal="g2" /><span>Mô tả <strong>Operations Management 4.0 (OM 4.0)</strong>, 4 đặc trưng lõi, các công nghệ kích hoạt và cách nó tái cấu trúc vận hành &amp; mô hình kinh doanh.</span></label></li>
+      <li><label><input type="checkbox" data-goal="g3" /><span>Phân tích cách <strong>digital supply chains</strong>, <strong>Digital HR</strong>, <strong>digital accounting &amp; finance</strong> và <strong>digital customer experience</strong> nâng cao hiệu suất, minh bạch và giá trị.</span></label></li>
+    </ul>
+  </div>
+</section>
+
+    
+<section id="ch5-s1" class="chapter-section">
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <h2>The Big Picture — Thu hẹp khoảng cách Front-Office &amp; Back-Office</h2>
+  </div>
+  <div class="paper-card tape-top" style="--wcolor:#ffe3c8; --wtilt:-1.6deg;">
+    <div class="washi-strip"></div>
+    <p class="lead">Qua đợt kiểm tra trưởng thành số ở Chương 4, <strong>Hoi An Roasters</strong> <em>(giả định)</em> phát hiện khoảng cách rõ rệt: ứng dụng đặt hàng cho khách (<em>front-office</em>) đang tiến tới Level 3 (<em>Forming</em>), trong khi <strong>back-office</strong> — hóa đơn giấy của nhà cung cấp, nhật ký rang viết tay, lịch ca trực Excel rời rạc và phiếu kho giấy — vẫn kẹt ở Levels 1–2.</p>
+    <p class="lead" style="margin-bottom:0;">Trước khi tự động hóa hay chạy AI toàn doanh nghiệp, tổ chức phải làm chủ 2 bước nền móng: <strong>(1) Digitization (Số hóa):</strong> biến tài liệu vật lý &amp; tín hiệu tương tự thành dữ liệu số có cấu trúc; và <strong>(2) Internal Process Digitalization (Số hóa quy trình quản trị nội bộ):</strong> dùng dữ liệu số + công nghệ Industry 4.0 tái thiết kế sản xuất, chuỗi cung ứng, nhân sự, kế toán-tài chính và trải nghiệm khách hàng.</p>
+  </div>
+
+  <div class="diagram-frame">
+    <span class="diag-badge">Sơ đồ 5.1 • Roadmap Chương 5</span>
+    <svg viewBox="0 0 860 118" role="img" aria-label="Roadmap Chương 5">
+      <defs><marker id="c5Arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#472d8f"/></marker></defs>
+      <g font-family="Be Vietnam Pro, sans-serif">
+        <rect x="8" y="18" width="194" height="78" rx="8" fill="#e6dcff" stroke="#472d8f" stroke-width="1.6"/>
+        <text x="105" y="45" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="14" fill="#472d8f">2. Digitization Basics</text>
+        <text x="105" y="65" text-anchor="middle" font-size="9.8">Physical → Digital, ADC,</text><text x="105" y="80" text-anchor="middle" font-size="9.8">4 Types, Benefits &amp; Risks</text>
+        <line x1="204" y1="57" x2="220" y2="57" stroke="#472d8f" stroke-width="2" marker-end="url(#c5Arr)"/>
+
+        <rect x="223" y="18" width="194" height="78" rx="8" fill="#d6ecff" stroke="#1b4f82" stroke-width="1.6"/>
+        <text x="320" y="45" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="14" fill="#1b4f82">3. OM 4.0</text>
+        <text x="320" y="65" text-anchor="middle" font-size="9.8">Smart Factory, Ecosystem,</text><text x="320" y="80" text-anchor="middle" font-size="9.8">Process Restructuring</text>
+        <line x1="419" y1="57" x2="435" y2="57" stroke="#472d8f" stroke-width="2" marker-end="url(#c5Arr)"/>
+
+        <rect x="438" y="18" width="194" height="78" rx="8" fill="#ffe3c8" stroke="#8a4b14" stroke-width="1.6"/>
+        <text x="535" y="45" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="14" fill="#8a4b14">4. Core Functions</text>
+        <text x="535" y="65" text-anchor="middle" font-size="9.8">Supply Chain, HR,</text><text x="535" y="80" text-anchor="middle" font-size="9.8">Accounting/Finance &amp; CX</text>
+        <line x1="634" y1="57" x2="650" y2="57" stroke="#472d8f" stroke-width="2" marker-end="url(#c5Arr)"/>
+
+        <rect x="653" y="18" width="198" height="78" rx="8" fill="#d4f1e4" stroke="#1f5c41" stroke-width="1.6"/>
+        <text x="752" y="45" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="14" fill="#1f5c41">5. Back-Office Upgrade</text>
+        <text x="752" y="65" text-anchor="middle" font-size="9.8">Hoi An Roasters</text><text x="752" y="80" text-anchor="middle" font-size="9.8">End-to-End Integration</text>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<section id="ch5-s2" class="chapter-section">
+  <div class="section-header">
+    <span class="section-num">02</span>
+    <h2>Digitization Fundamentals — Nền tảng số hóa</h2>
+  </div>
+
+  <h3 class="sub-heading">2.1. What Is Digitization? (4 Bước chuyển đổi)</h3>
+  <p class="lead"><strong>Digitization</strong> là giai đoạn đầu tiên trong hành trình chuyển đổi số doanh nghiệp: chuyển đổi dạng thức vật lý (<em>chứng từ, hóa đơn giấy, hợp đồng, hồ sơ lưu trữ, ảnh/âm thanh</em>) sang dữ liệu số hóa có cấu trúc để đưa vào quy trình kinh doanh:</p>
+  <div class="card-grid-4">
+    <div class="mini-card" style="--mc-top:#f5efe3;"><span class="mc-tag">Step 1</span><h4>Physical Form</h4><p>Hồ sơ giấy, hóa đơn in, hợp đồng, hình ảnh hoặc âm thanh.</p></div>
+    <div class="mini-card" style="--mc-top:#fef0b3;"><span class="mc-tag">Step 2</span><h4>Conversion</h4><p>Quét (scan), nhập liệu, mã hóa và chuẩn hóa định dạng.</p></div>
+    <div class="mini-card" style="--mc-top:#d6ecff;"><span class="mc-tag">Step 3</span><h4>Digital Data</h4><p>Dữ liệu có cấu trúc, máy tính đọc được và sẵn sàng xử lý.</p></div>
+    <div class="mini-card" style="--mc-top:#d4f1e4;"><span class="mc-tag">Step 4</span><h4>Store &amp; Exploit</h4><p>Lưu trữ dễ, tìm nhanh, ít thất lạc và sinh giá trị mới.</p></div>
+  </div>
+
+  <h3 class="sub-heading">2.2. From Analog Signals to Digital Data (ADC)</h3>
+  <p class="lead">Ở mức kỹ thuật, số hóa chuyển đổi <strong>analog signal (tín hiệu tương tự liên tục)</strong> thành <strong>digital data (dữ liệu số rời rạc dạng nhị phân 0 và 1)</strong> để máy tính lưu trữ, xử lý và truyền đi tin cậy:</p>
+  <div class="diagram-frame">
+    <span class="diag-badge">Sơ đồ 5.2 • Analog-to-Digital Conversion (ADC)</span>
+    <svg viewBox="0 0 840 132" role="img" aria-label="Sơ đồ chuyển đổi tín hiệu analog sang số nhị phân">
+      <defs><marker id="adcArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#472d8f"/></marker></defs>
+      <g font-family="Be Vietnam Pro, sans-serif">
+        <!-- Analog panel -->
+        <rect x="14" y="12" width="236" height="108" rx="8" fill="#fff7ed" stroke="#8a4b14" stroke-width="1.6"/>
+        <text x="132" y="32" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="14" fill="#8a4b14">1. Analog Signal (Continuous)</text>
+        <line x1="34" y1="74" x2="232" y2="74" stroke="#c2b69d" stroke-width="1" stroke-dasharray="3 2"/>
+        <path d="M34,74 C56,30 82,30 104,74 C126,112 152,112 174,74 C194,38 214,38 232,74" fill="none" stroke="#d95f02" stroke-width="2.6"/>
+        <text x="132" y="110" text-anchor="middle" font-size="9.5" fill="#5f5b52">Sóng liên tục theo thời gian</text>
+
+        <line x1="254" y1="66" x2="288" y2="66" stroke="#472d8f" stroke-width="2.2" marker-end="url(#adcArr)"/>
+
+        <!-- ADC panel -->
+        <rect x="292" y="20" width="246" height="92" rx="8" fill="#e6dcff" stroke="#472d8f" stroke-width="1.8"/>
+        <text x="415" y="50" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="16" fill="#472d8f">2. ADC Converter</text>
+        <text x="415" y="72" text-anchor="middle" font-size="10.8" font-weight="600" fill="#2b2b2b">Sampling &amp; Encoding</text>
+        <text x="415" y="92" text-anchor="middle" font-size="9.8" fill="#5f5b52">Lấy mẫu → lượng tử hóa → mã hóa</text>
+
+        <line x1="542" y1="66" x2="576" y2="66" stroke="#472d8f" stroke-width="2.2" marker-end="url(#adcArr)"/>
+
+        <!-- Digital panel -->
+        <rect x="580" y="12" width="246" height="108" rx="8" fill="#eef9f3" stroke="#1f5c41" stroke-width="1.6"/>
+        <text x="703" y="32" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="14" fill="#1f5c41">3. Digital Data (Binary 0 &amp; 1)</text>
+        <polyline points="602,86 602,52 624,52 624,86 646,86 646,52 668,52 668,86 690,86 690,86 712,86 712,52 734,52 734,86 756,86 756,52 778,52 778,52 800,52 800,86" fill="none" stroke="#1f5c41" stroke-width="2.4"/>
+        <text x="703" y="109" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#1f5c41">1011010011</text>
+      </g>
+    </svg>
+  </div>
+  <ul class="clean-list">
+    <li><strong>Dễ lưu trữ &amp; xử lý:</strong> Phần cứng điện tử nhận diện rất tin cậy 2 trạng thái rời rạc (<code class="inline-code">0</code> và <code class="inline-code">1</code>).</li>
+    <li><strong>Ít nhiễu, chính xác &amp; bền vững:</strong> Không bị méo dạng theo thời gian như tín hiệu analog.</li>
+    <li><strong>Truyền tải nhanh:</strong> Dữ liệu số đi qua mạng nhanh hơn nhiều với mức suy hao tín hiệu cực thấp.</li>
+  </ul>
+
+  <h3 class="sub-heading">2.3. Four Types of Digitizable Data</h3>
+  <div class="table-wrap">
+    <table class="notebook-table">
+      <thead><tr><th style="width:27%;">Data Category</th><th style="width:36%;">Examples</th><th style="width:37%;">Typical Business Use</th></tr></thead>
+      <tbody>
+        <tr><td><strong>1. Numbers and Characters</strong></td><td>Văn bản, chữ cái, số, biểu mẫu, hồ sơ, mã ID</td><td>Hóa đơn, hợp đồng, hồ sơ nhân sự, CSDL khách hàng</td></tr>
+        <tr><td><strong>2. Signals and Waveforms</strong></td><td>Âm thanh, giọng nói, tín hiệu cảm biến, phép đo liên tục</td><td>Cảm biến nhiệt độ IoT, lệnh giọng nói, cảm biến chất lượng</td></tr>
+        <tr><td><strong>3. Images and Video</strong></td><td>Ảnh chụp, tài liệu scan, luồng video</td><td>Giám sát an ninh, kiểm tra ngoại quan, nội dung marketing</td></tr>
+        <tr><td><strong>4. Volumetric and Interactive</strong></td><td>Mô hình 3D, không gian số, ứng dụng tương tác, mô phỏng</td><td>Digital twins, bố trí cửa hàng ảo, game đào tạo</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="sub-heading">2.4. Benefits &amp; Risks of Digitization</h3>
+  <div class="table-wrap">
+    <table class="notebook-table">
+      <thead><tr><th style="width:50%;">Key Benefits (6 Lợi ích)</th><th style="width:50%;">Key Risks &amp; Challenges (6 Rủi ro)</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Increased accessibility:</strong> Truy cập dữ liệu nhanh mọi lúc mọi nơi.</td><td><strong>High initial costs:</strong> Chi phí đầu tư công nghệ, hạ tầng, đào tạo ban đầu cao.</td></tr>
+        <tr><td><strong>Higher productivity:</strong> Xử lý nhanh hơn, giảm việc thủ công.</td><td><strong>Cybersecurity threats:</strong> Rủi ro tấn công, rò rỉ dữ liệu nếu bảo mật yếu.</td></tr>
+        <tr><td><strong>Lower costs:</strong> Tiết kiệm lưu trữ, in ấn và chi phí vận hành.</td><td><strong>Data loss:</strong> Lỗi hệ thống hoặc thao tác sai làm mất dữ liệu quan trọng.</td></tr>
+        <tr><td><strong>Stronger data security:</strong> Lưu trữ an toàn hơn, dễ backup &amp; kiểm soát.</td><td><strong>Technology dependency:</strong> Sự cố gián đoạn mạng/server làm đình trệ vận hành.</td></tr>
+        <tr><td><strong>Better collaboration:</strong> Dễ chia sẻ và làm việc nhóm hiệu quả.</td><td><strong>Digital divide:</strong> Khoảng cách kỹ năng &amp; tiếp cận công nghệ làm chậm áp dụng.</td></tr>
+        <tr><td><strong>Competitive advantage:</strong> Đổi mới nhanh hơn, kết quả kinh doanh tốt hơn.</td><td><strong>Legal &amp; ethical compliance:</strong> Phải tuân thủ luật dữ liệu và dùng dữ liệu có trách nhiệm.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="sticky warning">
+    <span class="sticky-title">⚠️ Don't confuse digitization with security</span>
+    Đưa hồ sơ giấy lên cloud giải quyết được rủi ro thất lạc vật lý, nhưng mở ra rủi ro <strong>cybersecurity</strong> và <strong>outage</strong> (mất kết nối). Phải thiết kế backup, phân quyền và tuân thủ pháp lý ngay từ ngày đầu.
+  </div>
+</section>
+
+<section id="ch5-lab1" class="chapter-section">
+  <div class="lab-box">
+    <span class="lab-ribbon">🧪 Interactive Lab 5.1</span>
+    <h3>Live Analog-to-Digital Conversion (ADC) Wave Simulator</h3>
+    <p class="lab-desc">Mô phỏng tín hiệu cảm biến nhiệt độ máy rang / tủ sữa tại <strong>Hoi An Roasters</strong>. Tăng/giảm <strong>Sampling Rate</strong> và <strong>Bit Depth</strong> để quan sát đường bậc thang số hóa, chuỗi bit nhị phân sinh ra và sai số lượng tử hóa!</p>
+    <div class="slider-row"><label for="adcSamples">Sampling Rate (Số mẫu)</label><input type="range" id="adcSamples" min="4" max="24" value="10" /><span class="slider-val" id="adcSamplesV">10 mẫu</span></div>
+    <div class="slider-row"><label for="adcBits">Bit Depth (Độ phân giải)</label><input type="range" id="adcBits" min="2" max="4" value="3" /><span class="slider-val" id="adcBitsV">3-bit (8 mức)</span></div>
+    <div style="background:#fff;border:1.5px solid #ddd5c4;border-radius:8px;padding:0.65rem;margin-bottom:0.65rem;">
+      <svg id="adcSvg" viewBox="0 0 680 210" style="width:100%;height:auto;display:block;" role="img" aria-label="Mô phỏng sóng ADC trực quan"></svg>
+    </div>
+    <div class="lab-output" id="adcOut"></div>
+  </div>
+</section>
+
+<section id="ch5-lab2" class="chapter-section">
+  <div class="lab-box">
+    <span class="lab-ribbon">🧪 Interactive Lab 5.2</span>
+    <h3>Binary Text Encoder (Numbers &amp; Characters → 0s &amp; 1s)</h3>
+    <p class="lab-desc">Gõ một từ ngắn (ví dụ tên quán hoặc đồ uống) để xem máy tính mã hóa ký tự thành các byte nhị phân 8-bit như thế nào.</p>
+    <input type="text" id="binInput" value="HOI AN" maxlength="14" style="width:100%;max-width:340px;padding:0.5rem 0.75rem;border:1.5px solid #c2b69d;border-radius:6px;font-family:ui-monospace,monospace;font-size:0.95rem;margin-bottom:0.65rem;" />
+    <div class="lab-output" id="binOut" style="font-family:ui-monospace,monospace;word-break:break-word;"></div>
+  </div>
+</section>
+
+<section id="ch5-s3" class="chapter-section">
+  <div class="section-header">
+    <span class="section-num">03</span>
+    <h2>Operations Management 4.0 (OM 4.0)</h2>
+  </div>
+  <p class="lead"><strong>Traditional Operations Management (OM)</strong> quản trị chu trình chuyển hóa <code class="inline-code">Inputs → Processes → Outputs</code>. <strong>OM 4.0</strong> tích hợp trực tiếp công nghệ Industry 4.0 và chuyển đổi số vào chu trình này — kết hợp <strong>technology + data + people</strong> qua <strong>4 đặc trưng lõi</strong>:</p>
+  <div class="card-grid-4">
+    <div class="mini-card" style="--mc-top:#d6ecff;"><h4>1. End-to-End Digitalization</h4><p>Chuẩn hóa và số hóa dữ liệu, quy trình xuyên suốt để minh bạch &amp; hiệu quả.</p></div>
+    <div class="mini-card" style="--mc-top:#d4f1e4;"><h4>2. Hyper-Connectivity</h4><p>Kết nối thiết bị, hệ thống và đối tác thời gian thực, mọi lúc mọi nơi.</p></div>
+    <div class="mini-card" style="--mc-top:#fef0b3;"><h4>3. Human–Machine–System</h4><p>Hài hòa con người, máy móc và nền tảng số để thực thi tối ưu.</p></div>
+    <div class="mini-card" style="--mc-top:#e6dcff;"><h4>4. Stakeholder Value</h4><p>Tối đa giá trị bền vững cho doanh nghiệp, khách hàng, nhân viên &amp; cộng đồng.</p></div>
+  </div>
+
+  <div class="diagram-frame">
+    <span class="diag-badge">Sơ đồ 5.3 • OM 4.0: 6 Enabling Technologies → 5 Smart Applications</span>
+    <svg viewBox="0 0 880 188" role="img" aria-label="Sơ đồ 6 công nghệ nền tảng và 5 ứng dụng thông minh OM 4.0">
+      <g font-family="Be Vietnam Pro, sans-serif">
+        <text x="165" y="20" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="14" fill="#1b4f82">6 Enabling Technologies</text>
+        <rect x="20" y="30" width="136" height="40" rx="6" fill="#d6ecff" stroke="#1b4f82" stroke-width="1.4"/><text x="88" y="54" text-anchor="middle" font-size="10.2" font-weight="600">IoT &amp; Sensors</text>
+        <rect x="168" y="30" width="136" height="40" rx="6" fill="#d6ecff" stroke="#1b4f82" stroke-width="1.4"/><text x="236" y="54" text-anchor="middle" font-size="10.2" font-weight="600">AI</text>
+        <rect x="20" y="80" width="136" height="40" rx="6" fill="#d6ecff" stroke="#1b4f82" stroke-width="1.4"/><text x="88" y="104" text-anchor="middle" font-size="10.2" font-weight="600">CPS (Cyber-Physical)</text>
+        <rect x="168" y="80" width="136" height="40" rx="6" fill="#d6ecff" stroke="#1b4f82" stroke-width="1.4"/><text x="236" y="104" text-anchor="middle" font-size="10.2" font-weight="600">Big Data Analytics</text>
+        <rect x="20" y="130" width="136" height="40" rx="6" fill="#d6ecff" stroke="#1b4f82" stroke-width="1.4"/><text x="88" y="154" text-anchor="middle" font-size="10.2" font-weight="600">Digital Twin</text>
+        <rect x="168" y="130" width="136" height="40" rx="6" fill="#d6ecff" stroke="#1b4f82" stroke-width="1.4"/><text x="236" y="154" text-anchor="middle" font-size="10.2" font-weight="600">Blockchain &amp; Cloud</text>
+
+        <!-- Bridge -->
+        <rect x="342" y="66" width="102" height="66" rx="33" fill="#fef0b3" stroke="#6e5307" stroke-width="2"/>
+        <text x="393" y="96" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="16" fill="#6e5307">OM 4.0</text>
+        <text x="393" y="113" text-anchor="middle" font-size="9" fill="#2b2b2b">Tech+Data+People</text>
+        <line x1="306" y1="99" x2="340" y2="99" stroke="#6e5307" stroke-width="2"/>
+        <line x1="446" y1="99" x2="480" y2="99" stroke="#6e5307" stroke-width="2"/>
+
+        <text x="670" y="20" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="14" fill="#1f5c41">5 Smart Applications</text>
+        <rect x="484" y="28" width="376" height="26" rx="5" fill="#d4f1e4" stroke="#1f5c41" stroke-width="1.3"/><text x="672" y="45" text-anchor="middle" font-size="10"><strong>Smart Products</strong> — Giám sát dùng, phản hồi &amp; tự quyết</text>
+        <rect x="484" y="60" width="376" height="26" rx="5" fill="#d4f1e4" stroke="#1f5c41" stroke-width="1.3"/><text x="672" y="77" text-anchor="middle" font-size="10"><strong>Smart Factory / Production</strong> — Tự động, linh hoạt, tự tối ưu</text>
+        <rect x="484" y="92" width="376" height="26" rx="5" fill="#d4f1e4" stroke="#1f5c41" stroke-width="1.3"/><text x="672" y="109" text-anchor="middle" font-size="10"><strong>Smart Supply Chain</strong> — Minh bạch real-time &amp; phối hợp chặt</text>
+        <rect x="484" y="124" width="376" height="26" rx="5" fill="#d4f1e4" stroke="#1f5c41" stroke-width="1.3"/><text x="672" y="141" text-anchor="middle" font-size="10"><strong>Smart Working</strong> — Con người + công cụ số tăng hiệu suất</text>
+        <rect x="484" y="156" width="376" height="26" rx="5" fill="#d4f1e4" stroke="#1f5c41" stroke-width="1.3"/><text x="672" y="173" text-anchor="middle" font-size="10"><strong>Smart Services</strong> — Dự báo, truy xuất &amp; giám sát từ xa</text>
+      </g>
+    </svg>
+  </div>
+
+  <h3 class="sub-heading">3.3. Restructuring Internal Operations &amp; Business Models</h3>
+  <div class="card-grid-2">
+    <div class="mini-card" style="--mc-top:#ffe3c8;">
+      <h4>Internal Operations</h4>
+      <ul class="clean-list" style="margin-bottom:0;">
+        <li><strong>Production &amp; labor:</strong> CPS, IoT, AI, <em>AGVs</em> và Digital Twins giảm lao động thủ công lặp lại, nâng vai trò con người lên giám sát &amp; phân tích.</li>
+        <li><strong>Decentralization:</strong> Cloud &amp; <em>Additive Manufacturing (3D printing)</em> cho phép sản xuất gần thị trường, bảo trì từ xa và linh hoạt cao.</li>
+        <li><strong>Design &amp; prototyping:</strong> In 3D cắt giảm thời gian và chi phí phát triển mẫu.</li>
+      </ul>
+    </div>
+    <div class="mini-card" style="--mc-top:#e6dcff;">
+      <h4>Supply Chain &amp; Market Links</h4>
+      <ul class="clean-list" style="margin-bottom:0;">
+        <li><strong>Transactions &amp; control:</strong> Blockchain, IoT, RFID &amp; AI hạ chi phí giao dịch, tăng minh bạch &amp; truy xuất nguồn gốc.</li>
+        <li><strong>Monitoring:</strong> Digital Twins theo dõi sức khỏe hệ thống trực tiếp.</li>
+        <li><strong>Relationships:</strong> AI, BDA &amp; Blockchain nâng cấp mua hàng, dự báo nhu cầu &amp; phối hợp nhà cung cấp.</li>
+        <li><strong>Customers:</strong> AI, IoT &amp; social platforms tạo tương tác online–offline trực tiếp.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="ch5-s4" class="chapter-section">
+  <div class="section-header">
+    <span class="section-num">04</span>
+    <h2>Digitalizing Core Internal Management Functions</h2>
+  </div>
+
+  <h3 class="sub-heading">4.1. Digital Supply Chain</h3>
+  <div class="diagram-frame">
+    <span class="diag-badge">Sơ đồ 5.4 • End-to-End Digital Supply Chain Flow</span>
+    <svg viewBox="0 0 840 94" role="img" aria-label="Chuỗi cung ứng số liên thông 5 khâu">
+      <defs><marker id="scArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#8a4b14"/></marker></defs>
+      <g font-family="Be Vietnam Pro, sans-serif">
+        <rect x="8" y="20" width="142" height="50" rx="8" fill="#ffe3c8" stroke="#8a4b14" stroke-width="1.5"/><text x="79" y="50" text-anchor="middle" font-size="11.5" font-weight="700">Suppliers</text>
+        <line x1="152" y1="45" x2="176" y2="45" stroke="#8a4b14" stroke-width="2" marker-end="url(#scArr)"/>
+        <rect x="179" y="20" width="142" height="50" rx="8" fill="#fef0b3" stroke="#6e5307" stroke-width="1.5"/><text x="250" y="50" text-anchor="middle" font-size="11.5" font-weight="700">Production</text>
+        <line x1="323" y1="45" x2="347" y2="45" stroke="#8a4b14" stroke-width="2" marker-end="url(#scArr)"/>
+        <rect x="350" y="20" width="142" height="50" rx="8" fill="#d6ecff" stroke="#1b4f82" stroke-width="1.5"/><text x="421" y="50" text-anchor="middle" font-size="11.5" font-weight="700">Warehousing</text>
+        <line x1="494" y1="45" x2="518" y2="45" stroke="#8a4b14" stroke-width="2" marker-end="url(#scArr)"/>
+        <rect x="521" y="20" width="142" height="50" rx="8" fill="#e6dcff" stroke="#472d8f" stroke-width="1.5"/><text x="592" y="50" text-anchor="middle" font-size="11.5" font-weight="700">Distribution</text>
+        <line x1="665" y1="45" x2="689" y2="45" stroke="#8a4b14" stroke-width="2" marker-end="url(#scArr)"/>
+        <rect x="692" y="20" width="140" height="50" rx="8" fill="#d4f1e4" stroke="#1f5c41" stroke-width="1.5"/><text x="762" y="50" text-anchor="middle" font-size="11.5" font-weight="700">Customers</text>
+      </g>
+    </svg>
+    <div class="diagram-caption">4 trụ cột: <strong>Integration</strong> • <strong>Relationship</strong> • <strong>Value Creation</strong> • <strong>Ethical Values</strong> (minh bạch, bền vững &amp; trách nhiệm).</div>
+  </div>
+
+  <h3 class="sub-heading">4.2. Digital HR (3 Giai đoạn tiến hóa)</h3>
+  <div class="table-wrap">
+    <table class="notebook-table">
+      <thead><tr><th style="width:18%;">Stage</th><th style="width:46%;">Characteristics</th><th style="width:36%;">Key Tools &amp; Impact</th></tr></thead>
+      <tbody>
+        <tr><td><strong>1. Manual HR</strong></td><td>Hồ sơ giấy phân tán, quy trình nhiều bước thủ công, khó tra cứu &amp; dễ lỗi</td><td>Cặp hồ sơ giấy, bảng tính rời rạc</td></tr>
+        <tr><td><strong>2. Digital HR</strong></td><td>Tập trung bằng <strong>HRIS</strong> (Human Resource Information System), tự động hóa hồ sơ &amp; quy trình lõi</td><td>Chấm công điện tử, <strong>HR chatbots</strong> hỗ trợ nhanh, <strong>gamification</strong> tăng gắn kết</td></tr>
+        <tr><td><strong>3. Smart HR</strong></td><td>Dashboard trực quan real-time, tối ưu luồng tự động, trải nghiệm nhân viên kết nối</td><td>Minh bạch dữ liệu, gắn kết cao, ra quyết định nhân sự nhanh hơn</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="sub-heading">4.3. Digital Accounting &amp; Finance (4 Giai đoạn)</h3>
+  <ol class="clean-list">
+    <li><strong>Centralized Digital Systems:</strong> Chuẩn hóa và lưu trữ bảo mật thay vì kẹp chứng từ giấy.</li>
+    <li><strong>Automated Capture:</strong> Tự động thu thập hóa đơn, giao dịch và chứng từ kèm theo.</li>
+    <li><strong>AI-Assisted Recognition &amp; Reconciliation:</strong> AI phân loại giao dịch, tự động đối chiếu và hỗ trợ kiểm toán.</li>
+    <li><strong>Real-Time Analytics &amp; Reporting:</strong> Dashboard tương tác, cảnh báo tài chính trực tiếp và báo cáo tuân thủ nhanh.</li>
+  </ol>
+
+  <h3 class="sub-heading">4.4. Digital Customer Experience (4 Phẩm chất cốt lõi)</h3>
+  <div class="card-grid-4">
+    <div class="mini-card" style="--mc-top:#d4f1e4;"><h4>Convenience</h4><p>Truy cập nhanh, tương tác đơn giản, xử lý tức thì.</p></div>
+    <div class="mini-card" style="--mc-top:#d6ecff;"><h4>Personalization</h4><p>Hiểu nhu cầu để gợi ý đúng sản phẩm/dịch vụ.</p></div>
+    <div class="mini-card" style="--mc-top:#fef0b3;"><h4>Omnichannel</h4><p>Kết nối liền mạch online–offline không đứt gãy.</p></div>
+    <div class="mini-card" style="--mc-top:#ffd6d6;"><h4>Trust &amp; Satisfaction</h4><p>Dịch vụ đáng tin cậy &amp; chu đáo xây lòng trung thành dài hạn.</p></div>
+  </div>
+  <div class="sticky tip">
+    <span class="sticky-title">💡 Back office meets front office</span>
+    Đặt món mobile nhanh nhạy (<em>front office</em>) chỉ thực sự làm khách hài lòng khi kho hạt, lịch rang, ca trực nhân viên và kế toán (<em>back office</em>) được số hóa và đồng bộ theo thời gian thực.
+  </div>
+</section>
+
+<section id="ch5-lab3" class="chapter-section">
+  <div class="lab-box">
+    <span class="lab-ribbon">🧪 Interactive Lab 5.3</span>
+    <h3>Back-Office Digitalization Stage Mapper</h3>
+    <p class="lab-desc">Chọn 1 cấp độ tiến hóa (<em>Manual → Digital → Smart</em>) để so sánh cả 4 mảng nội bộ của <strong>Hoi An Roasters</strong>!</p>
+    <div class="btn-row" id="boBtns"></div>
+    <div id="boGrid" class="card-grid-2" style="gap:0.75rem;"></div>
+  </div>
+</section>
+
+<section id="ch5-s5" class="chapter-section">
+  <div class="section-header">
+    <span class="section-num">05</span>
+    <h2>Putting It All Together — Nâng cấp Back-Office Hoi An Roasters</h2>
+  </div>
+  <ul class="clean-list">
+    <li><strong>Digitization Foundation:</strong> Thay phiếu giao hàng giấy, công thức in và sổ nhiệt viết tay bằng hóa đơn số trên cloud, SOP số hóa chuẩn và <strong>cảm biến IoT</strong> rang xay/tủ sữa chuyển tín hiệu analog qua <strong>ADC</strong> thành dữ liệu nhị phân có cấu trúc.</li>
+    <li><strong>OM 4.0 &amp; Supply Chain:</strong> Nối xưởng rang trung tâm với nhà cung cấp và 20 quán trên 1 nền tảng chuỗi cung ứng số; AI dự báo nhu cầu hạt từng quán, giám sát nhiệt kiểu <em>Digital Twin</em> giữ chất lượng đồng nhất &amp; truy xuất nguồn gốc.</li>
+    <li><strong>Digital HR:</strong> Triển khai <strong>HRIS</strong> xếp ca trên điện thoại, <strong>chấm công điện tử</strong> và <strong>HR chatbot</strong> trả lời tức thì thắc mắc lịch trực/nghỉ phép cho barista.</li>
+    <li><strong>Digital Accounting &amp; Finance:</strong> Thu thập hóa đơn tự động và đối chiếu bằng AI nối thẳng Cloud POS, giúp CFO xem dashboard dòng tiền hằng ngày thay vì chờ cuối tháng.</li>
+    <li><strong>Customer Experience Payoff:</strong> Khi tồn kho, tài chính và ca trực chạy mượt ở hậu trường, khách hàng nhận trải nghiệm đặt hàng omnichannel tiện lợi, cá nhân hóa và đáng tin cậy — biến hiệu suất nội bộ thành lòng trung thành thương hiệu.</li>
+  </ul>
+</section>
+
+<section id="ch5-sources" class="chapter-section">
+  <div class="sticky note-sources">
+    <span class="sticky-title">📚 Sources &amp; Scope</span>
+    <ul class="clean-list" style="margin-bottom:0;">
+      <li><strong>Primary source:</strong> <em>Chương 5: Số hóa và số hóa quy trình quản trị nội bộ</em> (Faculty of Business Administration, University of Economics – University of Danang, DUE, 2026).</li>
+      <li><strong>Referenced readings listed in source:</strong> Ris, K., &amp; Puvača, M. (2023), <em>Digital Transformation Handbook</em> (CRC Press); Queiroz, M. M., &amp; Wamba, S. F. (2022), <em>Managing the Digital Transformation: Aligning Technologies, Business Models...</em> (dòng trích dẫn cuối trong file nguồn bị cắt cụt).</li>
+      <li><strong>Limitations:</strong> Case <em>Hoi An Roasters</em> là tình huống giả định nối tiếp từ Chương 1–4.</li>
+    </ul>
+  </div>
+</section>
+
+
+    <div style="text-align:center; margin-top: 1.4rem;">
+      <button type="button" class="mark-next-btn" id="markAndNextBtn" data-next="./index.html">
+        ✓ Đánh dấu hoàn thành Ch 05 &amp; về Trang chủ →
+      </button>
+    </div>
+
+    <nav class="chapter-footer-nav" aria-label="Điều hướng chương">
+      <a class="nav-card" href="./chapter-4-digital-maturity-assessment.html"><span class="label">← Chương trước</span><strong>Chapter 04: Digital Maturity Assessment</strong></a>
+      <a class="nav-card center" href="../index.html">
+        <span class="label">Mục lục tổng hợp</span>
+        <strong>🏠 Digital Transformation (5 Chapters)</strong>
+      </a>
+      <a class="nav-card right" href="../index.html"><span class="label">Hoàn tất 5 chương 🎉</span><strong>Xem tiến độ tại index.html →</strong></a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    Digital Transformation Study Scrapbook (DUE, 2026) • Chapter 05: Digitization & Internal Process Digitalization • Self-contained Offline HTML
+  </footer>
+
+  <script>
+
+(function() {
+  const STORAGE_KEY = "scrapbook_digital_transformation_5ch_progress_v1";
+  const CHAPTER_ID = "ch5";
+
+  function loadProgress() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); }
+    catch { return {}; }
+  }
+  function saveProgress(data) {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); }
+    catch {}
+  }
+
+  // Sync "mark as read" checkbox
+  const toggle = document.getElementById("chapterDoneCheck");
+  const toggleWrap = document.getElementById("chapterDoneLabel");
+  const toggleText = document.getElementById("chapterDoneText");
+
+  function syncDoneUI(isDone) {
+    if (!toggle || !toggleWrap || !toggleText) return;
+    toggle.checked = isDone;
+    toggleWrap.classList.toggle("is-done", isDone);
+    toggleText.textContent = isDone ? "Đã đọc ✓" : "Đánh dấu đã đọc";
+  }
+
+  const prog = loadProgress();
+  syncDoneUI(Boolean(prog[CHAPTER_ID]));
+
+  if (toggle) {
+    toggle.addEventListener("change", () => {
+      const p = loadProgress();
+      p[CHAPTER_ID] = toggle.checked;
+      saveProgress(p);
+      syncDoneUI(toggle.checked);
+    });
+  }
+
+  const markNextBtn = document.getElementById("markAndNextBtn");
+  if (markNextBtn) {
+    markNextBtn.addEventListener("click", () => {
+      const p = loadProgress();
+      p[CHAPTER_ID] = true;
+      saveProgress(p);
+      syncDoneUI(true);
+      const href = markNextBtn.dataset.next;
+      if (href) window.location.href = href;
+    });
+  }
+
+  // Persist chapter learning goal checkboxes
+  document.querySelectorAll("[data-goal]").forEach((cb) => {
+    const key = STORAGE_KEY + "_goals_" + CHAPTER_ID + "_" + cb.dataset.goal;
+    try { cb.checked = localStorage.getItem(key) === "1"; } catch {}
+    cb.addEventListener("change", () => {
+      try { localStorage.setItem(key, cb.checked ? "1" : "0"); } catch {}
+    });
+  });
+
+  // Scroll progress bar
+  const fill = document.getElementById("scrollProgressFill");
+  function updateScroll() {
+    const doc = document.documentElement;
+    const max = doc.scrollHeight - doc.clientHeight;
+    const pct = max > 0 ? Math.min(100, Math.max(0, (doc.scrollTop / max) * 100)) : 0;
+    if (fill) fill.style.width = pct.toFixed(1) + "%";
+  }
+  window.addEventListener("scroll", updateScroll, { passive: true });
+  updateScroll();
+
+  // Scroll-spy for ToC pills
+  const pills = Array.from(document.querySelectorAll(".toc-pill"));
+  const sections = pills
+    .map((p) => document.querySelector(p.getAttribute("href")))
+    .filter(Boolean);
+
+  if ("IntersectionObserver" in window && sections.length) {
+    const io = new IntersectionObserver((entries) => {
+      const visible = entries.filter((e) => e.isIntersecting)
+        .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+      if (!visible.length) return;
+      const id = "#" + visible[0].target.id;
+      pills.forEach((p) => p.classList.toggle("active", p.getAttribute("href") === id));
+    }, { rootMargin: "-115px 0px -65% 0px", threshold: 0.01 });
+    sections.forEach((s) => io.observe(s));
+  }
+})();
+
+
+// Lab 5.1: Live ADC Wave Simulator
+function updateADC() {
+  const n = +adcSamples.value;
+  const bits = +adcBits.value;
+  const levels = Math.pow(2, bits);
+  adcSamplesV.textContent = n + " mẫu";
+  adcBitsV.textContent = `${bits}-bit (${levels} mức)`;
+
+  const W = 680, H = 210, padL = 34, padR = 16, padT = 18, padB = 26;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+  const wave = (t) => 0.5 + 0.42 * Math.sin(t * Math.PI * 2 * 1.45) + 0.08 * Math.cos(t * Math.PI * 4.2);
+
+  let svg = `<rect x="${padL}" y="${padT}" width="${plotW}" height="${plotH}" fill="#fbf8f1" stroke="#c2b69d" stroke-width="1"/>`;
+  // Quantization horizontal grid
+  for (let lv = 0; lv < levels; lv++) {
+    const y = padT + plotH - (lv / (levels - 1)) * plotH;
+    svg += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="#e3dac8" stroke-width="0.8"/>`;
+  }
+  // Smooth analog wave
+  let aPts = [];
+  for (let i = 0; i <= 140; i++) {
+    const t = i / 140;
+    const x = padL + t * plotW;
+    const y = padT + plotH - wave(t) * plotH;
+    aPts.push(`${x.toFixed(1)},${y.toFixed(1)}`);
+  }
+  svg += `<polyline points="${aPts.join(" ")}" fill="none" stroke="#d95f02" stroke-width="2.2" stroke-opacity="0.72"/>`;
+
+  // Samples + staircase quantized wave
+  let qPath = "", binArr = [], errSum = 0;
+  for (let s = 0; s < n; s++) {
+    const t0 = s / n, t1 = (s + 1) / n;
+    const x0 = padL + t0 * plotW, x1 = padL + t1 * plotW;
+    const val = Math.min(1, Math.max(0, wave(t0)));
+    const qInt = Math.round(val * (levels - 1));
+    const qVal = qInt / (levels - 1);
+    const yq = padT + plotH - qVal * plotH;
+    const ya = padT + plotH - val * plotH;
+    errSum += (val - qVal) * (val - qVal);
+    binArr.push(qInt.toString(2).padStart(bits, "0"));
+
+    qPath += (s === 0 ? `M ${x0.toFixed(1)} ${yq.toFixed(1)}` : ` L ${x0.toFixed(1)} ${yq.toFixed(1)}`) + ` L ${x1.toFixed(1)} ${yq.toFixed(1)}`;
+    svg += `<line x1="${x0.toFixed(1)}" y1="${ya.toFixed(1)}" x2="${x0.toFixed(1)}" y2="${yq.toFixed(1)}" stroke="#8a2936" stroke-width="1" stroke-dasharray="2 2"/>`;
+    svg += `<circle cx="${x0.toFixed(1)}" cy="${ya.toFixed(1)}" r="3.4" fill="#d94f4f" stroke="#fff" stroke-width="1"/>`;
+  }
+  svg += `<path d="${qPath}" fill="none" stroke="#1f5c41" stroke-width="2.4"/>`;
+  svg += `<text x="${padL}" y="${H - 7}" font-size="9.5" fill="#d95f02" font-weight="600">● Analog sensor curve</text>`;
+  svg += `<text x="${padL + 150}" y="${H - 7}" font-size="9.5" fill="#1f5c41" font-weight="600">▬ Digital staircase (${levels} levels)</text>`;
+  svg += `<text x="${padL + 355}" y="${H - 7}" font-size="9.5" fill="#d94f4f" font-weight="600">● Sampling points</text>`;
+  adcSvg.innerHTML = svg;
+
+  const rmse = Math.sqrt(errSum / n);
+  const preview = binArr.slice(0, 12).join(" ") + (binArr.length > 12 ? " ..." : "");
+  const totalBits = n * bits;
+  const fidelityCls = rmse < 0.045 ? "sp-good" : rmse < 0.09 ? "sp-warn" : "sp-bad";
+  adcOut.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.4rem;margin-bottom:0.35rem;">
+    <strong>Tổng dữ liệu: ${totalBits} bits (${n} × ${bits}-bit)</strong>
+    <span class="status-pill ${fidelityCls}">RMSE sai số lượng tử: ${rmse.toFixed(3)}</span></div>
+    <div style="font-family:ui-monospace,monospace;font-size:0.81rem;background:#fff;padding:0.42rem 0.6rem;border-radius:5px;border:1px solid #ddd5c4;overflow-x:auto;">Binary stream: <strong>${preview}</strong></div>`;
+}
+[adcSamples, adcBits].forEach(el => el.addEventListener("input", updateADC));
+updateADC();
+
+// Lab 5.2: Binary Text Encoder
+function updateBin() {
+  const txt = binInput.value || "";
+  if (!txt) { binOut.textContent = "Hãy nhập văn bản để mã hóa sang nhị phân 8-bit."; return; }
+  const parts = Array.from(txt).map(ch => {
+    const code = ch.charCodeAt(0);
+    const bin = code <= 255 ? code.toString(2).padStart(8, "0") : code.toString(2);
+    return `<span style="display:inline-block;background:#fff;border:1px solid #ddd5c4;border-radius:5px;padding:0.2rem 0.45rem;margin:0.18rem;font-size:0.78rem;"><b style="color:#472d8f;">${ch === ' ' ? '␣' : ch}</b> → ${bin}</span>`;
+  });
+  binOut.innerHTML = parts.join("");
+}
+binInput.addEventListener("input", updateBin);
+updateBin();
+
+// Lab 5.3: Back-Office Stage Mapper
+const boStages = {
+  manual: {
+    label: "1. Manual (Levels 1–2)",
+    items: [
+      ["Supply Chain", "Phiếu giao nhận giấy, gọi điện đặt hạt theo cảm tính từng quán."],
+      ["HR", "Hồ sơ nhân viên giấy, bảng chấm công & xếp ca bằng file Excel rời rạc."],
+      ["Accounting & Finance", "Kẹp hóa đơn giấy, nhập liệu cuối tháng, báo cáo dòng tiền trễ."],
+      ["Customer Experience", "Chỉ đặt tại quầy, phiếu góp ý giấy, không nhớ sở thích khách quen."]
+    ]
+  },
+  digital: {
+    label: "2. Digital (Level 3)",
+    items: [
+      ["Supply Chain", "Đơn đặt hàng điện tử, lưu tồn kho trên cloud dùng chung 20 quán."],
+      ["HR", "Hệ thống HRIS tập trung, chấm công điện tử, HR chatbot & gamification."],
+      ["Accounting & Finance", "Thu thập hóa đơn tự động (automated capture), lưu chứng từ số bảo mật."],
+      ["Customer Experience", "Mobile pre-order app, tích điểm CRM, nhận món nhanh tiện lợi."]
+    ]
+  },
+  smart: {
+    label: "3. Smart / OM 4.0 (Levels 4–5)",
+    items: [
+      ["Supply Chain", "AI dự báo nhu cầu hạt từng quán, IoT & Digital Twin giám sát nhiệt rang xay & truy xuất nguồn gốc."],
+      ["HR", "Smart HR với dashboard real-time, tối ưu phân ca tự động theo lưu lượng khách."],
+      ["Accounting & Finance", "AI-assisted reconciliation nối thẳng Cloud POS, dashboard dòng tiền & cảnh báo rủi ro tức thì."],
+      ["Customer Experience", "Omnichannel liền mạch online–offline, gợi ý cá nhân hóa, trải nghiệm tin cậy cao."]
+    ]
+  }
+};
+const boBtns = document.getElementById("boBtns");
+const boGrid = document.getElementById("boGrid");
+function selBO(key) {
+  Array.from(boBtns.children).forEach(b => b.classList.toggle("active", b.dataset.k === key));
+  const colorMap = { manual: "#ffd6d6", digital: "#d6ecff", smart: "#d4f1e4" };
+  boGrid.innerHTML = boStages[key].items.map(it =>
+    `<div class="mini-card" style="--mc-top:${colorMap[key]};"><span class="mc-tag">${boStages[key].label}</span><h4>${it[0]}</h4><p>${it[1]}</p></div>`
+  ).join("");
+}
+Object.keys(boStages).forEach(k => {
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "btn-chip"; b.dataset.k = k; b.textContent = boStages[k].label;
+  b.onclick = () => selBO(k);
+  boBtns.appendChild(b);
+});
+selBO("smart");
+
+  </script>
+</body>
+</html>
