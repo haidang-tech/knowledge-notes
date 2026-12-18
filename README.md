@@ -1,1 +1,216 @@
-# knowledge-notes
+# 📚 Study Scrapbook — 3 Môn học · 19 Chapters
+
+Sổ tay học tập dạng **scrapbook** cho ba môn học, được viết hoàn toàn bằng **HTML/CSS/JavaScript thuần**. Mỗi chương là một trang HTML tự chứa, trình bày bài giảng tiếng Việt, sơ đồ SVG nội tuyến, ví dụ code Python, quiz tự chấm và các **Interactive Lab** chạy ngay trên trình duyệt — không cần build, không cần cài đặt, không phụ thuộc framework.
+
+> Mở `index.html` là bắt đầu học. Tiến độ được lưu tự động trong `localStorage` của trình duyệt.
+
+---
+
+## ✨ Tính năng
+
+- **Hub 19 chương** với thẻ polaroid, washi tape và hiệu ứng nghiêng giấy thủ công.
+- **Tìm kiếm tức thời** theo tên chương, mô tả, lab hoặc tên file.
+- **6 bộ lọc**: Tất cả, DW & DM, Chuyển đổi số, Python DA, Chưa đọc, Đã đọc.
+- **Theo dõi tiến độ** theo từng môn (3 thanh riêng) và tổng tiến độ 19 chương.
+- **Nội dung phong phú**: lý thuyết có cấu trúc, bảng so sánh, sơ đồ SVG, code Python, mẹo ghi nhớ.
+- **50 Interactive Lab** và **7 quiz tự chấm** giúp kiểm tra hiểu bài ngay tại chỗ.
+- **Responsive** cho desktop, tablet và mobile; có thanh tiến độ cuộn trang, nút về đầu trang, điều hướng chương trước/sau.
+- **Chạy offline** (chỉ font Google cần mạng; nếu offline, trình duyệt tự dùng font dự phòng).
+
+---
+
+## 🚀 Chạy dự án
+
+### Cách 1 — Mở trực tiếp
+
+Kéo thả hoặc nhấp đúp vào `index.html`. Toàn bộ website hoạt động mà không cần server.
+
+### Cách 2 — Chạy local server (khuyến nghị khi kiểm tra link)
+
+```bash
+# Python 3
+python -m http.server 8000
+
+# hoặc Node.js
+npx serve .
+```
+
+Sau đó mở `http://localhost:8000`.
+
+### Triển khai
+
+Đây là site tĩnh 100%, có thể đẩy thẳng lên **GitHub Pages**, **Netlify**, **Vercel** hoặc bất kỳ hosting tĩnh nào — không cần bước build.
+
+---
+
+## 🗂️ Cấu trúc thư mục
+
+```text
+knowledge-notes/
+├── index.html                 # Hub duy nhất: 19 chương, tìm kiếm, lọc, tiến độ
+├── README.md                  # File này
+├── AGENTS.md                  # Quy ước chi tiết cho người/agent chỉnh sửa dự án
+├── DW-DM/                     # MIS3009 — Kho & Khai phá dữ liệu (7 chương)
+│   ├── chapter-1-data-warehouse-overview.html
+│   ├── chapter-2-data-warehouse-schemas.html
+│   ├── chapter-3-olap.html
+│   ├── chapter-4-overview-of-data-mining.html
+│   ├── chapter-5-data-classification.html
+│   ├── chapter-6-data-clustering.html
+│   └── chapter-7-association-rules.html
+├── Digital-Transformation/    # Chuyển đổi số (5 chương)
+│   ├── chapter-1-overview-of-digital-transformation.html
+│   ├── chapter-2-digital-transformation-strategy.html
+│   ├── chapter-3-digital-transformation-roadmap.html
+│   ├── chapter-4-digital-maturity-assessment.html
+│   └── chapter-5-digitization-and-internal-process-digitalization.html
+└── DA-with-Python/            # Phân tích dữ liệu bằng Python (7 chương)
+    ├── chapter-1-business-analytics.html
+    ├── chapter-2-numpy.html
+    ├── chapter-3-pandas.html
+    ├── chapter-4-data-preprocessing.html
+    ├── chapter-5-tests-of-hypothesis.html
+    ├── chapter-6-data-mining-regression.html
+    └── chapter-7-time-series-forecasting.html
+```
+
+Không có `index.html` riêng trong từng thư mục môn: mọi nút "Trang chủ" đều quay về `../index.html`.
+
+---
+
+## 📖 Danh sách chương
+
+### MIS3009 — Kho & Khai phá dữ liệu (DW & DM)
+
+| # | Chương | Nội dung chính | Lab |
+|---|---|---|---|
+| 01 | [Data Warehouse Overview](DW-DM/chapter-1-data-warehouse-overview.html) | OLTP → ODS (Class I/II/III), ETL & SSIS, 4 đặc trưng của Inmon, kiến trúc 3 tầng, Data Mart | ODS & Data Mart Selector, OmniShop Tracer |
+| 02 | [Data Warehouse Schemas](DW-DM/chapter-2-data-warehouse-schemas.html) | Dimensions, Hierarchies, Measures, Fact Table, Star / Snowflake / Galaxy Schema | Additivity Checker, Star vs Snowflake Estimator |
+| 03 | [Online Analytical Processing (OLAP)](DW-DM/chapter-3-olap.html) | OLAP vs OLTP, Data Cube, ROLAP/MOLAP/HOLAP, Roll-up / Drill-down / Slice / Dice / Pivot, MDX | Mini Cube Playground, Sparsity Calc |
+| 04 | [Overview of Data Mining](DW-DM/chapter-4-overview-of-data-mining.html) | Predictive vs Descriptive, CRISP-DM, chất lượng dữ liệu, tiền xử lý | Binning, IQR Outlier, Min-Max & Z-Score |
+| 05 | [Data Classification](DW-DM/chapter-5-data-classification.html) | Decision Tree ID3, Entropy / Information Gain, Confusion Matrix, ROC-AUC, Random Forest, KNN, Naïve Bayes | ID3 Entropy, Confusion Matrix Fβ, KNN, Bayes |
+| 06 | [Data Clustering](DW-DM/chapter-6-data-clustering.html) | Khoảng cách Euclidean/Manhattan/Cosine, K-Means, Elbow, Silhouette, Hierarchical & Dendrogram | Distance Calc, Dendrogram Cut, K-Means Simulator |
+| 07 | [Association Rules](DW-DM/chapter-7-association-rules.html) | Itemset, Support / Confidence / Lift, Downward Closure, Apriori, mlxtend | Live Apriori Rule Miner |
+
+### Chuyển đổi số (Digital Transformation)
+
+| # | Chương | Nội dung chính | Lab |
+|---|---|---|---|
+| 01 | [Overview of Digital Transformation](Digital-Transformation/chapter-1-overview-of-digital-transformation.html) | Digitization / Digitalization / Digital Transformation, 4 trụ cột, Industry 4.0, 7 yếu tố thúc đẩy, 8 rào cản | 4 Pillars Simulator, Barrier Audit, Order Tracer |
+| 02 | [Digital Transformation Strategy](Digital-Transformation/chapter-2-digital-transformation-strategy.html) | Trường phái chiến lược, mục tiêu SMART, ROI 6 tiêu chí, văn hóa đổi mới | Strategy Coherence, ROI Prioritizer, Culture Readiness |
+| 03 | [The Digital Transformation Roadmap](Digital-Transformation/chapter-3-digital-transformation-roadmap.html) | Lộ trình Rogers (2023): hiện trạng → ưu tiên → giải pháp → thí điểm → mở rộng | Vision Map, P/O Statement Builder, 4-Gate Validation |
+| 04 | [Digital Maturity Assessment](Digital-Transformation/chapter-4-digital-maturity-assessment.html) | DMM, MAX DMM, DBI Việt Nam, khung năng lực DTC, tự đánh giá | DBI Calculator & Radar, MAX DMM Ladder, VRIO |
+| 05 | [Digitization & Internal Process Digitalization](Digital-Transformation/chapter-5-digitization-and-internal-process-digitalization.html) | Tín hiệu tương tự → số, tự động hóa back-office, OM 4.0 | ADC Wave Simulator, Binary Text Encoder, Back-Office Mapper |
+
+### Phân tích dữ liệu bằng Python (DA with Python)
+
+| # | Chương | Nội dung chính | Lab |
+|---|---|---|---|
+| 01 | [Business Analytics](DA-with-Python/chapter-1-business-analytics.html) | BA vs Business Analysis, Descriptive / Predictive / Prescriptive, 4 giai đoạn ra quyết định | FreshMart Forecast Simulator, Make-vs-Buy Break-Even |
+| 02 | [NumPy — Numerical Python](DA-with-Python/chapter-2-numpy.html) | ndarray, vectorization, broadcasting, fancy indexing, ufunc, đại số tuyến tính | Broadcasting Checker, Axis Aggregation, Monte Carlo |
+| 03 | [Pandas — Tabular Data Analysis](DA-with-Python/chapter-3-pandas.html) | Series / DataFrame, `.loc` vs `.iloc`, groupby / merge / pivot, time series, ABC Analysis | `.loc` vs `.iloc` Explorer, ABC Inventory Classifier |
+| 04 | [Data Preprocessing](DA-with-Python/chapter-4-data-preprocessing.html) | Missing values, ngoại lệ IQR / Z-Score, quy tắc 68–95–99.7, chuẩn hóa | IQR Box Plot, Empirical Rule Curve, Normalization |
+| 05 | [Tests of Hypothesis](DA-with-Python/chapter-5-tests-of-hypothesis.html) | Z-Test, t-Test, paired test, One-Way ANOVA, Tukey's HSD, p-value | One-Sample Z-Test, Two-Sample Z-Test, One-Way ANOVA |
+| 06 | [Data Mining & Regression](DA-with-Python/chapter-6-data-mining-regression.html) | Apriori, K-Means, Decision Trees (ID3/C4.5/CART), OLS, Logistic Regression | Apriori Explorer, K-Means Step-by-Step, Regression & Logistic |
+| 07 | [Time-Series Analysis and Forecasting](DA-with-Python/chapter-7-time-series-forecasting.html) | MA / EMA, độ chính xác dự báo, tính dừng, ARIMA / Box-Jenkins, mùa vụ | Forecast Accuracy, Smoothing, Differencing & AR(1), Seasonality |
+
+---
+
+## 🧪 Interactive Lab hoạt động thế nào?
+
+Mỗi lab là một khối HTML + CSS + JavaScript thuần, không gọi API, không cần backend:
+
+| Bộ môn | Class khối lab | Nhãn | Ví dụ |
+|---|---|---|---|
+| DW-DM | `.lab-card` + `.lab-badge` | `Interactive Lab N` | Bộ gợi ý kiến trúc ODS Latency & Data Mart |
+| Digital-Transformation | `.lab-box` + `.lab-ribbon` | `🧪 Interactive Lab N.x` | 4 Pillars Simulator, DBI Calculator |
+| DA-with-Python | `.lab-card` + `.lab-title` | `🧪 Interactive Lab N` | `.loc` vs `.iloc` Explorer, One-Way ANOVA |
+
+Ngoài ra DA-with-Python còn dùng `.quiz-box` với các nút `.quiz-opt`; đáp án đúng/sai và giải thích được xử lý bởi hàm `answerQuiz()` trong từng trang.
+
+---
+
+## 💾 Tiến độ học tập
+
+Mỗi môn lưu một object JSON dạng `{ "ch1": true, "ch2": false, ... }` dưới ba key riêng:
+
+| Môn | Key `localStorage` |
+|---|---|
+| DW & DM | `scrapbook_dwdm_7chapters_progress_v1` |
+| Chuyển đổi số | `scrapbook_digital_transformation_5ch_progress_v1` |
+| Python DA | `scrapbook_da_python_7ch_progress_v1` |
+
+- Trang chương ghi trạng thái khi tick "Đánh dấu đã đọc".
+- `index.html` đọc cả ba key để vẽ thanh tiến độ tổng và từng môn.
+- **Không đổi tên ba key này**, nếu không người học sẽ mất tiến độ đã tích.
+- Chuyển đổi số có thêm key phụ cho checkbox mục tiêu: `STORAGE_KEY + "_goals_" + CHAPTER_ID + "_" + goal`.
+
+Muốn đặt lại tiến độ: mở DevTools → Application → Local Storage và xóa ba key trên.
+
+---
+
+## 🛠️ Công nghệ
+
+| Thành phần | Sử dụng |
+|---|---|
+| Markup | HTML5, `lang="vi"`, SVG nội tuyến |
+| Styling | CSS3 thuần: custom properties, Grid, Flexbox, `clamp()`, animation/transition |
+| Logic | JavaScript ES6+ thuần (DOM API, `localStorage`, không module, không thư viện) |
+| Font | Google Fonts: Be Vietnam Pro, Patrick Hand, JetBrains Mono, Mali (tùy bộ môn) |
+| Build tool | Không có — chạy trực tiếp file HTML |
+| Package manager | Không có `package.json`, không dependency |
+
+---
+
+## 🎨 Ngôn ngữ thiết kế
+
+- Nền giấy `--paper` có chấm bi, đường kẻ nét đứt, bóng đổ mềm.
+- Thẻ chương kiểu **polaroid** xoay nhẹ (`--tilt`), dán bằng **washi tape** (`--tape-tilt`, `--tape-color`).
+- Mỗi môn có bảng màu riêng (mint, butter, coral, sky, lavender, peach, sage).
+- Tiêu đề dùng font viết tay **Patrick Hand**; nội dung dùng **Be Vietnam Pro**; code dùng **JetBrains Mono**.
+- Ba bộ có CSS/JS nội bộ khác nhau (tên class ribbon, footer, checkbox…) nhưng thống nhất ở các class dùng chung như `.nav-mini`, `.done-toggle`.
+
+---
+
+## ➕ Thêm một chương mới
+
+1. **Tạo file** trong thư mục môn, đặt tên `chapter-N-ten-chuong.html`, dựa trên một chương cùng bộ làm mẫu.
+2. **Cập nhật `<title>`** theo mẫu:
+   - `Chapter 0N: <Tên chương> — MIS3009 Study Scrapbook`
+   - `Chapter 0N: <Tên chương> — Digital Transformation Scrapbook`
+   - `Chapter 0N: <Tên chương> — Python for Data Analysis Scrapbook`
+3. **Khai báo chương** trong mảng `chapters` của `index.html` với đủ trường: `id`, `subject`, `number`, `partLabel`, `title`, `description`, `lab`, `href`, `color`, `tapeColor`, `tilt`, `tapeTilt`.
+4. **Đồng bộ số liệu** trong `index.html`:
+   - Nhãn filter ("Tất cả (N)", số của từng môn).
+   - `SUBJECTS[subject].total`, text `spCount-*` mặc định.
+   - `aria-valuemax` của `#progressBar`, text "Đã xem 0 / N chapters".
+   - Dòng "Danh sách N chương học" và `aria-label` của grid.
+5. **Nối điều hướng**: cập nhật nút "chương tiếp theo" của chương trước và "chương trước" của chương sau (hoặc trỏ `../index.html` ở đầu/cuối bộ).
+6. **Kiểm tra link tương đối**: chương cùng thư mục dùng tên file trực tiếp (không `./`), về hub luôn `../index.html`.
+
+Chi tiết đầy đủ về quy ước, cấu trúc từng bộ và checklist kiểm tra nằm trong [`AGENTS.md`](AGENTS.md).
+
+---
+
+## ✅ Kiểm tra nhanh trước khi commit
+
+- Mọi `href` nội bộ trỏ tới file tồn tại.
+- Không còn `href="./index.html"` trong ba thư mục môn.
+- Mọi `<script>` parse được (có thể kiểm tra bằng `new vm.Script(...)` trong Node).
+- `index.html`: `chapters.length === 19`, đúng 7/5/7 theo môn, `id` không trùng trong cùng môn, `href` không trùng.
+- Mở thử một chương ở desktop và mobile: ribbon, tiến độ cuộn, checkbox "đã đọc", lab và quiz vẫn hoạt động.
+
+---
+
+## 🌐 Trình duyệt hỗ trợ
+
+Các trình duyệt hiện đại: Chrome, Edge, Firefox, Safari (bản gần đây). Một số hiệu ứng làm mờ (`backdrop-filter`) có thể khác nhẹ giữa các trình duyệt nhưng không ảnh hưởng nội dung.
+
+---
+
+## 📝 Ghi chú
+
+- Đây là tài liệu học tập cá nhân; nội dung bài giảng được tóm tắt và biên soạn lại từ tài liệu môn học.
+- Mỗi file chương dài khoảng 1.200–2.800 dòng và tự chứa hoàn toàn — khi chỉnh sửa nên tìm chuỗi chính xác để thay thế, tránh viết lại toàn file.
+- Font Google cần Internet ở lần tải đầu; khi offline trang vẫn hiển thị bình thường với font dự phòng.
+- Không có giấy phép chính thức đi kèm; vui lòng ghi nguồn nếu chia sẻ lại.

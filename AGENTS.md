@@ -131,14 +131,14 @@ Cấu trúc code trong `<script>` cuối file:
 5. HTML chính:
    - `nav.ribbon`: brand "Study Scrapbook • 3 Môn", tổng tiến độ `0 / 19`.
    - `header.hero`: tag, `h1`, mô tả, `.subject-progress` (3 ô `.sp-item[data-subject]`), `.roadmap-strip` (4 pill), `.controls` (search + filter buttons: Tất cả 19, DW & DM 7, Chuyển đổi số 5, Python DA 7, Chưa đọc, Đã đọc).
-   - `.divider`, `#chapterGrid.grid`, `#emptyState`, `aside.sticky-note` (giải thích 3 key localStorage + lưu ý GitHub Pages).
+   - `.divider`, `#chapterGrid.grid`, `#emptyState`, `aside.sticky-note` (1 đoạn khích lệ ngắn bằng tiếng Anh).
    - `footer`.
 
 ### Khi thêm/xóa/sửa chương phải cập nhật đồng bộ
 - Mảng `chapters` trong `index.html`.
 - Số đếm trong nhãn filter buttons + text "Danh sách N chương học" + `aria-valuemax` của `#progressBar` + text mặc định "Đã xem 0 / N chapters".
 - `SUBJECTS[subject].total` và `spCount-*` mặc định.
-- Sticky-note ("N trang HTML", danh sách key).
+- Sticky-note khích lệ (không chứa số liệu cần đồng bộ).
 - Nếu thêm bộ môn mới: thêm entry `STORAGE_KEYS` + `SUBJECTS`, CSS `.sp-item[data-subject="…"] .sp-fill`, `.part-*` pill, filter button `data-filter`, nhánh lọc trong `render()`, 1 ô `.sp-item` trong hero.
 
 ---
