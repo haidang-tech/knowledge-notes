@@ -783,7 +783,7 @@ details.note-fold .fold-body {
   flex-shrink: 0;
 }
 
-/* Bottom chapter nav */
+/* Bottom chapter nav (2 colored cards) */
 .chapter-footer-nav {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -794,8 +794,8 @@ details.note-fold .fold-body {
 }
 .nav-card {
   text-decoration: none;
-  background: var(--paper-card);
-  border: 1.5px solid var(--line);
+  background: var(--ch-tape, var(--butter));
+  border: 1.5px solid rgba(43, 43, 43, 0.14);
   border-radius: 7px;
   padding: 0.9rem 1.1rem;
   color: var(--ink);
@@ -810,8 +810,8 @@ details.note-fold .fold-body {
   border-color: var(--ch-accent-dark, var(--ink));
   background: var(--ch-accent, var(--butter));
 }
-.nav-card.center { text-align: center; justify-content: center; }
-.nav-card.right { text-align: right; }
+.nav-card.right { text-align: right; background: var(--ch-accent, var(--mint)); border-color: rgba(43, 43, 43, 0.18); }
+.nav-card.right strong { color: var(--ch-accent-dark, var(--ink)); }
 .nav-card span.label {
   font-size: 0.74rem;
   font-weight: 700;
@@ -874,11 +874,11 @@ code.inline-code {
   .paper-card, .hero-card, .diagram-frame { box-shadow: none; transform: none; }
 }
 
-    :root {
-      --ch-accent: #fef0b3;
-      --ch-accent-dark: #6e5307;
-      --ch-tape: #e6dcff;
-    }
+:root {
+  --ch-accent: #fef0b3;
+  --ch-accent-dark: #6e5307;
+  --ch-tape: #e6dcff;
+}
 
   </style>
 </head>
@@ -891,8 +891,8 @@ code.inline-code {
         <span class="ribbon-title">Chapter 03 • Lộ trình Chuyển đổi số</span>
       </div>
       <div class="ribbon-right">
-        <a class="nav-mini" href="./chapter-2-digital-transformation-strategy.html">← Ch 02</a>
-        <a class="nav-mini" href="./chapter-4-digital-maturity-assessment.html">Ch 04 →</a>
+        <a class="nav-mini" href="chapter-2-digital-transformation-strategy.html">← Ch 02</a>
+        <a class="nav-mini" href="chapter-4-digital-maturity-assessment.html">Ch 04 →</a>
         <label class="done-toggle" id="chapterDoneLabel">
           <input type="checkbox" id="chapterDoneCheck" />
           <span id="chapterDoneText">Đánh dấu đã đọc</span>
@@ -917,7 +917,7 @@ code.inline-code {
     </div>
   </nav>
 
-  <main class="page-wrap">
+  <main class="page-wrap" id="top">
     
 <section class="hero-card">
   <div class="hero-badges">
@@ -1322,12 +1322,8 @@ code.inline-code {
     </div>
 
     <nav class="chapter-footer-nav" aria-label="Điều hướng chương">
-      <a class="nav-card" href="./chapter-2-digital-transformation-strategy.html"><span class="label">← Chương trước</span><strong>Chapter 02: Digital Transformation Strategy</strong></a>
-      <a class="nav-card center" href="../index.html">
-        <span class="label">Mục lục tổng hợp</span>
-        <strong>🏠 Digital Transformation (5 Chapters)</strong>
-      </a>
-      <a class="nav-card right" href="./chapter-4-digital-maturity-assessment.html"><span class="label">Chương tiếp theo →</span><strong>Chapter 04: Digital Maturity Assessment</strong></a>
+      <a class="nav-card" href="chapter-2-digital-transformation-strategy.html"><span class="label">← Chương trước</span><strong>Chapter 02: Digital Transformation Strategy</strong></a>
+      <a class="nav-card right" href="chapter-4-digital-maturity-assessment.html"><span class="label">Chương tiếp theo →</span><strong>Chapter 04: Digital Maturity Assessment</strong></a>
     </nav>
   </main>
 

@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Chapter 05: Tests of Hypothesis — Python for Data Analysis Scrapbook</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&family=Mali:wght@500;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
-<style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 05: Tests of Hypothesis — Python for Data Analysis Scrapbook</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&family=Mali:wght@500;600;700&family=Patrick+Hand&display=swap" rel="stylesheet" />
+  <style>
 
 :root {
   --paper: #fbf8f1;
@@ -677,7 +677,7 @@ details.scrap-fold .fold-body { margin-top: 10px; padding-top: 10px; border-top:
 .done-toggle.checked { background: var(--mint); border-color: var(--mint-border); color: #1c5c3b; }
 .done-toggle input { accent-color: #5ca981; cursor: pointer; }
 
-/* Bottom chapter nav (3 cards) */
+/* Bottom chapter nav (2 colored cards) */
 .chapter-footer-nav {
   display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 12px; margin-top: 40px; padding-top: 18px;
@@ -685,14 +685,14 @@ details.scrap-fold .fold-body { margin-top: 10px; padding-top: 10px; border-top:
 }
 .nav-card {
   text-decoration: none; color: var(--ink);
-  background: var(--card); border: 1.5px solid var(--rule);
+  background: var(--butter); border: 1.5px solid var(--butter-border);
   border-radius: 10px; padding: 12px 16px;
   box-shadow: var(--shadow-sm);
   transition: transform 0.18s, box-shadow 0.18s, border-color 0.18s;
 }
 .nav-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: var(--accent); }
-.nav-card.center { text-align: center; }
-.nav-card.right { text-align: right; }
+.nav-card.right { text-align: right; background: var(--accent-bg); border-color: var(--accent-soft); }
+.nav-card.right:hover { background: var(--accent-soft); }
 .nav-card .label {
   display: block; font-size: 0.72rem; font-weight: 700;
   text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-muted);
@@ -701,6 +701,7 @@ details.scrap-fold .fold-body { margin-top: 10px; padding-top: 10px; border-top:
   display: block; margin-top: 2px;
   font-family: var(--font-hand); font-size: 1.15rem; font-weight: 400;
 }
+.nav-card.right strong { color: var(--accent-dark); }
 @media (max-width: 720px) {
   .chapter-footer-nav { grid-template-columns: 1fr; }
   .nav-card.right { text-align: left; }
@@ -726,7 +727,8 @@ details.scrap-fold .fold-body { margin-top: 10px; padding-top: 10px; border-top:
   --accent-soft: #f4bccb;
   --accent-dark: #7f203b;
 }
-</style>
+
+  </style>
 </head>
 <body data-chapter-id="ch5">
 <div id="progress-wrap"><div id="progress-bar"></div></div>
@@ -1083,7 +1085,6 @@ group1 group2 meandiff p-adj   lower  upper  reject
 
     <nav class="chapter-footer-nav" aria-label="Điều hướng chương">
 <a class="nav-card" href="chapter-4-data-preprocessing.html"><span class="label">← Chương trước</span><strong>Chapter 04: Data Preprocessing</strong></a>
-    <a class="nav-card center" href="../index.html"><span class="label">Mục lục</span><strong>← Trang chủ (index.html)</strong></a>
 <a class="nav-card right" href="chapter-6-data-mining-regression.html"><span class="label">Chương tiếp theo →</span><strong>Chapter 06: Data Mining & Regression</strong></a>
   </nav>
   <p class="footer-note">Scrapbook Study Guide • Khóa học <b>Phân tích dữ liệu bằng Python</b> (2026) • Thiết kế offline-ready, tương tác trực tiếp trên trình duyệt.</p>
