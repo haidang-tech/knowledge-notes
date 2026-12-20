@@ -1,0 +1,2818 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 04: Project Scope Management — IT-PM Study Scrapbook</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;600&family=Mali:wght@500;600;700&family=Patrick+Hand&display=swap" rel="stylesheet" />
+  <style>
+
+:root {
+  --paper-bg: #fbf8f1;
+  --paper-warm: #f4efe6;
+  --paper-dot: #d6cbb8;
+  --card-bg: #fffdf8;
+  --ink: #272420;
+  --ink-muted: #5a534a;
+  --ink-soft: #7b7368;
+  --border-ink: #cfc5b4;
+  --border-dark: #3f3a34;
+
+  --butter: #fef3b6;
+  --butter-deep: #e5be3b;
+  --mint: #d7f5e8;
+  --mint-deep: #4fa682;
+  --sky: #dceeff;
+  --sky-deep: #4b86c0;
+  --coral: #ffe4e6;
+  --coral-deep: #c96270;
+  --lavender: #ede7fe;
+  --lavender-deep: #7d63bd;
+  --kraft: #f0e4ce;
+  --kraft-deep: #a9885c;
+
+  --shadow-paper: 0 8px 20px rgba(45, 35, 22, 0.08), 0 2px 5px rgba(45, 35, 22, 0.05);
+  --shadow-polaroid: 0 12px 26px rgba(45, 35, 22, 0.11), 0 3px 6px rgba(45, 35, 22, 0.06);
+  --shadow-sticky: 3px 6px 14px rgba(55, 42, 20, 0.11);
+
+  --font-body: 'Be Vietnam Pro', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-hand: 'Mali', 'Patrick Hand', 'Segoe Print', cursive;
+  --font-hand-alt: 'Patrick Hand', 'Mali', 'Segoe Print', cursive;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 15.5px;
+  line-height: 1.68;
+  background-color: var(--paper-bg);
+  background-image:
+    radial-gradient(var(--paper-dot) 1.05px, transparent 1.05px),
+    linear-gradient(to right, rgba(214, 203, 184, 0.10) 1px, transparent 1px);
+  background-size: 24px 24px, 120px 120px;
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Reading Progress Bar */
+#progress-bar-wrap {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 5px;
+  background: rgba(207, 197, 180, 0.35);
+  z-index: 1000;
+}
+
+#progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--sky-deep), var(--mint-deep), var(--butter-deep), var(--coral-deep));
+  transition: width 0.12s linear;
+}
+
+/* Sticky Compact TOC Ribbon */
+.toc-ribbon {
+  position: sticky;
+  top: 5px;
+  z-index: 900;
+  margin: 0 auto;
+  padding: 10px 16px;
+  background: rgba(251, 248, 241, 0.94);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1.5px dashed var(--border-ink);
+  box-shadow: 0 4px 12px rgba(45, 35, 22, 0.05);
+}
+
+.toc-inner {
+  max-width: 1140px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: nowrap;
+}
+
+.toc-links {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 2px 0;
+}
+
+.toc-links::-webkit-scrollbar {
+  display: none;
+}
+
+.toc-link {
+  flex: 0 0 auto;
+  font-size: 12.2px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  text-decoration: none;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  transition: all 0.18s ease;
+  white-space: nowrap;
+}
+
+.toc-link:hover {
+  background: var(--paper-warm);
+  color: var(--ink);
+  border-color: var(--border-ink);
+}
+
+.toc-link.active {
+  background: var(--butter);
+  color: var(--ink);
+  border-color: #d9be52;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.07);
+}
+
+.btn-print {
+  flex: 0 0 auto;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border-ink);
+  background: var(--card-bg);
+  color: var(--ink);
+  cursor: pointer;
+  transition: all 0.18s ease;
+  white-space: nowrap;
+}
+
+.btn-print:hover {
+  background: var(--kraft);
+  border-color: var(--border-dark);
+}
+
+/* Main Container */
+.page-shell {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 28px 20px 84px;
+}
+
+section {
+  scroll-margin-top: 78px;
+  margin-bottom: 54px;
+}
+
+/* Typography helpers */
+h1, h2, h3, h4 {
+  margin-top: 0;
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.section-header {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 22px;
+  padding-bottom: 10px;
+  border-bottom: 2px dashed var(--border-ink);
+  flex-wrap: wrap;
+}
+
+.section-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-hand);
+  font-weight: 700;
+  font-size: 16.5px;
+  min-width: 38px;
+  height: 34px;
+  padding: 0 10px;
+  background: var(--ink);
+  color: var(--paper-bg);
+  border-radius: 8px 14px 10px 12px;
+  transform: rotate(-2deg);
+}
+
+.section-title {
+  font-family: var(--font-hand);
+  font-size: clamp(1.45rem, 2.5vw, 1.98rem);
+  font-weight: 700;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.section-kicker {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.en-term {
+  font-weight: 700;
+  color: #1f2937;
+  background: linear-gradient(transparent 68%, rgba(254, 243, 182, 0.9) 68%);
+  padding: 0 2px;
+  border-radius: 2px;
+}
+.en-term.mint { background: linear-gradient(transparent 68%, rgba(215, 245, 232, 0.95) 68%); }
+.en-term.sky { background: linear-gradient(transparent 68%, rgba(220, 238, 255, 0.95) 68%); }
+.en-term.coral { background: linear-gradient(transparent 68%, rgba(255, 228, 230, 0.95) 68%); }
+.en-term.lavender { background: linear-gradient(transparent 68%, rgba(237, 231, 254, 0.95) 68%); }
+
+/* Washi Tape Accents */
+.washi {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  width: 112px;
+  height: 24px;
+  transform: translateX(-50%) rotate(-2.5deg);
+  opacity: 0.84;
+  pointer-events: none;
+  border-radius: 2px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+  clip-path: polygon(2% 0%, 98% 2%, 100% 50%, 97% 100%, 3% 98%, 0% 48%);
+  z-index: 3;
+}
+.washi.left { left: 28px; transform: rotate(-6deg); width: 96px; }
+.washi.right { left: auto; right: 28px; transform: rotate(5deg); width: 96px; }
+.washi.yellow {
+  background: repeating-linear-gradient(45deg, rgba(253, 230, 138, 0.88), rgba(253, 230, 138, 0.88) 7px, rgba(254, 243, 182, 0.92) 7px, rgba(254, 243, 182, 0.92) 14px);
+}
+.washi.mint {
+  background: repeating-linear-gradient(-45deg, rgba(167, 243, 208, 0.84), rgba(167, 243, 208, 0.84) 6px, rgba(215, 245, 232, 0.92) 6px, rgba(215, 245, 232, 0.92) 12px);
+}
+.washi.sky {
+  background: repeating-linear-gradient(45deg, rgba(186, 230, 253, 0.85), rgba(186, 230, 253, 0.85) 6px, rgba(220, 238, 255, 0.94) 6px, rgba(220, 238, 255, 0.94) 12px);
+}
+.washi.coral {
+  background: repeating-linear-gradient(-45deg, rgba(254, 205, 211, 0.86), rgba(254, 205, 211, 0.86) 6px, rgba(255, 228, 230, 0.94) 6px, rgba(255, 228, 230, 0.94) 12px);
+}
+.washi.lavender {
+  background: repeating-linear-gradient(45deg, rgba(221, 214, 254, 0.88), rgba(221, 214, 254, 0.88) 6px, rgba(237, 231, 254, 0.94) 6px, rgba(237, 231, 254, 0.94) 12px);
+}
+.washi.kraft {
+  background: repeating-linear-gradient(90deg, rgba(222, 201, 168, 0.78), rgba(222, 201, 168, 0.78) 4px, rgba(240, 228, 206, 0.88) 4px, rgba(240, 228, 206, 0.88) 9px);
+}
+
+/* CSS Pushpin */
+.pushpin {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ff8a96, #c94655 72%, #8e2935);
+  box-shadow: 0 3px 6px rgba(0,0,0,0.28), inset 0 1px 2px rgba(255,255,255,0.5);
+  z-index: 4;
+}
+.pushpin.blue { background: radial-gradient(circle at 35% 30%, #93c5fd, #3b82f6 72%, #1d4ed8); }
+.pushpin.green { background: radial-gradient(circle at 35% 30%, #86efac, #22c55e 72%, #15803d); }
+.pushpin.gold { background: radial-gradient(circle at 35% 30%, #fde68a, #eab308 72%, #a16207); }
+
+/* Cards */
+.paper-card {
+  background: var(--card-bg);
+  border: 1.5px solid var(--border-ink);
+  border-radius: var(--radius-md);
+  padding: 24px 26px;
+  box-shadow: var(--shadow-paper);
+  position: relative;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.paper-card.tilt-l { transform: rotate(-0.5deg); }
+.paper-card.tilt-r { transform: rotate(0.5deg); }
+.paper-card.tilt-l:hover,
+.paper-card.tilt-r:hover {
+  transform: rotate(0deg) translateY(-2px);
+  box-shadow: var(--shadow-polaroid);
+}
+
+.polaroid {
+  background: #ffffff;
+  border: 1px solid #dfd7c8;
+  padding: 16px 16px 24px;
+  box-shadow: var(--shadow-polaroid);
+  border-radius: 4px;
+  position: relative;
+  transition: transform 0.22s ease;
+}
+.polaroid:hover { transform: rotate(0deg) translateY(-2px) !important; }
+.polaroid-caption {
+  font-family: var(--font-hand);
+  font-size: 13.5px;
+  color: var(--ink-muted);
+  text-align: center;
+  margin-top: 10px;
+}
+
+.sticky-note {
+  background: var(--butter);
+  border: 1px solid #e7d176;
+  border-radius: 4px 12px 10px 6px;
+  padding: 20px 22px;
+  box-shadow: var(--shadow-sticky);
+  position: relative;
+}
+.sticky-note.mint { background: var(--mint); border-color: #9dd4ba; }
+.sticky-note.sky { background: var(--sky); border-color: #9ac3e8; }
+.sticky-note.coral { background: var(--coral); border-color: #ebb2ba; }
+.sticky-note.lavender { background: var(--lavender); border-color: #c5b4f0; }
+.sticky-note.kraft { background: var(--kraft); border-color: #d6c09d; }
+
+.badge-stamp {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 4px;
+  border: 1.5px solid currentColor;
+  margin-right: 6px;
+  margin-bottom: 6px;
+}
+.badge-stamp.dark { color: var(--ink); background: rgba(39, 36, 32, 0.05); }
+.badge-stamp.blue { color: #1d4ed8; background: rgba(219, 234, 254, 0.72); }
+.badge-stamp.green { color: #047857; background: rgba(209, 250, 229, 0.75); }
+.badge-stamp.red { color: #be123c; background: rgba(255, 228, 230, 0.78); }
+.badge-stamp.purple { color: #6d28d9; background: rgba(237, 233, 254, 0.8); }
+.badge-stamp.amber { color: #92400e; background: rgba(254, 243, 199, 0.88); }
+
+/* Hero Cover */
+.hero-sheet {
+  background: var(--card-bg);
+  border: 2px solid var(--border-dark);
+  border-radius: 10px 22px 14px 20px;
+  padding: 38px 34px 32px;
+  box-shadow: 0 14px 34px rgba(45, 35, 22, 0.11), 6px 6px 0 var(--kraft);
+  position: relative;
+  margin-bottom: 34px;
+}
+
+.hero-title {
+  font-family: var(--font-hand);
+  font-size: clamp(2rem, 4.2vw, 3.05rem);
+  font-weight: 700;
+  margin: 12px 0 8px;
+  line-height: 1.15;
+}
+
+.hero-subtitle {
+  font-size: 1.04rem;
+  color: var(--ink-muted);
+  margin: 0 0 18px;
+  max-width: 780px;
+}
+
+.meta-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 1.5px dashed var(--border-ink);
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.meta-pill {
+  background: var(--paper-warm);
+  border: 1px solid var(--border-ink);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-weight: 500;
+}
+
+/* Overview Checklist */
+.objectives-list {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0;
+  display: grid;
+  gap: 8px;
+}
+.objectives-list label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+  padding: 7px 10px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.58);
+  border: 1px dashed rgba(130, 108, 34, 0.35);
+  transition: background 0.15s;
+}
+.objectives-list label:hover {
+  background: rgba(255, 255, 255, 0.92);
+}
+.objectives-list input[type="checkbox"] {
+  margin-top: 4px;
+  width: 17px;
+  height: 17px;
+  accent-color: #2f855a;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.objectives-list input:checked + span {
+  text-decoration: line-through;
+  opacity: 0.72;
+}
+
+/* Grid utilities */
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.grid-5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+.split-60-40 { display: grid; grid-template-columns: 1.4fr 1fr; gap: 22px; align-items: start; }
+
+/* Notebook Tables */
+.table-wrap {
+  overflow-x: auto;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border-ink);
+  background: var(--card-bg);
+  box-shadow: var(--shadow-paper);
+  margin: 16px 0;
+}
+table.notebook-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.8px;
+  min-width: 580px;
+}
+table.notebook-table thead th {
+  background: var(--kraft);
+  color: var(--ink);
+  font-family: var(--font-hand);
+  font-size: 14.8px;
+  font-weight: 700;
+  text-align: left;
+  padding: 11px 13px;
+  border-bottom: 2px solid var(--border-dark);
+}
+table.notebook-table tbody td {
+  padding: 10px 13px;
+  border-bottom: 1px dashed #d8cebd;
+  vertical-align: top;
+}
+table.notebook-table tbody tr:last-child td { border-bottom: none; }
+table.notebook-table tbody tr:nth-child(even) { background: rgba(244, 239, 230, 0.45); }
+table.notebook-table tbody tr.row-hidden { display: none; }
+
+/* SVG Diagram Frames */
+.diagram-box {
+  background: #fffefb;
+  border: 1.5px solid var(--border-ink);
+  border-radius: var(--radius-md);
+  padding: 16px 14px 12px;
+  box-shadow: var(--shadow-paper);
+  margin: 20px 0;
+  overflow-x: auto;
+}
+.diagram-box svg {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+.svg-node {
+  cursor: pointer;
+  transition: filter 0.16s ease;
+}
+.svg-node:hover {
+  filter: brightness(0.97) drop-shadow(0 3px 5px rgba(0,0,0,0.12));
+}
+.diagram-caption-note {
+  margin-top: 10px;
+  padding: 10px 14px;
+  background: var(--paper-warm);
+  border-left: 4px solid var(--sky-deep);
+  border-radius: 4px 8px 8px 4px;
+  font-size: 13.5px;
+  color: var(--ink);
+}
+
+/* Lists & Cards */
+.clean-list { margin: 8px 0 0; padding-left: 20px; }
+.clean-list li { margin-bottom: 6px; }
+
+.stat-tile {
+  background: var(--card-bg);
+  border: 1.5px solid var(--border-ink);
+  border-radius: 12px;
+  padding: 16px 14px;
+  text-align: center;
+  box-shadow: var(--shadow-paper);
+}
+.stat-num {
+  font-family: var(--font-hand);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.1;
+  margin-bottom: 4px;
+}
+.stat-desc {
+  font-size: 12.8px;
+  color: var(--ink-muted);
+  line-height: 1.4;
+}
+
+/* Tabs & Collapsibles */
+.tab-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 12px 0 12px;
+}
+.tab-btn, .filter-btn {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 7px 13px;
+  border-radius: 8px;
+  border: 1.5px solid var(--border-ink);
+  background: var(--paper-warm);
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.tab-btn:hover, .filter-btn:hover { background: #fff; color: var(--ink); }
+.tab-btn.active {
+  background: var(--lavender);
+  border-color: var(--lavender-deep);
+  color: #3b1d8c;
+  box-shadow: 0 3px 8px rgba(99, 73, 180, 0.14);
+}
+.filter-btn.active {
+  background: var(--sky);
+  border-color: var(--sky-deep);
+  color: #1e3a8a;
+}
+.tab-panel {
+  display: none;
+  background: #fff;
+  border: 1.5px solid var(--lavender-deep);
+  border-radius: 6px 12px 12px 12px;
+  padding: 18px 20px;
+}
+.tab-panel.active {
+  display: block;
+  animation: fadeIn 0.2s ease;
+}
+.all-open .tab-panel {
+  display: block;
+  margin-bottom: 12px;
+}
+
+details.note-fold {
+  background: var(--paper-warm);
+  border: 1.5px solid var(--border-ink);
+  border-radius: 10px;
+  padding: 10px 16px;
+  margin-top: 12px;
+}
+details.note-fold summary {
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--ink);
+}
+details.note-fold[open] summary {
+  margin-bottom: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px dashed var(--border-ink);
+}
+
+/* Comparison Weak vs Better */
+.vs-box {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin: 14px 0;
+}
+.vs-weak {
+  background: #fff3f4;
+  border: 1.5px solid var(--coral-deep);
+  border-radius: 10px;
+  padding: 14px 16px;
+  font-size: 13.8px;
+}
+.vs-strong {
+  background: #f0fbf5;
+  border: 1.5px solid var(--mint-deep);
+  border-radius: 10px;
+  padding: 14px 16px;
+  font-size: 13.8px;
+}
+
+/* Status chips for RTM */
+.chip {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+  white-space: nowrap;
+}
+.chip.tested { color: #047857; background: #d1fae5; }
+.chip.coding { color: #1d4ed8; background: #dbeafe; }
+.chip.designed { color: #6d28d9; background: #ede9fe; }
+.chip.notstarted { color: #92400e; background: #fef3c7; }
+.chip.deferred { color: #52525b; background: #f4f4f5; }
+
+/* Process Cards 6 grid */
+.proc-card {
+  background: #fff;
+  border: 1.5px solid var(--border-ink);
+  border-radius: 10px;
+  padding: 14px 16px;
+  box-shadow: var(--shadow-paper);
+}
+
+/* Agile Story Mapping visual grid */
+.story-map-wrap {
+  overflow-x: auto;
+  padding-bottom: 6px;
+}
+.story-map {
+  min-width: 720px;
+  display: grid;
+  grid-template-columns: 115px repeat(5, 1fr);
+  gap: 8px;
+}
+.sm-head {
+  background: var(--ink);
+  color: var(--paper-bg);
+  font-family: var(--font-hand);
+  font-weight: 700;
+  font-size: 13.5px;
+  text-align: center;
+  padding: 9px 6px;
+  border-radius: 6px;
+}
+.sm-lane {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 8px;
+  border-radius: 6px;
+  border: 1.5px solid currentColor;
+}
+.sm-cell {
+  padding: 9px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border-ink);
+  font-size: 12.2px;
+  line-height: 1.38;
+  background: #fff;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.04);
+}
+.sm-r1 { background: #eefbf4; border-color: #86c9a8; }
+.sm-r2 { background: #f0f7ff; border-color: #93bfe8; }
+.sm-r3 { background: #f8f5ff; border-color: #c2b2eb; }
+
+/* INVEST pills */
+.invest-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+.invest-tile {
+  background: #fff;
+  border: 1.5px solid var(--border-ink);
+  border-radius: 8px;
+  padding: 10px 8px;
+  text-align: center;
+  font-size: 12.2px;
+}
+.invest-tile strong {
+  display: block;
+  font-family: var(--font-hand);
+  font-size: 1.15rem;
+  color: #1d4ed8;
+}
+
+/* Timeline / LMS Case */
+.timeline {
+  position: relative;
+  padding-left: 34px;
+  display: grid;
+  gap: 14px;
+}
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 12px;
+  top: 10px;
+  bottom: 10px;
+  width: 3px;
+  background: repeating-linear-gradient(to bottom, var(--ink-soft) 0 8px, transparent 8px 14px);
+}
+.timeline-step {
+  position: relative;
+  background: var(--card-bg);
+  border: 1.5px solid var(--border-ink);
+  border-radius: 10px;
+  padding: 13px 16px;
+  box-shadow: var(--shadow-paper);
+  font-size: 13.8px;
+}
+.timeline-dot {
+  position: absolute;
+  left: -31px;
+  top: 15px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--butter);
+  border: 2px solid var(--border-dark);
+  font-family: var(--font-hand);
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Interactive Labs */
+.lab-panel {
+  background: var(--card-bg);
+  border: 2px solid var(--border-dark);
+  border-radius: 14px;
+  padding: 24px 26px;
+  box-shadow: 0 12px 26px rgba(45, 35, 22, 0.09), 5px 5px 0 var(--sky);
+  position: relative;
+  margin-bottom: 24px;
+}
+.lab-panel.mint-accent { box-shadow: 0 12px 26px rgba(45, 35, 22, 0.09), 5px 5px 0 var(--mint); }
+.lab-panel.butter-accent { box-shadow: 0 12px 26px rgba(45, 35, 22, 0.09), 5px 5px 0 var(--butter); }
+
+.controls-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 18px;
+}
+.control-box {
+  background: var(--paper-warm);
+  border: 1px solid var(--border-ink);
+  border-radius: 10px;
+  padding: 13px 15px;
+}
+.control-box label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 700;
+  font-size: 13.2px;
+  margin-bottom: 8px;
+  gap: 8px;
+}
+.control-val {
+  font-family: var(--font-mono);
+  background: #fff;
+  border: 1px solid var(--border-ink);
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 12.5px;
+  color: #1d4ed8;
+  white-space: nowrap;
+}
+input[type="range"] {
+  width: 100%;
+  accent-color: #2563eb;
+  cursor: pointer;
+}
+input[type="number"], select.lab-select {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1.5px solid var(--border-ink);
+  background: #fff;
+  color: var(--ink);
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 14px 0;
+}
+.metric-tile {
+  background: #fff;
+  border: 1.5px solid var(--border-ink);
+  border-radius: 10px;
+  padding: 12px 12px;
+  text-align: center;
+}
+.metric-tile .m-label { font-size: 11.8px; font-weight: 600; color: var(--ink-muted); margin-bottom: 4px; }
+.metric-tile .m-value { font-family: var(--font-hand); font-size: 1.4rem; font-weight: 700; color: var(--ink); }
+.metric-tile .m-sub { font-size: 11.2px; color: var(--ink-soft); }
+
+.status-banner {
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  font-weight: 600;
+  margin-top: 10px;
+  border: 1.5px solid transparent;
+}
+.status-banner.ok { background: var(--mint); border-color: var(--mint-deep); color: #065f46; }
+.status-banner.warn { background: var(--coral); border-color: var(--coral-deep); color: #9f1239; }
+.status-banner.info { background: var(--sky); border-color: var(--sky-deep); color: #1e3a8a; }
+
+/* Scenario classifier */
+.scenario-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 10px 14px;
+  background: #fff;
+  border: 1px solid var(--border-ink);
+  border-radius: 8px;
+  margin-bottom: 8px;
+  font-size: 13.5px;
+}
+.moscow-row {
+  display: grid;
+  grid-template-columns: 1.6fr 170px 1.2fr;
+  gap: 12px;
+  align-items: center;
+  padding: 10px 14px;
+  background: #fff;
+  border: 1px solid var(--border-ink);
+  border-radius: 8px;
+  margin-bottom: 8px;
+  font-size: 13.5px;
+}
+
+/* WBS interactive input rows */
+.wbs-calc-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.wbs-wp-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background: var(--paper-warm);
+  border: 1px solid var(--border-ink);
+  border-radius: 8px;
+  font-size: 13.2px;
+}
+.wp-badge {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+.wp-badge.ok { background: var(--mint); color: #065f46; border: 1px solid var(--mint-deep); }
+.wp-badge.bad { background: var(--coral); color: #9f1239; border: 1px solid var(--coral-deep); }
+
+/* Quiz */
+.quiz-card {
+  background: #fff;
+  border: 1.5px solid var(--border-ink);
+  border-radius: 12px;
+  padding: 18px 20px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow-paper);
+}
+.quiz-q { font-weight: 700; margin: 0 0 12px; }
+.quiz-options { display: grid; gap: 8px; }
+.quiz-opt {
+  text-align: left;
+  font-family: var(--font-body);
+  font-size: 13.8px;
+  padding: 9px 13px;
+  border-radius: 8px;
+  border: 1.5px solid var(--border-ink);
+  background: var(--paper-bg);
+  color: var(--ink);
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+.quiz-opt:hover:not(:disabled) { background: var(--butter); border-color: #d9be52; }
+.quiz-opt.correct { background: var(--mint); border-color: var(--mint-deep); color: #065f46; font-weight: 600; }
+.quiz-opt.wrong { background: var(--coral); border-color: var(--coral-deep); color: #9f1239; }
+.quiz-feedback {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--paper-warm);
+  border-left: 4px solid var(--mint-deep);
+  font-size: 13.4px;
+  display: none;
+}
+.quiz-feedback.wrong-fb { border-left-color: var(--coral-deep); }
+.quiz-feedback.show { display: block; }
+
+/* Footer / Callouts */
+.sources-box {
+  background: var(--paper-warm);
+  border: 1.5px dashed var(--border-ink);
+  border-radius: 10px;
+  padding: 18px 22px;
+  font-size: 13.5px;
+  color: var(--ink-muted);
+}
+
+.small-muted { font-size: 12.8px; color: var(--ink-soft); }
+
+.btn-ghost {
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--border-ink);
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+}
+.btn-ghost:hover { background: var(--paper-warm); }
+
+.section-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.progress-pill {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--butter);
+  border: 1px solid #d9be52;
+  padding: 3px 10px;
+  border-radius: 999px;
+  color: var(--ink);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(3px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive */
+@media (max-width: 960px) {
+  .grid-4, .metrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .invest-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .grid-3, .controls-grid { grid-template-columns: 1fr; }
+  .split-60-40, .grid-2, .vs-box, .wbs-calc-grid { grid-template-columns: 1fr; }
+  .moscow-row { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 600px) {
+  .hero-sheet { padding: 26px 20px 22px; }
+  .paper-card, .lab-panel { padding: 18px 16px; }
+  .grid-4, .grid-5, .invest-grid, .metrics-grid { grid-template-columns: 1fr; }
+  .section-kicker { margin-left: 0; width: 100%; }
+  .btn-print { display: none; }
+}
+
+/* Print */
+@media print {
+  body { background: #fff; font-size: 12px; }
+  #progress-bar-wrap, .toc-ribbon, .btn-print, #quiz-reset-btn, #btn-check-moscow, #btn-check-scenarios { display: none !important; }
+  .tab-panel { display: block !important; margin-bottom: 10px; }
+  .paper-card, .sticky-note, .polaroid, .lab-panel, .timeline-step, .quiz-card {
+    box-shadow: none !important;
+    transform: none !important;
+    break-inside: avoid;
+  }
+  section { margin-bottom: 24px; }
+}
+  
+
+/* ===== Unified chapter chrome (IT-PM) ===== */
+.ribbon {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(251, 248, 241, 0.95);
+  backdrop-filter: blur(8px);
+  border-bottom: 1.5px dashed #d5cab8;
+  padding: 0.5rem 1rem;
+}
+.ribbon-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+.ribbon-left { display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap; }
+.back-home {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1rem;
+  text-decoration: none;
+  color: var(--ink, #2b2b2b);
+  background: var(--butter, #fff3b0);
+  border: 1px solid #e2cc6f;
+  padding: 0.18rem 0.7rem;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.back-home:hover { transform: translateY(-1px); box-shadow: 0 3px 6px rgba(0, 0, 0, 0.08); }
+.ribbon-brand {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.15rem;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--ink, #2b2b2b);
+}
+.ribbon-brand .dot-badge {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent-dot, #3f9c6d);
+  display: inline-block;
+  box-shadow: inset -1.5px -1.5px 0 rgba(0, 0, 0, 0.18);
+}
+.ribbon-right { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+.nav-mini {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 0.95rem;
+  text-decoration: none;
+  color: var(--ink-muted, #5a554c);
+  background: var(--paper-card, #fffdf9);
+  border: 1px solid var(--line, #ddd5c4);
+  padding: 0.16rem 0.6rem;
+  border-radius: 999px;
+  transition: all 0.18s ease;
+  white-space: nowrap;
+}
+.nav-mini:hover { color: var(--ink, #2b2b2b); border-color: var(--ink, #2b2b2b); }
+.done-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink-muted, #5a554c);
+  cursor: pointer;
+  background: var(--paper-card, #fffdf9);
+  border: 1px solid var(--line, #ddd5c4);
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  user-select: none;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.done-toggle.checked {
+  background: var(--ch-color, #d8f3dc);
+  border-color: var(--ch-color-dark, #1f6b4a);
+  color: var(--ch-color-dark, #1f6b4a);
+}
+.done-toggle input { accent-color: var(--accent-dot, #3f9c6d); cursor: pointer; }
+.scroll-progress-wrap {
+  position: absolute;
+  left: 0;
+  bottom: -1.5px;
+  width: 100%;
+  height: 3px;
+  background: transparent;
+  pointer-events: none;
+}
+.scroll-progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #7ec8a0, #5b9bd5, #d9825c);
+  transition: width 0.08s linear;
+}
+
+.toc-bar {
+  position: sticky;
+  top: var(--ribbon-h, 52px);
+  z-index: 90;
+  background: rgba(255, 253, 249, 0.92);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid rgba(221, 213, 196, 0.75);
+}
+.toc-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0.42rem 1.2rem;
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  gap: 0.38rem;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  white-space: nowrap;
+}
+.toc-pill {
+  flex-shrink: 0;
+  text-decoration: none;
+  font-family: "Be Vietnam Pro", system-ui, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-muted, #5a554c);
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  transition: all 0.18s;
+  white-space: nowrap;
+}
+.toc-pill:hover { color: var(--ink, #2b2b2b); background: #f4efe6; }
+.toc-pill.active {
+  color: var(--ink, #2b2b2b);
+  background: var(--ch-color, #fef0b3);
+  border-color: rgba(43, 43, 43, 0.16);
+}
+.toc-inner .btn-print { margin-left: auto; flex-shrink: 0; }
+
+section[id] { scroll-margin-top: 120px; }
+
+/* Bottom chapter nav (2 colored cards) */
+.chapter-footer-nav {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-top: 2.2rem;
+  padding-top: 1.4rem;
+  border-top: 1.5px dashed var(--line, #ddd5c4);
+}
+.nav-card {
+  text-decoration: none;
+  color: var(--ink, #2b2b2b);
+  background: var(--butter, #fff3b0);
+  border: 1.5px solid #e2cc6f;
+  border-radius: 8px;
+  padding: 0.85rem 1.1rem;
+  box-shadow: 0 4px 12px rgba(43, 39, 32, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+.nav-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 22px rgba(43, 39, 32, 0.13);
+  border-color: rgba(43, 43, 43, 0.35);
+}
+.nav-card.right {
+  text-align: right;
+  background: var(--ch-color, #d8f3dc);
+  border-color: rgba(43, 43, 43, 0.18);
+  color: var(--ch-color-dark, #1f6b4a);
+}
+.nav-card .label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--ink-muted, #5a554c);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.nav-card strong {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.2rem;
+  font-weight: 400;
+  margin-top: 0.1rem;
+}
+
+footer.footer-note {
+  text-align: center;
+  padding: 1.4rem 1rem 2rem;
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.02rem;
+  color: var(--ink-muted, #5a554c);
+  border-top: 1.5px dashed var(--line, #ddd5c4);
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+.to-top {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1.5px solid #c7ba9f;
+  background: var(--butter, #fff3b0);
+  color: var(--ink, #2b2b2b);
+  font-size: 1.15rem;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(43, 39, 32, 0.08);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+  z-index: 95;
+}
+.to-top.show { opacity: 1; pointer-events: auto; }
+.to-top:hover { transform: translateY(-3px); }
+
+@media (max-width: 640px) {
+  .chapter-footer-nav { grid-template-columns: 1fr; }
+  .nav-card.right { text-align: left; }
+  .ribbon { padding: 0.45rem 0.7rem; }
+  .toc-inner { padding: 0.4rem 0.7rem; }
+}
+
+@media print {
+  .ribbon, .toc-bar, .to-top, .chapter-footer-nav { display: none !important; }
+}
+
+/* IT-PM chapter accent override */
+:root {
+  --ch-color: #ebe0ff;
+  --ch-color-dark: #4f319e;
+  --ch-tape: #fef0b3;
+  --accent-dot: #7c5cc4;
+}
+
+  </style>
+</head>
+<body data-chapter-id="ch4">
+
+    <nav class="ribbon" aria-label="Điều hướng chương học">
+    <div class="ribbon-inner">
+      <div class="ribbon-left">
+        <a class="back-home" href="../index.html">← Mục lục</a>
+        <div class="ribbon-brand">
+          <span class="dot-badge" aria-hidden="true"></span>
+          <span>Chapter 04 • Project Scope Management</span>
+        </div>
+      </div>
+      <div class="ribbon-right">
+        <a class="nav-mini" href="chapter_3-scrum-framework-2017-scrapbook.html">← Ch 03</a><a class="nav-mini" href="chapter_5_project_time_management.html">Ch 05 →</a>
+        <label class="done-toggle" id="doneToggleLabel">
+          <input type="checkbox" id="chapterDoneChk" />
+          <span id="chapterDoneText">Đánh dấu đã đọc</span>
+        </label>
+      </div>
+    </div>
+    <div class="scroll-progress-wrap"><div class="scroll-progress-bar" id="scrollProgressBar"></div></div>
+  </nav>
+
+  <nav class="toc-bar" aria-label="Mục lục nhanh chương">
+    <div class="toc-inner">
+        <a class="toc-pill" href="#overview">Tổng quan</a>
+        <a class="toc-pill" href="#sec-1">1. Big Picture</a>
+        <a class="toc-pill" href="#sec-2">2. Fundamentals</a>
+        <a class="toc-pill" href="#sec-3">3. 6 Processes</a>
+        <a class="toc-pill" href="#sec-4">4. Agile Scope</a>
+        <a class="toc-pill" href="#sec-5">5. Tools &amp; LMS Case</a>
+        <a class="toc-pill" href="#sec-labs">Labs tương tác</a>
+        <a class="toc-pill" href="#sec-quiz">Quiz ôn tập</a>
+        <button class="btn-print" onclick="window.print()">In / Lưu PDF</button>
+    </div>
+  </nav>
+
+  <main class="page-shell" id="top">
+
+    <!-- HERO COVER & CHAPTER OVERVIEW -->
+    <section id="overview">
+      <header class="hero-sheet">
+        <div class="washi left yellow"></div>
+        <div class="washi right sky"></div>
+        <div>
+          <span class="badge-stamp dark">Chapter 4 Study Guide</span>
+          <span class="badge-stamp blue">PMBOK 6th/7th Ed.</span>
+          <span class="badge-stamp green">Việt hóa • Giữ từ chuyên ngành</span>
+        </div>
+        <h1 class="hero-title">Project Scope Management</h1>
+        <p class="hero-subtitle">
+          Bản ghi chú tương tác kiểu scrapbook giúp xác định ranh giới công việc, xây dựng <strong>Scope Baseline</strong> (Project Scope Statement, WBS, WBS Dictionary), kiểm soát thay đổi qua <strong>CCB</strong> và thích ứng sang <strong>Agile adaptive scope</strong>.
+        </p>
+        <div class="meta-strip">
+          <span class="meta-pill">Nguồn: 03. Quản trị phạm vi dự án.pdf (25 trang)</span>
+          <span class="meta-pill">Cốt lõi: 6 Processes • RTM • WBS (100% Rule) • CCB</span>
+          <span class="meta-pill">Case thực tế: Ms. Hoa (Ngân hàng) • Clinic App • University LMS</span>
+        </div>
+      </header>
+
+      <div class="sticky-note" style="transform: rotate(-0.3deg);">
+        <div class="pushpin"></div>
+        <div class="section-toolbar">
+          <span class="badge-stamp amber" style="margin:0;">Chapter Overview • Abstract</span>
+          <span class="progress-pill" id="obj-counter">0/5 mục tiêu đã nắm</span>
+        </div>
+        <p style="margin: 8px 0 6px;">
+          <strong>Central question (Câu hỏi trung tâm):</strong> Làm thế nào bạn xác định rõ từng phần việc dự án phải bàn giao, đạt được sự đồng thuận của <em>stakeholders</em>, và ngăn các thay đổi mất kiểm soát làm trễ tiến độ lẫn đội ngân sách?
+        </p>
+        <p style="margin: 0 0 10px; font-size: 14px; color: var(--ink-muted);">
+          <strong>Kiến thức nền (You should already know):</strong> Khái niệm dự án (project), bộ ba ràng buộc (<em>triple constraint</em>: scope, time, cost), và sự khác biệt giữa nhóm quy trình lập kế hoạch (<em>planning</em>) và giám sát/kiểm soát (<em>monitoring/controlling</em>) từ Chapter 1.
+        </p>
+        <strong style="font-family: var(--font-hand); font-size: 15.5px;">Sau chương này, bạn có thể (tick để đánh dấu tiến độ):</strong>
+        <ul class="objectives-list" id="objectives-list">
+          <li>
+            <label><input type="checkbox" data-obj="1"><span>Phân biệt <span class="en-term">product scope</span> với <span class="en-term">project scope</span>, <span class="en-term coral">scope creep</span> với <span class="en-term coral">gold plating</span>, và giải thích vì sao quản trị phạm vi quyết định thành công dự án CNTT.</span></label>
+          </li>
+          <li>
+            <label><input type="checkbox" data-obj="2"><span>Lập bản đồ <strong>6 PMBOK scope management processes</strong> cùng đầu ra (<em>primary outputs</em>) chính xuyên suốt vòng đời dự án.</span></label>
+          </li>
+          <li>
+            <label><input type="checkbox" data-obj="3"><span>Áp dụng các kỹ thuật thu thập yêu cầu để viết yêu cầu có thể kiểm chứng (<em>verifiable requirements</em>), xây dựng <strong>Requirements Traceability Matrix (RTM)</strong> và <strong>Project Scope Statement</strong>.</span></label>
+          </li>
+          <li>
+            <label><input type="checkbox" data-obj="4"><span>Phân rã công việc thành <strong>Work Breakdown Structure (WBS)</strong> và <strong>WBS Dictionary</strong> bằng 5 phương pháp xây dựng và <strong>quy tắc 100% (100% rule)</strong>.</span></label>
+          </li>
+          <li>
+            <label><input type="checkbox" data-obj="5"><span>Tách bạch <strong>Validate Scope</strong> với <strong>Control Quality</strong>, vận hành quy trình kiểm soát thay đổi chính thức, và đối chiếu với công cụ <strong>Agile adaptive scope</strong> (<em>User Stories, MoSCoW, MVP, User Story Mapping</em>).</span></label>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SECTION 1: THE BIG PICTURE -->
+    <section id="sec-1">
+      <div class="section-header">
+        <span class="section-num">1</span>
+        <h2 class="section-title">The Big Picture — Bức tranh tổng thể</h2>
+        <span class="section-kicker">Tình huống mở đầu</span>
+      </div>
+
+      <div class="split-60-40">
+        <div class="paper-card tilt-l">
+          <div class="washi sky"></div>
+          <p style="margin-top:4px;">
+            Hãy hình dung <strong>Ms. Hoa</strong> — quản lý dự án tại một ngân hàng thương mại có khoảng <strong>2.000 nhân viên</strong>. Ngân hàng vừa phê duyệt dự án nâng cấp hạ tầng CNTT trị giá <strong>38 tỷ VNĐ</strong> trong <strong>9 tháng</strong>, phủ khắp hội sở và hơn <strong>60 chi nhánh</strong>. Mọi máy tính nhân viên phải đạt chuẩn phần cứng, mạng, bảo mật và phần mềm mới để hỗ trợ các ứng dụng ngân hàng số sắp tới — bắt đầu từ việc kiểm kê toàn bộ tài sản hiện có.
+          </p>
+          <p>
+            Ms. Hoa đã có <strong>Project Charter</strong> được ký duyệt với các ước lượng sơ bộ và bản tuyên bố phạm vi ban đầu; CEO mới cũng theo sát các dự án lớn qua hệ thống thông tin quản lý dự án (<em>project management information system</em>). Tuy vậy, cô chưa từng dựng một <strong>Work Breakdown Structure (WBS)</strong> hay phân bổ chi phí vào WBS.
+          </p>
+          <p style="margin-bottom:0;">
+            <strong>Hệ lụy nếu thiếu ranh giới:</strong> Không định rõ cái gì <em>trong phạm vi (in)</em> và <em>ngoài phạm vi (out)</em>, phòng ban nào cũng sẽ yêu cầu thêm tính năng, nhóm sẽ hiểu khác nhau về <em>deliverables</em>, và ngân sách sẽ âm thầm trượt mất kiểm soát.
+          </p>
+        </div>
+
+        <aside class="polaroid" style="transform: rotate(1deg);">
+          <div class="washi left yellow"></div>
+          <div style="background: linear-gradient(135deg, #fef9c3 0%, #e0f2fe 100%); padding: 15px; border: 1px dashed #60a5fa; border-radius: 4px;">
+            <span class="badge-stamp blue">Case Snapshot</span>
+            <h3 style="font-family:var(--font-hand); font-size:1.3rem; margin:6px 0 8px;">Dự án Nâng cấp Hạ tầng Ngân hàng</h3>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; font-size:13px; margin-bottom:8px;">
+              <div style="background:#fff; padding:7px 9px; border-radius:6px; border:1px solid #cbd5e1;"><strong>Quy mô:</strong><br>~2.000 nhân viên</div>
+              <div style="background:#fff; padding:7px 9px; border-radius:6px; border:1px solid #cbd5e1;"><strong>Phủ sóng:</strong><br>Hội sở + &gt;60 chi nhánh</div>
+              <div style="background:#fff; padding:7px 9px; border-radius:6px; border:1px solid #cbd5e1;"><strong>Thời gian:</strong><br>9 tháng</div>
+              <div style="background:#fff; padding:7px 9px; border-radius:6px; border:1px solid #cbd5e1;"><strong>Ngân sách:</strong><br>38 tỷ VNĐ</div>
+            </div>
+            <p style="font-size:12.8px; margin:0; color:var(--ink-muted);">
+              Bước khởi đầu: kiểm kê toàn bộ tài sản CNTT hiện có trước khi nâng cấp phần cứng, mạng, bảo mật và phần mềm.
+            </p>
+          </div>
+          <div class="polaroid-caption">Hồ sơ khởi động của Ms. Hoa (Chưa có WBS &amp; Cost allocation)</div>
+        </aside>
+      </div>
+
+      <div class="diagram-box">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:6px;">
+          <strong style="font-family:var(--font-hand); font-size:15px;">Sơ đồ 1: Lộ trình 5 chặng từ khái niệm đến kiểm soát &amp; thích ứng Agile (nhấn vào từng ô)</strong>
+          <span class="small-muted">Inline SVG • Hoạt động offline</span>
+        </div>
+        <svg viewBox="0 0 940 140" role="img" aria-label="Chapter 4 Roadmap Flowchart">
+          <defs>
+            <marker id="arrow-c4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#3f3a34"/>
+            </marker>
+          </defs>
+          <line x1="176" y1="68" x2="196" y2="68" stroke="#3f3a34" stroke-width="2" marker-end="url(#arrow-c4)"/>
+          <line x1="362" y1="68" x2="382" y2="68" stroke="#3f3a34" stroke-width="2" marker-end="url(#arrow-c4)"/>
+          <line x1="548" y1="68" x2="568" y2="68" stroke="#3f3a34" stroke-width="2" marker-end="url(#arrow-c4)"/>
+          <line x1="734" y1="68" x2="754" y2="68" stroke="#3f3a34" stroke-width="2" marker-end="url(#arrow-c4)"/>
+
+          <g class="svg-node" data-diag1="Chặng 1 — Scope Fundamentals: Nắm vững từ vựng cốt lõi (Product vs. Project Scope, Scope Creep vs. Gold Plating) và lý do quản trị phạm vi yếu làm đốt ngân sách CNTT.">
+            <rect x="10" y="22" width="164" height="92" rx="10" fill="#fef3b6" stroke="#3f3a34" stroke-width="1.9"/>
+            <text x="92" y="51" text-anchor="middle" font-family="Mali, sans-serif" font-size="12.5" font-weight="700" fill="#272420">1. Fundamentals</text>
+            <text x="92" y="73" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="10.8" fill="#5a534a">Product vs. Project</text>
+            <text x="92" y="90" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="10.8" fill="#5a534a">Creep vs. Gold Plating</text>
+          </g>
+          <g class="svg-node" data-diag1="Chặng 2 — Plan & Gather: 3 quy trình đầu nhóm Planning để xây dựng Scope Management Plan, RTM và Project Scope Statement.">
+            <rect x="198" y="22" width="162" height="92" rx="10" fill="#dceeff" stroke="#3f3a34" stroke-width="1.9"/>
+            <text x="279" y="51" text-anchor="middle" font-family="Mali, sans-serif" font-size="12.5" font-weight="700" fill="#1e3a8a">2. Plan &amp; Gather</text>
+            <text x="279" y="73" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="10.8" fill="#334155">Scope Plan, Req.,</text>
+            <text x="279" y="90" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="10.8" fill="#334155">RTM, Scope Statement</text>
+          </g>
+          <g class="svg-node" data-diag1="Chặng 3 — Decompose: Tạo WBS theo 5 cách tiếp cận, chia tới Work Packages (8–80 giờ) và bổ sung WBS Dictionary để hoàn tất Scope Baseline.">
+            <rect x="384" y="22" width="162" height="92" rx="10" fill="#d7f5e8" stroke="#3f3a34" stroke-width="1.9"/>
+            <text x="465" y="51" text-anchor="middle" font-family="Mali, sans-serif" font-size="12.5" font-weight="700" fill="#065f46">3. Decompose</text>
+            <text x="465" y="73" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="10.8" fill="#334155">WBS, Work Packages,</text>
+            <text x="465" y="90" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="10.8" fill="#334155">WBS Dictionary</text>
+          </g>
+          <g class="svg-node" data-diag1="Chặng 4 — Validate & Control: Khách hàng nghiệm thu sản phẩm (Validate Scope) tách biệt với kiểm tra chất lượng nội bộ (Control Quality), và bảo vệ baseline qua CCB.">
+            <rect x="570" y="22" width="162" height="92" rx="10" fill="#ffe4e6" stroke="#3f3a34" stroke-width="1.9"/>
+            <text x="651" y="51" text-anchor="middle" font-family="Mali, sans-serif" font-size="12.5" font-weight="700" fill="#9f1239">4. Validate &amp; Control</text>
+            <text x="651" y="73" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="10.8" fill="#334155">Customer Acceptance vs.</text>
+            <text x="651" y="90" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="10.8" fill="#334155">Change Control Board</text>
+          </g>
+          <g class="svg-node" data-diag1="Chặng 5 — Agile Adaptive Scope: Đảo chiều Triple Constraint (cố định thời gian & chi phí, linh hoạt phạm vi) với Backlog, User Stories, MoSCoW, MVP và Story Mapping.">
+            <rect x="756" y="22" width="174" height="92" rx="10" fill="#ede7fe" stroke="#3f3a34" stroke-width="1.9"/>
+            <text x="843" y="51" text-anchor="middle" font-family="Mali, sans-serif" font-size="12.5" font-weight="700" fill="#4c1d95">5. Agile Scope</text>
+            <text x="843" y="73" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="10.8" fill="#334155">Backlog, User Stories,</text>
+            <text x="843" y="90" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="10.8" fill="#334155">MoSCoW, Story Mapping</text>
+          </g>
+        </svg>
+        <div class="diagram-caption-note" id="diag1-info">
+          Nhấn vào từng ô trên sơ đồ lộ trình để xem tóm tắt mục tiêu của từng chặng học.
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: SCOPE FUNDAMENTALS -->
+    <section id="sec-2">
+      <div class="section-header">
+        <span class="section-num">2</span>
+        <h2 class="section-title">Scope Fundamentals — Nền tảng ranh giới dự án</h2>
+        <span class="section-kicker">Khái niệm &amp; Dữ liệu thực nghiệm</span>
+      </div>
+
+      <h3 style="font-family:var(--font-hand); font-size:1.36rem; margin-bottom:8px;">2.1. Product Scope vs. Project Scope</h3>
+      <p style="margin-top:0;">
+        <strong>Scope (Phạm vi)</strong> là <em>toàn bộ công việc cần thực hiện để tạo ra các sản phẩm của dự án cùng các quy trình dùng để tạo ra chúng</em>. Mọi đầu ra cụ thể bên trong ranh giới đó — dù là phần cứng, phần mềm, cơ sở dữ liệu, kế hoạch dự án, biên bản họp hay báo cáo tiến độ — đều là một <span class="en-term">deliverable</span> (sản phẩm bàn giao).
+      </p>
+
+      <div class="table-wrap">
+        <table class="notebook-table">
+          <thead>
+            <tr>
+              <th style="width:20%;">Tiêu chí</th>
+              <th style="width:40%;">Product Scope (Phạm vi sản phẩm)</th>
+              <th style="width:40%;">Project Scope (Phạm vi dự án)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Định nghĩa</strong></td>
+              <td>Các tính năng và chức năng đặc trưng cho một sản phẩm, dịch vụ hoặc kết quả.</td>
+              <td>Toàn bộ công việc được thực hiện để bàn giao sản phẩm, dịch vụ hoặc kết quả có đúng các tính năng và chức năng đã nêu.</td>
+            </tr>
+            <tr>
+              <td><strong>Câu hỏi trả lời</strong></td>
+              <td><em>Sản phẩm là gì và nó làm được gì?</em></td>
+              <td><em>Chúng ta phải làm những việc gì để tạo ra nó?</em></td>
+            </tr>
+            <tr>
+              <td><strong>Thước đo đối chiếu</strong></td>
+              <td>Yêu cầu sản phẩm (<em>product requirements</em>) và đặc tả kỹ thuật.</td>
+              <td>Kế hoạch quản lý dự án (<em>project management plan</em>) và <em>scope baseline</em>.</td>
+            </tr>
+            <tr>
+              <td><strong>Ví dụ (Clinic Booking App)</strong></td>
+              <td>Ứng dụng di động cho phép đặt lịch khám, thanh toán trực tuyến và thông báo nhắc lịch.</td>
+              <td>Thu thập yêu cầu, thiết kế, lập trình, kiểm thử, đào tạo người dùng, chuyển đổi dữ liệu (<em>data migration</em>), quản lý dự án.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small-muted" style="margin-top:-6px; margin-bottom:22px;">
+        Mục tiêu thời gian và chi phí thường rất dễ phát biểu (<em>9 tháng, 38 tỷ VNĐ</em>), nhưng mục tiêu phạm vi khó mô tả, khó đồng thuận và khó đạt được hơn nhiều. Trong <em>triple constraint</em>, mọi thay đổi phạm vi đều lan trực tiếp sang thời gian, chi phí, chất lượng và rủi ro.
+      </p>
+
+      <h3 style="font-family:var(--font-hand); font-size:1.36rem; margin-bottom:10px;">2.2. Sáu thuật ngữ cốt lõi về phạm vi</h3>
+      <div class="grid-3" style="margin-bottom:14px;">
+        <div class="sticky-note sky" style="transform:rotate(-0.4deg); padding:15px 17px;">
+          <strong style="font-family:var(--font-hand); font-size:1.08rem;">Requirement (Yêu cầu)</strong>
+          <p style="font-size:13.4px; margin:5px 0 0;">Điều kiện hoặc năng lực sản phẩm/dịch vụ phải có để đáp ứng nhu cầu kinh doanh — được lượng hóa và ghi thành văn bản từ nhà tài trợ, khách hàng và <em>stakeholders</em>.</p>
+        </div>
+        <div class="sticky-note mint" style="transform:rotate(0.4deg); padding:15px 17px;">
+          <strong style="font-family:var(--font-hand); font-size:1.08rem;">Project Scope Statement</strong>
+          <p style="font-size:13.4px; margin:5px 0 0;">Tài liệu mô tả phạm vi sản phẩm, tiêu chí nghiệm thu (<em>acceptance criteria</em>), <em>deliverables</em>, ranh giới loại trừ (<em>exclusions</em>), giả định và ràng buộc.</p>
+        </div>
+        <div class="sticky-note lavender" style="transform:rotate(-0.3deg); padding:15px 17px;">
+          <strong style="font-family:var(--font-hand); font-size:1.08rem;">Work Breakdown Structure (WBS)</strong>
+          <p style="font-size:13.4px; margin:5px 0 0;">Cấu trúc phân nhóm công việc hướng sản phẩm bàn giao (<em>deliverable-oriented</em>) nhằm xác định tổng phạm vi của dự án.</p>
+        </div>
+        <div class="sticky-note kraft" style="transform:rotate(0.3deg); padding:15px 17px;">
+          <strong style="font-family:var(--font-hand); font-size:1.08rem;">Work Package (Gói công việc)</strong>
+          <p style="font-size:13.4px; margin:5px 0 0;">Hạng mục cấp thấp nhất trong WBS, dùng làm đơn vị để ước lượng chi phí/thời gian, theo dõi và kiểm soát.</p>
+        </div>
+        <div class="sticky-note" style="transform:rotate(-0.4deg); padding:15px 17px;">
+          <strong style="font-family:var(--font-hand); font-size:1.08rem;">Scope Baseline (Đường cơ sở phạm vi)</strong>
+          <p style="font-size:13.4px; margin:5px 0 0;">Bộ 3 đã phê duyệt gồm <strong>Project Scope Statement + WBS + WBS Dictionary</strong> — chỉ được sửa qua kiểm soát thay đổi chính thức và làm chuẩn so sánh khi triển khai.</p>
+        </div>
+        <div class="sticky-note coral" style="transform:rotate(0.4deg); padding:15px 17px;">
+          <strong style="font-family:var(--font-hand); font-size:1.08rem;">Scope Creep vs. Gold Plating</strong>
+          <p style="font-size:13.4px; margin:5px 0 0;"><strong>Scope creep:</strong> phình to phạm vi âm thầm, thiếu kiểm soát mà không chỉnh thời gian/chi phí/nguồn lực. <strong>Gold plating:</strong> nhóm tự ý "mạ vàng", thêm tính năng ngoài yêu cầu khách hàng → lãng phí &amp; thêm rủi ro.</p>
+        </div>
+      </div>
+
+      <div class="paper-card" style="background:#fff9eb; border:1.5px solid var(--butter-deep); padding:14px 18px; margin-bottom:24px;">
+        <span class="badge-stamp amber" style="margin-bottom:4px;">Warning • Lưu ý quan trọng</span>
+        <p style="margin:0; font-size:14px;">
+          <strong>Scope creep không phải lúc nào cũng xấu:</strong> Một số thay đổi muộn mang lại giá trị rất lớn cho khách hàng. Mối nguy thực sự nằm ở sự thay đổi <em>thiếu kiểm soát</em> — triển khai mà không phân tích tác động, không phê duyệt chính thức và không cập nhật lịch trình, ngân sách, nguồn lực tương ứng.
+        </p>
+      </div>
+
+      <h3 style="font-family:var(--font-hand); font-size:1.36rem; margin-bottom:10px;">2.3. Vì sao quản trị phạm vi yếu tốn kém đến vậy?</h3>
+      <div class="grid-4" style="margin-bottom:16px;">
+        <div class="stat-tile" style="background:var(--coral);">
+          <div class="stat-num" style="color:#be123c;">5.1%</div>
+          <div class="stat-desc">Ngân sách dự án/chương trình bị lãng phí vì quản trị yêu cầu kém (~51 triệu USD trên mỗi 1 tỷ USD — PMI 2014).</div>
+        </div>
+        <div class="stat-tile" style="background:var(--butter);">
+          <div class="stat-num" style="color:#92400e;">47%</div>
+          <div class="stat-desc">Tổ chức coi quản trị yêu cầu thiếu chính xác là nguyên nhân chính khiến dự án trượt mục tiêu gốc.</div>
+        </div>
+        <div class="stat-tile" style="background:var(--sky);">
+          <div class="stat-num" style="color:#1d4ed8;">46%</div>
+          <div class="stat-desc">Chỉ 46% tổ chức có quy trình chính thức để xác thực yêu cầu khách quan (&gt;50% thiếu đủ nguồn lực).</div>
+        </div>
+        <div class="stat-tile" style="background:var(--lavender);">
+          <div class="stat-num" style="color:#6d28d9;">~30×</div>
+          <div class="stat-desc">Chi phí sửa lỗi sau phát hành (IBM) đắt gấp ~30 lần sửa ở bước thiết kế; <em>rework</em> có thể ngốn tới 50% ngân sách.</div>
+        </div>
+      </div>
+
+      <!-- Inline SVG Chart: IBM Relative Cost to Fix a Software Defect -->
+      <div class="diagram-box">
+        <strong style="font-family:var(--font-hand); font-size:15px; display:block; margin-bottom:8px;">Biểu đồ 1: Chi phí tương đối để sửa một lỗi phần mềm theo giai đoạn phát hiện (IBM Data)</strong>
+        <svg viewBox="0 0 820 265" role="img" aria-label="Relative Cost to Fix a Software Defect by Discovery Stage">
+          <!-- Y gridlines -->
+          <line x1="90" y1="215" x2="775" y2="215" stroke="#3f3a34" stroke-width="2"/>
+          <line x1="90" y1="30" x2="90" y2="215" stroke="#3f3a34" stroke-width="2"/>
+          <line x1="90" y1="158" x2="775" y2="158" stroke="#cfc5b4" stroke-width="1" stroke-dasharray="4 4"/>
+          <line x1="90" y1="101" x2="775" y2="101" stroke="#cfc5b4" stroke-width="1" stroke-dasharray="4 4"/>
+          <line x1="90" y1="44" x2="775" y2="44" stroke="#cfc5b4" stroke-width="1" stroke-dasharray="4 4"/>
+
+          <!-- Y labels (scale 0..3200 mapped to y 215..30 => height 185) -->
+          <text x="80" y="219" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="11" fill="#5a534a">0</text>
+          <text x="80" y="162" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="11" fill="#5a534a">1,000</text>
+          <text x="80" y="105" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="11" fill="#5a534a">2,000</text>
+          <text x="80" y="48" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="11" fill="#5a534a">3,000</text>
+
+          <!-- Bar 1: 100 => h=5.8 => y=209.2 -->
+          <rect x="128" y="209" width="76" height="6" rx="2" fill="#68b896" stroke="#3f3a34" stroke-width="1.3"/>
+          <text x="166" y="200" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#065f46">100</text>
+          <text x="166" y="236" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="12" font-weight="600" fill="#272420">Design &amp; Arch</text>
+          <text x="166" y="252" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#7b7368">(1× gốc)</text>
+
+          <!-- Bar 2: 500 => h=28.9 => y=186.1 -->
+          <rect x="260" y="186" width="76" height="29" rx="3" fill="#6298cc" stroke="#3f3a34" stroke-width="1.3"/>
+          <text x="298" y="177" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#1d4ed8">500</text>
+          <text x="298" y="236" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="12" font-weight="600" fill="#272420">Coding</text>
+          <text x="298" y="252" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#7b7368">(5×)</text>
+
+          <!-- Bar 3: 1000 => h=57.8 => y=157.2 -->
+          <rect x="392" y="157" width="76" height="58" rx="3" fill="#e5be3b" stroke="#3f3a34" stroke-width="1.3"/>
+          <text x="430" y="148" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#92400e">1,000</text>
+          <text x="430" y="236" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="12" font-weight="600" fill="#272420">Integration Test</text>
+          <text x="430" y="252" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#7b7368">(10×)</text>
+
+          <!-- Bar 4: 1500 => h=86.7 => y=128.3 -->
+          <rect x="524" y="128" width="76" height="87" rx="3" fill="#d99668" stroke="#3f3a34" stroke-width="1.3"/>
+          <text x="562" y="119" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#9a3412">1,500</text>
+          <text x="562" y="236" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="12" font-weight="600" fill="#272420">Customer Trial</text>
+          <text x="562" y="252" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#7b7368">(15×)</text>
+
+          <!-- Bar 5: 3000 => h=173.4 => y=41.6 -->
+          <rect x="656" y="42" width="76" height="173" rx="3" fill="#c96270" stroke="#3f3a34" stroke-width="1.3"/>
+          <text x="694" y="33" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="700" fill="#9f1239">3,000</text>
+          <text x="694" y="236" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="12" font-weight="600" fill="#272420">Post-Release</text>
+          <text x="694" y="252" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#9f1239">(30×)</text>
+        </svg>
+      </div>
+
+      <h4 style="font-family:var(--font-hand); font-size:1.18rem; margin:16px 0 6px;">4 thất bại CNTT thực tế do lỗi phạm vi:</h4>
+      <div class="table-wrap">
+        <table class="notebook-table">
+          <thead>
+            <tr>
+              <th style="width:26%;">Dự án</th>
+              <th>Lỗi phạm vi và hậu quả</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>FoxMeyer Drug (USA, 1994–1996)</strong></td>
+              <td>Hệ thống vận hành <strong>65 triệu USD</strong> liên tục phình phạm vi đi kèm kho robot <strong>18 triệu USD</strong>; kho trễ tiến độ, hệ thống mới phát sinh đơn hàng sai lỗi gây thiệt hại <strong>&gt;15 triệu USD</strong> → phá sản năm 1996.</td>
+            </tr>
+            <tr>
+              <td><strong>McDonald's (2001)</strong></td>
+              <td>Mạng intranet nối trụ sở với ~<strong>30.000 cửa hàng</strong> tại <strong>120+ quốc gia</strong> để theo dõi thời gian thực; bị hủy sau khi tiêu khoảng <strong>170 triệu USD</strong> do phạm vi quá đồ sộ.</td>
+            </tr>
+            <tr>
+              <td><strong>Northrop Grumman (cuối thập niên 1980)</strong></td>
+              <td>Bộ phận IT tự động hóa quy trình duyệt hồ sơ thầu mà không mời các kỹ sư hàng không sử dụng trực tiếp; người dùng từ chối hệ thống, lãng phí hàng triệu USD.</td>
+            </tr>
+            <tr>
+              <td><strong>myki Smartcard (Australia, 2010)</strong></td>
+              <td>Hệ thống vé thông minh <strong>1,35 tỷ USD</strong> trễ <strong>3+ năm</strong> với nhiều lỗi nặng; 18 tháng sau khi ra mắt, <strong>70%</strong> hành khách vẫn dùng vé cũ.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 3: SIX SCOPE MANAGEMENT PROCESSES -->
+    <section id="sec-3">
+      <div class="section-header">
+        <span class="section-num">3</span>
+        <h2 class="section-title">The Six PMBOK Scope Management Processes</h2>
+        <span class="section-kicker">4 Planning • 2 Monitoring &amp; Controlling</span>
+      </div>
+
+      <!-- Inline SVG Process Map -->
+      <div class="diagram-box">
+        <strong style="font-family:var(--font-hand); font-size:15px; display:block; margin-bottom:6px;">Sơ đồ 2: Luồng 6 quy trình quản trị phạm vi PMBOK (nhấn từng quy trình để xem nhanh)</strong>
+        <svg viewBox="0 0 940 225" role="img" aria-label="Six PMBOK Scope Management Processes">
+          <defs>
+            <marker id="arrow-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#3f3a34"/>
+            </marker>
+          </defs>
+          <!-- Group boxes -->
+          <rect x="12" y="14" width="628" height="145" rx="14" fill="#f0f7ff" stroke="#4b86c0" stroke-width="1.8" stroke-dasharray="7 5"/>
+          <text x="28" y="34" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#1d4ed8">PLANNING GROUP (4 QUY TRÌNH LẬP KẾ HOẠCH)</text>
+
+          <rect x="664" y="14" width="264" height="145" rx="14" fill="#fff4f5" stroke="#c96270" stroke-width="1.8" stroke-dasharray="7 5"/>
+          <text x="680" y="34" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#be123c">MONITORING &amp; CONTROLLING</text>
+
+          <!-- Arrows between Planning -->
+          <line x1="156" y1="92" x2="178" y2="92" stroke="#3f3a34" stroke-width="2" marker-end="url(#arrow-p)"/>
+          <line x1="312" y1="92" x2="334" y2="92" stroke="#3f3a34" stroke-width="2" marker-end="url(#arrow-p)"/>
+          <line x1="468" y1="92" x2="490" y2="92" stroke="#3f3a34" stroke-width="2" marker-end="url(#arrow-p)"/>
+
+          <!-- Scope Baseline arrow P4 -> M5 -->
+          <path d="M 624 92 L 678 92" stroke="#3f3a34" stroke-width="2.1" marker-end="url(#arrow-p)"/>
+          <rect x="619" y="64" width="66" height="20" rx="5" fill="#fef3b6" stroke="#3f3a34" stroke-width="1"/>
+          <text x="652" y="78" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.6" font-weight="700" fill="#272420">Baseline</text>
+
+          <!-- M5 -> M6 -->
+          <line x1="794" y1="92" x2="810" y2="92" stroke="#3f3a34" stroke-width="2" marker-end="url(#arrow-p)"/>
+
+          <!-- Feedback M6 -> P2 -->
+          <path d="M 862 132 L 862 192 L 245 192 L 245 135" fill="none" stroke="#5a534a" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arrow-p)"/>
+          <rect x="466" y="179" width="190" height="25" rx="12" fill="#fffdf8" stroke="#5a534a" stroke-width="1.2"/>
+          <text x="561" y="195" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11" font-weight="600" fill="#272420">updates / change requests</text>
+
+          <!-- P1 -->
+          <g class="svg-node" data-proc="P1 — Plan Scope Management: Xác định cách lập, theo dõi và kiểm soát phạm vi & yêu cầu. Đầu ra: Scope Management Plan, Requirements Management Plan.">
+            <rect x="26" y="54" width="130" height="76" rx="10" fill="#dceeff" stroke="#3f3a34" stroke-width="1.8"/>
+            <text x="91" y="83" text-anchor="middle" font-family="Mali, sans-serif" font-size="12.2" font-weight="700" fill="#1e3a8a">1. Plan Scope</text>
+            <text x="91" y="101" text-anchor="middle" font-family="Mali, sans-serif" font-size="12.2" font-weight="700" fill="#1e3a8a">Management</text>
+            <text x="91" y="119" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#475569">2 plans</text>
+          </g>
+          <!-- P2 -->
+          <g class="svg-node" data-proc="P2 — Collect Requirements: Thu thập và tài liệu hóa tính năng, chức năng & quy trình. Đầu ra: Requirements Documentation, RTM.">
+            <rect x="180" y="54" width="132" height="76" rx="10" fill="#dceeff" stroke="#3f3a34" stroke-width="1.8"/>
+            <text x="246" y="83" text-anchor="middle" font-family="Mali, sans-serif" font-size="12.2" font-weight="700" fill="#1e3a8a">2. Collect</text>
+            <text x="246" y="101" text-anchor="middle" font-family="Mali, sans-serif" font-size="12.2" font-weight="700" fill="#1e3a8a">Requirements</text>
+            <text x="246" y="119" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#475569">Docs &amp; RTM</text>
+          </g>
+          <!-- P3 -->
+          <g class="svg-node" data-proc="P3 — Define Scope: Tinh lọc Project Charter & yêu cầu qua progressive elaboration. Đầu ra: Project Scope Statement, document updates.">
+            <rect x="336" y="54" width="132" height="76" rx="10" fill="#dceeff" stroke="#3f3a34" stroke-width="1.8"/>
+            <text x="402" y="83" text-anchor="middle" font-family="Mali, sans-serif" font-size="12.2" font-weight="700" fill="#1e3a8a">3. Define</text>
+            <text x="402" y="101" text-anchor="middle" font-family="Mali, sans-serif" font-size="12.2" font-weight="700" fill="#1e3a8a">Scope</text>
+            <text x="402" y="119" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#475569">Scope Statement</text>
+          </g>
+          <!-- P4 -->
+          <g class="svg-node" data-proc="P4 — Create WBS: Phân rã deliverables lớn thành Work Packages dễ quản trị. Đầu ra: Scope Baseline (Statement + WBS + WBS Dictionary).">
+            <rect x="492" y="54" width="132" height="76" rx="10" fill="#d7f5e8" stroke="#3f3a34" stroke-width="1.8"/>
+            <text x="558" y="83" text-anchor="middle" font-family="Mali, sans-serif" font-size="12.2" font-weight="700" fill="#065f46">4. Create</text>
+            <text x="558" y="101" text-anchor="middle" font-family="Mali, sans-serif" font-size="12.2" font-weight="700" fill="#065f46">WBS</text>
+            <text x="558" y="119" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#047857">Scope Baseline</text>
+          </g>
+          <!-- M5 -->
+          <g class="svg-node" data-proc="M5 — Validate Scope: Chính thức hóa việc khách hàng/sponsor nghiệm thu deliverables đã xong. Đầu ra: Accepted deliverables, change requests, work performance info.">
+            <rect x="680" y="54" width="114" height="76" rx="10" fill="#ffe4e6" stroke="#3f3a34" stroke-width="1.8"/>
+            <text x="737" y="83" text-anchor="middle" font-family="Mali, sans-serif" font-size="12" font-weight="700" fill="#9f1239">5. Validate</text>
+            <text x="737" y="101" text-anchor="middle" font-family="Mali, sans-serif" font-size="12" font-weight="700" fill="#9f1239">Scope</text>
+            <text x="737" y="119" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.2" fill="#9f1239">Acceptance</text>
+          </g>
+          <!-- M6 -->
+          <g class="svg-node" data-proc="M6 — Control Scope: Giám sát trạng thái và quản lý mọi thay đổi vào Scope Baseline suốt vòng đời dự án. Đầu ra: Work performance info, change requests, plan updates.">
+            <rect x="812" y="54" width="102" height="76" rx="10" fill="#ffe4e6" stroke="#3f3a34" stroke-width="1.8"/>
+            <text x="863" y="83" text-anchor="middle" font-family="Mali, sans-serif" font-size="12" font-weight="700" fill="#9f1239">6. Control</text>
+            <text x="863" y="101" text-anchor="middle" font-family="Mali, sans-serif" font-size="12" font-weight="700" fill="#9f1239">Scope</text>
+            <text x="863" y="119" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.2" fill="#9f1239">CCB Gate</text>
+          </g>
+        </svg>
+        <div class="diagram-caption-note" id="diag2-info">
+          Nhấn vào một trong 6 ô quy trình ở trên để xem mục đích cốt lõi và đầu ra chính.
+        </div>
+      </div>
+
+      <!-- Summary Table -->
+      <div class="table-wrap">
+        <table class="notebook-table">
+          <thead>
+            <tr>
+              <th>Process</th>
+              <th>Mục đích cốt lõi</th>
+              <th>Primary Outputs (Đầu ra chính)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>1. Plan Scope Management</strong></td><td>Định nghĩa cách quản lý phạm vi và yêu cầu.</td><td><em>Scope management plan</em>; <em>requirements management plan</em></td></tr>
+            <tr><td><strong>2. Collect Requirements</strong></td><td>Xác định &amp; ghi nhận tính năng, chức năng và quy trình tạo sản phẩm.</td><td><em>Requirements documentation</em>; <strong>Requirements Traceability Matrix (RTM)</strong></td></tr>
+            <tr><td><strong>3. Define Scope</strong></td><td>Xem xét <em>charter</em> &amp; yêu cầu để lập tuyên bố phạm vi chi tiết.</td><td><strong>Project Scope Statement</strong>; cập nhật tài liệu dự án</td></tr>
+            <tr><td><strong>4. Create WBS</strong></td><td>Chia nhỏ các <em>deliverables</em> lớn thành các phần dễ quản trị.</td><td><strong>Scope baseline</strong> (Scope Statement, WBS, WBS Dictionary); cập nhật tài liệu</td></tr>
+            <tr><td><strong>5. Validate Scope</strong></td><td>Chính thức hóa việc nghiệm thu các <em>deliverables</em> đã hoàn tất.</td><td><em>Accepted deliverables</em>; <em>change requests</em>; <em>work performance info</em></td></tr>
+            <tr><td><strong>6. Control Scope</strong></td><td>Quản lý thay đổi phạm vi xuyên suốt vòng đời dự án.</td><td><em>Work performance info</em>; <em>change requests</em>; cập nhật kế hoạch</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Interactive Tabs for Deep-dive 6 Processes -->
+      <div class="paper-card" id="proc-tabs-wrap">
+        <div class="washi lavender"></div>
+        <div class="section-toolbar">
+          <strong style="font-family:var(--font-hand); font-size:1.3rem;">Chi tiết từng quy trình (3.1 → 3.6)</strong>
+          <button class="btn-ghost" id="proc-toggle-all" type="button">Mở tất cả 6 tab cùng lúc</button>
+        </div>
+
+        <div class="tab-bar" role="tablist">
+          <button class="tab-btn active" type="button" data-ptab="pt1">3.1 Plan Scope</button>
+          <button class="tab-btn" type="button" data-ptab="pt2">3.2 Collect Req. &amp; RTM</button>
+          <button class="tab-btn" type="button" data-ptab="pt3">3.3 Define Scope</button>
+          <button class="tab-btn" type="button" data-ptab="pt4">3.4 Create WBS</button>
+          <button class="tab-btn" type="button" data-ptab="pt5">3.5 Validate Scope</button>
+          <button class="tab-btn" type="button" data-ptab="pt6">3.6 Control Scope</button>
+        </div>
+
+        <div id="proc-panels">
+          <!-- 3.1 -->
+          <div class="tab-panel active" id="pt1">
+            <span class="badge-stamp blue">3.1 • Planning</span>
+            <h3 style="font-family:var(--font-hand); font-size:1.3rem; margin:4px 0 8px;">Process 1: Plan Scope Management</h3>
+            <p style="font-size:14px; margin-top:0;">Trước khi phỏng vấn bất kỳ người dùng nào, nhóm dùng <em>expert judgment</em>, <em>data analysis</em> và các cuộc họp để tạo 2 tài liệu chỉ dẫn:</p>
+            <div class="grid-2" style="gap:14px;">
+              <div class="sticky-note sky" style="padding:14px 16px; font-size:13.8px;">
+                <strong>Scope Management Plan</strong>
+                <p style="margin:6px 0 0;">Quy định cách lập bản tuyên bố phạm vi chi tiết, cách xây/duy trì/phê duyệt WBS, cách lấy chữ ký nghiệm thu chính thức (đặc biệt quan trọng khi thanh toán gắn với <em>sign-offs</em>), và cách xử lý yêu cầu đổi phạm vi qua <em>integrated change control</em>.</p>
+              </div>
+              <div class="sticky-note mint" style="padding:14px 16px; font-size:13.8px;">
+                <strong>Requirements Management Plan</strong>
+                <p style="margin:6px 0 0;">Mô tả cách yêu cầu được lập kế hoạch, theo dõi, báo cáo, quản lý cấu hình, xếp ưu tiên, đo lường và truy vết. Trong dự án phần mềm, kỹ thuật yêu cầu lặp qua <strong>4 bước</strong>: <strong>elicitation → analysis → specification → validation</strong> vì yêu cầu hiếm khi rõ ngay từ đầu.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3.2 -->
+          <div class="tab-panel" id="pt2">
+            <span class="badge-stamp blue">3.2 • Planning • Thường khó nhất</span>
+            <h3 style="font-family:var(--font-hand); font-size:1.3rem; margin:4px 0 8px;">Process 2: Collect Requirements</h3>
+            <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+              <span class="meta-pill" style="background:var(--coral); border-color:var(--coral-deep); font-size:12.5px;"><strong>73%</strong> coi hiểu điều khách hàng muốn là thách thức lớn nhất</span>
+              <span class="meta-pill" style="background:var(--butter); border-color:var(--butter-deep); font-size:12.5px;"><strong>75%</strong> PM xử lý ≥100 yêu cầu (20% &gt;1.000)</span>
+              <span class="meta-pill" style="background:var(--sky); border-color:var(--sky-deep); font-size:12.5px;"><strong>70%</strong> dành ≥10% thời gian quản lý thay đổi yêu cầu</span>
+            </div>
+
+            <details class="note-fold" open>
+              <summary>10 kỹ thuật thu thập yêu cầu (Elicitation Techniques)</summary>
+              <div class="table-wrap" style="margin:8px 0 0; box-shadow:none;">
+                <table class="notebook-table" style="min-width:520px; font-size:13px;">
+                  <thead><tr><th>Kỹ thuật</th><th>Mô tả</th><th>Điểm mạnh &amp; Hạn chế</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>Interviews</strong></td><td>Trao đổi trực tiếp, thường 1-1 với <em>stakeholders</em>.</td><td>Thông tin sâu; tốn thời gian &amp; chi phí.</td></tr>
+                    <tr><td><strong>Focus groups &amp; workshops</strong></td><td>Phiên điều phối nhóm (vd. <em>JAD</em>) để thống nhất quan điểm.</td><td>Nhanh &amp; rẻ hơn phỏng vấn; gỡ xung đột trực tiếp; cần người điều phối giỏi.</td></tr>
+                    <tr><td><strong>Group creativity &amp; decisions</strong></td><td>Brainstorming, nominal group, mind mapping, voting, multi-criteria analysis.</td><td>Sinh nhiều ý tưởng; cần điều tiết tránh tiếng nói lấn át.</td></tr>
+                    <tr><td><strong>Surveys / questionnaires</strong></td><td>Thu thập phản hồi từ nhóm lớn, phân tán.</td><td>Dễ mở rộng quy mô; phụ thuộc mạnh vào chất lượng câu hỏi.</td></tr>
+                    <tr><td><strong>Observation</strong></td><td>Quan sát người dùng làm việc thực tế.</td><td>Lộ ra nhu cầu không nói thành lời; có thể làm người bị quan sát đổi hành vi.</td></tr>
+                    <tr><td><strong>Prototyping</strong></td><td>Dựng mô hình/bản chạy thử để người dùng trải nghiệm.</td><td>Làm rõ UI &amp; tính khả thi; dễ bị hiểu nhầm là sản phẩm sắp hoàn tất.</td></tr>
+                    <tr><td><strong>Document analysis</strong></td><td>Nghiên cứu quy trình, biểu mẫu, quy định, hệ thống hiện hữu.</td><td>Nắm chắc quy tắc nghiệp vụ &amp; pháp lý; tài liệu có thể lỗi thời.</td></tr>
+                    <tr><td><strong>Context diagrams</strong></td><td>Vẽ ranh giới hệ thống và tác nhân/hệ thống ngoài.</td><td>Rõ phạm vi &amp; giao tiếp; thiếu chi tiết chức năng bên trong.</td></tr>
+                    <tr><td><strong>Benchmarking</strong></td><td>So sánh với sản phẩm tương đồng hoặc thông lệ tổ chức.</td><td>Gợi mở ý tưởng hay; tránh sao chép máy móc.</td></tr>
+                    <tr><td><strong>Use case modeling</strong></td><td>Xác định sự kiện nghiệp vụ, <em>actor</em> khởi phát và phản hồi hệ thống.</td><td>Rõ ràng, gần với kiểm thử; tốn công với hệ thống lớn.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </details>
+
+            <div style="margin-top:14px; font-size:13.8px;">
+              <strong>5 nhóm yêu cầu:</strong>
+              <span class="badge-stamp dark">Business (giảm 30% thời gian chờ)</span>
+              <span class="badge-stamp blue">Stakeholder (bác sĩ xem lịch trên mobile)</span>
+              <span class="badge-stamp green">Solution (functional &amp; non-functional: hiệu năng, bảo mật, tin cậy, dễ dùng)</span>
+              <span class="badge-stamp purple">Transition (di trú dữ liệu, đào tạo)</span>
+              <span class="badge-stamp amber">Project/Quality (deadline, tuân thủ)</span>
+            </div>
+
+            <div class="vs-box">
+              <div class="vs-weak">
+                <strong style="color:#be123c;">Yêu cầu yếu (Mơ hồ)</strong>
+                <p style="margin:5px 0 0; font-style:italic;">“Hệ thống phải dễ sử dụng và chạy nhanh.”</p>
+              </div>
+              <div class="vs-strong">
+                <strong style="color:#047857;">Yêu cầu tốt (Verifiable — Kiểm chứng được)</strong>
+                <p style="margin:5px 0 0; font-style:italic;">“Người dùng lần đầu đặt lịch được trong dưới 3 phút không cần hướng dẫn; 95% truy vấn tìm bác sĩ trả kết quả trong vòng 2 giây với 500 người dùng đồng thời.”</p>
+              </div>
+            </div>
+
+            <div class="section-toolbar" style="margin-top:14px; margin-bottom:4px;">
+              <strong style="font-family:var(--font-hand); font-size:1.12rem;">Requirements Traceability Matrix (RTM) — Clinic Booking App</strong>
+              <div style="display:flex; flex-wrap:wrap; gap:5px;" id="rtm-filters">
+                <button class="filter-btn active" type="button" data-rtm="all">Tất cả (5)</button>
+                <button class="filter-btn" type="button" data-rtm="mandatory">Mandatory (3)</button>
+                <button class="filter-btn" type="button" data-rtm="other">Should / Could (2)</button>
+              </div>
+            </div>
+            <div class="table-wrap" style="margin-top:6px;">
+              <table class="notebook-table" id="rtm-table">
+                <thead>
+                  <tr><th>ID</th><th>Requirement</th><th>Source</th><th>Priority</th><th>Design</th><th>Test Cases</th><th>Status</th></tr>
+                </thead>
+                <tbody>
+                  <tr data-prio="mandatory"><td><strong>YC-01</strong></td><td>Bệnh nhân đặt lịch theo chuyên khoa, ngày và giờ</td><td>Charter; phỏng vấn phòng khám</td><td>Mandatory</td><td>TK-03</td><td>KT-11, KT-12</td><td><span class="chip tested">Tested</span></td></tr>
+                  <tr data-prio="mandatory"><td><strong>YC-02</strong></td><td>Thanh toán qua ví điện tử</td><td>Executive workshop</td><td>Mandatory</td><td>TK-05</td><td>KT-20 to KT-24</td><td><span class="chip coding">Coding</span></td></tr>
+                  <tr data-prio="other"><td><strong>YC-03</strong></td><td>Gửi nhắc lịch trước 24 giờ</td><td>Khảo sát bệnh nhân</td><td>Should have</td><td>TK-06</td><td>KT-30</td><td><span class="chip designed">Designed</span></td></tr>
+                  <tr data-prio="mandatory"><td><strong>YC-04</strong></td><td>Thời gian phản hồi ≤ 2 giây</td><td>Non-functional req.</td><td>Mandatory</td><td>TK-01</td><td>KT-90 (load test)</td><td><span class="chip notstarted">Not started</span></td></tr>
+                  <tr data-prio="other"><td><strong>YC-05</strong></td><td>Đặt lịch định kỳ hàng tháng</td><td>Phản hồi bác sĩ</td><td>Could have</td><td>—</td><td>—</td><td><span class="chip deferred">Deferred to v2</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- 3.3 -->
+          <div class="tab-panel" id="pt3">
+            <span class="badge-stamp blue">3.3 • Progressive Elaboration</span>
+            <h3 style="font-family:var(--font-hand); font-size:1.3rem; margin:4px 0 8px;">Process 3: Define Scope</h3>
+            <p style="font-size:14px; margin-top:0;">
+              Chuyển từ <strong>Project Charter</strong> khái quát thành <strong>Project Scope Statement</strong> chi tiết qua quá trình làm rõ dần (<em>progressive elaboration</em>). Ở dự án ngân hàng của Ms. Hoa:
+            </p>
+            <div style="display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; font-size:12.8px; margin-bottom:14px;">
+              <div style="background:var(--paper-warm); border:1px solid var(--border-ink); padding:10px; border-radius:6px;"><strong>Charter:</strong> “Đợt nâng cấp có thể ảnh hưởng đến máy chủ...”</div>
+              <div style="background:var(--sky); border:1px solid #9ac3e8; padding:10px; border-radius:6px;"><strong>Scope Statement v1:</strong> Làm rõ quy tắc phê duyệt mua máy chủ mới.</div>
+              <div style="background:var(--mint); border:1px solid #9dd4ba; padding:10px; border-radius:6px;"><strong>Scope Statement v2:</strong> “Mua 10 máy chủ ảo hóa cho web, network, DB, app và in ấn, chi tiết ở Appendix 8.”</div>
+            </div>
+            <div class="table-wrap" style="margin-bottom:0;">
+              <table class="notebook-table">
+                <thead><tr><th>Mục cốt lõi (6 phần)</th><th>Mục đích</th><th>Ví dụ (Clinic Booking App)</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Product scope description</strong></td><td>Đặc tính sản phẩm, dịch vụ hoặc kết quả.</td><td>App iOS/Android và web admin portal cho bệnh viện.</td></tr>
+                  <tr><td><strong>Deliverables</strong></td><td>Đầu ra chính và đầu ra hỗ trợ.</td><td>App, mã nguồn, hướng dẫn sử dụng, báo cáo test, tài liệu đào tạo.</td></tr>
+                  <tr><td><strong>Acceptance criteria</strong></td><td>Điều kiện bắt buộc để ký nghiệm thu.</td><td>Pass 100% test ưu tiên cao; 0 lỗi nghiêm trọng; pass load test 1.000 người dùng.</td></tr>
+                  <tr><td><strong>Out of scope (Exclusions)</strong></td><td>Những gì dự án <strong>KHÔNG</strong> làm.</td><td>Loại trừ khám từ xa (<em>telemedicine</em>) và thay thế hệ thống quản lý bệnh viện.</td></tr>
+                  <tr><td><strong>Constraints</strong></td><td>Giới hạn cố định ảnh hưởng dự án.</td><td>Ngân sách <strong>2,8 tỷ VNĐ</strong>; ra mắt trước <strong>1/9</strong>; tuân thủ luật dữ liệu cá nhân.</td></tr>
+                  <tr><td><strong>Assumptions</strong></td><td>Điều kiện xem là đúng khi lập kế hoạch.</td><td>Bệnh viện cung cấp API ổn định; bố trí 2 nhân sự tham gia kiểm thử.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- 3.4 -->
+          <div class="tab-panel" id="pt4">
+            <span class="badge-stamp green">3.4 • Scope Baseline Builder</span>
+            <h3 style="font-family:var(--font-hand); font-size:1.3rem; margin:4px 0 8px;">Process 4: Create WBS</h3>
+            <p style="font-size:14px; margin-top:0;">
+              Phân rã <em>deliverables</em> thành các thành phần nhỏ đến cấp <span class="en-term mint">work packages</span>. Nguyên tắc nghiêm ngặt: <em>nếu việc không có trong WBS, nó không thuộc về dự án.</em> Kinh nghiệm thực tế: mỗi work package khoảng <strong>8–80 giờ công</strong> (hoặc khớp chu kỳ báo cáo). PMI khuyến nghị đặt nhãn bằng <strong>danh từ</strong> (vd. <em>“Requirements definition”</em>), không dùng động từ (vốn thuộc về lịch trình/schedule).
+            </p>
+            <div class="grid-2" style="gap:14px; font-size:13.5px; margin-bottom:12px;">
+              <div style="background:var(--paper-warm); border:1px solid var(--border-ink); border-radius:8px; padding:12px 14px;">
+                <strong>3 cách tổ chức WBS:</strong>
+                <ul class="clean-list">
+                  <li><strong>Theo sản phẩm/deliverable:</strong> 1. Project Management, 2. Mobile App, 3. Admin Portal, 4. Integration, 5. Deployment.</li>
+                  <li><strong>Theo pha dự án:</strong> Requirements, Design, Build, Integration &amp; Test.</li>
+                  <li><strong>Theo nhóm quy trình PMBOK:</strong> Initiating, Planning, Executing, Monitoring &amp; Controlling, Closing.</li>
+                </ul>
+              </div>
+              <div class="sticky-note mint" style="padding:12px 14px;">
+                <strong>4 quy tắc vàng của WBS:</strong>
+                <ul class="clean-list">
+                  <li><strong>Single placement:</strong> Mỗi phần việc chỉ xuất hiện đúng 1 chỗ.</li>
+                  <li><strong>100% Rule:</strong> Tổng các mục con phải bằng đúng 100% mục cha.</li>
+                  <li><strong>Single owner:</strong> Một người chịu trách nhiệm cho từng mục WBS.</li>
+                  <li><strong>Team participation:</strong> Người làm trực tiếp cùng dựng WBS để thống nhất ranh giới.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="table-wrap" style="margin:10px 0;">
+              <table class="notebook-table" style="font-size:13.2px;">
+                <thead><tr><th>5 cách xây dựng WBS</th><th>Cách hoạt động</th><th>Phù hợp nhất khi</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Guidelines / Templates</strong></td><td>Theo mẫu có sẵn của tổ chức/khách hàng.</td><td>Quy định chuẩn hoặc hồ sơ thầu bắt buộc mẫu WBS cố định.</td></tr>
+                  <tr><td><strong>Analogy</strong></td><td>Điều chỉnh WBS từ dự án tương tự quá khứ.</td><td>Có kho lưu trữ lịch sử dự án mạnh.</td></tr>
+                  <tr><td><strong>Top-down</strong></td><td>Từ <em>deliverables</em> lớn phân rã dần xuống dưới.</td><td>PM nắm sâu kỹ thuật &amp; bức tranh tổng thể (phổ biến nhất).</td></tr>
+                  <tr><td><strong>Bottom-up</strong></td><td>Nhóm liệt kê hết tác vụ chi tiết rồi gom lên trên.</td><td>Dự án hoàn toàn mới; tạo đồng thuận cao (tốn thời gian).</td></tr>
+                  <tr><td><strong>Mind mapping</strong></td><td>Đặt dự án ở trung tâm, tỏa nhánh rồi chuyển thành cây/bảng.</td><td>Khuyến khích sáng tạo &amp; sự tham gia của cả nhóm.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div style="background:#fffef2; border:1.5px dashed var(--butter-deep); border-radius:8px; padding:12px 15px; font-size:13.5px;">
+              <strong>WBS Dictionary (Từ điển WBS) — Ví dụ mục <code>1.2 Update asset database</code>:</strong> Nhãn hộp ngắn gọn không nói <em>cách làm</em> hay <em>bao nhiêu tiền</em>. Một mục từ điển sẽ ghi rõ mã, mô tả chi tiết, người phụ trách, phụ thuộc, ước lượng công sức/chi phí (<strong>120 giờ; 45 triệu VNĐ</strong>), và tiêu chí nghiệm thu (<strong>100% phòng ban xác nhận; sai số kiểm toán ngẫu nhiên ≤ 2%</strong>).
+            </div>
+          </div>
+
+          <!-- 3.5 -->
+          <div class="tab-panel" id="pt5">
+            <span class="badge-stamp red">3.5 • Monitoring &amp; Controlling</span>
+            <h3 style="font-family:var(--font-hand); font-size:1.3rem; margin:4px 0 8px;">Process 5: Validate Scope (Khác với Control Quality!)</h3>
+            <p style="font-size:14px; margin-top:0;">Chính thức hóa sự chấp thuận của khách hàng/<em>sponsor</em> đối với <em>deliverables</em> đã xong — thường qua kiểm tra, demo và ký duyệt (<em>sign-off</em>).</p>
+            <div class="diagram-box" style="margin:12px 0; padding:14px;">
+              <svg viewBox="0 0 880 128" role="img" aria-label="Control Quality vs Validate Scope flow">
+                <defs>
+                  <marker id="arrow-v" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#3f3a34"/>
+                  </marker>
+                </defs>
+                <rect x="10" y="28" width="118" height="58" rx="8" fill="#f0e4ce" stroke="#3f3a34" stroke-width="1.8"/>
+                <text x="69" y="61" text-anchor="middle" font-family="Mali, sans-serif" font-size="13" font-weight="700">Deliverable</text>
+
+                <line x1="128" y1="57" x2="156" y2="57" stroke="#3f3a34" stroke-width="2" marker-end="url(#arrow-v)"/>
+                <rect x="158" y="18" width="188" height="78" rx="10" fill="#dceeff" stroke="#3f3a34" stroke-width="1.8"/>
+                <text x="252" y="45" text-anchor="middle" font-family="Mali, sans-serif" font-size="13" font-weight="700" fill="#1e3a8a">Control Quality</text>
+                <text x="252" y="64" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="10.8">(Nhóm nội bộ)</text>
+                <text x="252" y="81" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="10" font-style="italic" fill="#475569">Đạt specs &amp; chuẩn chất lượng?</text>
+
+                <line x1="346" y1="57" x2="374" y2="57" stroke="#3f3a34" stroke-width="2" marker-end="url(#arrow-v)"/>
+                <rect x="376" y="28" width="128" height="58" rx="8" fill="#d7f5e8" stroke="#3f3a34" stroke-width="1.8"/>
+                <text x="440" y="54" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" font-weight="700" fill="#065f46">Verified</text>
+                <text x="440" y="70" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" font-weight="700" fill="#065f46">Deliverable</text>
+
+                <line x1="504" y1="57" x2="532" y2="57" stroke="#3f3a34" stroke-width="2" marker-end="url(#arrow-v)"/>
+                <rect x="534" y="18" width="188" height="78" rx="10" fill="#ede7fe" stroke="#3f3a34" stroke-width="1.8"/>
+                <text x="628" y="45" text-anchor="middle" font-family="Mali, sans-serif" font-size="13" font-weight="700" fill="#4c1d95">Validate Scope</text>
+                <text x="628" y="64" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="10.8">(Khách hàng / Sponsor)</text>
+                <text x="628" y="81" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="10" font-style="italic" fill="#475569">Đáp ứng nhu cầu &amp; ký duyệt?</text>
+
+                <line x1="722" y1="57" x2="748" y2="57" stroke="#3f3a34" stroke-width="2" marker-end="url(#arrow-v)"/>
+                <rect x="750" y="20" width="120" height="44" rx="22" fill="#d7f5e8" stroke="#065f46" stroke-width="1.8"/>
+                <text x="810" y="46" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11" font-weight="700" fill="#065f46">Accepted!</text>
+
+                <path d="M 628 96 L 628 112 L 750 112" fill="none" stroke="#c96270" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#arrow-v)"/>
+                <rect x="752" y="96" width="118" height="28" rx="14" fill="#ffe4e6" stroke="#9f1239" stroke-width="1.5"/>
+                <text x="811" y="114" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="10.5" font-weight="700" fill="#9f1239">Change Request</text>
+              </svg>
+            </div>
+            <div class="sticky-note coral" style="padding:12px 15px; font-size:13.6px;">
+              <strong>Tình huống thực tế (Ngân hàng Ms. Hoa):</strong> Máy tính mới đạt 100% cấu hình phần cứng (pass <em>Control Quality</em>), nhưng chuyên viên tín dụng yêu cầu bàn phím công thái học (<em>ergonomic keyboards</em>) vì sức khỏe → đây <strong>không phải lỗi chất lượng</strong>, mà là <strong>yêu cầu chưa thu thập</strong>, cần lập <em>change request</em> chính thức trình <em>sponsor</em> duyệt.
+            </div>
+          </div>
+
+          <!-- 3.6 -->
+          <div class="tab-panel" id="pt6">
+            <span class="badge-stamp red">3.6 • Monitoring &amp; Controlling</span>
+            <h3 style="font-family:var(--font-hand); font-size:1.3rem; margin:4px 0 8px;">Process 6: Control Scope &amp; Change Control Workflow</h3>
+            <div class="diagram-box" style="margin:10px 0 14px; padding:14px;">
+              <svg viewBox="0 0 900 145" role="img" aria-label="Change Control Board Workflow">
+                <defs>
+                  <marker id="arrow-ccb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#3f3a34"/>
+                  </marker>
+                </defs>
+                <rect x="8" y="42" width="114" height="58" rx="8" fill="#fef3b6" stroke="#3f3a34" stroke-width="1.6"/>
+                <text x="65" y="67" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11.2" font-weight="700">Change</text>
+                <text x="65" y="83" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11.2" font-weight="700">Request</text>
+
+                <line x1="122" y1="71" x2="146" y2="71" stroke="#3f3a34" stroke-width="1.9" marker-end="url(#arrow-ccb)"/>
+                <rect x="148" y="42" width="118" height="58" rx="8" fill="#dceeff" stroke="#3f3a34" stroke-width="1.6"/>
+                <text x="207" y="67" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="10.8" font-weight="700">Log in Change</text>
+                <text x="207" y="83" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="10.8" font-weight="700">Register</text>
+
+                <line x1="266" y1="71" x2="290" y2="71" stroke="#3f3a34" stroke-width="1.9" marker-end="url(#arrow-ccb)"/>
+                <rect x="292" y="34" width="150" height="74" rx="8" fill="#ede7fe" stroke="#3f3a34" stroke-width="1.6"/>
+                <text x="367" y="59" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="10.8" font-weight="700">Impact Analysis:</text>
+                <text x="367" y="76" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="10.2" fill="#4c1d95">Scope, Time, Cost,</text>
+                <text x="367" y="92" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="10.2" fill="#4c1d95">Quality, Risk</text>
+
+                <line x1="442" y1="71" x2="466" y2="71" stroke="#3f3a34" stroke-width="1.9" marker-end="url(#arrow-ccb)"/>
+                <polygon points="528,22 590,71 528,120 466,71" fill="#fffdf8" stroke="#3f3a34" stroke-width="1.9"/>
+                <text x="528" y="66" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="10.2" font-weight="700">CCB</text>
+                <text x="528" y="81" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="9.6">approves?</text>
+
+                <!-- No branch -->
+                <path d="M 528 120 L 528 134 L 626 134" fill="none" stroke="#be123c" stroke-width="1.8" marker-end="url(#arrow-ccb)"/>
+                <text x="562" y="130" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#be123c">No</text>
+                <rect x="628" y="112" width="136" height="30" rx="6" fill="#ffe4e6" stroke="#9f1239" stroke-width="1.5"/>
+                <text x="696" y="131" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="10.2" font-weight="600" fill="#9f1239">Reject &amp; archive reason</text>
+
+                <!-- Yes branch -->
+                <line x1="590" y1="71" x2="626" y2="71" stroke="#047857" stroke-width="1.9" marker-end="url(#arrow-ccb)"/>
+                <text x="605" y="64" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#047857">Yes</text>
+                <rect x="628" y="34" width="136" height="66" rx="8" fill="#d7f5e8" stroke="#065f46" stroke-width="1.6"/>
+                <text x="696" y="57" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="10.2" font-weight="700" fill="#065f46">Update Baseline,</text>
+                <text x="696" y="72" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="10.2" fill="#065f46">plans &amp; notify</text>
+                <text x="696" y="87" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="10.2" fill="#065f46">stakeholders</text>
+
+                <line x1="764" y1="67" x2="788" y2="67" stroke="#047857" stroke-width="1.9" marker-end="url(#arrow-ccb)"/>
+                <rect x="790" y="39" width="102" height="56" rx="8" fill="#d7f5e8" stroke="#065f46" stroke-width="1.6"/>
+                <text x="841" y="63" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="10.2" font-weight="700" fill="#065f46">Implement &amp;</text>
+                <text x="841" y="79" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="10.2" font-weight="700" fill="#065f46">Validate</text>
+              </svg>
+            </div>
+            <p style="font-size:13.8px; margin:0 0 8px;"><strong>4 thực hành chống <em>scope creep</em> (kết hợp phân tích sai lệch — <em>variance analysis</em>):</strong></p>
+            <ul class="clean-list" style="font-size:13.6px;">
+              <li><strong>Chỉ định sponsor phía nghiệp vụ</strong> (ngoài IT) và công khai <em>charter, scope statement, WBS</em> toàn tổ chức.</li>
+              <li><strong>Đưa người dùng vào trực tiếp trong nhóm</strong> (full-time hoặc part-time), họp ký duyệt <em>deliverable</em> định kỳ và bàn giao từng phần chạy được thường xuyên.</li>
+              <li><strong>Ép đánh đổi (trade-offs) khi deadline cố định:</strong> Khi người dùng đòi tính năng mới, hỏi ngay <em>“Bạn muốn bỏ tính năng nào để đổi lại?”</em> (như <strong>Farmland Industries</strong> làm trong dự án chuỗi cung ứng <strong>7 triệu USD</strong>).</li>
+              <li><strong>Tạo ngân sách thay đổi riêng (dedicated change budget):</strong> Dự án <strong>ResNet</strong> của <strong>Northwest Airlines</strong> gắn phím nóng cho nhân viên đặt vé gửi đề xuất và bố trí 3 lập trình viên chuyên xử lý — nhận <strong>&gt;11.000 yêu cầu</strong>, triển khai top <strong>38%</strong> và đạt mức hài lòng rất cao.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: AGILE ADAPTIVE SCOPE -->
+    <section id="sec-4">
+      <div class="section-header">
+        <span class="section-num">4</span>
+        <h2 class="section-title">Scope Management in Agile Projects</h2>
+        <span class="section-kicker">Phạm vi thích ứng</span>
+      </div>
+
+      <p style="margin-top:0;">Trong dự án CNTT có độ bất định cao và thay đổi nhanh, việc khóa chặt mọi chi tiết ngay từ đầu gây lãng phí. <strong>Agile đảo ngược bộ ba ràng buộc (triple constraint):</strong></p>
+
+      <div class="grid-2" style="margin-bottom:18px;">
+        <div class="table-wrap" style="margin:0;">
+          <table class="notebook-table" style="min-width:420px; font-size:13.4px;">
+            <thead><tr><th>Hướng tiếp cận</th><th>Cố định (Fixed)</th><th>Linh hoạt / Ước lượng</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Traditional (Plan-driven)</strong></td><td><strong>Scope</strong> cố định trong kế hoạch</td><td><strong>Time</strong> &amp; <strong>Cost</strong> được ước lượng để đáp ứng scope đó</td></tr>
+              <tr><td><strong>Agile (Value-driven)</strong></td><td><strong>Time</strong> (độ dài sprint, ngày release) &amp; <strong>Cost</strong> (quy mô team)</td><td><strong>Scope</strong> co giãn để bàn giao giá trị cao nhất trong khung đó</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="diagram-box" style="margin:0; padding:12px;">
+          <svg viewBox="0 0 420 130" role="img" aria-label="Triple Constraint flip Traditional vs Agile">
+            <!-- Left triangle: Plan-driven -->
+            <polygon points="95,18 28,108 162,108" fill="#ffe4e6" stroke="#3f3a34" stroke-width="1.8"/>
+            <text x="95" y="13" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#9f1239">FIXED: SCOPE</text>
+            <text x="95" y="75" text-anchor="middle" font-family="Mali, sans-serif" font-size="12" font-weight="700" fill="#272420">Traditional</text>
+            <text x="28" y="123" font-family="Be Vietnam Pro, sans-serif" font-size="9.5" fill="#5a534a">Time (est.)</text>
+            <text x="162" y="123" text-anchor="end" font-family="Be Vietnam Pro, sans-serif" font-size="9.5" fill="#5a534a">Cost (est.)</text>
+
+            <text x="210" y="72" text-anchor="middle" font-family="Mali, sans-serif" font-size="18" font-weight="700" fill="#5a534a">⇄</text>
+
+            <!-- Right triangle: Agile (inverted) -->
+            <polygon points="258,26 392,26 325,112" fill="#d7f5e8" stroke="#3f3a34" stroke-width="1.8"/>
+            <text x="258" y="18" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#065f46">FIXED: TIME</text>
+            <text x="392" y="18" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#065f46">FIXED: COST</text>
+            <text x="325" y="60" text-anchor="middle" font-family="Mali, sans-serif" font-size="12" font-weight="700" fill="#272420">Agile</text>
+            <text x="325" y="125" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="9.8" font-weight="600" fill="#047857">Scope (flexes for value)</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="notebook-table">
+          <thead><tr><th>Công cụ Truyền thống (Traditional)</th><th>Tương đương trong Agile</th><th>Khác biệt cốt lõi</th></tr></thead>
+          <tbody>
+            <tr><td>Requirements doc / spec</td><td><strong>Product Backlog &amp; User Stories</strong></td><td>Thuộc sở hữu của PO, xếp ưu tiên theo giá trị.</td></tr>
+            <tr><td>Project Scope Statement</td><td><strong>Product Vision, Product Goal, Sprint Goal</strong></td><td>Định hướng thay vì liệt kê mọi chi tiết.</td></tr>
+            <tr><td>WBS</td><td><strong>Epic → Feature → User Story → Task</strong></td><td>Phân rã <em>just-in-time</em> cho phần việc sắp làm.</td></tr>
+            <tr><td>Acceptance criteria trong Scope Statement</td><td><strong>Story Acceptance Criteria &amp; Definition of Done</strong></td><td>Kiểm chứng ở mỗi vòng lặp (<em>iteration</em>).</td></tr>
+            <tr><td>Phase-end Validate Scope</td><td><strong>Sprint Review demo</strong></td><td>Khách hàng kiểm tra phần mềm chạy thật.</td></tr>
+            <tr><td>Change Control Board (CCB)</td><td><strong>Product Owner re-orders Product Backlog</strong></td><td>Chào đón thay đổi giữa các Sprints, không đổi giữa Sprint.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="paper-card" style="margin-bottom:18px;">
+        <div class="washi left mint"></div>
+        <h3 style="font-family:var(--font-hand); font-size:1.3rem; margin-bottom:8px;">3 công cụ Agile giữ Backlog luôn tập trung</h3>
+        <p style="font-size:14px; margin-top:0;">
+          <strong>1. User Stories:</strong> Theo mẫu <em>“As a <strong>[role]</strong>, I want <strong>[function]</strong>, so that <strong>[benefit]</strong>”</em> — ví dụ: <em>“As a patient, I want a 24-hour SMS reminder so I don't miss my appointment.”</em> Story tốt phải đạt chuẩn <strong>INVEST</strong>:
+        </p>
+        <div class="invest-grid">
+          <div class="invest-tile"><strong>I</strong>Independent<br><span class="small-muted">Độc lập</span></div>
+          <div class="invest-tile"><strong>N</strong>Negotiable<br><span class="small-muted">Thương lượng được</span></div>
+          <div class="invest-tile"><strong>V</strong>Valuable<br><span class="small-muted">Có giá trị</span></div>
+          <div class="invest-tile"><strong>E</strong>Estimable<br><span class="small-muted">Ước lượng được</span></div>
+          <div class="invest-tile"><strong>S</strong>Small<br><span class="small-muted">Nhỏ gọn</span></div>
+          <div class="invest-tile"><strong>T</strong>Testable<br><span class="small-muted">Kiểm thử được</span></div>
+        </div>
+        <p style="font-size:14px; margin:16px 0 8px;">
+          <strong>2. MoSCoW Prioritization:</strong> Phân loại hạng mục thành
+          <span class="badge-stamp red">Must have</span>
+          <span class="badge-stamp amber">Should have</span>
+          <span class="badge-stamp blue">Could have</span>
+          <span class="badge-stamp dark">Won't have (this time)</span>
+          — minh bạch hóa mọi sự đánh đổi khi thời gian &amp; ngân sách cố định.
+        </p>
+        <p style="font-size:14px; margin:12px 0 10px;">
+          <strong>3. MVP &amp; User Story Mapping:</strong> Đặt hành trình người dùng theo chiều ngang, xếp story chi tiết theo chiều dọc, rồi cắt ngang thành <strong>Release 1 (MVP)</strong>, <strong>Release 2</strong> và <strong>Release 3</strong> để bản phát hành sớm nhất đã tạo giá trị trọn vẹn đầu-cuối (<em>end-to-end value</em>):
+        </p>
+        <div class="story-map-wrap">
+          <div class="story-map">
+            <div class="sm-head" style="background:var(--kraft-deep);">Release Slice</div>
+            <div class="sm-head">1. Find doctor</div>
+            <div class="sm-head">2. Book</div>
+            <div class="sm-head">3. Pay</div>
+            <div class="sm-head">4. Reminder</div>
+            <div class="sm-head">5. Review</div>
+
+            <div class="sm-lane" style="color:#065f46; background:var(--mint);">Release 1<br>(MVP)</div>
+            <div class="sm-cell sm-r1">Tìm theo chuyên khoa &amp; khung giờ trống</div>
+            <div class="sm-cell sm-r1">Đặt lịch khám cơ bản (1 lượt)</div>
+            <div class="sm-cell sm-r1">Thanh toán tại quầy / e-wallet cơ bản</div>
+            <div class="sm-cell sm-r1">Nhắc lịch qua thông báo app / SMS</div>
+            <div class="sm-cell sm-r1">Xác nhận hoàn tất buổi khám</div>
+
+            <div class="sm-lane" style="color:#1e3a8a; background:var(--sky);">Release 2<br>(Should)</div>
+            <div class="sm-cell sm-r2">Bộ lọc bác sĩ, kinh nghiệm, giá khám</div>
+            <div class="sm-cell sm-r2">Đổi lịch &amp; hủy trước 2 giờ</div>
+            <div class="sm-cell sm-r2">Đa ví điện tử &amp; xuất hóa đơn</div>
+            <div class="sm-cell sm-r2">Tùy chỉnh nhắc 24h &amp; 2h trước giờ</div>
+            <div class="sm-cell sm-r2">Chấm điểm sao &amp; nhận xét ngắn</div>
+
+            <div class="sm-lane" style="color:#4c1d95; background:var(--lavender);">Release 3<br>(Could)</div>
+            <div class="sm-cell sm-r3">Gợi ý bác sĩ theo lịch sử khám</div>
+            <div class="sm-cell sm-r3">Đặt lịch định kỳ hàng tháng</div>
+            <div class="sm-cell sm-r3">Bảo hiểm liên kết tự động</div>
+            <div class="sm-cell sm-r3">Nhắc uống thuốc sau khám</div>
+            <div class="sm-cell sm-r3">Báo cáo sức khỏe tổng hợp</div>
+          </div>
+        </div>
+        <div class="small-muted" style="margin-top:6px;"><em>Ghi chú:</em> Hành trình ngang 5 bước (<em>Find doctor → Book → Pay → Reminder → Review</em>) theo đúng tài liệu gốc; nội dung từng thẻ minh họa cách cắt lát MVP (Release 1), Release 2 và Release 3.</div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: SOFTWARE TOOLS & UNIVERSITY LMS CASE -->
+    <section id="sec-5">
+      <div class="section-header">
+        <span class="section-num">5</span>
+        <h2 class="section-title">Software Tools &amp; Real-World University LMS Case</h2>
+        <span class="section-kicker">Công cụ &amp; Giải cứu dự án</span>
+      </div>
+
+      <h3 style="font-family:var(--font-hand); font-size:1.3rem; margin-bottom:10px;">5.1. 6 nhóm phần mềm hỗ trợ quản trị phạm vi + AI</h3>
+      <div class="grid-3" style="margin-bottom:18px;">
+        <div class="paper-card" style="padding:14px 16px;"><strong>1. Office suites</strong><div class="small-muted">Microsoft 365, Google Workspace</div></div>
+        <div class="paper-card" style="padding:14px 16px;"><strong>2. Mind-mapping / diagramming</strong><div class="small-muted">XMind, MindManager, draw.io, Miro</div></div>
+        <div class="paper-card" style="padding:14px 16px;"><strong>3. Project scheduling</strong><div class="small-muted">Microsoft Project, ProjectLibre, Smartsheet</div></div>
+        <div class="paper-card" style="padding:14px 16px;"><strong>4. Requirements management</strong><div class="small-muted">Jama Connect, IBM DOORS, Jira + Confluence</div></div>
+        <div class="paper-card" style="padding:14px 16px;"><strong>5. Agile boards</strong><div class="small-muted">Jira, Azure Boards, Trello, Linear</div></div>
+        <div class="paper-card" style="padding:14px 16px;"><strong>6. UI prototyping</strong><div class="small-muted">Figma, Balsamiq, Axure</div></div>
+      </div>
+      <div class="sticky-note lavender" style="padding:12px 16px; margin-bottom:24px; font-size:13.8px;">
+        <strong>Vai trò của AI Assistants:</strong> Hỗ trợ tóm tắt ghi chú phỏng vấn, soạn nháp <em>user stories</em>, gắn cờ các yêu cầu mơ hồ và đề xuất khung WBS ban đầu — tuy nhiên <strong>stakeholders vẫn phải xác minh trực tiếp từng yêu cầu</strong>.
+      </div>
+
+      <h3 style="font-family:var(--font-hand); font-size:1.35rem; margin-bottom:10px;">5.2. Case Study: University LMS (3,5 tỷ VNĐ • Hợp đồng trọn gói 10 tháng)</h3>
+      <div class="grid-2" style="align-items:start;">
+        <div class="timeline">
+          <div class="timeline-step">
+            <div class="timeline-dot" style="background:var(--coral);">1</div>
+            <strong>Khởi đầu lỏng lẻo:</strong> Chỉ có 1 câu trong <em>charter</em> (<em>“xây hệ thống học trực tuyến tích hợp phần mềm đào tạo”</em>), bỏ qua RTM, và dừng WBS ngay ở Level 2.
+          </div>
+          <div class="timeline-step">
+            <div class="timeline-dot" style="background:var(--coral);">2</div>
+            <strong>Tháng 5 — Vỡ trận:</strong> Các khoa nhắn thẳng cho lập trình viên đòi <em>thi giám sát camera</em>, <em>kiểm tra đạo văn</em> và <em>mobile app</em>. Nhóm code luôn và tự thêm hiệu ứng động không ai yêu cầu (<strong>gold plating</strong>).
+          </div>
+          <div class="timeline-step">
+            <div class="timeline-dot" style="background:var(--coral);">3</div>
+            <strong>Bỏ sót yêu cầu quan trọng:</strong> Luật <em>trừ điểm nộp muộn (late-submission grade penalties)</em> chưa từng được ghi nhận làm yêu cầu → dự án <strong>trễ 2 tháng</strong> và <strong>vượt ngân sách 900 triệu VNĐ</strong>.
+          </div>
+        </div>
+        <div class="sticky-note mint" style="padding:18px 20px;">
+          <div class="pushpin green"></div>
+          <span class="badge-stamp green">PM mới giải cứu dự án (6 bước)</span>
+          <ol class="clean-list" style="font-size:13.8px; margin-top:8px;">
+            <li>Tổ chức <strong>stakeholder workshops</strong> để gom lại đồng thuận.</li>
+            <li>Xây dựng <strong>RTM</strong> truy vết yêu cầu đầy đủ.</li>
+            <li>Viết lại <strong>Scope Statement</strong> có mục <strong>exclusions</strong> tường minh.</li>
+            <li>Phân rã <strong>WBS</strong> tới tận <em>work packages</em> kèm <strong>WBS Dictionary</strong>.</li>
+            <li>Thành lập <strong>Change Control Board (CCB)</strong> kiểm soát thay đổi.</li>
+            <li>Áp dụng <strong>MoSCoW</strong>: chuyển <em>proctored exams</em> và <em>mobile app</em> sang Phase 2; kéo <em>late-submission grade penalties</em> vào lại Phase 1.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: INTERACTIVE LABS -->
+    <section id="sec-labs">
+      <div class="section-header">
+        <span class="section-num">Lab</span>
+        <h2 class="section-title">Interactive Scope &amp; Cost Labs</h2>
+        <span class="section-kicker">3 mô phỏng bám sát số liệu gốc</span>
+      </div>
+
+      <!-- LAB 1: Defect Cost & Requirements Waste Simulator -->
+      <div class="lab-panel">
+        <div class="washi right sky"></div>
+        <h3 style="font-family:var(--font-hand); font-size:1.3rem; margin:0 0 6px;">Lab 1: Defect Cost (IBM 30×) &amp; Requirements Waste (PMI 5.1%) Calculator</h3>
+        <p class="small-muted" style="margin:0 0 14px;">Tính thử thiệt hại khi yêu cầu mơ hồ (<em>5.1% waste</em>, <em>rework lên tới 50% ngân sách</em>) và nhân chi phí sửa 1 lỗi theo tỷ lệ IBM <code>[100, 500, 1000, 1500, 3000]</code>.</p>
+
+        <div class="controls-grid">
+          <div class="control-box">
+            <label for="lab1-budget">Ngân sách dự án (tỷ VNĐ) <span class="control-val" id="lab1-budget-val">38 tỷ</span></label>
+            <input type="range" id="lab1-budget" min="1" max="100" step="0.5" value="38">
+            <div class="small-muted" style="margin-top:4px;">Mặc định: dự án Ms. Hoa (38 tỷ).</div>
+          </div>
+          <div class="control-box">
+            <label for="lab1-base">Chi phí sửa 1 lỗi ở Design (triệu VNĐ) <span class="control-val" id="lab1-base-val">2 triệu</span></label>
+            <input type="range" id="lab1-base" min="1" max="20" step="1" value="2">
+            <div class="small-muted" style="margin-top:4px;">Tương ứng mốc gốc 100 của IBM.</div>
+          </div>
+          <div class="control-box">
+            <label for="lab1-defects">Số lỗi phát hiện muộn <span class="control-val" id="lab1-defects-val">10 lỗi</span></label>
+            <input type="range" id="lab1-defects" min="1" max="50" step="1" value="10">
+            <div class="small-muted" style="margin-top:4px;">So sánh sửa ở Design vs. Post-Release.</div>
+          </div>
+        </div>
+
+        <div class="metrics-grid">
+          <div class="metric-tile" style="background:var(--coral);">
+            <div class="m-label">Lãng phí yêu cầu (PMI 5.1%)</div>
+            <div class="m-value" id="out-waste">1.94 tỷ</div>
+            <div class="m-sub">$51M mỗi $1B đầu tư</div>
+          </div>
+          <div class="metric-tile" style="background:var(--butter);">
+            <div class="m-label">Rủi ro Rework tối đa (≤50%)</div>
+            <div class="m-value" id="out-rework">19.0 tỷ</div>
+            <div class="m-sub">Có thể ngốn nửa ngân sách</div>
+          </div>
+          <div class="metric-tile" style="background:var(--mint);">
+            <div class="m-label">Sửa tại Design (1×)</div>
+            <div class="m-value" id="out-design">20 triệu</div>
+            <div class="m-sub" id="out-coding-sub">Coding (5×): 100 triệu</div>
+          </div>
+          <div class="metric-tile" style="background:var(--coral);">
+            <div class="m-label">Sửa Post-Release (30×)</div>
+            <div class="m-value" id="out-release">600 triệu</div>
+            <div class="m-sub" id="out-int-sub">Integration (10×): 200tr • Trial (15×): 300tr</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LAB 2: WBS 8-80 Hour & 100% Rule Checker -->
+      <div class="lab-panel mint-accent">
+        <div class="washi left mint"></div>
+        <h3 style="font-family:var(--font-hand); font-size:1.3rem; margin:0 0 6px;">Lab 2: Kiểm tra Work Package (8–80h Rule) &amp; 100% Rule</h3>
+        <p class="small-muted" style="margin:0 0 12px;">Điều chỉnh số giờ của 4 gói công việc con thuộc mục cha <strong><code>1.2 Update asset database</code> (mục tiêu cha: 120 giờ)</strong> để kiểm tra đồng thời <em>8–80h rule</em> và <em>100% rule</em>.</p>
+
+        <div class="wbs-calc-grid">
+          <div class="wbs-wp-row">
+            <span><strong>1.2.1</strong> Asset inventory templates</span>
+            <input type="number" class="wbs-in" value="24" min="0" max="150" style="width:74px;">
+            <span class="wp-badge ok" data-wp="0">OK</span>
+          </div>
+          <div class="wbs-wp-row">
+            <span><strong>1.2.2</strong> Branch equipment audit</span>
+            <input type="number" class="wbs-in" value="48" min="0" max="150" style="width:74px;">
+            <span class="wp-badge ok" data-wp="1">OK</span>
+          </div>
+          <div class="wbs-wp-row">
+            <span><strong>1.2.3</strong> Database schema update</span>
+            <input type="number" class="wbs-in" value="32" min="0" max="150" style="width:74px;">
+            <span class="wp-badge ok" data-wp="2">OK</span>
+          </div>
+          <div class="wbs-wp-row">
+            <span><strong>1.2.4</strong> Data verification report</span>
+            <input type="number" class="wbs-in" value="16" min="0" max="150" style="width:74px;">
+            <span class="wp-badge ok" data-wp="3">OK</span>
+          </div>
+        </div>
+        <div id="wbs-summary" class="status-banner ok">
+          Tổng mục con: 120 giờ / Mục tiêu cha: 120 giờ (100.0%). Tất cả 4 work packages nằm gọn trong ngưỡng 8–80 giờ!
+        </div>
+      </div>
+
+      <!-- LAB 3: Scope Triage (Defect vs Gold Plating vs Uncollected Req vs Creep) & LMS MoSCoW -->
+      <div class="lab-panel butter-accent">
+        <div class="washi right yellow"></div>
+        <h3 style="font-family:var(--font-hand); font-size:1.3rem; margin:0 0 6px;">Lab 3: Phân loại tình huống phạm vi &amp; Sắp xếp MoSCoW (University LMS)</h3>
+        <p class="small-muted" style="margin:0 0 10px;">Thử phân loại 3 tình huống và đối chiếu quyết định <em>MoSCoW</em> của PM mới trong case <strong>University LMS</strong>:</p>
+
+        <div id="scenario-list">
+          <div class="scenario-row" data-ans="gold">
+            <span>1. Lập trình viên tự thêm hiệu ứng động mượt mắt dù không ai đặt hàng (LMS).</span>
+            <select class="lab-select sc-sel">
+              <option value="">-- Chọn loại --</option>
+              <option value="defect">Quality Defect</option>
+              <option value="gold">Gold Plating</option>
+              <option value="uncollected">Uncollected Requirement</option>
+              <option value="creep">Scope Creep</option>
+            </select>
+          </div>
+          <div class="scenario-row" data-ans="uncollected">
+            <span>2. Máy tính đạt đúng chuẩn phần cứng nhưng chuyên viên tín dụng cần bàn phím công thái học vì sức khỏe.</span>
+            <select class="lab-select sc-sel">
+              <option value="">-- Chọn loại --</option>
+              <option value="defect">Quality Defect</option>
+              <option value="gold">Gold Plating</option>
+              <option value="uncollected">Uncollected Requirement</option>
+              <option value="creep">Scope Creep</option>
+            </select>
+          </div>
+          <div class="scenario-row" data-ans="creep">
+            <span>3. Tháng 5, các khoa nhắn thẳng dev chèn thêm thi camera, check đạo văn mà không đổi ngân sách/tiến độ.</span>
+            <select class="lab-select sc-sel">
+              <option value="">-- Chọn loại --</option>
+              <option value="defect">Quality Defect</option>
+              <option value="gold">Gold Plating</option>
+              <option value="uncollected">Uncollected Requirement</option>
+              <option value="creep">Scope Creep</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn-ghost" id="btn-check-scenarios" type="button" style="margin-bottom:10px;">Kiểm tra phân loại</button>
+        <div id="scenario-result" class="status-banner info" style="display:none;"></div>
+
+        <hr style="border:none; border-top:1.5px dashed var(--border-ink); margin:16px 0;">
+
+        <div id="moscow-list">
+          <div class="moscow-row" data-mans="must">
+            <strong>Late-submission grade penalties</strong> (luật trừ điểm nộp muộn)
+            <select class="lab-select m-sel">
+              <option value="">-- Gắn nhãn --</option>
+              <option value="must">Must have (Phase 1)</option>
+              <option value="wont">Won't have now (Phase 2)</option>
+            </select>
+            <span class="small-muted m-hint">Gợi ý: nghiệp vụ cốt lõi bị bỏ sót.</span>
+          </div>
+          <div class="moscow-row" data-mans="wont">
+            <strong>Camera-proctored exams</strong> (thi giám sát camera)
+            <select class="lab-select m-sel">
+              <option value="">-- Gắn nhãn --</option>
+              <option value="must">Must have (Phase 1)</option>
+              <option value="wont">Won't have now (Phase 2)</option>
+            </select>
+            <span class="small-muted m-hint">Gợi ý: yêu cầu phát sinh tháng 5.</span>
+          </div>
+          <div class="moscow-row" data-mans="wont">
+            <strong>Mobile app</strong> (ứng dụng di động LMS)
+            <select class="lab-select m-sel">
+              <option value="">-- Gắn nhãn --</option>
+              <option value="must">Must have (Phase 1)</option>
+              <option value="wont">Won't have now (Phase 2)</option>
+            </select>
+            <span class="small-muted m-hint">Gợi ý: yêu cầu mở rộng ngoài hợp đồng gốc.</span>
+          </div>
+        </div>
+        <button class="btn-ghost" id="btn-check-moscow" type="button">Đối chiếu với quyết định của PM mới</button>
+        <div id="moscow-result" class="status-banner info" style="display:none;"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 7: MINI SELF-CHECK QUIZ -->
+    <section id="sec-quiz">
+      <div class="section-header">
+        <span class="section-num">Q</span>
+        <h2 class="section-title">Mini Self-Check Quiz (6 câu bám sát mục tiêu)</h2>
+        <span class="section-kicker" id="quiz-score-pill">Điểm: 0 / 6</span>
+      </div>
+
+      <div id="quiz-container">
+        <div class="quiz-card" data-q="0" data-answer="1">
+          <p class="quiz-q">Câu 1. Đâu là ví dụ đúng về <em>Project Scope</em> của ứng dụng Clinic Booking App?</p>
+          <div class="quiz-options">
+            <button class="quiz-opt" data-idx="0">A. Chức năng đặt lịch, thanh toán online và nhắc lịch tự động.</button>
+            <button class="quiz-opt" data-idx="1">B. Thu thập yêu cầu, thiết kế, lập trình, kiểm thử, đào tạo người dùng, di trú dữ liệu và quản lý dự án.</button>
+            <button class="quiz-opt" data-idx="2">C. Tốc độ phản hồi tìm bác sĩ ≤ 2 giây với 500 người dùng đồng thời.</button>
+            <button class="quiz-opt" data-idx="3">D. Danh sách bác sĩ theo từng chuyên khoa trên màn hình chính.</button>
+          </div>
+          <div class="quiz-feedback" id="fb-0"></div>
+        </div>
+
+        <div class="quiz-card" data-q="1" data-answer="2">
+          <p class="quiz-q">Câu 2. <em>Scope Baseline</em> được phê duyệt bao gồm đúng 3 thành phần nào?</p>
+          <div class="quiz-options">
+            <button class="quiz-opt" data-idx="0">A. Project Charter, RTM, và Change Register.</button>
+            <button class="quiz-opt" data-idx="1">B. Product Backlog, Sprint Backlog, và Increment.</button>
+            <button class="quiz-opt" data-idx="2">C. Project Scope Statement, WBS, và WBS Dictionary.</button>
+            <button class="quiz-opt" data-idx="3">D. Scope Management Plan, WBS, và Gantt Chart.</button>
+          </div>
+          <div class="quiz-feedback" id="fb-1"></div>
+        </div>
+
+        <div class="quiz-card" data-q="2" data-answer="0">
+          <p class="quiz-q">Câu 3. Theo dữ liệu IBM trong bài, chi phí sửa lỗi phần mềm sau phát hành (<em>Post-Release</em>) cao gấp khoảng bao nhiêu lần sửa ở giai đoạn thiết kế (<em>Design &amp; Arch</em>)?</p>
+          <div class="quiz-options">
+            <button class="quiz-opt" data-idx="0">A. Khoảng 30 lần (3000 so với 100).</button>
+            <button class="quiz-opt" data-idx="1">B. Khoảng 5 lần (500 so với 100).</button>
+            <button class="quiz-opt" data-idx="2">C. Khoảng 10 lần (1000 so với 100).</button>
+            <button class="quiz-opt" data-idx="3">D. Khoảng 15 lần (1500 so với 100).</button>
+          </div>
+          <div class="quiz-feedback" id="fb-2"></div>
+        </div>
+
+        <div class="quiz-card" data-q="3" data-answer="3">
+          <p class="quiz-q">Câu 4. Quy tắc <em>100% Rule</em> trong xây dựng WBS phát biểu điều gì?</p>
+          <div class="quiz-options">
+            <button class="quiz-opt" data-idx="0">A. Mọi work package phải đạt 100 giờ công.</button>
+            <button class="quiz-opt" data-idx="1">B. 100% stakeholders phải tham gia viết mã nguồn.</button>
+            <button class="quiz-opt" data-idx="2">C. Dự án phải kiểm thử tự động 100% giao diện.</button>
+            <button class="quiz-opt" data-idx="3">D. Công việc bên trong mục cha bằng đúng tổng các mục con của nó.</button>
+          </div>
+          <div class="quiz-feedback" id="fb-3"></div>
+        </div>
+
+        <div class="quiz-card" data-q="4" data-answer="1">
+          <p class="quiz-q">Câu 5. Điểm khác biệt cốt lõi giữa <em>Control Quality</em> và <em>Validate Scope</em> là gì?</p>
+          <div class="quiz-options">
+            <button class="quiz-opt" data-idx="0">A. Validate Scope luôn chạy trước Control Quality.</button>
+            <button class="quiz-opt" data-idx="1">B. Control Quality do đội nội bộ kiểm tra độ đúng chuẩn/specs; Validate Scope do khách hàng/sponsor kiểm tra và ký nghiệm thu.</button>
+            <button class="quiz-opt" data-idx="2">C. Control Quality chỉ dùng cho Agile, Validate Scope chỉ dùng cho Waterfall.</button>
+            <button class="quiz-opt" data-idx="3">D. Validate Scope chỉ dành cho phần cứng, không áp dụng phần mềm.</button>
+          </div>
+          <div class="quiz-feedback" id="fb-4"></div>
+        </div>
+
+        <div class="quiz-card" data-q="5" data-answer="2">
+          <p class="quiz-q">Câu 6. Trong dự án <em>Agile</em> (Value-driven), thành phần nào của <em>triple constraint</em> thường được giữ cố định và thành phần nào linh hoạt?</p>
+          <div class="quiz-options">
+            <button class="quiz-opt" data-idx="0">A. Cố định Scope; linh hoạt Time và Cost.</button>
+            <button class="quiz-opt" data-idx="1">B. Cố định Scope và Cost; linh hoạt Quality.</button>
+            <button class="quiz-opt" data-idx="2">C. Cố định Time và Cost; linh hoạt Scope để tối đa giá trị.</button>
+            <button class="quiz-opt" data-idx="3">D. Cố định cả 3 và không bao giờ thay đổi Product Backlog.</button>
+          </div>
+          <div class="quiz-feedback" id="fb-5"></div>
+        </div>
+      </div>
+      <div style="text-align:right;">
+        <button class="btn-ghost" id="quiz-reset-btn" type="button">Làm lại Quiz</button>
+      </div>
+    </section>
+
+    <!-- SOURCES & SCOPE -->
+    <div class="sources-box">
+      <strong style="color:var(--ink); font-family:var(--font-hand); font-size:1.1rem;">Sources and Scope (Nguồn tài liệu &amp; Phạm vi)</strong>
+      <ul class="clean-list" style="margin-top:6px;">
+        <li><strong>Primary source:</strong> <code>03. Quản trị phạm vi dự án.pdf</code> (25 trang, bài giảng tiếng Việt môn Quản trị dự án CNTT — Chapter 2, tham chiếu Phạm Ngọc Hùng &amp; Trần Hoàng Việt 2022, Schwalbe 2019, và PMBOK 6th/7th ed.).</li>
+        <li><strong>Additional sources:</strong> Không có (không thực hiện tra cứu web bên ngoài).</li>
+        <li><strong>Limitations:</strong> Bám sát cấu trúc ghi chú học tập của tài liệu gốc, các câu hỏi trắc nghiệm, tự luận và bài tập thực hành cuối chương trong PDF được lược bỏ.</li>
+      </ul>
+    </div>
+
+    <nav class="chapter-footer-nav" aria-label="Điều hướng chương">
+      <a class="nav-card" href="chapter_3-scrum-framework-2017-scrapbook.html"><span class="label">← Chương trước</span><strong>Chapter 03: The Scrum Framework (2017 Guide)</strong></a>
+      <a class="nav-card right" href="chapter_5_project_time_management.html"><span class="label">Chương tiếp theo →</span><strong>Chapter 05: Project Time Management</strong></a>
+    </nav>
+  </main>
+
+  <button class="to-top" id="toTopBtn" type="button" title="Lên đầu trang" aria-label="Lên đầu trang">↑</button>
+
+  <footer class="footer-note">
+    IT-PM — Project Management for IT • Scrapbook Study Guide (Việt hóa giữ thuật ngữ chuyên ngành)
+  </footer>
+
+  <script>
+    (function () {
+      // 2. Interactive SVG node notes (Diagram 1 & 2)
+      const diag1Info = document.getElementById('diag1-info');
+      document.querySelectorAll('[data-diag1]').forEach(node => {
+        node.addEventListener('click', () => {
+          diag1Info.textContent = node.getAttribute('data-diag1');
+          diag1Info.style.borderLeftColor = '#059669';
+          diag1Info.style.background = '#f0fdf4';
+        });
+      });
+
+      const diag2Info = document.getElementById('diag2-info');
+      document.querySelectorAll('[data-proc]').forEach(node => {
+        node.addEventListener('click', () => {
+          diag2Info.textContent = node.getAttribute('data-proc');
+          diag2Info.style.borderLeftColor = '#4b86c0';
+          diag2Info.style.background = '#f0f7ff';
+        });
+      });
+
+      // 3. Learning Objectives checklist persistence
+      const STORAGE_PREFIX = 'scope_ch4_';
+      const objBoxes = Array.from(document.querySelectorAll('#objectives-list input[type="checkbox"]'));
+      const objCounter = document.getElementById('obj-counter');
+      function refreshObj() {
+        const count = objBoxes.filter(cb => cb.checked).length;
+        objCounter.textContent = count + '/' + objBoxes.length + ' mục tiêu đã nắm';
+      }
+      objBoxes.forEach(cb => {
+        const key = STORAGE_PREFIX + 'obj_' + cb.dataset.obj;
+        try { if (localStorage.getItem(key) === '1') cb.checked = true; } catch (e) {}
+        cb.addEventListener('change', () => {
+          try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+          refreshObj();
+        });
+      });
+      refreshObj();
+
+      // 4. Process Tabs + Show All Toggle
+      const pTabBtns = Array.from(document.querySelectorAll('[data-ptab]'));
+      const pPanels = Array.from(document.querySelectorAll('#proc-panels .tab-panel'));
+      const pWrap = document.getElementById('proc-panels');
+      const pToggleAll = document.getElementById('proc-toggle-all');
+      let allProcOpen = false;
+
+      pTabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (allProcOpen) {
+            allProcOpen = false;
+            pWrap.classList.remove('all-open');
+            pToggleAll.textContent = 'Mở tất cả 6 tab cùng lúc';
+          }
+          const target = btn.dataset.ptab;
+          pTabBtns.forEach(b => b.classList.toggle('active', b === btn));
+          pPanels.forEach(p => p.classList.toggle('active', p.id === target));
+        });
+      });
+
+      pToggleAll.addEventListener('click', () => {
+        allProcOpen = !allProcOpen;
+        pWrap.classList.toggle('all-open', allProcOpen);
+        pToggleAll.textContent = allProcOpen ? 'Thu gọn về dạng tab' : 'Mở tất cả 6 tab cùng lúc';
+      });
+
+      // 5. RTM Filter
+      const rtmBtns = Array.from(document.querySelectorAll('[data-rtm]'));
+      const rtmRows = Array.from(document.querySelectorAll('#rtm-table tbody tr'));
+      rtmBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const mode = btn.dataset.rtm;
+          rtmBtns.forEach(b => b.classList.toggle('active', b === btn));
+          rtmRows.forEach(r => {
+            const match = mode === 'all' || r.dataset.prio === mode;
+            r.classList.toggle('row-hidden', !match);
+          });
+        });
+      });
+
+      // 6. Lab 1: Defect Cost & Requirements Waste Calculator
+      const l1Budget = document.getElementById('lab1-budget');
+      const l1Base = document.getElementById('lab1-base');
+      const l1Defects = document.getElementById('lab1-defects');
+
+      function fmtMoneyM(valM) {
+        if (valM >= 1000) return (valM / 1000).toFixed(2).replace(/\.00$/, '') + ' tỷ';
+        return valM.toLocaleString('vi-VN') + ' triệu';
+      }
+
+      function updateLab1() {
+        const budgetTy = parseFloat(l1Budget.value);
+        const baseM = parseInt(l1Base.value, 10);
+        const n = parseInt(l1Defects.value, 10);
+
+        const wasteTy = budgetTy * 0.051; // PMI 5.1%
+        const reworkTy = budgetTy * 0.50; // up to 50%
+
+        const costDesign = baseM * n * 1;
+        const costCoding = baseM * n * 5;
+        const costInt = baseM * n * 10;
+        const costTrial = baseM * n * 15;
+        const costRelease = baseM * n * 30;
+
+        document.getElementById('lab1-budget-val').textContent = budgetTy + ' tỷ';
+        document.getElementById('lab1-base-val').textContent = baseM + ' triệu';
+        document.getElementById('lab1-defects-val').textContent = n + ' lỗi';
+
+        document.getElementById('out-waste').textContent = wasteTy.toFixed(2) + ' tỷ';
+        document.getElementById('out-rework').textContent = reworkTy.toFixed(1) + ' tỷ';
+        document.getElementById('out-design').textContent = fmtMoneyM(costDesign);
+        document.getElementById('out-coding-sub').textContent = 'Coding (5×): ' + fmtMoneyM(costCoding);
+        document.getElementById('out-release').textContent = fmtMoneyM(costRelease);
+        document.getElementById('out-int-sub').textContent = 'Int (10×): ' + fmtMoneyM(costInt) + ' • Trial (15×): ' + fmtMoneyM(costTrial);
+      }
+      [l1Budget, l1Base, l1Defects].forEach(el => el.addEventListener('input', updateLab1));
+      updateLab1();
+
+      // 7. Lab 2: WBS 8-80h & 100% Rule Checker
+      const wbsInputs = Array.from(document.querySelectorAll('.wbs-in'));
+      const wbsSummary = document.getElementById('wbs-summary');
+      const TARGET_PARENT = 120;
+
+      function updateWbs() {
+        let sum = 0;
+        let outRange = 0;
+        wbsInputs.forEach((inp, idx) => {
+          const v = Math.max(0, parseInt(inp.value || '0', 10));
+          sum += v;
+          const badge = document.querySelector('[data-wp="' + idx + '"]');
+          if (v < 8) {
+            badge.className = 'wp-badge bad';
+            badge.textContent = '< 8h';
+            outRange++;
+          } else if (v > 80) {
+            badge.className = 'wp-badge bad';
+            badge.textContent = '> 80h';
+            outRange++;
+          } else {
+            badge.className = 'wp-badge ok';
+            badge.textContent = 'OK (8–80h)';
+          }
+        });
+        const pct = (sum / TARGET_PARENT) * 100;
+        if (sum === TARGET_PARENT && outRange === 0) {
+          wbsSummary.className = 'status-banner ok';
+          wbsSummary.textContent = 'Tổng mục con: ' + sum + ' giờ / Mục tiêu cha: 120 giờ (100.0%). Tất cả 4 work packages nằm gọn trong ngưỡng 8–80 giờ!';
+        } else {
+          const msgs = [];
+          if (sum !== TARGET_PARENT) msgs.push('vi phạm 100% Rule (đang ' + pct.toFixed(1) + '%, lệch ' + (sum - TARGET_PARENT) + ' giờ)');
+          if (outRange > 0) msgs.push('có ' + outRange + ' gói ngoài ngưỡng 8–80 giờ');
+          wbsSummary.className = 'status-banner warn';
+          wbsSummary.textContent = 'Tổng mục con: ' + sum + ' giờ / Mục tiêu cha: 120 giờ — Cần chỉnh vì: ' + msgs.join('; ') + '.';
+        }
+      }
+      wbsInputs.forEach(inp => inp.addEventListener('input', updateWbs));
+      updateWbs();
+
+      // 8. Lab 3: Scenario Triage & MoSCoW Checker
+      document.getElementById('btn-check-scenarios').addEventListener('click', () => {
+        const rows = Array.from(document.querySelectorAll('#scenario-list .scenario-row'));
+        let ok = 0;
+        rows.forEach(r => {
+          const sel = r.querySelector('.sc-sel');
+          const match = sel.value === r.dataset.ans;
+          if (match) ok++;
+          r.style.borderColor = match ? '#4fa682' : '#c96270';
+          r.style.background = match ? '#eefbf4' : '#fff3f4';
+        });
+        const res = document.getElementById('scenario-result');
+        res.style.display = 'block';
+        res.className = 'status-banner ' + (ok === rows.length ? 'ok' : 'warn');
+        res.textContent = 'Đúng ' + ok + '/' + rows.length + ' tình huống. (Đáp án: 1. Gold Plating • 2. Uncollected Requirement • 3. Scope Creep)';
+      });
+
+      document.getElementById('btn-check-moscow').addEventListener('click', () => {
+        const rows = Array.from(document.querySelectorAll('#moscow-list .moscow-row'));
+        let ok = 0;
+        rows.forEach(r => {
+          const sel = r.querySelector('.m-sel');
+          const match = sel.value === r.dataset.mans;
+          if (match) ok++;
+          r.style.borderColor = match ? '#4fa682' : '#c96270';
+          r.style.background = match ? '#eefbf4' : '#fff3f4';
+        });
+        const res = document.getElementById('moscow-result');
+        res.style.display = 'block';
+        res.className = 'status-banner ' + (ok === rows.length ? 'ok' : 'warn');
+        res.textContent = 'Khớp ' + ok + '/' + rows.length + ' quyết định của PM mới: Grade penalties → Phase 1 (Must have); Camera-proctored exams & Mobile app → Phase 2 (Won\'t have now).';
+      });
+
+      // 9. Mini Self-Check Quiz
+      const explanations = [
+        'Chính xác! Project Scope là toàn bộ công việc để tạo ra sản phẩm (thu thập yêu cầu, thiết kế, code, test, đào tạo, migration, quản lý dự án).',
+        'Chuẩn! Scope Baseline gồm đúng 3 thành phần đã phê duyệt: Project Scope Statement, WBS và WBS Dictionary.',
+        'Đúng! Dữ liệu IBM cho thấy sửa lỗi Post-Release (3000) tốn khoảng 30 lần so với giai đoạn Design & Arch (100).',
+        'Tuyệt vời! 100% Rule khẳng định công việc trong mục cha bằng chính xác tổng các mục con (không thừa, không thiếu).',
+        'Chính xác! Control Quality kiểm tra nội bộ theo specs; Validate Scope là khách hàng/sponsor kiểm tra và chính thức ký nghiệm thu.',
+        'Chuẩn! Agile cố định Time (độ dài sprint/ngày release) và Cost (quy mô team), cho phép Scope co giãn để giao giá trị cao nhất.'
+      ];
+      const wrongHint = [
+        'Chưa đúng — các tính năng như đặt lịch hay thời gian phản hồi thuộc Product Scope / requirements, không phải Project Scope (Mục 2.1).',
+        'Chưa đúng — Scope Baseline gồm Project Scope Statement + WBS + WBS Dictionary (Mục 2.2).',
+        'Chưa đúng — mốc IBM là 100 (Design) → 500 (Coding) → 1000 (Integration) → 1500 (Trial) → 3000 (Post-Release = 30×) (Mục 2.3).',
+        'Chưa đúng — 100% Rule nói về tổng công việc các mục con bằng đúng 100% mục cha (Mục 3.4).',
+        'Chưa đúng — Control Quality là kiểm tra nội bộ xem đạt specs chưa; Validate Scope là khách hàng nghiệm thu sản phẩm (Mục 3.5).',
+        'Chưa đúng — Agile đảo ngược ràng buộc: cố định Time & Cost, linh hoạt Scope (Mục 4).'
+      ];
+
+      const quizCards = Array.from(document.querySelectorAll('.quiz-card'));
+      const scorePill = document.getElementById('quiz-score-pill');
+      const answeredMap = {};
+
+      function updateScore() {
+        const correct = Object.values(answeredMap).filter(Boolean).length;
+        scorePill.textContent = 'Điểm: ' + correct + ' / ' + quizCards.length;
+      }
+
+      quizCards.forEach((card, qi) => {
+        const ans = parseInt(card.dataset.answer, 10);
+        const opts = Array.from(card.querySelectorAll('.quiz-opt'));
+        const fb = document.getElementById('fb-' + qi);
+
+        opts.forEach(btn => {
+          btn.addEventListener('click', () => {
+            const pick = parseInt(btn.dataset.idx, 10);
+            opts.forEach(o => {
+              o.disabled = true;
+              const oi = parseInt(o.dataset.idx, 10);
+              if (oi === ans) o.classList.add('correct');
+              else if (oi === pick) o.classList.add('wrong');
+            });
+            const ok = pick === ans;
+            answeredMap[qi] = ok;
+            fb.textContent = ok ? explanations[qi] : wrongHint[qi];
+            fb.className = 'quiz-feedback show' + (ok ? '' : ' wrong-fb');
+            updateScore();
+          });
+        });
+      });
+
+      document.getElementById('quiz-reset-btn').addEventListener('click', () => {
+        Object.keys(answeredMap).forEach(k => delete answeredMap[k]);
+        quizCards.forEach((card, qi) => {
+          card.querySelectorAll('.quiz-opt').forEach(o => {
+            o.disabled = false;
+            o.classList.remove('correct', 'wrong');
+          });
+          const fb = document.getElementById('fb-' + qi);
+          fb.textContent = '';
+          fb.className = 'quiz-feedback';
+        });
+        updateScore();
+      });
+    })();
+  
+    (function () {
+      const ITPM_STORAGE_KEY = "scrapbook_itpm_9ch_progress_v1";
+      function loadProgress() {
+        try { return JSON.parse(localStorage.getItem(ITPM_STORAGE_KEY) || "{}"); }
+        catch { return {}; }
+      }
+      function saveProgress(obj) {
+        try { localStorage.setItem(ITPM_STORAGE_KEY, JSON.stringify(obj)); }
+        catch {}
+      }
+      function initItpmChrome() {
+        const chk = document.getElementById("chapterDoneChk");
+        const lbl = document.getElementById("doneToggleLabel");
+        const chId = document.body.dataset.chapterId;
+        if (chk && chId) {
+          const syncUI = (val) => {
+            chk.checked = val;
+            if (lbl) lbl.classList.toggle("checked", val);
+            const txt = document.getElementById("chapterDoneText");
+            if (txt) txt.textContent = val ? "Đã đọc xong" : "Đánh dấu đã đọc";
+          };
+          syncUI(Boolean(loadProgress()[chId]));
+          chk.addEventListener("change", (e) => {
+            const s = loadProgress();
+            s[chId] = e.target.checked;
+            saveProgress(s);
+            syncUI(e.target.checked);
+          });
+        }
+        const bar = document.getElementById("scrollProgressBar");
+        const topBtn = document.getElementById("toTopBtn");
+        const onScroll = () => {
+          const doc = document.documentElement;
+          const max = doc.scrollHeight - doc.clientHeight;
+          const pct = max > 0 ? (window.scrollY / max) * 100 : 0;
+          if (bar) bar.style.width = Math.min(100, Math.max(0, pct)) + "%";
+          if (topBtn) topBtn.classList.toggle("show", window.scrollY > 360);
+        };
+        window.addEventListener("scroll", onScroll, { passive: true });
+        onScroll();
+        if (topBtn) topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+        const ribbon = document.querySelector(".ribbon");
+        if (ribbon) {
+          const setH = () => document.documentElement.style.setProperty("--ribbon-h", ribbon.offsetHeight + "px");
+          setH();
+          window.addEventListener("resize", setH);
+        }
+        const pills = Array.from(document.querySelectorAll(".toc-pill"));
+        const sections = pills.map((p) => document.querySelector(p.getAttribute("href"))).filter(Boolean);
+        if ("IntersectionObserver" in window && sections.length) {
+          const io = new IntersectionObserver((entries) => {
+            const visible = entries.filter((e) => e.isIntersecting)
+              .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+            if (!visible.length) return;
+            const id = "#" + visible[0].target.id;
+            pills.forEach((p) => p.classList.toggle("active", p.getAttribute("href") === id));
+          }, { rootMargin: "-130px 0px -65% 0px", threshold: 0.01 });
+          sections.forEach((s) => io.observe(s));
+        }
+      }
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initItpmChrome);
+      else initItpmChrome();
+    })();
+
+  </script>
+</body>
+</html>

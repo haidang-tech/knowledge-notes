@@ -1,0 +1,1710 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 01: Tổng quan về Quản trị dự án — IT-PM Study Scrapbook</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Patrick+Hand&display=swap" rel="stylesheet" />
+  <style>
+
+:root {
+  --bg-paper: #fbf8f1;
+  --grid-line: rgba(160, 148, 128, 0.16);
+  --ink: #2b2b2b;
+  --ink-soft: #524e48;
+  --card-bg: #fffdf9;
+  --butter: #fff3b0;
+  --butter-border: #e6d072;
+  --mint: #d8f3dc;
+  --mint-border: #95d5b2;
+  --coral: #ffd6d6;
+  --coral-border: #f09d9d;
+  --sky: #d9ecff;
+  --sky-border: #8ec5fc;
+  --lavender: #ebe0ff;
+  --lavender-border: #c2a8f5;
+  --tape-mint: rgba(149, 213, 178, 0.55);
+  --tape-yellow: rgba(255, 224, 102, 0.55);
+  --tape-coral: rgba(244, 151, 142, 0.55);
+  --tape-sky: rgba(142, 197, 252, 0.55);
+  --shadow: 0 6px 18px rgba(43, 39, 32, 0.08);
+  --shadow-hover: 0 10px 24px rgba(43, 39, 32, 0.13);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+  color: var(--ink);
+  background-color: var(--bg-paper);
+  background-image:
+    radial-gradient(var(--grid-line) 1.25px, transparent 1.25px),
+    linear-gradient(to right, rgba(160, 148, 128, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(160, 148, 128, 0.05) 1px, transparent 1px);
+  background-size: 24px 24px, 24px 24px, 24px 24px;
+  line-height: 1.65;
+  padding-bottom: 64px;
+}
+
+h1, h2, h3, .hand {
+  font-family: 'Patrick Hand', 'Be Vietnam Pro', cursive, sans-serif;
+  letter-spacing: 0.01em;
+}
+
+/* Sticky Ribbon Navigation */
+.toc-ribbon {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255, 253, 249, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 2px dashed #d5cab8;
+  padding: 10px 16px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+}
+
+.toc-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  justify-content: space-between;
+}
+
+.toc-brand {
+  font-family: 'Patrick Hand', cursive;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.toc-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.toc-links a {
+  text-decoration: none;
+  color: var(--ink);
+  font-size: 0.84rem;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: #f2ebe0;
+  border: 1px solid #ded3c1;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.toc-links a:hover {
+  background: var(--butter);
+  transform: translateY(-1px);
+}
+
+/* Main Container */
+.container {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 28px 18px 0;
+}
+
+/* Hero Scrapbook Header */
+.hero {
+  position: relative;
+  background: var(--card-bg);
+  border: 2px solid #d9cebc;
+  border-radius: 14px;
+  padding: 36px 32px 28px;
+  box-shadow: var(--shadow);
+  margin-bottom: 36px;
+  transform: rotate(-0.4deg);
+  transition: transform 0.2s ease;
+}
+
+.hero:hover {
+  transform: rotate(0deg);
+}
+
+.tape {
+  position: absolute;
+  width: 110px;
+  height: 26px;
+  border-radius: 2px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+.tape-top-left {
+  top: -12px;
+  left: 28px;
+  background: var(--tape-yellow);
+  transform: rotate(-6deg);
+}
+
+.tape-top-right {
+  top: -12px;
+  right: 28px;
+  background: var(--tape-mint);
+  transform: rotate(5deg);
+}
+
+.tape-top-center {
+  top: -13px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-1.5deg);
+  background: var(--tape-sky);
+  width: 130px;
+}
+
+.tape-coral {
+  background: var(--tape-coral);
+}
+
+.badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.badge {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 4px 11px;
+  border-radius: 999px;
+  border: 1.5px dashed rgba(43, 43, 43, 0.25);
+  display: inline-block;
+}
+
+.badge-yellow { background: var(--butter); }
+.badge-mint { background: var(--mint); }
+.badge-sky { background: var(--sky); }
+.badge-lavender { background: var(--lavender); }
+
+.hero h1 {
+  font-size: clamp(2rem, 4vw, 2.85rem);
+  line-height: 1.15;
+  margin-bottom: 10px;
+  color: var(--ink);
+}
+
+.hero-sub {
+  font-size: 1rem;
+  color: var(--ink-soft);
+  max-width: 780px;
+}
+
+/* Section Headings */
+.section-card {
+  position: relative;
+  background: var(--card-bg);
+  border: 1.5px solid #dfd5c5;
+  border-radius: 14px;
+  padding: 28px 26px;
+  margin-bottom: 34px;
+  box-shadow: var(--shadow);
+}
+
+.section-title {
+  font-size: clamp(1.6rem, 2.8vw, 2.1rem);
+  margin-bottom: 14px;
+  padding-bottom: 8px;
+  border-bottom: 2px dashed #d8cebe;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+}
+
+.section-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--butter);
+  border: 2px solid var(--butter-border);
+  font-size: 1.15rem;
+  flex-shrink: 0;
+}
+
+h3 {
+  font-size: 1.38rem;
+  margin: 22px 0 10px;
+  color: var(--ink);
+}
+
+p {
+  margin-bottom: 12px;
+}
+
+ul, ol {
+  margin: 8px 0 14px 22px;
+}
+
+li {
+  margin-bottom: 6px;
+}
+
+/* Sticky Notes / Callouts */
+.sticky {
+  position: relative;
+  padding: 18px 20px;
+  border-radius: 10px;
+  margin: 18px 0;
+  box-shadow: 0 4px 12px rgba(43, 39, 32, 0.08);
+  border: 1.5px solid rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s ease;
+}
+
+.sticky:hover {
+  transform: rotate(0deg) translateY(-2px);
+}
+
+.sticky-abstract {
+  background: #fff9db;
+  border-left: 6px solid #e6b800;
+  transform: rotate(0.3deg);
+}
+
+.sticky-warning {
+  background: var(--coral);
+  border-left: 6px solid #d9534f;
+  transform: rotate(-0.5deg);
+}
+
+.sticky-tip {
+  background: var(--mint);
+  border-left: 6px solid #2d9c5a;
+  transform: rotate(0.4deg);
+}
+
+.sticky-note {
+  background: var(--sky);
+  border-left: 6px solid #2b7bc4;
+  transform: rotate(-0.3deg);
+}
+
+.sticky-title {
+  font-family: 'Patrick Hand', cursive;
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Polaroid / Grid Cards */
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 18px;
+  margin: 16px 0;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 16px;
+  margin: 16px 0;
+}
+
+.polaroid {
+  background: #ffffff;
+  border: 1.5px solid #dfd5c5;
+  border-radius: 10px;
+  padding: 16px 18px;
+  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.06);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.polaroid:hover {
+  transform: rotate(0deg) translateY(-2px);
+  box-shadow: var(--shadow-hover);
+}
+
+.tilt-l { transform: rotate(-0.8deg); }
+.tilt-r { transform: rotate(0.8deg); }
+
+.polaroid h4 {
+  font-family: 'Patrick Hand', cursive;
+  font-size: 1.22rem;
+  margin-bottom: 6px;
+  color: var(--ink);
+}
+
+/* Highlight Marker */
+.hl {
+  background: linear-gradient(transparent 55%, rgba(255, 232, 102, 0.7) 55%);
+  padding: 0 3px;
+  border-radius: 2px;
+  font-weight: 600;
+}
+
+/* Notebook Tables */
+.table-wrap {
+  overflow-x: auto;
+  margin: 16px 0;
+  border-radius: 10px;
+  border: 1.5px solid #d5c9b6;
+  background: #fff;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+th, td {
+  padding: 11px 14px;
+  text-align: left;
+  border-bottom: 1px solid #ebe3d6;
+  vertical-align: top;
+}
+
+th {
+  background: #f4ece0;
+  font-family: 'Patrick Hand', cursive;
+  font-size: 1.12rem;
+  color: var(--ink);
+  border-bottom: 2px dashed #c8bba6;
+}
+
+tr:nth-child(even) td {
+  background: #fcfaf6;
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+/* SVG Diagram Containers */
+.diagram-box {
+  background: #fffdf8;
+  border: 2px dashed #cbbca5;
+  border-radius: 12px;
+  padding: 18px 14px;
+  margin: 18px 0;
+  text-align: center;
+  overflow-x: auto;
+}
+
+.diagram-caption {
+  font-family: 'Patrick Hand', cursive;
+  font-size: 1rem;
+  color: var(--ink-soft);
+  margin-top: 8px;
+}
+
+svg {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Interactive Triple Constraint Lab */
+.lab-card {
+  background: linear-gradient(135deg, #fffdf6 0%, #f5f0ff 100%);
+  border: 2px solid var(--lavender-border);
+  border-radius: 14px;
+  padding: 22px;
+  margin: 20px 0;
+  box-shadow: var(--shadow);
+}
+
+.lab-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  align-items: center;
+}
+
+@media (max-width: 720px) {
+  .lab-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.slider-group {
+  margin-bottom: 14px;
+}
+
+.slider-label {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 600;
+  font-size: 0.92rem;
+  margin-bottom: 4px;
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: #6b4ce6;
+  cursor: pointer;
+}
+
+.lab-status {
+  background: #fff;
+  border: 1.5px dashed #b9a4e8;
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 0.9rem;
+  margin-top: 10px;
+}
+
+/* Interactive Lifecycle Phase Explorer */
+.phase-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0 12px;
+}
+
+.phase-btn {
+  font-family: 'Patrick Hand', cursive;
+  font-size: 1.05rem;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1.5px solid #cbbca5;
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.phase-btn.active, .phase-btn:hover {
+  background: var(--butter);
+  border-color: var(--butter-border);
+  transform: translateY(-1px);
+}
+
+.phase-panel {
+  background: #fffef9;
+  border: 1.5px solid #dfd5c5;
+  border-radius: 10px;
+  padding: 16px 18px;
+}
+
+/* Collapsible Details */
+details {
+  background: #f9f4eb;
+  border: 1.5px dashed #cfc2ae;
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin: 12px 0;
+}
+
+summary {
+  font-family: 'Patrick Hand', cursive;
+  font-size: 1.12rem;
+  font-weight: 700;
+  cursor: pointer;
+  color: var(--ink);
+}
+
+details[open] summary {
+  margin-bottom: 8px;
+  border-bottom: 1px dashed #d5c8b4;
+  padding-bottom: 6px;
+}
+
+/* Checkable Journey */
+.step-list {
+  list-style: none;
+  margin: 14px 0;
+  padding: 0;
+}
+
+.step-item {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  background: #fff;
+  border: 1.5px solid #e4dac9;
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+}
+
+.step-badge {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--mint);
+  border: 1.5px solid var(--mint-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+/* Divider */
+.divider {
+  border: none;
+  border-top: 2px dashed #d6cab7;
+  margin: 26px 0;
+}
+
+.footer-note {
+  text-align: center;
+  font-size: 0.84rem;
+  color: var(--ink-soft);
+  margin-top: 28px;
+  padding: 16px;
+}
+  
+
+/* ===== Unified chapter chrome (IT-PM) ===== */
+.ribbon {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(251, 248, 241, 0.95);
+  backdrop-filter: blur(8px);
+  border-bottom: 1.5px dashed #d5cab8;
+  padding: 0.5rem 1rem;
+}
+.ribbon-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+.ribbon-left { display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap; }
+.back-home {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1rem;
+  text-decoration: none;
+  color: var(--ink, #2b2b2b);
+  background: var(--butter, #fff3b0);
+  border: 1px solid #e2cc6f;
+  padding: 0.18rem 0.7rem;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.back-home:hover { transform: translateY(-1px); box-shadow: 0 3px 6px rgba(0, 0, 0, 0.08); }
+.ribbon-brand {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.15rem;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--ink, #2b2b2b);
+}
+.ribbon-brand .dot-badge {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent-dot, #3f9c6d);
+  display: inline-block;
+  box-shadow: inset -1.5px -1.5px 0 rgba(0, 0, 0, 0.18);
+}
+.ribbon-right { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+.nav-mini {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 0.95rem;
+  text-decoration: none;
+  color: var(--ink-muted, #5a554c);
+  background: var(--paper-card, #fffdf9);
+  border: 1px solid var(--line, #ddd5c4);
+  padding: 0.16rem 0.6rem;
+  border-radius: 999px;
+  transition: all 0.18s ease;
+  white-space: nowrap;
+}
+.nav-mini:hover { color: var(--ink, #2b2b2b); border-color: var(--ink, #2b2b2b); }
+.done-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink-muted, #5a554c);
+  cursor: pointer;
+  background: var(--paper-card, #fffdf9);
+  border: 1px solid var(--line, #ddd5c4);
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  user-select: none;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.done-toggle.checked {
+  background: var(--ch-color, #d8f3dc);
+  border-color: var(--ch-color-dark, #1f6b4a);
+  color: var(--ch-color-dark, #1f6b4a);
+}
+.done-toggle input { accent-color: var(--accent-dot, #3f9c6d); cursor: pointer; }
+.scroll-progress-wrap {
+  position: absolute;
+  left: 0;
+  bottom: -1.5px;
+  width: 100%;
+  height: 3px;
+  background: transparent;
+  pointer-events: none;
+}
+.scroll-progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #7ec8a0, #5b9bd5, #d9825c);
+  transition: width 0.08s linear;
+}
+
+.toc-bar {
+  position: sticky;
+  top: var(--ribbon-h, 52px);
+  z-index: 90;
+  background: rgba(255, 253, 249, 0.92);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid rgba(221, 213, 196, 0.75);
+}
+.toc-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0.42rem 1.2rem;
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  gap: 0.38rem;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  white-space: nowrap;
+}
+.toc-pill {
+  flex-shrink: 0;
+  text-decoration: none;
+  font-family: "Be Vietnam Pro", system-ui, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-muted, #5a554c);
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  transition: all 0.18s;
+  white-space: nowrap;
+}
+.toc-pill:hover { color: var(--ink, #2b2b2b); background: #f4efe6; }
+.toc-pill.active {
+  color: var(--ink, #2b2b2b);
+  background: var(--ch-color, #fef0b3);
+  border-color: rgba(43, 43, 43, 0.16);
+}
+.toc-inner .btn-print { margin-left: auto; flex-shrink: 0; }
+
+section[id] { scroll-margin-top: 120px; }
+
+/* Bottom chapter nav (2 colored cards) */
+.chapter-footer-nav {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-top: 2.2rem;
+  padding-top: 1.4rem;
+  border-top: 1.5px dashed var(--line, #ddd5c4);
+}
+.nav-card {
+  text-decoration: none;
+  color: var(--ink, #2b2b2b);
+  background: var(--butter, #fff3b0);
+  border: 1.5px solid #e2cc6f;
+  border-radius: 8px;
+  padding: 0.85rem 1.1rem;
+  box-shadow: 0 4px 12px rgba(43, 39, 32, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+.nav-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 22px rgba(43, 39, 32, 0.13);
+  border-color: rgba(43, 43, 43, 0.35);
+}
+.nav-card.right {
+  text-align: right;
+  background: var(--ch-color, #d8f3dc);
+  border-color: rgba(43, 43, 43, 0.18);
+  color: var(--ch-color-dark, #1f6b4a);
+}
+.nav-card .label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--ink-muted, #5a554c);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.nav-card strong {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.2rem;
+  font-weight: 400;
+  margin-top: 0.1rem;
+}
+
+footer.footer-note {
+  text-align: center;
+  padding: 1.4rem 1rem 2rem;
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.02rem;
+  color: var(--ink-muted, #5a554c);
+  border-top: 1.5px dashed var(--line, #ddd5c4);
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+.to-top {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1.5px solid #c7ba9f;
+  background: var(--butter, #fff3b0);
+  color: var(--ink, #2b2b2b);
+  font-size: 1.15rem;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(43, 39, 32, 0.08);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+  z-index: 95;
+}
+.to-top.show { opacity: 1; pointer-events: auto; }
+.to-top:hover { transform: translateY(-3px); }
+
+@media (max-width: 640px) {
+  .chapter-footer-nav { grid-template-columns: 1fr; }
+  .nav-card.right { text-align: left; }
+  .ribbon { padding: 0.45rem 0.7rem; }
+  .toc-inner { padding: 0.4rem 0.7rem; }
+}
+
+@media print {
+  .ribbon, .toc-bar, .to-top, .chapter-footer-nav { display: none !important; }
+}
+
+/* IT-PM chapter accent override */
+:root {
+  --ch-color: #d8f3dc;
+  --ch-color-dark: #1f6b4a;
+  --ch-tape: #fef0b3;
+  --accent-dot: #3f9c6d;
+}
+
+  </style>
+</head>
+<body data-chapter-id="ch1">
+
+  <!-- Sticky Navigation Ribbon -->
+    <nav class="ribbon" aria-label="Điều hướng chương học">
+    <div class="ribbon-inner">
+      <div class="ribbon-left">
+        <a class="back-home" href="../index.html">← Mục lục</a>
+        <div class="ribbon-brand">
+          <span class="dot-badge" aria-hidden="true"></span>
+          <span>Chapter 01 • Tổng quan về Quản trị dự án</span>
+        </div>
+      </div>
+      <div class="ribbon-right">
+        <a class="nav-mini" href="chapter_2_software_development_methodologies_scrapbook.html">Ch 02 →</a>
+        <label class="done-toggle" id="doneToggleLabel">
+          <input type="checkbox" id="chapterDoneChk" />
+          <span id="chapterDoneText">Đánh dấu đã đọc</span>
+        </label>
+      </div>
+    </div>
+    <div class="scroll-progress-wrap"><div class="scroll-progress-bar" id="scrollProgressBar"></div></div>
+  </nav>
+
+  <nav class="toc-bar" aria-label="Mục lục nhanh chương">
+    <div class="toc-inner">
+        <a class="toc-pill" href="#big-picture">1. Bức tranh lớn</a>
+        <a class="toc-pill" href="#fundamentals">2. Nền tảng dự án</a>
+        <a class="toc-pill" href="#framework">3. 10 Knowledge Areas</a>
+        <a class="toc-pill" href="#pm-role">4. Vai trò PM</a>
+        <a class="toc-pill" href="#lifecycle">5. Vòng đời & Rủi ro</a>
+        <a class="toc-pill" href="#certs">6. PMP vs PSM</a>
+        <a class="toc-pill" href="#summary">7. Tổng kết</a>
+    </div>
+  </nav>
+
+  <main class="container" id="top">
+
+    <!-- Hero Header -->
+    <header class="hero">
+      <div class="tape tape-top-left"></div>
+      <div class="tape tape-top-right"></div>
+      <div class="badge-row">
+        <span class="badge badge-yellow">IT Project Management</span>
+        <span class="badge badge-mint">Việt hóa giữ thuật ngữ gốc</span>
+        <span class="badge badge-sky">Tương tác trực quan</span>
+        <span class="badge badge-lavender">Nguồn: 01. Dự án, quản trị dự án.pdf</span>
+      </div>
+      <h1>Chương 1: Tổng quan về Quản trị Dự án</h1>
+      <p class="hero-sub">
+        Hướng dẫn học tập dạng sổ tay (scrapbook) giúp bạn nắm vững bản chất của <strong>Project</strong>, bộ khung <strong>PMBOK 10 Knowledge Areas</strong>, vai trò <strong>Project Manager (PM)</strong>, 5 nhóm quy trình (<strong>Process Groups</strong>), đường cong nguồn lực – rủi ro, và so sánh chứng chỉ <strong>PMP vs. PSM</strong>.
+      </p>
+
+      <div class="sticky sticky-abstract">
+        <div class="sticky-title">📌 Chapter Overview (Tóm tắt mục tiêu)</div>
+        <p><strong>Câu hỏi trung tâm:</strong> Làm sao để đội ngũ lập kế hoạch, điều phối và kiểm soát một nỗ lực tạm thời, độc nhất từ ý tưởng ban đầu đến sản phẩm hoàn chỉnh mà không mất kiểm soát về <em>Scope</em>, <em>Time</em> hay <em>Cost</em>?</p>
+        <p><strong>Kiến thức nền cần có:</strong> Hiểu cơ bản về cách xây dựng hệ thống phần mềm/CNTT theo nhóm (requirements, coding, testing, deployment) và môi trường doanh nghiệp nói chung.</p>
+        <p><strong>Sau chương này, bạn có thể:</strong></p>
+        <ul>
+          <li>Phân biệt <strong>project</strong> với vận hành thường ngày (routine operations) thông qua các đặc tính cốt lõi, mục tiêu <strong>SMART</strong> và <strong>Triple Constraint</strong>.</li>
+          <li>Ánh xạ 10 <strong>Knowledge Areas</strong> của PMBOK cùng các công cụ hỗ trợ vào công việc quản lý dự án CNTT thực tế.</li>
+          <li>Giải thích vai trò của <strong>Project Manager (PM)</strong> qua 3 vòng ảnh hưởng (spheres of influence), <strong>PMI Talent Triangle</strong> và 6 phong cách lãnh đạo.</li>
+          <li>Theo dõi cách 5 <strong>Process Groups</strong>, <strong>resource allocation</strong>, và cặp <strong>risk vs. cost of change</strong> biến đổi theo vòng đời dự án.</li>
+          <li>So sánh chứng chỉ <strong>PMP</strong> và <strong>PSM</strong> về điều kiện dự thi, cấu trúc đề thi và vai trò nghề nghiệp.</li>
+        </ul>
+      </div>
+    </header>
+
+    <!-- SECTION 1: THE BIG PICTURE -->
+    <section id="big-picture" class="section-card">
+      <div class="tape tape-top-center"></div>
+      <h2 class="section-title"><span class="section-num">1</span> Bức tranh lớn (The Big Picture)</h2>
+
+      <p>
+        Hãy tưởng tượng một nhóm sinh viên đại học xây dựng <span class="hl">CampusCare</span> (ví dụ giả định) — ứng dụng di động giúp sinh viên đặt lịch khám tại phòng y tế trường, xem thời gian chờ và nhận nhắc lịch. Khác với công việc trực bàn tiếp đón hàng ngày ở phòng y tế (lặp lại quy trình cũ mỗi ngày), việc xây dựng CampusCare có ngày bắt đầu rõ ràng, deadline cố định, ngân sách giới hạn và là sản phẩm chưa từng tồn tại cho ngôi trường này.
+      </p>
+      <p>
+        Nếu cả nhóm lao vào code ngay mà không có kế hoạch, tính năng sẽ phình to liên tục, tiến độ trễ, chi phí vượt mức và các bên liên quan không thống nhất được thế nào là "xong". Vì vậy, chúng ta cần một kỷ luật quản trị có cấu trúc.
+      </p>
+
+      <div class="diagram-box">
+        <svg viewBox="0 0 920 150" width="900" height="150" role="img" aria-label="Sơ đồ kết nối 5 khối kiến thức của Chương 1">
+          <defs>
+            <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+              <path d="M0,0 L0,6 L9,3 z" fill="#6b5e4f"/>
+            </marker>
+          </defs>
+          <!-- Box 1 -->
+          <rect x="10" y="25" width="155" height="96" rx="12" fill="#fff3b0" stroke="#c9ae3e" stroke-width="2"/>
+          <text x="87" y="54" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="16" font-weight="700" fill="#2b2b2b">1. Project</text>
+          <text x="87" y="74" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="16" font-weight="700" fill="#2b2b2b">Fundamentals</text>
+          <text x="87" y="96" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11" fill="#4a4337">Xây gì? Cho ai?</text>
+          <text x="87" y="111" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11" fill="#4a4337">Giới hạn ra sao?</text>
+
+          <line x1="165" y1="73" x2="195" y2="73" stroke="#6b5e4f" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+          <!-- Box 2 -->
+          <rect x="198" y="25" width="155" height="96" rx="12" fill="#d8f3dc" stroke="#6ab587" stroke-width="2"/>
+          <text x="275" y="54" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="16" font-weight="700" fill="#2b2b2b">2. Management</text>
+          <text x="275" y="74" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="16" font-weight="700" fill="#2b2b2b">Framework</text>
+          <text x="275" y="96" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11" fill="#4a4337">10 Knowledge Areas</text>
+          <text x="275" y="111" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11" fill="#4a4337">+ Tools &amp; Techniques</text>
+
+          <line x1="353" y1="73" x2="383" y2="73" stroke="#6b5e4f" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+          <!-- Box 3 -->
+          <rect x="386" y="25" width="155" height="96" rx="12" fill="#d9ecff" stroke="#5fa3e6" stroke-width="2"/>
+          <text x="463" y="54" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="16" font-weight="700" fill="#2b2b2b">3. The Project</text>
+          <text x="463" y="74" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="16" font-weight="700" fill="#2b2b2b">Manager</text>
+          <text x="463" y="96" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11" fill="#4a4337">Vai trò, tầm ảnh hưởng</text>
+          <text x="463" y="111" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11" fill="#4a4337">Kỹ năng &amp; lãnh đạo</text>
+
+          <line x1="541" y1="73" x2="571" y2="73" stroke="#6b5e4f" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+          <!-- Box 4 -->
+          <rect x="574" y="25" width="155" height="96" rx="12" fill="#ebe0ff" stroke="#9e7de6" stroke-width="2"/>
+          <text x="651" y="54" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="16" font-weight="700" fill="#2b2b2b">4. Lifecycle &amp;</text>
+          <text x="651" y="74" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="16" font-weight="700" fill="#2b2b2b">Processes</text>
+          <text x="651" y="96" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11" fill="#4a4337">Initiation → Closing</text>
+          <text x="651" y="111" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11" fill="#4a4337">Nguồn lực &amp; Rủi ro</text>
+
+          <line x1="729" y1="73" x2="759" y2="73" stroke="#6b5e4f" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+          <!-- Box 5 -->
+          <rect x="762" y="25" width="148" height="96" rx="12" fill="#ffd6d6" stroke="#de7878" stroke-width="2"/>
+          <text x="836" y="54" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="16" font-weight="700" fill="#2b2b2b">5. Professional</text>
+          <text x="836" y="74" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="16" font-weight="700" fill="#2b2b2b">Credentials</text>
+          <text x="836" y="96" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11" fill="#4a4337">Chứng chỉ quốc tế</text>
+          <text x="836" y="111" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11" fill="#4a4337">PMP vs. PSM</text>
+        </svg>
+        <div class="diagram-caption">Hình 1. Mạch kết nối 5 khối kiến thức cốt lõi xuyên suốt Chương 1.</div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: PROJECT FUNDAMENTALS -->
+    <section id="fundamentals" class="section-card">
+      <div class="tape tape-top-left tape-coral"></div>
+      <h2 class="section-title"><span class="section-num">2</span> Nền tảng dự án (Project Fundamentals)</h2>
+
+      <h3>2.1. Project là gì và tại sao khó kiểm soát?</h3>
+      <p>
+        Theo <strong>PMBOK Guide</strong>, một <strong>project</strong> (dự án) là một nỗ lực tạm thời được thực hiện để tạo ra một sản phẩm, dịch vụ hoặc kết quả độc nhất (<em>temporary endeavor undertaken to create a unique product, service, or result</em>). Hãy hình dung dự án giống như một <strong>chuyến thám hiểm một lần</strong>: bạn biết đích đến, mang theo lượng vật tư giới hạn, có ngày quay về và phải sẵn sàng cho những bất ngờ trên đường đi.
+      </p>
+
+      <div class="grid-2">
+        <div class="polaroid tilt-l" style="background:#fffdf0;">
+          <h4>⏳ Temporary (Tạm thời)</h4>
+          <p>Có ngày bắt đầu và ngày kết thúc xác định. Dự án kết thúc khi đạt mục tiêu, không thể đạt mục tiêu nữa, hoặc khi không còn nhu cầu.</p>
+        </div>
+        <div class="polaroid tilt-r" style="background:#f2fbff;">
+          <h4>✨ Unique (Độc nhất)</h4>
+          <p>Kết quả đầu ra khác biệt với mọi thứ trước đó. Dù cùng dùng chung tech stack làm phần mềm nhân sự cho 2 công ty, mỗi lần triển khai vẫn là một dự án riêng vì quy trình HR và tính lương khác nhau.</p>
+        </div>
+      </div>
+
+      <p><strong>5 đặc tính vận hành của một dự án:</strong></p>
+      <ul>
+        <li><strong>Unique objective (Mục tiêu duy nhất):</strong> Mỗi dự án hướng tới một mục đích rõ ràng, riêng biệt.</li>
+        <li><strong>Progressive elaboration (Làm rõ dần theo từng bước):</strong> Triển khai cẩn trọng từng bước nhỏ; ban đầu ở mức khái niệm tổng quan, sau đó rõ nét dần khi các bên liên quan thảo luận chi tiết.</li>
+        <li><strong>Cross-disciplinary resources (Nguồn lực đa phòng ban):</strong> Cần con người, phần cứng, phần mềm và tài sản từ nhiều bộ phận (IT devs, marketing, sales, phân phối...).</li>
+        <li><strong>Primary customer or sponsor (Khách hàng hoặc nhà tài trợ chính):</strong> Dù nhiều đối tác tham gia, dự án phải có một đầu mối quản trị/tài trợ chính định hướng và cấp vốn.</li>
+        <li><strong>Uncertainty (Tính bất định):</strong> Do tính độc nhất, việc xác định mục tiêu, ước lượng chi phí và dự đoán thời gian hoàn thành rất khó; các cú sốc bên ngoài (ví dụ sponsor phá sản) hoặc công nghệ mới càng làm tăng rủi ro.</li>
+      </ul>
+
+      <div class="sticky sticky-warning">
+        <div class="sticky-title">⚠️ Hiểu lầm phổ biến (Common Misconception)</div>
+        <p>"Temporary" (tạm thời) <strong>không có nghĩa là "ngắn hạn"</strong>. Một dự án có thể kéo dài 3 tuần hoặc 3 năm. Nó được gọi là tạm thời vì có điểm kết thúc xác định, khác với hoạt động vận hành thường ngày (ongoing operations) chạy liên tục không ngừng nghỉ.</p>
+      </div>
+
+      <h3>2.2. Mục tiêu dự án &amp; Khung SMART</h3>
+      <p>Để tránh mỗi thành viên hiểu dự án theo một kiểu, mục tiêu được nhìn như <strong>ống kính zoom 3 lớp</strong> — từ rộng (vấn đề) đến hẹp (đích đo lường được):</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Thành phần</th>
+              <th>Câu hỏi cốt lõi</th>
+              <th>Ví dụ trường học (Tài liệu gốc)</th>
+              <th>Ví dụ CampusCare (Giả định)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Background</strong> (Bối cảnh)</td>
+              <td>Tại sao dự án này cần thiết?</td>
+              <td>Tại phường A, số trẻ em vào lớp 1 tăng đều.</td>
+              <td>Hàng chờ khám trực tiếp tại phòng y tế trường quá đông.</td>
+            </tr>
+            <tr>
+              <td><strong>Purpose</strong> (Mục đích)</td>
+              <td>Đạt được điều gì khi bàn giao?</td>
+              <td>Đảm bảo đủ phòng học cho toàn bộ trẻ 6 tuổi.</td>
+              <td>Giúp sinh viên đặt lịch trước, không phải xếp hàng chờ lâu.</td>
+            </tr>
+            <tr>
+              <td><strong>Goal</strong> (Mục tiêu cụ thể)</td>
+              <td>Đầu ra đo lường được là gì?</td>
+              <td>Xây thêm 1 trường học sức chứa 400 trẻ trong năm 2019.</td>
+              <td>Ra mắt MVP đặt lịch iOS/Android cho 500 sinh viên thí điểm trong 10 tuần.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>Mọi <strong>Goal</strong> cần viết theo tiêu chuẩn <strong>SMART</strong>:</p>
+      <div class="grid-3">
+        <div class="polaroid" style="border-top: 4px solid #f0b429;">
+          <h4>S — Specific</h4>
+          <p>Nêu rõ ai, làm gì, khi nào, ở đâu, tại sao và bằng cách nào.</p>
+        </div>
+        <div class="polaroid" style="border-top: 4px solid #38a169;">
+          <h4>M — Measurable</h4>
+          <p>Có con số cụ thể hoặc tiêu chí kiểm chứng được.</p>
+        </div>
+        <div class="polaroid" style="border-top: 4px solid #3182ce;">
+          <h4>A — Achievable</h4>
+          <p>Thực tế so với nguồn lực hiện có (Attainable).</p>
+        </div>
+        <div class="polaroid" style="border-top: 4px solid #805ad5;">
+          <h4>R — Relevant</h4>
+          <p>Gắn chặt với mục đích tổng thể của dự án (Realistic).</p>
+        </div>
+        <div class="polaroid" style="border-top: 4px solid #e53e3e;">
+          <h4>T — Time-bound</h4>
+          <p>Gắn với thời hạn (deadline) xác định.</p>
+        </div>
+      </div>
+
+      <h3>2.3. Ràng buộc ba chiều (The Triple Constraint)</h3>
+      <p>Mọi dự án hoạt động bên trong một tam giác áp lực cạnh tranh nhau: kéo giãn một cạnh, ít nhất một cạnh khác phải thay đổi để bù trừ. Ba cạnh đó là <strong>Scope</strong> (Phạm vi), <strong>Time</strong> (Thời gian) và <strong>Cost</strong> (Chi phí).</p>
+
+      <!-- INTERACTIVE LAB: TRIPLE CONSTRAINT -->
+      <div class="lab-card">
+        <div class="sticky-title">🧪 Interactive Lab: Mô phỏng Tam giác Triple Constraint (CampusCare)</div>
+        <p style="font-size:0.9rem; margin-bottom:14px;">Kéo thanh trượt để thử thêm tính năng (tăng <strong>Scope</strong>) hoặc siết thời gian/ngân sách, sau đó xem tác động đến sự cân bằng dự án.</p>
+        <div class="lab-grid">
+          <div>
+            <div class="slider-group">
+              <div class="slider-label">
+                <span>📦 Scope (Phạm vi tính năng)</span>
+                <span id="val-scope">100%</span>
+              </div>
+              <input type="range" id="sl-scope" min="60" max="150" value="100">
+            </div>
+            <div class="slider-group">
+              <div class="slider-label">
+                <span>⏱️ Time (Thời gian — tuần)</span>
+                <span id="val-time">10 tuần</span>
+              </div>
+              <input type="range" id="sl-time" min="6" max="16" value="10">
+            </div>
+            <div class="slider-group">
+              <div class="slider-label">
+                <span>💰 Cost (Ngân sách tương đối)</span>
+                <span id="val-cost">100%</span>
+              </div>
+              <input type="range" id="sl-cost" min="60" max="150" value="100">
+            </div>
+            <div id="tc-status" class="lab-status"></div>
+          </div>
+          <div style="text-align:center;">
+            <svg id="tc-svg" viewBox="0 0 280 230" width="260" height="215">
+              <polygon id="tc-poly" points="140,30 40,195 240,195" fill="rgba(142, 197, 252, 0.35)" stroke="#4c6ef5" stroke-width="3" stroke-linejoin="round"/>
+              <circle id="pt-scope" cx="140" cy="30" r="6" fill="#f59f00"/>
+              <circle id="pt-time" cx="40" cy="195" r="6" fill="#2f9e44"/>
+              <circle id="pt-cost" cx="240" cy="195" r="6" fill="#e03131"/>
+              <text x="140" y="18" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="14" font-weight="700" fill="#2b2b2b">Scope</text>
+              <text x="35" y="218" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="14" font-weight="700" fill="#2b2b2b">Time</text>
+              <text x="245" y="218" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="14" font-weight="700" fill="#2b2b2b">Cost</text>
+              <text id="tc-center" x="140" y="140" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="12" font-weight="700" fill="#2b2b2b">Cân bằng</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <h3>2.4. Stakeholders &amp; Xung đột lợi ích</h3>
+      <p><strong>Stakeholder</strong> (bên liên quan) là bất kỳ cá nhân hay tổ chức nào chịu ảnh hưởng bởi hoặc có khả năng tác động đến dự án. Trong dự án CNTT, 6 nhóm chính gồm: <em>Project Sponsors/Customers, Executives, Project Team, Users, Contractors, Functional Managers</em>.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Nhóm Stakeholder</th>
+              <th>Mối quan tâm hàng đầu (Primary Interests)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Sponsor</strong> (Nhà tài trợ)</td>
+              <td>Nhận đúng thứ đã yêu cầu, giá trị tốt nhất, bàn giao đúng hạn.</td>
+            </tr>
+            <tr>
+              <td><strong>User</strong> (Người dùng)</td>
+              <td>Tính năng tốt nhất, dễ sử dụng, giúp công việc hàng ngày thuận tiện hơn.</td>
+            </tr>
+            <tr>
+              <td><strong>Project Team</strong> (Đội dự án)</td>
+              <td>Dễ hoàn thành, dễ được nghiệm thu, công việc xứng đáng/bổ ích.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>Thành công của dự án (Project Success)</strong> nằm ở vùng giao nhau hợp lý giữa 3 nhóm lợi ích trên.</p>
+    </section>
+
+    <!-- SECTION 3: FRAMEWORK -->
+    <section id="framework" class="section-card">
+      <div class="tape tape-top-right"></div>
+      <h2 class="section-title"><span class="section-num">3</span> Khung Quản trị Dự án &amp; 10 Knowledge Areas</h2>
+
+      <p>
+        Theo PMBOK Guide, <strong>Project Management</strong> là việc áp dụng kiến thức, kỹ năng, công cụ và kỹ thuật vào các hoạt động dự án để đáp ứng yêu cầu đề ra. Hãy xem nó như một <strong>hệ điều hành</strong>: nhu cầu của stakeholders đi vào (input) → 10 vùng kiến thức xử lý bằng công cụ cụ thể → đầu ra là thành công dự án, đóng góp vào <strong>Project Portfolio</strong> để tạo ra thành công doanh nghiệp (<em>enterprise success</em>).
+      </p>
+      <p>Trong đó, <strong>Project Integration Management</strong> đóng vai trò là "xương sống trung tâm" kết nối 9 vùng kiến thức còn lại.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 26%;">Knowledge Area</th>
+              <th>Công cụ &amp; Kỹ thuật cốt lõi (Tools &amp; Techniques)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Integration Management</strong></td>
+              <td>Project selection methods, project management methodologies, stakeholder analyses, work requests, project charters, project management plans, PM software, change requests, change control boards, project review meetings, lessons-learned reports</td>
+            </tr>
+            <tr>
+              <td><strong>2. Scope Management</strong></td>
+              <td>Scope statements, work breakdown structures (WBS), statements of work, requirements analyses, scope management plans, scope verification techniques, scope change controls</td>
+            </tr>
+            <tr>
+              <td><strong>3. Time Management</strong></td>
+              <td>Gantt charts, project network diagrams, critical path analysis, crashing, fast tracking, schedule performance measurements</td>
+            </tr>
+            <tr>
+              <td><strong>4. Cost Management</strong></td>
+              <td>Project budgets, net present value (NPV), return on investment (ROI), payback analysis, earned value management (EVM), project portfolio management, cost estimates, cost management plans, cost baselines</td>
+            </tr>
+            <tr>
+              <td><strong>5. Quality Management</strong></td>
+              <td>Quality metrics, checklists, quality control charts, Pareto diagrams, fishbone diagrams, maturity models, statistical methods, test plans</td>
+            </tr>
+            <tr>
+              <td><strong>6. Human Resource Management</strong></td>
+              <td>Motivation techniques, empathic listening, responsibility assignment matrices, project organizational charts, resource histograms, team building exercises</td>
+            </tr>
+            <tr>
+              <td><strong>7. Communications Management</strong></td>
+              <td>Communications management plans, kick-off meetings, conflict management, communications media selection, status and progress reports, virtual communications, templates, project Web sites</td>
+            </tr>
+            <tr>
+              <td><strong>8. Risk Management</strong></td>
+              <td>Risk management plans, risk registers, probability/impact matrices, risk rankings</td>
+            </tr>
+            <tr>
+              <td><strong>9. Procurement Management</strong></td>
+              <td>Make-or-buy analyses, contracts, requests for proposals (RFP) or quotes (RFQ), source selections, supplier evaluation matrices</td>
+            </tr>
+            <tr>
+              <td><strong>10. Stakeholder Management</strong></td>
+              <td><em>(Được liệt kê trong sơ đồ tổng quan 10 Knowledge Areas của tài liệu gốc; không có dòng công cụ tách riêng trong bảng nguồn.)</em></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="sticky sticky-tip">
+        <div class="sticky-title">💡 Mẹo áp dụng cho CampusCare</div>
+        <p>Bạn không cần dùng hết mọi công cụ trong mọi dự án. Với app CampusCare 10 tuần (giả định), PM có thể chỉ chọn: <strong>Project Charter</strong> (Integration), <strong>WBS</strong> (Scope), <strong>Gantt chart</strong> (Time), <strong>test plan</strong> (Quality), và <strong>risk register</strong> (Risk) để theo dõi rủi ro cổng SMS OTP của bên thứ ba.</p>
+      </div>
+    </section>
+
+    <!-- SECTION 4: PROJECT MANAGER -->
+    <section id="pm-role" class="section-card">
+      <div class="tape tape-top-center"></div>
+      <h2 class="section-title"><span class="section-num">4</span> Vai trò Project Manager (PM), Kỹ năng &amp; Lãnh đạo</h2>
+
+      <h3>4.1. 3 Vòng ảnh hưởng (Spheres of Influence)</h3>
+      <p>PM dẫn dắt đội dự án đạt mục tiêu và nhiều khi tham gia từ <em>trước</em> khi dự án bắt đầu chính thức (tư vấn chiến lược, phân tích đầu tư). Hãy hình dung tầm ảnh hưởng của PM như 3 vòng sóng đồng tâm:</p>
+
+      <div class="diagram-box">
+        <svg viewBox="0 0 600 280" width="560" height="260" role="img" aria-label="3 vòng ảnh hưởng của Project Manager">
+          <!-- Outer -->
+          <ellipse cx="300" cy="140" rx="280" ry="125" fill="#ebe0ff" stroke="#9775fa" stroke-width="2" stroke-dasharray="6,4"/>
+          <text x="300" y="38" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="16" font-weight="700" fill="#44337a">3. Industry (Ngành / Thị trường)</text>
+          <text x="300" y="56" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11" fill="#44337a">Xu hướng ngành • Suppliers • Customers • End Users</text>
+          <!-- Middle -->
+          <ellipse cx="300" cy="155" rx="205" ry="90" fill="#d9ecff" stroke="#4dabf7" stroke-width="2"/>
+          <text x="300" y="92" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="16" font-weight="700" fill="#1864ab">2. Organization (Tổ chức)</text>
+          <text x="300" y="110" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11" fill="#1864ab">Sponsors • Governing Bodies • Steering Committee • PMOs</text>
+          <!-- Inner -->
+          <ellipse cx="300" cy="175" rx="128" ry="52" fill="#fff3b0" stroke="#f0b429" stroke-width="2.5"/>
+          <text x="300" y="168" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="16" font-weight="700" fill="#5c4004">1. The Project (Trực tiếp)</text>
+          <text x="300" y="187" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11" fill="#5c4004">Project Team • PPP &amp; Resource Managers</text>
+        </svg>
+        <div class="diagram-caption">Hình 2. Ba vòng ảnh hưởng đồng tâm của Project Manager.</div>
+      </div>
+
+      <h3>4.2. Tam giác tài năng (PMI Talent Triangle)</h3>
+      <div class="grid-3">
+        <div class="polaroid tilt-l" style="background:#fffdf0;">
+          <h4>🛠️ Technical Project Management</h4>
+          <p>Kiến thức, kỹ năng và thực hành chuyên môn gắn với lĩnh vực dự án cụ thể.</p>
+        </div>
+        <div class="polaroid" style="background:#f0fff4;">
+          <h4>🤝 Leadership</h4>
+          <p>Dẫn dắt, truyền động lực và định hướng đội ngũ để tổ chức đạt mục tiêu.</p>
+        </div>
+        <div class="polaroid tilt-r" style="background:#f0f7ff;">
+          <h4>📈 Strategic &amp; Business Management</h4>
+          <p>Hiểu lĩnh vực kinh doanh và chiến lược công ty để nâng cao hiệu quả đầu ra.</p>
+        </div>
+      </div>
+
+      <h3>4.3. 6 Phong cách lãnh đạo (Leadership Styles)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 24%;">Phong cách</th>
+              <th>Hành vi cốt lõi (Core Behavior)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Laissez-faire</strong></td>
+              <td>Tiếp cận "buông tay" (hands-off), để đội ngũ tự ra quyết định và tự đặt mục tiêu.</td>
+            </tr>
+            <tr>
+              <td><strong>Transactional</strong></td>
+              <td>Tập trung vào mục tiêu, phản hồi và thành tựu để quyết định khen thưởng (<em>management by exception</em>).</td>
+            </tr>
+            <tr>
+              <td><strong>Servant Leader</strong></td>
+              <td>Đặt người khác lên trước; chú trọng phát triển, học hỏi, tự chủ và sức khỏe tinh thần của nhóm.</td>
+            </tr>
+            <tr>
+              <td><strong>Transformational</strong></td>
+              <td>Trao quyền cho thành viên làm chủ công việc và nâng tầm hiệu suất.</td>
+            </tr>
+            <tr>
+              <td><strong>Charismatic</strong></td>
+              <td>Truyền cảm hứng nhờ năng lượng cao, sự nhiệt huyết và tự tin mạnh mẽ.</td>
+            </tr>
+            <tr>
+              <td><strong>Interactional</strong></td>
+              <td>Kết hợp linh hoạt giữa Transactional, Transformational và Charismatic.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 5: LIFECYCLE, PROCESSES, RESOURCES & RISK -->
+    <section id="lifecycle" class="section-card">
+      <div class="tape tape-top-left"></div>
+      <h2 class="section-title"><span class="section-num">5</span> Quy trình, Nguồn lực &amp; Rủi ro theo Vòng đời</h2>
+
+      <h3>5.1. Hai quy trình chạy song song trong dự án CNTT</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Tiêu chí</th>
+              <th>Software Development Process</th>
+              <th>Project Management Process</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Trọng tâm</strong></td>
+              <td>Xây dựng sản phẩm kỹ thuật</td>
+              <td>Tổ chức, điều phối và kiểm soát dự án</td>
+            </tr>
+            <tr>
+              <td><strong>Người phụ trách chính</strong></td>
+              <td>Đội kỹ thuật (Dev team)</td>
+              <td>Project Manager (PM)</td>
+            </tr>
+            <tr>
+              <td><strong>Ví dụ / Phạm vi</strong></td>
+              <td>Waterfall, Agile, Scrum, XP</td>
+              <td>Áp dụng cho <em>mọi</em> loại dự án, không riêng phần mềm</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>5.2. 5 Nhóm quy trình (Project Management Process Groups)</h3>
+      <p>Gồm <strong>4 giai đoạn nối tiếp</strong> và <strong>Monitor &amp; Control</strong> chạy song song liên tục từ đầu đến cuối. Nhấn vào từng giai đoạn bên dưới để xem chi tiết:</p>
+
+      <div class="phase-tabs" role="tablist">
+        <button class="phase-btn active" data-phase="init">1. Initiation</button>
+        <button class="phase-btn" data-phase="plan">2. Planning</button>
+        <button class="phase-btn" data-phase="exec">3. Execution</button>
+        <button class="phase-btn" data-phase="ctrl">4. Monitor &amp; Control</button>
+        <button class="phase-btn" data-phase="close">5. Closing</button>
+      </div>
+      <div id="phase-panel" class="phase-panel"></div>
+
+      <h3>5.3. Phân bổ nguồn lực (Resource Allocation) &amp; Đường cong hình chuông</h3>
+      <p>Nguồn lực dự án gồm: <strong>Con người</strong> (PM, devs, testers, BA), <strong>Chi phí</strong>, <strong>Thiết bị</strong> và <strong>Thời gian</strong>. Mức chi tiêu và nhân sự không trải đều mà đi theo <strong>đường cong hình chuông (bell-shaped curve)</strong>:</p>
+
+      <div class="diagram-box">
+        <svg viewBox="0 0 640 240" width="600" height="225" role="img" aria-label="Đường cong phân bổ nguồn lực hình chuông">
+          <!-- Grid lines -->
+          <line x1="60" y1="30" x2="60" y2="195" stroke="#8c8070" stroke-width="2"/>
+          <line x1="60" y1="195" x2="600" y2="195" stroke="#8c8070" stroke-width="2"/>
+          <line x1="60" y1="140" x2="600" y2="140" stroke="#e2d8c7" stroke-dasharray="4,4"/>
+          <line x1="60" y1="85" x2="600" y2="85" stroke="#e2d8c7" stroke-dasharray="4,4"/>
+          <!-- Phase separators -->
+          <line x1="195" y1="30" x2="195" y2="195" stroke="#dfd5c5" stroke-dasharray="5,5"/>
+          <line x1="330" y1="30" x2="330" y2="195" stroke="#dfd5c5" stroke-dasharray="5,5"/>
+          <line x1="465" y1="30" x2="465" y2="195" stroke="#dfd5c5" stroke-dasharray="5,5"/>
+          <!-- Bell curve fill -->
+          <path d="M 60 195 C 120 190, 160 165, 195 140 C 260 95, 310 42, 380 42 C 445 42, 480 120, 520 162 C 550 185, 575 190, 595 195 Z" fill="rgba(149, 213, 178, 0.35)" stroke="#2d9c5a" stroke-width="3"/>
+          <!-- Data dots -->
+          <circle cx="127" cy="172" r="5" fill="#2d9c5a"/>
+          <text x="127" y="160" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11" font-weight="600" fill="#1e6f40">Thấp (~15%)</text>
+          <circle cx="262" cy="96" r="5" fill="#2d9c5a"/>
+          <text x="262" y="84" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11" font-weight="600" fill="#1e6f40">Tăng (~45%)</text>
+          <circle cx="385" cy="42" r="6" fill="#d9534f"/>
+          <text x="385" y="28" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11" font-weight="700" fill="#b02a27">Đỉnh (~95%)</text>
+          <circle cx="532" cy="170" r="5" fill="#2d9c5a"/>
+          <text x="532" y="158" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11" font-weight="600" fill="#1e6f40">Giảm (~25%)</text>
+          <!-- Axis labels -->
+          <text x="127" y="218" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="15" font-weight="700" fill="#2b2b2b">Initiation</text>
+          <text x="262" y="218" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="15" font-weight="700" fill="#2b2b2b">Planning</text>
+          <text x="397" y="218" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="15" font-weight="700" fill="#2b2b2b">Execution</text>
+          <text x="532" y="218" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="15" font-weight="700" fill="#2b2b2b">Closing</text>
+          <text x="18" y="115" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11" fill="#524e48" transform="rotate(-90 18 115)">Mức nguồn lực</text>
+        </svg>
+        <div class="diagram-caption">Hình 3. Mức chi phí và nhân sự tương đối qua 4 giai đoạn (dạng minh họa theo tài liệu).</div>
+      </div>
+
+      <h3>5.4. Rủi ro, Tính bất định &amp; Chi phí thay đổi (Risk vs. Cost of Change)</h3>
+      <p>Hai lực này di chuyển <strong>ngược chiều nhau</strong> theo thời gian:</p>
+
+      <div class="diagram-box">
+        <svg viewBox="0 0 640 215" width="600" height="200" role="img" aria-label="Biểu đồ Rủi ro giảm dần và Chi phí thay đổi tăng dần">
+          <line x1="60" y1="25" x2="60" y2="175" stroke="#8c8070" stroke-width="2"/>
+          <line x1="60" y1="175" x2="590" y2="175" stroke="#8c8070" stroke-width="2"/>
+          <!-- Risk curve (falling) -->
+          <path d="M 70 42 C 200 55, 360 120, 580 160" fill="none" stroke="#3182ce" stroke-width="3.5"/>
+          <text x="155" y="42" font-family="Be Vietnam Pro, sans-serif" font-size="12" font-weight="700" fill="#1e5fa8">Risk &amp; Uncertainty (Giảm dần)</text>
+          <!-- Cost of Change curve (rising) -->
+          <path d="M 70 162 C 220 155, 400 115, 580 38" fill="none" stroke="#e53e3e" stroke-width="3.5" stroke-dasharray="8,4"/>
+          <text x="465" y="55" font-family="Be Vietnam Pro, sans-serif" font-size="12" font-weight="700" fill="#b82525">Cost of Change (Tăng vọt)</text>
+          <!-- Labels -->
+          <text x="140" y="198" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="14" font-weight="700" fill="#2b2b2b">Đầu dự án (Initiation/Plan)</text>
+          <text x="330" y="198" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="14" font-weight="700" fill="#2b2b2b">Giữa dự án (Execution)</text>
+          <text x="520" y="198" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="14" font-weight="700" fill="#2b2b2b">Cuối dự án (Closing)</text>
+        </svg>
+        <div class="diagram-caption">Hình 4. Mối quan hệ nghịch chiều giữa Risk/Uncertainty và Cost of Change.</div>
+      </div>
+
+      <div class="sticky sticky-warning">
+        <div class="sticky-title">⚠️ Bài học xương máu với CampusCare</div>
+        <p>Đổi luồng đặt lịch khám trong giai đoạn <strong>Planning</strong> chỉ tốn 30 phút vẽ lại trên bảng trắng. Đổi nó 2 ngày trước khi ra mắt đồng nghĩa với viết lại database schema, sửa API và test lại toàn bộ mobile UI — tốn kém hơn gấp nhiều lần.</p>
+      </div>
+    </section>
+
+    <!-- SECTION 6: CERTIFICATIONS -->
+    <section id="certs" class="section-card">
+      <div class="tape tape-top-right tape-coral"></div>
+      <h2 class="section-title"><span class="section-num">6</span> Chứng chỉ quốc tế: PMP vs. PSM</h2>
+      <p>Hai chứng chỉ phổ biến nhất trong ngành quản trị dự án CNTT phục vụ <strong>hai vai trò khác nhau</strong>. Lưu ý quan trọng: <strong>Scrum Master KHÔNG phải là Project Manager</strong>.</p>
+
+      <div class="grid-2">
+        <div class="polaroid tilt-l" style="border-top: 5px solid #3182ce;">
+          <h4>🏅 PMP (Project Management Professional)</h4>
+          <p>Do <strong>PMI</strong> cấp; chứng minh năng lực quản trị dự án rộng khắp nhiều ngành (CNTT, xây dựng, ngân hàng, sản xuất).</p>
+          <p><strong>Lưu ý hồ sơ:</strong> Yêu cầu kinh nghiệm trải rộng nhiều nhóm quy trình (chỉ làm Initiation và Closing trong 3 năm sẽ <strong>không</strong> được chấp nhận).</p>
+        </div>
+        <div class="polaroid tilt-r" style="border-top: 5px solid #2d9c5a;">
+          <h4>🌀 PSM (Professional Scrum Master)</h4>
+          <p>Xác nhận nắm vững vai trò, sự kiện, artifact và quy tắc Scrum theo <strong>Scrum Guide</strong>.</p>
+          <p><strong>Ưu điểm:</strong> <strong>Không yêu cầu chứng minh kinh nghiệm</strong> trước đó — ai cũng có thể đăng ký, đóng phí và thi ngay.</p>
+        </div>
+      </div>
+
+      <h3>Điều kiện dự thi PMP</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Nhóm</th>
+              <th>Trình độ học vấn</th>
+              <th>Đào tạo bắt buộc</th>
+              <th>Kinh nghiệm quản trị dự án</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Group 1</strong></td>
+              <td>Cử nhân / Thạc sĩ từ chương trình GAC</td>
+              <td>35 giờ</td>
+              <td>2 năm (24 tháng không trùng lặp)</td>
+            </tr>
+            <tr>
+              <td><strong>Group 2</strong></td>
+              <td>Bằng Cử nhân / Kỹ sư</td>
+              <td>35 giờ</td>
+              <td>3 năm (36 tháng không trùng lặp)</td>
+            </tr>
+            <tr>
+              <td><strong>Group 3</strong></td>
+              <td>Tốt nghiệp THPT</td>
+              <td>35 giờ</td>
+              <td>5 năm (60 tháng không trùng lặp)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <details>
+        <summary>Xem lệ phí tham khảo PMP (Số liệu 2021 từ tài liệu gốc)</summary>
+        <div class="table-wrap" style="margin-top:8px;">
+          <table>
+            <thead>
+              <tr>
+                <th>Loại phí</th>
+                <th>PMI Member</th>
+                <th>Non-Member</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Thi chính thức</td><td>405 USD</td><td>555 USD</td></tr>
+              <tr><td>Thi lại (Retake)</td><td>275 USD</td><td>375 USD</td></tr>
+              <tr><td>Gia hạn duy trì (Renewal)</td><td>60 USD</td><td>150 USD</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+
+      <h3>So sánh 3 cấp độ PSM (Lệ phí tham khảo 2021)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Thuộc tính</th>
+              <th>PSM I</th>
+              <th>PSM II</th>
+              <th>PSM III</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Hình thức</strong></td><td>Online</td><td>Online</td><td>Online</td></tr>
+            <tr><td><strong>Cấu trúc đề</strong></td><td>80 câu trắc nghiệm</td><td>30 câu trắc nghiệm</td><td>30 câu trắc nghiệm &amp; tự luận</td></tr>
+            <tr><td><strong>Thời gian</strong></td><td>60 phút</td><td>90 phút</td><td>120 phút</td></tr>
+            <tr><td><strong>Điểm đỗ</strong></td><td>85%</td><td>85%</td><td>85%</td></tr>
+            <tr><td><strong>Độ khó</strong></td><td>Trung bình</td><td>Khó</td><td>Rất khó</td></tr>
+            <tr><td><strong>Hiệu lực</strong></td><td>Vĩnh viễn</td><td>Vĩnh viễn</td><td>Vĩnh viễn</td></tr>
+            <tr><td><strong>Lệ phí</strong></td><td>$150</td><td>$250</td><td>$500</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 7: SUMMARY JOURNEY -->
+    <section id="summary" class="section-card">
+      <div class="tape tape-top-center"></div>
+      <h2 class="section-title"><span class="section-num">7</span> Tổng kết qua hành trình CampusCare</h2>
+      <ul class="step-list">
+        <li class="step-item">
+          <div class="step-badge">1</div>
+          <div><strong>Định nghĩa &amp; Ranh giới:</strong> Xác định mục tiêu SMART 10 tuần, cân bằng <em>Scope – Time – Cost</em> và dung hòa lợi ích giữa phòng y tế (Sponsor), sinh viên (User) và nhóm 5 người (Project Team).</div>
+        </li>
+        <li class="step-item">
+          <div class="step-badge">2</div>
+          <div><strong>Initiation (Nguồn lực thấp, bất định cao):</strong> Đánh giá tính khả thi, nhận diện rủi ro sớm và ký <em>Project Charter</em>. Chi phí chỉnh sửa yêu cầu gần như bằng 0.</div>
+        </li>
+        <li class="step-item">
+          <div class="step-badge">3</div>
+          <div><strong>Planning (Nguồn lực tăng):</strong> Sử dụng WBS, Gantt chart, test plan, risk register để xây dựng <em>Project Management Plan</em>.</div>
+        </li>
+        <li class="step-item">
+          <div class="step-badge">4</div>
+          <div><strong>Execution + Monitor &amp; Control (Nguồn lực đạt đỉnh):</strong> Dev team chạy Agile sprint (có thể có Scrum Master đạt PSM), PM dùng <em>PMI Talent Triangle</em> để điều phối, gỡ blocker và chặn scope creep.</div>
+        </li>
+        <li class="step-item">
+          <div class="step-badge">5</div>
+          <div><strong>Closing (Nguồn lực giảm, chi phí thay đổi đạt đỉnh):</strong> Nghiệm thu, bàn giao và lưu trữ tài liệu, ghi nhận <em>lessons learned</em> rồi giải phóng nhân sự sang dự án tiếp theo.</div>
+        </li>
+      </ul>
+
+      <div class="sticky sticky-note">
+        <div class="sticky-title">📚 Nguồn &amp; Phạm vi tài liệu</div>
+        <p style="margin-bottom:4px;"><strong>Nguồn chính:</strong> <code>01. Dự án, quản trị dự án.pdf</code> (20 trang bài giảng tiếng Việt).</p>
+        <p style="margin-bottom:0;"><strong>Lưu ý:</strong> Lệ phí thi PMP và PSM là <strong>số liệu tham khảo năm 2021</strong> trong tài liệu gốc và có thể thay đổi theo thời gian. Ứng dụng <em>CampusCare</em> là ví dụ giả định xuyên suốt để minh họa dễ hiểu hơn.</p>
+      </div>
+    </section>
+
+        <nav class="chapter-footer-nav" aria-label="Điều hướng chương">
+      <a class="nav-card" href="../index.html"><span class="label">← Bắt đầu</span><strong>Về trang chủ mục lục</strong></a>
+      <a class="nav-card right" href="chapter_2_software_development_methodologies_scrapbook.html"><span class="label">Chương tiếp theo →</span><strong>Chapter 02: Các phương pháp phát triển phần mềm</strong></a>
+    </nav>
+  </main>
+
+  <button class="to-top" id="toTopBtn" type="button" title="Lên đầu trang" aria-label="Lên đầu trang">↑</button>
+
+  <footer class="footer-note">
+    IT-PM — Project Management for IT • Scrapbook Study Guide (Việt hóa giữ thuật ngữ chuyên ngành)
+  </footer>
+
+  <script>
+    // Interactive Triple Constraint Lab
+    const slScope = document.getElementById('sl-scope');
+    const slTime = document.getElementById('sl-time');
+    const slCost = document.getElementById('sl-cost');
+    const valScope = document.getElementById('val-scope');
+    const valTime = document.getElementById('val-time');
+    const valCost = document.getElementById('val-cost');
+    const tcStatus = document.getElementById('tc-status');
+    const tcPoly = document.getElementById('tc-poly');
+    const ptScope = document.getElementById('pt-scope');
+    const ptTime = document.getElementById('pt-time');
+    const ptCost = document.getElementById('pt-cost');
+    const tcCenter = document.getElementById('tc-center');
+
+    function updateTriangle() {
+      const s = Number(slScope.value); // 60-150 (base 100)
+      const t = Number(slTime.value);  // 6-16 (base 10)
+      const c = Number(slCost.value);  // 60-150 (base 100)
+
+      valScope.textContent = s + '%';
+      valTime.textContent = t + ' tuần';
+      valCost.textContent = c + '%';
+
+      // Map values to triangle vertices
+      const scopeY = 120 - (s / 100) * 85;
+      const timeX = 140 - (t / 10) * 90;
+      const costX = 140 + (c / 100) * 90;
+
+      tcPoly.setAttribute('points', `140,${scopeY.toFixed(1)} ${timeX.toFixed(1)},195 ${costX.toFixed(1)},195`);
+      ptScope.setAttribute('cy', scopeY.toFixed(1));
+      ptTime.setAttribute('cx', timeX.toFixed(1));
+      ptCost.setAttribute('cx', costX.toFixed(1));
+
+      // Capacity index: Time * Cost normalized vs Scope
+      const capacity = (t / 10) * (c / 100) * 100;
+      const diff = capacity - s;
+
+      if (diff >= -8 && diff <= 20) {
+        tcPoly.setAttribute('fill', 'rgba(149, 213, 178, 0.35)');
+        tcPoly.setAttribute('stroke', '#2d9c5a');
+        tcCenter.textContent = 'Cân bằng ✓';
+        tcStatus.innerHTML = '<strong>Trạng thái ổn định:</strong> Với ' + t + ' tuần và ngân sách ' + c + '%, đội ngũ đủ năng lực hoàn thành <strong>' + s + '% Scope</strong> mà không ép chất lượng.';
+      } else if (diff < -8) {
+        tcPoly.setAttribute('fill', 'rgba(240, 157, 157, 0.38)');
+        tcPoly.setAttribute('stroke', '#d9534f');
+        tcCenter.textContent = 'Quá tải!';
+        tcStatus.innerHTML = '<strong>Cảnh báo quá tải:</strong> <strong>Scope (' + s + '%)</strong> đang vượt xa năng lực của Thời gian và Chi phí. Hãy giảm tính năng, kéo dài lịch trình hoặc tăng ngân sách.';
+      } else {
+        tcPoly.setAttribute('fill', 'rgba(142, 197, 252, 0.35)');
+        tcPoly.setAttribute('stroke', '#2b7bc4');
+        tcCenter.textContent = 'Dư nguồn lực';
+        tcStatus.innerHTML = '<strong>Dư nguồn lực:</strong> Thời gian và ngân sách hiện tại lớn hơn mức cần thiết cho <strong>' + s + '% Scope</strong>. Bạn có thể bổ sung tính năng hoặc giao hàng sớm hơn.';
+      }
+    }
+
+    slScope.addEventListener('input', updateTriangle);
+    slTime.addEventListener('input', updateTriangle);
+    slCost.addEventListener('input', updateTriangle);
+    updateTriangle();
+
+    // Interactive Process Group Tabs
+    const phaseData = {
+      init: {
+        title: '1. Initiation (Khởi tạo)',
+        output: 'Project Charter, bổ nhiệm PM, thành lập nhóm cốt lõi',
+        desc: 'Xác định dự án <em>có nên</em> được thực hiện hay không. Nhận diện stakeholders, mục tiêu tổng quát, phạm vi ban đầu, rủi ro sớm và đánh giá tính khả thi.'
+      },
+      plan: {
+        title: '2. Planning (Lập kế hoạch)',
+        output: 'Project Management Plan',
+        desc: 'Trả lời câu hỏi <em>"Chúng ta sẽ thực hiện dự án như thế nào?"</em>. Chi tiết hóa scope, nhiệm vụ, ước lượng kích thước, lịch trình, ngân sách, nguồn lực, kế hoạch quản lý rủi ro và kiểm soát.'
+      },
+      exec: {
+        title: '3. Execution (Thực thi)',
+        output: 'Deliverables (Sản phẩm / kết quả bàn giao)',
+        desc: 'Chuyển kế hoạch thành hành động. Điều phối nguồn lực, giảm thiểu rủi ro và đo lường hiệu suất. <strong>Lưu ý:</strong> PM không trực tiếp code mà điều phối, hỗ trợ nhóm và gỡ blocker.'
+      },
+      ctrl: {
+        title: '4. Monitor & Control (Giám sát & Kiểm soát)',
+        output: 'Báo cáo hiệu suất, đề xuất hành động khắc phục (chạy liên tục song song mọi giai đoạn)',
+        desc: 'So sánh tiến độ và chi phí thực tế với kế hoạch, kiểm soát thay đổi phạm vi (scope changes), đánh giá rủi ro mới phát sinh và điều chỉnh kịp thời.'
+      },
+      close: {
+        title: '5. Closing (Đóng dự án)',
+        output: 'Tài liệu nghiệm thu, lưu trữ & Lessons Learned',
+        desc: 'Khép lại dự án gọn gàng và chính thức. Hoàn tất nghiệm thu sản phẩm, bàn giao tài liệu, đánh giá mức độ đạt mục tiêu, tổng kết bài học kinh nghiệm và lưu trữ hồ sơ.'
+      }
+    };
+
+    const phaseBtns = document.querySelectorAll('.phase-btn');
+    const phasePanel = document.getElementById('phase-panel');
+
+    function renderPhase(key) {
+      const p = phaseData[key];
+      phasePanel.innerHTML = `
+        <h4 class="hand" style="font-size:1.3rem; margin-bottom:6px;">${p.title}</h4>
+        <p style="margin-bottom:8px;">${p.desc}</p>
+        <p style="margin-bottom:0; font-size:0.9rem;"><strong>Đầu ra chính (Key Output):</strong> <span class="hl">${p.output}</span></p>
+      `;
+    }
+
+    phaseBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        phaseBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderPhase(btn.dataset.phase);
+      });
+    });
+    renderPhase('init');
+  
+    (function () {
+      const ITPM_STORAGE_KEY = "scrapbook_itpm_9ch_progress_v1";
+      function loadProgress() {
+        try { return JSON.parse(localStorage.getItem(ITPM_STORAGE_KEY) || "{}"); }
+        catch { return {}; }
+      }
+      function saveProgress(obj) {
+        try { localStorage.setItem(ITPM_STORAGE_KEY, JSON.stringify(obj)); }
+        catch {}
+      }
+      function initItpmChrome() {
+        const chk = document.getElementById("chapterDoneChk");
+        const lbl = document.getElementById("doneToggleLabel");
+        const chId = document.body.dataset.chapterId;
+        if (chk && chId) {
+          const syncUI = (val) => {
+            chk.checked = val;
+            if (lbl) lbl.classList.toggle("checked", val);
+            const txt = document.getElementById("chapterDoneText");
+            if (txt) txt.textContent = val ? "Đã đọc xong" : "Đánh dấu đã đọc";
+          };
+          syncUI(Boolean(loadProgress()[chId]));
+          chk.addEventListener("change", (e) => {
+            const s = loadProgress();
+            s[chId] = e.target.checked;
+            saveProgress(s);
+            syncUI(e.target.checked);
+          });
+        }
+        const bar = document.getElementById("scrollProgressBar");
+        const topBtn = document.getElementById("toTopBtn");
+        const onScroll = () => {
+          const doc = document.documentElement;
+          const max = doc.scrollHeight - doc.clientHeight;
+          const pct = max > 0 ? (window.scrollY / max) * 100 : 0;
+          if (bar) bar.style.width = Math.min(100, Math.max(0, pct)) + "%";
+          if (topBtn) topBtn.classList.toggle("show", window.scrollY > 360);
+        };
+        window.addEventListener("scroll", onScroll, { passive: true });
+        onScroll();
+        if (topBtn) topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+        const ribbon = document.querySelector(".ribbon");
+        if (ribbon) {
+          const setH = () => document.documentElement.style.setProperty("--ribbon-h", ribbon.offsetHeight + "px");
+          setH();
+          window.addEventListener("resize", setH);
+        }
+        const pills = Array.from(document.querySelectorAll(".toc-pill"));
+        const sections = pills.map((p) => document.querySelector(p.getAttribute("href"))).filter(Boolean);
+        if ("IntersectionObserver" in window && sections.length) {
+          const io = new IntersectionObserver((entries) => {
+            const visible = entries.filter((e) => e.isIntersecting)
+              .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+            if (!visible.length) return;
+            const id = "#" + visible[0].target.id;
+            pills.forEach((p) => p.classList.toggle("active", p.getAttribute("href") === id));
+          }, { rootMargin: "-130px 0px -65% 0px", threshold: 0.01 });
+          sections.forEach((s) => io.observe(s));
+        }
+      }
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initItpmChrome);
+      else initItpmChrome();
+    })();
+
+  </script>
+</body>
+</html>

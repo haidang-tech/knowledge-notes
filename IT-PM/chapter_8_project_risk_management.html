@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 08: Project Risk Management — IT-PM Study Scrapbook</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap&subset=vietnamese" rel="stylesheet" />
+  <style>
+
+:root {
+  --paper:#fbf8f1; --paper2:#f4efe6; --ink:#2b2b2b;
+  --mint:#cdeedd; --butter:#fff0a8; --coral:#ffc9c0; --sky:#cfe6fb; --lav:#e3d7f7;
+  --line:#d9cfbd;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; color:var(--ink); font-family:'Be Vietnam Pro',system-ui,sans-serif; line-height:1.65; font-size:16px;
+  background-color:var(--paper);
+  background-image:radial-gradient(#d8cfbd 1px, transparent 1px);
+  background-size:22px 22px;
+}
+.hand{font-family:'Patrick Hand','Be Vietnam Pro',cursive; letter-spacing:.2px}
+header.hero{max-width:1040px; margin:0 auto; padding:40px 20px 10px; text-align:center}
+.hero h1{font-family:'Patrick Hand','Be Vietnam Pro',cursive; font-size:clamp(2rem,6vw,3.4rem); margin:.2em 0; line-height:1.15}
+.hero .tag{display:inline-block; background:var(--coral); padding:4px 16px; transform:rotate(-1.5deg); box-shadow:2px 3px 0 rgba(0,0,0,.12); font-family:'Patrick Hand',cursive; font-size:1.2rem}
+main{max-width:1040px; margin:0 auto; padding:10px 20px 60px}
+section{margin:46px 0; scroll-margin-top:60px}
+h2{font-family:'Patrick Hand','Be Vietnam Pro',cursive; font-size:2.1rem; margin:0 0 14px; display:inline-block; background:linear-gradient(transparent 58%, var(--butter) 58%); padding:0 6px}
+h3{font-family:'Patrick Hand','Be Vietnam Pro',cursive; font-size:1.5rem; margin:20px 0 8px}
+h4{font-family:'Patrick Hand','Be Vietnam Pro',cursive; font-size:1.3rem; margin:0 0 4px}
+.card{
+  position:relative; background:#fff; border-radius:4px; padding:22px 22px 18px; margin:22px 0;
+  box-shadow:0 2px 8px rgba(60,40,10,.15), 0 0 0 1px rgba(0,0,0,.04); transform:rotate(-.5deg); transition:transform .25s;
+}
+.card:nth-of-type(2n){transform:rotate(.6deg)}
+.card:hover{transform:rotate(0)}
+.card.polaroid{padding:22px 22px 30px; border:10px solid #fff; box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.tape{position:absolute; top:-13px; left:50%; width:96px; height:26px; margin-left:-48px; transform:rotate(-3deg); background:rgba(255,226,140,.7); box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.tape.mint{background:rgba(160,225,195,.7); transform:rotate(2deg)}
+.tape.pink{background:rgba(255,170,160,.65); transform:rotate(-2deg)}
+.tape.sky{background:rgba(160,205,245,.7); transform:rotate(3deg)}
+.pin{position:absolute; top:-10px; right:18px; font-size:1.6rem}
+.note{position:relative; padding:16px 18px 14px; margin:20px 0; border-radius:2px; box-shadow:3px 4px 0 rgba(0,0,0,.1); transform:rotate(.7deg)}
+.note::before{content:attr(data-label); display:block; font-family:'Patrick Hand',cursive; font-size:1.25rem; margin-bottom:4px}
+.note.abstract{background:var(--sky)} .note.warning{background:var(--coral)} .note.tip{background:var(--mint)} .note.example{background:var(--butter)} .note.info{background:var(--lav)}
+.note ul,.note ol{margin:6px 0 0 20px; padding:0}
+table{width:100%; border-collapse:collapse; background:#fffef9; font-size:.95rem}
+.tbl{overflow-x:auto; border-radius:4px; box-shadow:0 2px 6px rgba(0,0,0,.12); background:
+  repeating-linear-gradient(#fffef9 0 31px, #e6dfd0 31px 32px); padding:0; margin:16px 0}
+th,td{padding:8px 12px; text-align:left; vertical-align:top; border-bottom:1px solid var(--line)}
+th{background:var(--mint); font-family:'Patrick Hand','Be Vietnam Pro',cursive; font-size:1.1rem; border-bottom:2px solid #9fcfb8}
+code{background:#f6f0dd; padding:1px 6px; border-radius:4px; font-family:ui-monospace,Consolas,monospace; font-size:.9em}
+.formula{display:block; text-align:center; margin:10px auto; padding:10px 14px; background:#fffbe6; border:1.5px dashed #d8c987; border-radius:6px; font-family:ui-monospace,Consolas,monospace; font-size:.98rem; overflow-x:auto}
+.grid2{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:18px}
+.grid3{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px}
+.mini{background:#fff; padding:14px 16px; border-radius:4px; box-shadow:0 2px 6px rgba(0,0,0,.14); position:relative}
+.mini:nth-child(1){transform:rotate(-1deg)} .mini:nth-child(2){transform:rotate(.8deg)} .mini:nth-child(3){transform:rotate(-.6deg)} .mini:nth-child(4){transform:rotate(1deg)}
+.stat{font-family:'Patrick Hand',cursive; font-size:2.4rem; line-height:1}
+.flow{display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:center; margin:16px 0}
+.flow .step{padding:10px 16px; border-radius:6px; font-family:'Patrick Hand','Be Vietnam Pro',cursive; font-size:1.15rem; box-shadow:2px 3px 0 rgba(0,0,0,.12); text-align:center}
+.flow .arrow{font-size:1.6rem}
+.flow .s1{background:var(--sky)} .flow .s2{background:var(--mint)} .flow .s3{background:var(--butter)} .flow .s4{background:var(--coral)} .flow .s5{background:var(--lav)} .flow .s6{background:#d9f0c8}
+.monitor{margin:6px auto 0; padding:10px 18px; background:var(--butter); border:2px dashed #cdbb63; border-radius:8px; text-align:center; font-family:'Patrick Hand','Be Vietnam Pro',cursive; font-size:1.15rem; max-width:640px}
+.lab label{display:block; margin:8px 0 2px; font-size:.9rem; font-weight:600}
+.lab input[type=number],.lab select{width:100%; padding:7px 10px; border:2px solid #cbbf9e; border-radius:6px; font-size:1rem; background:#fffef6; font-family:inherit}
+.lab button{padding:8px 18px; border:2px solid #2b2b2b; border-radius:8px; background:var(--mint); font-family:'Patrick Hand',cursive; font-size:1.2rem; cursor:pointer; margin-top:10px; box-shadow:2px 3px 0 rgba(0,0,0,.2)}
+.lab button:hover{background:var(--butter)}
+.out{margin-top:12px; display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px}
+.out div{background:var(--mint); padding:8px 10px; border-radius:6px; font-size:.88rem}
+.out div b{display:block; font-family:'Patrick Hand',cursive; font-size:1.45rem; font-weight:400}
+.out div.bad{background:var(--coral)} .out div.good{background:var(--mint)} .out div.neu{background:var(--sky)}
+details{background:#fff; border-radius:4px; padding:10px 16px; margin:12px 0; box-shadow:0 1px 5px rgba(0,0,0,.13)}
+summary{cursor:pointer; font-family:'Patrick Hand','Be Vietnam Pro',cursive; font-size:1.25rem}
+.small{font-size:.88rem; color:#555}
+svg text{font-family:'Patrick Hand','Be Vietnam Pro',cursive}
+/* P x I matrix */
+.matrix{display:grid; grid-template-columns:34px repeat(5,1fr); gap:3px; max-width:520px; margin:10px auto}
+.matrix .c{aspect-ratio:1.25/1; display:flex; align-items:center; justify-content:center; border-radius:4px; font-family:'Patrick Hand',cursive; font-size:1.15rem; position:relative; border:1px solid rgba(0,0,0,.12)}
+.matrix .ax{display:flex; align-items:center; justify-content:center; font-family:'Patrick Hand',cursive; font-size:1rem; color:#555}
+.lv-vh{background:#f4a49a} .lv-h{background:#f9c98e} .lv-m{background:#fbeaa0} .lv-l{background:#bfe6c8}
+.dot{position:absolute; top:2px; right:3px; font-size:.7rem; background:#2b2b2b; color:#fff; border-radius:10px; padding:0 6px}
+.matrix .c.hit{outline:3px solid #2b2b2b; outline-offset:-3px; font-weight:700}
+footer{max-width:1040px; margin:0 auto 40px; padding:0 20px}
+@media (max-width:600px){ body{font-size:15px} .card{padding:18px 14px} h2{font-size:1.7rem} }
+
+
+/* ===== Unified chapter chrome (IT-PM) ===== */
+.ribbon {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(251, 248, 241, 0.95);
+  backdrop-filter: blur(8px);
+  border-bottom: 1.5px dashed #d5cab8;
+  padding: 0.5rem 1rem;
+}
+.ribbon-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+.ribbon-left { display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap; }
+.back-home {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1rem;
+  text-decoration: none;
+  color: var(--ink, #2b2b2b);
+  background: var(--butter, #fff3b0);
+  border: 1px solid #e2cc6f;
+  padding: 0.18rem 0.7rem;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.back-home:hover { transform: translateY(-1px); box-shadow: 0 3px 6px rgba(0, 0, 0, 0.08); }
+.ribbon-brand {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.15rem;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--ink, #2b2b2b);
+}
+.ribbon-brand .dot-badge {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent-dot, #3f9c6d);
+  display: inline-block;
+  box-shadow: inset -1.5px -1.5px 0 rgba(0, 0, 0, 0.18);
+}
+.ribbon-right { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+.nav-mini {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 0.95rem;
+  text-decoration: none;
+  color: var(--ink-muted, #5a554c);
+  background: var(--paper-card, #fffdf9);
+  border: 1px solid var(--line, #ddd5c4);
+  padding: 0.16rem 0.6rem;
+  border-radius: 999px;
+  transition: all 0.18s ease;
+  white-space: nowrap;
+}
+.nav-mini:hover { color: var(--ink, #2b2b2b); border-color: var(--ink, #2b2b2b); }
+.done-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink-muted, #5a554c);
+  cursor: pointer;
+  background: var(--paper-card, #fffdf9);
+  border: 1px solid var(--line, #ddd5c4);
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  user-select: none;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.done-toggle.checked {
+  background: var(--ch-color, #d8f3dc);
+  border-color: var(--ch-color-dark, #1f6b4a);
+  color: var(--ch-color-dark, #1f6b4a);
+}
+.done-toggle input { accent-color: var(--accent-dot, #3f9c6d); cursor: pointer; }
+.scroll-progress-wrap {
+  position: absolute;
+  left: 0;
+  bottom: -1.5px;
+  width: 100%;
+  height: 3px;
+  background: transparent;
+  pointer-events: none;
+}
+.scroll-progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #7ec8a0, #5b9bd5, #d9825c);
+  transition: width 0.08s linear;
+}
+
+.toc-bar {
+  position: sticky;
+  top: var(--ribbon-h, 52px);
+  z-index: 90;
+  background: rgba(255, 253, 249, 0.92);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid rgba(221, 213, 196, 0.75);
+}
+.toc-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0.42rem 1.2rem;
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  gap: 0.38rem;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  white-space: nowrap;
+}
+.toc-pill {
+  flex-shrink: 0;
+  text-decoration: none;
+  font-family: "Be Vietnam Pro", system-ui, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-muted, #5a554c);
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  transition: all 0.18s;
+  white-space: nowrap;
+}
+.toc-pill:hover { color: var(--ink, #2b2b2b); background: #f4efe6; }
+.toc-pill.active {
+  color: var(--ink, #2b2b2b);
+  background: var(--ch-color, #fef0b3);
+  border-color: rgba(43, 43, 43, 0.16);
+}
+.toc-inner .btn-print { margin-left: auto; flex-shrink: 0; }
+
+section[id] { scroll-margin-top: 120px; }
+
+/* Bottom chapter nav (2 colored cards) */
+.chapter-footer-nav {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-top: 2.2rem;
+  padding-top: 1.4rem;
+  border-top: 1.5px dashed var(--line, #ddd5c4);
+}
+.nav-card {
+  text-decoration: none;
+  color: var(--ink, #2b2b2b);
+  background: var(--butter, #fff3b0);
+  border: 1.5px solid #e2cc6f;
+  border-radius: 8px;
+  padding: 0.85rem 1.1rem;
+  box-shadow: 0 4px 12px rgba(43, 39, 32, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+.nav-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 22px rgba(43, 39, 32, 0.13);
+  border-color: rgba(43, 43, 43, 0.35);
+}
+.nav-card.right {
+  text-align: right;
+  background: var(--ch-color, #d8f3dc);
+  border-color: rgba(43, 43, 43, 0.18);
+  color: var(--ch-color-dark, #1f6b4a);
+}
+.nav-card .label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--ink-muted, #5a554c);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.nav-card strong {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.2rem;
+  font-weight: 400;
+  margin-top: 0.1rem;
+}
+
+footer.footer-note {
+  text-align: center;
+  padding: 1.4rem 1rem 2rem;
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.02rem;
+  color: var(--ink-muted, #5a554c);
+  border-top: 1.5px dashed var(--line, #ddd5c4);
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+.to-top {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1.5px solid #c7ba9f;
+  background: var(--butter, #fff3b0);
+  color: var(--ink, #2b2b2b);
+  font-size: 1.15rem;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(43, 39, 32, 0.08);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+  z-index: 95;
+}
+.to-top.show { opacity: 1; pointer-events: auto; }
+.to-top:hover { transform: translateY(-3px); }
+
+@media (max-width: 640px) {
+  .chapter-footer-nav { grid-template-columns: 1fr; }
+  .nav-card.right { text-align: left; }
+  .ribbon { padding: 0.45rem 0.7rem; }
+  .toc-inner { padding: 0.4rem 0.7rem; }
+}
+
+@media print {
+  .ribbon, .toc-bar, .to-top, .chapter-footer-nav { display: none !important; }
+}
+
+/* IT-PM chapter accent override */
+:root {
+  --ch-color: #d6ecff;
+  --ch-color-dark: #1d5d96;
+  --ch-tape: #ffe3c8;
+  --accent-dot: #3b82c4;
+}
+
+  </style>
+</head>
+<body data-chapter-id="ch8">
+
+<header class="hero">
+  <span class="tag">📒 Ghi chú học tập · IT Project Management</span>
+  <h1>Chapter 8: Project Risk Management</h1>
+  <p class="hand" style="font-size:1.3rem;margin:.2em 0">Nhận diện bất định, định lượng mối đe dọa thật sự và biến kế hoạch thành hành động hằng ngày</p>
+</header>
+
+  <nav class="ribbon" aria-label="Điều hướng chương học">
+    <div class="ribbon-inner">
+      <div class="ribbon-left">
+        <a class="back-home" href="../index.html">← Mục lục</a>
+        <div class="ribbon-brand">
+          <span class="dot-badge" aria-hidden="true"></span>
+          <span>Chapter 08 • Project Risk Management</span>
+        </div>
+      </div>
+      <div class="ribbon-right">
+        <a class="nav-mini" href="chapter_7_project_quality_management.html">← Ch 07</a><a class="nav-mini" href="chapter_9_project_configuration_management_scrapbook.html">Ch 09 →</a>
+        <label class="done-toggle" id="doneToggleLabel">
+          <input type="checkbox" id="chapterDoneChk" />
+          <span id="chapterDoneText">Đánh dấu đã đọc</span>
+        </label>
+      </div>
+    </div>
+    <div class="scroll-progress-wrap"><div class="scroll-progress-bar" id="scrollProgressBar"></div></div>
+  </nav>
+
+  <nav class="toc-bar" aria-label="Mục lục nhanh chương">
+    <div class="toc-inner">
+        <a class="toc-pill" href="#overview">Tổng quan</a>
+        <a class="toc-pill" href="#bigpicture">Big Picture</a>
+        <a class="toc-pill" href="#fundamentals">Risk Fundamentals</a>
+        <a class="toc-pill" href="#plan">Plan &amp; Identify</a>
+        <a class="toc-pill" href="#qual">Qualitative</a>
+        <a class="toc-pill" href="#quant">Quantitative</a>
+        <a class="toc-pill" href="#responses">Responses</a>
+        <a class="toc-pill" href="#agile">Agile &amp; Tools</a>
+        <a class="toc-pill" href="#sources">Nguồn</a>
+    </div>
+  </nav>
+
+<main id="top">
+
+<!-- ================= OVERVIEW ================= -->
+<section id="overview">
+  <div class="note abstract" data-label="📌 Chapter overview">
+    <p><b>Câu hỏi trung tâm:</b> Làm thế nào để nhận diện có hệ thống các bất định trước khi chúng xảy ra, định lượng rủi ro nào thật sự đe dọa mục tiêu dự án, và biến risk plan thành hành động cụ thể mỗi ngày?</p>
+    <p><b>Bạn cần biết trước:</b> cách xây dựng các project baseline (scope, schedule, cost, quality) và vì sao <i>contingency reserve</i> nằm trong cost baseline còn <i>management reserve</i> nằm ngoài (Chapters 4–7).</p>
+    <p><b>Sau chương này bạn có thể:</b></p>
+    <ul>
+      <li>Giải thích <b>project risk</b>, phân biệt <b>threats vs. opportunities</b>, <b>known vs. unknown risks</b>, <b>risks vs. issues</b> và ba <b>risk attitudes</b> (averse, neutral, seeking).</li>
+      <li>Phân loại risk IT bằng <b>Risk Breakdown Structure (RBS)</b> và nhận ra các risk hiện đại (<b>cybersecurity, data privacy laws, cloud lock-in, AI, remote teams</b>).</li>
+      <li>Mô tả <b>7 risk management processes</b> từ planning đến monitoring và control liên tục.</li>
+      <li>Xây dựng <b>Risk Register</b> theo format <i>cause–event–effect</i>, ưu tiên bằng <b>Probability–Impact Matrix</b> và <b>Top-10 Risk Tracking</b>, định lượng exposure bằng <b>Decision Trees (EMV)</b>, <b>Monte Carlo simulation</b> và <b>sensitivity analysis (tornado charts)</b>.</li>
+      <li>Chọn <b>response strategies</b> cho cả threats và opportunities, quản lý <b>residual</b> và <b>secondary risks</b>, và đưa risk management vào workflow <b>Agile/DevSecOps</b>.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= BIG PICTURE ================= -->
+<section id="bigpicture">
+  <h2>1. The Big Picture</h2>
+  <div class="card polaroid"><span class="tape"></span>
+    <h3 style="margin-top:0">🧑‍💼 Câu chuyện của Mr. Minh</h3>
+    <p><b>Mr. Minh</b> là giám đốc một công ty phần mềm 50 người ở Đà Nẵng. Gần đây công ty liên tục thua thầu: tốn nhiều tiền cho pitch và prototype những dự án <i>"lớn, khó"</i> có headline profit cao, mà không hề ước lượng có hệ thống xác suất thắng hay execution risk. Nhân viên ngồi chờ việc (on the bench) trong khi vẫn phải trả lương, và các contractor giỏi nhất bỏ đi.</p>
+    <p>Nguyên nhân gốc là sự lệch giữa <b>risk appetite</b> (Mr. Minh là <i>risk-seeking</i>) và <b>risk capacity</b> (công ty không đủ sức chịu thua lỗ lặp lại).</p>
+  </div>
+
+  <div class="grid3">
+    <div class="mini" style="background:var(--coral)"><h4>Maturity thấp nhất</h4><div class="stat">2.75 / 5.0</div><p class="small">Ibbs &amp; Kwak: risk management là knowledge area có maturity thấp nhất (trung bình dưới 3.0), IT systems thấp nhất với 2.75.</p></div>
+    <div class="mini" style="background:var(--mint)"><h4>Lợi ích của risk mgmt</h4><div class="stat">80%</div><p class="small">KLCI khảo sát 260 công ty phần mềm: giúp <b>anticipate &amp; avoid problems (80%)</b>.</p></div>
+    <div class="mini" style="background:var(--sky)"><h4>Các lợi ích khác</h4><p class="small" style="margin:0">Prevent surprises <b>60%</b> · Keep customer commitments <b>47%</b> · Cut schedule delays <b>43%</b> · Reduce cost overruns <b>35%</b></p></div>
+  </div>
+
+  <h3>Bảy processes xoay quanh Risk Register</h3>
+  <div class="flow">
+    <div class="step s1">1. Plan Risk<br>Management</div><div class="arrow">➜</div>
+    <div class="step s2">2. Identify<br>Risks</div><div class="arrow">➜</div>
+    <div class="step s3">3. Qualitative<br>Analysis</div><div class="arrow">➜</div>
+    <div class="step s4">4. Quantitative<br>Analysis</div><div class="arrow">➜</div>
+    <div class="step s5">5. Plan Risk<br>Responses</div><div class="arrow">➜</div>
+    <div class="step s6">6. Implement<br>Responses</div>
+  </div>
+  <div class="monitor">🔁 7. Monitor &amp; Control Risks (liên tục) ⟶ quay lại các process 2–6</div>
+</section>
+
+<!-- ================= FUNDAMENTALS ================= -->
+<section id="fundamentals">
+  <h2>2. Risk Fundamentals &amp; Modern IT Risk Sources</h2>
+  <p>Một <b>project risk</b> là sự kiện hoặc điều kiện bất định mà nếu xảy ra sẽ có tác động <b>tiêu cực hoặc tích cực</b> lên ít nhất một mục tiêu dự án (scope, time, cost, quality).</p>
+  <div class="grid2">
+    <div class="mini" style="background:var(--coral)"><h4>⚠️ Negative risk (Threat)</h4><p>Có thể gây hại cho dự án: developer chủ chốt nghỉ việc, server crash, scope creep, data breach.</p></div>
+    <div class="mini" style="background:var(--mint)"><h4>🌟 Positive risk (Opportunity)</h4><p>Có thể mang lại lợi ích: module tái sử dụng tiết kiệm 2 tuần, cloud vendor giảm giá, hợp đồng Phase 2.</p></div>
+  </div>
+
+  <h3>2.1. Core Concepts &amp; Risk Attitudes</h3>
+  <div class="tbl"><table>
+    <tr><th>Concept</th><th>Meaning</th></tr>
+    <tr><td><b>Probability &amp; Impact</b></td><td>Khả năng xảy ra (thang định tính hoặc 0–1) và mức ảnh hưởng lên mục tiêu</td></tr>
+    <tr><td><b>Risk Exposure / Score</b></td><td>Probability × Impact; dùng để xếp hạng risk</td></tr>
+    <tr><td><b>Known vs. Unknown Risks</b></td><td>Risk đã nhận diện (quản lý bằng <b>contingency reserves</b>) vs. risk chưa nhận diện (chỉ được che bằng <b>management reserves</b>)</td></tr>
+    <tr><td><b>Risk vs. Issue</b></td><td>Risk nhìn về <i>phía trước</i> (bất định); <b>issue</b> là risk đã xảy ra và cần hành động ngay</td></tr>
+    <tr><td><b>Overall Project Risk</b></td><td>Tác động kết hợp của mọi bất định lên toàn dự án (thường lớn hơn tổng các risk riêng lẻ)</td></tr>
+  </table></div>
+
+  <p><b>Risk utility</b> mô tả ba thái độ với rủi ro:</p>
+  <div class="grid3">
+    <div class="mini" style="background:var(--sky)"><h4>🛡️ Risk-averse</h4><p>Utility tăng chậm khi stake lớn lên; khả năng chịu rủi ro thấp (ví dụ chỉ mua từ vendor lâu năm).</p></div>
+    <div class="mini" style="background:var(--butter)"><h4>⚖️ Risk-neutral</h4><p>Cân bằng risk và reward một cách khách quan.</p></div>
+    <div class="mini" style="background:var(--lav)"><h4>🎲 Risk-seeking</h4><p>Utility tăng nhanh khi payoff tiềm năng cao hơn (ví dụ thuê startup có công nghệ tiên tiến).</p></div>
+  </div>
+
+  <h3>2.2. Risk Breakdown Structure (RBS) &amp; Modern IT Risks</h3>
+  <p><b>RBS</b> tổ chức các nguồn risk theo cấp bậc, tương tự WBS, qua bốn nhóm điển hình trong IT:</p>
+  <div class="grid2">
+    <div class="card"><span class="tape sky"></span>
+      <h4>🏢 1. Business</h4><p style="margin:0">Competitors, vendors, cash flow, thay đổi quy định.</p></div>
+    <div class="card"><span class="tape mint"></span>
+      <h4>🛠️ 2. Technical</h4><p style="margin:0">Hardware/infrastructure, software/platforms, network/security, system integration.</p></div>
+    <div class="card"><span class="tape pink"></span>
+      <h4>👥 3. Organizational</h4><p style="margin:0">Sự ủng hộ của executive, user buy-in, năng lực đội, ưu tiên thay đổi.</p></div>
+    <div class="card"><span class="tape"></span>
+      <h4>📋 4. Project Management</h4><p style="margin:0">Estimating, communication, resources, change control.</p></div>
+  </div>
+
+  <div class="note warning" data-label="🔥 Emerging modern IT risks">
+    <ul>
+      <li><b>Cybersecurity:</b> ransomware, data leaks, lỗ hổng supply chain của open-source.</li>
+      <li><b>Data Privacy Regulations:</b> <b>Decree 13/2023/NĐ-CP</b> và <b>Law on Personal Data Protection (2025)</b> của Việt Nam, GDPR, kèm mức phạt nặng và thiệt hại uy tín.</li>
+      <li><b>Cloud Vendor Lock-in &amp; Spend:</b> hóa đơn tăng vọt, khó migrate, outage của bên thứ ba.</li>
+      <li><b>Artificial Intelligence:</b> hallucinations/bias, rò rỉ dữ liệu qua AI tool bên ngoài, chi phí token khó đoán, quy định AI thay đổi nhanh.</li>
+      <li><b>Talent &amp; Distributed Work:</b> turnover cao và ma sát giao tiếp khi làm remote.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= PLAN & IDENTIFY ================= -->
+<section id="plan">
+  <h2>3. The Seven Risk Management Processes</h2>
+
+  <h3>3.1. Plan Risk Management</h3>
+  <p>Tạo ra <b>Risk Management Plan</b> gồm: methodology, roles, budget/schedule, các RBS categories, thang <b>probability–impact</b> chuẩn hóa (1–5), mức risk tolerance của stakeholders, cách tracking và reporting.</p>
+  <div class="tbl"><table>
+    <tr><th>Level</th><th>Probability</th><th>Time Impact</th><th>Cost Impact</th><th>Scope / Quality</th></tr>
+    <tr><td><b>1 – Very Low</b></td><td>&lt; 10%</td><td>&lt; 1 week late</td><td>+&lt; 2%</td><td>Hầu như không nhận ra</td></tr>
+    <tr><td><b>2 – Low</b></td><td>10–30%</td><td>1–2 weeks late</td><td>+2–5%</td><td>Một feature nhỏ bị ảnh hưởng</td></tr>
+    <tr><td><b>3 – Medium</b></td><td>30–50%</td><td>2–4 weeks late</td><td>+5–10%</td><td>Feature chính; cần client đồng ý</td></tr>
+    <tr><td><b>4 – High</b></td><td>50–70%</td><td>1–2 months late</td><td>+10–20%</td><td>Client khó chấp nhận</td></tr>
+    <tr><td><b>5 – Very High</b></td><td>&gt; 70%</td><td>&gt; 2 months late</td><td>+&gt; 20%</td><td>Sản phẩm không dùng được</td></tr>
+  </table></div>
+
+  <div class="grid2">
+    <div class="mini" style="background:var(--sky)"><h4>📘 Contingency plans</h4><p>Hành động định sẵn khi một known risk bị kích hoạt.</p></div>
+    <div class="mini" style="background:var(--lav)"><h4>🪂 Fallback plans</h4><p>Dành cho risk có impact cao khi mitigation thất bại.</p></div>
+    <div class="mini" style="background:var(--butter)"><h4>🧩 Contingency reserves</h4><p>Nằm <b>trong</b> cost baseline, dành cho <b>known</b> risks.</p></div>
+    <div class="mini" style="background:var(--coral)"><h4>🦢 Management reserves</h4><p>Nằm <b>ngoài</b> cost baseline, dành cho <b>unknown</b> risks.</p></div>
+  </div>
+
+  <h3>3.2. Identify Risks &amp; Build the Risk Register</h3>
+  <p>Các kỹ thuật phổ biến:</p>
+  <div class="grid3">
+    <div class="mini" style="background:var(--mint)"><h4>Brainstorming</h4><p>Cho từng thành viên viết ý tưởng <b>riêng lẻ trước</b> để tránh groupthink.</p></div>
+    <div class="mini" style="background:var(--sky)"><h4>Delphi technique</h4><p>Chuyên gia đồng thuận ẩn danh qua nhiều vòng, do RAND phát triển.</p></div>
+    <div class="mini" style="background:var(--butter)"><h4>Interviews</h4><p>Phỏng vấn trực tiếp stakeholders và chuyên gia.</p></div>
+    <div class="mini" style="background:var(--lav)"><h4>Root-cause analysis</h4><p>Fishbone / 5 Whys.</p></div>
+    <div class="mini" style="background:var(--coral)"><h4>SWOT &amp; Checklists</h4><p>SWOT; checklists như RBS, PESTLE.</p></div>
+    <div class="mini" style="background:var(--mint)"><h4>Assumption analysis</h4><p>Kiểm tra các giả định của dự án.</p></div>
+  </div>
+
+  <div class="note tip" data-label="✍️ Luôn viết risk theo Cause → Event → Effect">
+    <p><b>Mơ hồ:</b> <code>"Performance risk."</code></p>
+    <p style="margin-bottom:0"><b>Rõ ràng:</b> <i>"Because 12,000 students log in simultaneously when registration opens, the system may overload, causing service downtime and delaying enrollment."</i></p>
+  </div>
+
+  <div class="card"><span class="tape pink"></span>
+    <h4>📒 Risk Register ghi gì?</h4>
+    <p>Mỗi risk được log với: <b>unique ID</b>, <b>priority rank</b>, mô tả <b>cause–event–effect</b>, <b>RBS category</b>, <b>root cause</b>, <b>triggers (warning signs)</b>, <b>response plan</b>, <b>risk owner</b>, <b>probability (P)</b>, <b>impact (I)</b>, <b>score (P × I)</b> và <b>status</b>.</p>
+    <p class="small" style="margin-bottom:0">Còn <b>Risk Report</b> tóm tắt tổng exposure của dự án và các trend.</p>
+  </div>
+</section>
+
+<!-- ================= QUALITATIVE ================= -->
+<section id="qual">
+  <h3>3.3. Qualitative Risk Analysis</h3>
+  <p>Xếp hạng risk nhanh bằng cách đặt <b>P × I</b> lên <b>Probability–Impact Matrix</b>:</p>
+  <div class="grid2">
+    <div class="mini" style="background:#f4a49a"><h4>🔴 Very High (15–25)</h4><p style="margin:0">Cần response ngay.</p></div>
+    <div class="mini" style="background:#f9c98e"><h4>🟠 High (10–14)</h4><p style="margin:0">Theo dõi và chuẩn bị response plan.</p></div>
+    <div class="mini" style="background:#fbeaa0"><h4>🟡 Medium (5–9)</h4><p style="margin:0">Theo dõi và chuẩn bị response plan.</p></div>
+    <div class="mini" style="background:#bfe6c8"><h4>🟢 Low (1–4)</h4><p style="margin:0">Đưa vào watchlist; review định kỳ.</p></div>
+  </div>
+  <div class="note warning" data-label="⚠️ Đừng bỏ qua!"><p style="margin:0">Không bao giờ bỏ qua các risk có <b>P thấp nhưng I rất cao</b> như data breach.</p></div>
+
+  <div class="card lab"><span class="tape mint"></span><span class="pin">📌</span>
+    <h3 style="margin-top:0">🧪 Lab 1: Probability–Impact Matrix</h3>
+    <p class="small">Chọn P và I (thang 1–5), ô tương ứng sẽ sáng lên.</p>
+    <div class="grid2">
+      <div><label>Probability (1–5)</label>
+        <select id="pi-p"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></div>
+      <div><label>Impact (1–5)</label>
+        <select id="pi-i"><option>1</option><option>2</option><option>3</option><option>4</option><option selected>5</option></select></div>
+    </div>
+    <div id="pi-matrix" class="matrix" aria-label="Probability-Impact matrix"></div>
+    <p class="small" style="text-align:center;margin:0">Hàng dọc: Probability (5 ở trên cùng) · Cột ngang: Impact (1 → 5)</p>
+    <div class="out" id="pi-out"></div>
+  </div>
+
+  <div class="card"><span class="tape"></span>
+    <h4>🏆 Top-10 Risk Tracking</h4>
+    <p style="margin-bottom:0">Dùng trong các buổi review hằng tháng hoặc theo sprint để giữ lãnh đạo và client cùng nhìn một hướng. Theo dõi: <b>current rank</b>, <b>prior rank</b>, <b>số kỳ đã nằm trong list</b> và <b>tiến độ mitigation</b>.</p>
+  </div>
+</section>
+
+<!-- ================= QUANTITATIVE ================= -->
+<section id="quant">
+  <h3>3.4. Quantitative Risk Analysis</h3>
+  <p>Áp dụng cho các risk ưu tiên cao trong dự án lớn/phức tạp, qua ba kỹ thuật cốt lõi.</p>
+
+  <h3>Decision Trees &amp; Expected Monetary Value (EMV)</h3>
+  <span class="formula">EMV = Σ ( P<sub>i</sub> × Value<sub>i</sub> ) , &nbsp; Σ P<sub>i</sub> = 1</span>
+
+  <div class="note example" data-label="✏️ Quyết định bidding của Mr. Minh (M VND)">
+    <ul>
+      <li><b>Project A:</b> 25% thắng <b>+2,000</b>, 75% thua <b>−200</b> (chi phí bid/prototype):<br>EMV(A) = 0.25(2,000) + 0.75(−200) = 500 − 150 = <b>+350M</b></li>
+      <li><b>Project B:</b> 60% <b>+800</b>, 25% <b>+200</b>, 15% <b>−300</b>:<br>EMV(B) = 0.60(800) + 0.25(200) + 0.15(−300) = 480 + 50 − 45 = <b>+485M</b></li>
+    </ul>
+    <p style="margin-bottom:0"><b>Quyết định:</b> Nếu nguồn lực chỉ cho phép bid một dự án, chọn <b>Project B</b> dù lợi nhuận best-case chỉ bằng 40% của A.</p>
+  </div>
+
+  <div class="card lab"><span class="tape pink"></span><span class="pin">📌</span>
+    <h3 style="margin-top:0">🧪 Lab 2: EMV decision calculator</h3>
+    <p class="small">Mỗi project có tối đa 3 outcome (probability % và value, đơn vị M VND). Mặc định là ví dụ của Mr. Minh.</p>
+    <div class="grid2">
+      <div>
+        <h4>Project A</h4>
+        <div class="grid2" style="gap:8px">
+          <div><label>P1 (%)</label><input type="number" id="a-p1" value="25"></div><div><label>Value 1</label><input type="number" id="a-v1" value="2000"></div>
+          <div><label>P2 (%)</label><input type="number" id="a-p2" value="75"></div><div><label>Value 2</label><input type="number" id="a-v2" value="-200"></div>
+          <div><label>P3 (%)</label><input type="number" id="a-p3" value="0"></div><div><label>Value 3</label><input type="number" id="a-v3" value="0"></div>
+        </div>
+      </div>
+      <div>
+        <h4>Project B</h4>
+        <div class="grid2" style="gap:8px">
+          <div><label>P1 (%)</label><input type="number" id="b-p1" value="60"></div><div><label>Value 1</label><input type="number" id="b-v1" value="800"></div>
+          <div><label>P2 (%)</label><input type="number" id="b-p2" value="25"></div><div><label>Value 2</label><input type="number" id="b-v2" value="200"></div>
+          <div><label>P3 (%)</label><input type="number" id="b-p3" value="15"></div><div><label>Value 3</label><input type="number" id="b-v3" value="-300"></div>
+        </div>
+      </div>
+    </div>
+    <div class="out" id="emv-out"></div>
+    <p class="small" id="emv-note"></p>
+  </div>
+
+  <h4>EMV và contingency reserve</h4>
+  <p>EMV cũng dùng để định cỡ <b>contingency reserve</b> (tổng EMV của threats trừ tổng EMV của opportunities). Ở case đăng ký học của trường đại học, 4 threats (−180, −80, −90, −150) cộng 1 opportunity (+60) cho reserve ròng <b>440M VND</b>, nhưng các risk có P thấp mà thảm họa (như data breach) vẫn cần prevention hoặc transfer.</p>
+  <div class="card lab"><span class="tape sky"></span>
+    <h3 style="margin-top:0">🧪 Lab 3: Contingency reserve từ EMV</h3>
+    <div class="grid3">
+      <div><label>Threat 1 (EMV, M)</label><input type="number" id="cr-t1" value="-180"></div>
+      <div><label>Threat 2</label><input type="number" id="cr-t2" value="-80"></div>
+      <div><label>Threat 3</label><input type="number" id="cr-t3" value="-90"></div>
+      <div><label>Threat 4</label><input type="number" id="cr-t4" value="-150"></div>
+      <div><label>Opportunity (EMV, M)</label><input type="number" id="cr-o1" value="60"></div>
+    </div>
+    <div class="out" id="cr-out"></div>
+  </div>
+
+  <h3>Monte Carlo Simulation &amp; Sensitivity Analysis</h3>
+  <p><b>Monte Carlo Simulation</b> chạy một model hàng nghìn lần, mỗi lần lấy mẫu ngẫu nhiên durations/costs từ phân phối optimistic–most likely–pessimistic (triangular hoặc beta).</p>
+  <div class="note example" data-label="✏️ Ví dụ trong chương (4 task tuần tự, tổng most-likely 48 ngày)">
+    <p style="margin:0">Qua 10,000 lần chạy triangular, xác suất xong trong ≤ 48 ngày chỉ khoảng <b>~9%</b>. Median <b>P50 ≈ 53–54 ngày</b>, <b>P80 ≈ 57 ngày</b>, <b>P90 ≈ 59 ngày</b>. Cộng các estimate "most likely" gần như luôn quá lạc quan!</p>
+  </div>
+
+  <div class="card lab"><span class="tape mint"></span><span class="pin">📌</span>
+    <h3 style="margin-top:0">🧪 Lab 4: Monte Carlo (triangular, 10,000 runs)</h3>
+    <p class="small">Tài liệu không nêu O/M/P của từng task, nên các giá trị mặc định dưới đây là <b>giá trị minh họa do mình chọn</b> sao cho tổng most-likely = 48 ngày và kết quả xấp xỉ số liệu của chương. Bạn có thể sửa tự do.</p>
+    <div class="tbl"><table>
+      <tr><th>Task</th><th>Optimistic</th><th>Most likely</th><th>Pessimistic</th></tr>
+      <tr><td>Task 1</td><td><input type="number" id="mc-o1" value="8"></td><td><input type="number" id="mc-m1" value="10"></td><td><input type="number" id="mc-p1" value="17"></td></tr>
+      <tr><td>Task 2</td><td><input type="number" id="mc-o2" value="10"></td><td><input type="number" id="mc-m2" value="12"></td><td><input type="number" id="mc-p2" value="18"></td></tr>
+      <tr><td>Task 3</td><td><input type="number" id="mc-o3" value="11"></td><td><input type="number" id="mc-m3" value="14"></td><td><input type="number" id="mc-p3" value="22"></td></tr>
+      <tr><td>Task 4</td><td><input type="number" id="mc-o4" value="9"></td><td><input type="number" id="mc-m4" value="12"></td><td><input type="number" id="mc-p4" value="18"></td></tr>
+    </table></div>
+    <button id="mc-run" type="button">🎲 Run simulation</button>
+    <div class="out" id="mc-out"></div>
+    <svg id="mc-hist" viewBox="0 0 640 180" width="100%" role="img" aria-label="Histogram of simulated total duration" style="margin-top:12px;background:#fffef9;border-radius:4px"></svg>
+    <p class="small" id="mc-note"></p>
+  </div>
+
+  <div class="card polaroid"><span class="tape pink"></span>
+    <h4 style="margin-bottom:6px">🌪️ Sensitivity Analysis (Tornado Chart)</h4>
+    <p>Thay đổi <b>từng input một</b>, giữ nguyên các input khác, để xem biến nào làm NPV, cost hoặc schedule dao động nhiều nhất. Ví dụ: <i>paid users ±20%</i> làm NPV thay đổi nhiều hơn hẳn <i>cloud cost ±25%</i>.</p>
+    <svg viewBox="0 0 640 170" width="100%" role="img" aria-label="Tornado chart minh họa">
+      <rect width="640" height="170" fill="#fffef9"/>
+      <line x1="320" y1="15" x2="320" y2="130" stroke="#2b2b2b" stroke-width="2"/>
+      <rect x="110" y="25" width="210" height="38" fill="#f4a49a" stroke="#2b2b2b"/><rect x="320" y="25" width="210" height="38" fill="#bfe6c8" stroke="#2b2b2b"/>
+      <rect x="250" y="80" width="70" height="38" fill="#f4a49a" stroke="#2b2b2b"/><rect x="320" y="80" width="70" height="38" fill="#bfe6c8" stroke="#2b2b2b"/>
+      <text x="10" y="50" font-size="16">Paid users ±20%</text>
+      <text x="10" y="105" font-size="16">Cloud cost ±25%</text>
+      <text x="320" y="148" font-size="15" text-anchor="middle">← NPV giảm · Base case · NPV tăng →</text>
+      <text x="320" y="164" font-size="13" text-anchor="middle" fill="#777">hình minh họa dạng chart, không phải số liệu thật</text>
+    </svg>
+  </div>
+</section>
+
+<!-- ================= RESPONSES ================= -->
+<section id="responses">
+  <h3>3.5. Plan Risk Responses</h3>
+  <div class="tbl"><table>
+    <tr><th>Threats (Negative Risks)</th><th>Opportunities (Positive Risks)</th></tr>
+    <tr><td><b>Escalate:</b> ngoài thẩm quyền dự án → chuyển lên senior management</td><td><b>Escalate:</b> vượt scope dự án → nâng lên executives</td></tr>
+    <tr><td><b>Avoid:</b> loại bỏ threat/nguyên nhân (bỏ framework chưa kiểm chứng)</td><td><b>Exploit:</b> đảm bảo opportunity chắc chắn xảy ra (giao dev giỏi nhất để đạt early bonus)</td></tr>
+    <tr><td><b>Transfer:</b> chuyển hậu quả/chi phí cho bên thứ ba (insurance, fixed-price contract, cloud SLA)</td><td><b>Share:</b> hợp tác với bên thứ ba có khả năng nắm bắt giá trị tốt hơn (AI joint venture)</td></tr>
+    <tr><td><b>Mitigate:</b> giảm probability và/hoặc impact (load testing, prototyping, cross-training)</td><td><b>Enhance:</b> tăng probability và/hoặc impact tích cực (đầu tư UX để thắng Phase 2)</td></tr>
+    <tr><td><b>Accept:</b> <i>Active</i> (có reserve/contingency plan) hoặc <i>Passive</i> (xử lý nếu xảy ra)</td><td><b>Accept:</b> nhận nếu nó xảy ra mà không chủ động theo đuổi</td></tr>
+  </table></div>
+
+  <div class="grid2">
+    <div class="mini" style="background:var(--butter)"><h4>♻️ Residual risks</h4><p style="margin:0">Phần risk còn lại <b>sau khi</b> đã áp dụng response.</p></div>
+    <div class="mini" style="background:var(--coral)"><h4>🔗 Secondary risks</h4><p style="margin:0">Risk mới <b>do chính response tạo ra</b>. Ví dụ: auto-scaling cloud servers giải quyết risk quá tải nhưng tạo ra risk vượt chi phí cloud.</p></div>
+  </div>
+
+  <h3>3.6. Implement Responses &amp; Monitor Risks</h3>
+  <p>Plan sẽ thất bại nếu chỉ nằm trong spreadsheet: biến mỗi response thành một <b>scheduled task hoặc backlog item có owner và deadline</b>. Giám sát liên tục bằng:</p>
+  <ul>
+    <li><b>Trend/reserve analysis</b>, <b>risk audits</b> và <b>regular risk review meetings</b>.</li>
+    <li><b>Triggers / EVM indices (CPI, SPI)</b>.</li>
+    <li><b>Risk Burndown Chart</b>: vẽ tổng exposure còn lại qua các sprint; đường phẳng hoặc đi lên đòi hỏi hành động.</li>
+  </ul>
+  <div class="note warning" data-label="🚩 Dấu hiệu xấu"><p style="margin:0">Tránh dựa vào <b>workarounds</b> không được lên kế hoạch: đó là dấu hiệu risk management yếu.</p></div>
+</section>
+
+<!-- ================= AGILE ================= -->
+<section id="agile">
+  <h2>4. Risk Management in Agile, Modern Frameworks &amp; Tools</h2>
+  <div class="card"><span class="tape mint"></span>
+    <h3 style="margin-top:0">🏃 Agile như một cơ chế kiểm soát risk có sẵn</h3>
+    <ul>
+      <li><b>Short sprints</b> giới hạn mức thua lỗ tối đa.</li>
+      <li><b>Risk-adjusted backlogs</b>: làm các item high-risk/high-value trước.</li>
+      <li><b>Spikes</b> giảm bất định kỹ thuật trước khi cam kết.</li>
+      <li><b>Daily standups</b> lộ blockers sớm.</li>
+      <li><b>Definition of Done &amp; automated tests</b> kiềm chế risk về quality/tech-debt.</li>
+      <li><b>Risk burndowns</b> giữ exposure luôn hiển thị.</li>
+    </ul>
+    <p class="small" style="margin-bottom:0"><i>Lưu ý: các risk về hợp đồng, pháp lý, security và nhân sự vẫn cần owner rõ ràng!</i></p>
+  </div>
+
+  <div class="grid2">
+    <div class="card"><span class="tape sky"></span>
+      <h4>📜 Standards &amp; trends</h4>
+      <ul style="margin-bottom:0">
+        <li><b>ISO 31000:2018:</b> tích hợp risk vào governance và quyết định.</li>
+        <li><b>PMBOK 7th ed.:</b> <i>Uncertainty Performance Domain</i>.</li>
+        <li><b>DevSecOps:</b> quét security tự động liên tục trong CI/CD.</li>
+        <li><b>AI Risk Management:</b> <b>NIST AI RMF 1.0</b>, <b>ISO/IEC 42001</b>, EU AI Act.</li>
+      </ul>
+    </div>
+    <div class="card"><span class="tape pink"></span>
+      <h4>🧰 Tools</h4>
+      <ul style="margin-bottom:0">
+        <li>Spreadsheets (<b>Excel / Google Sheets</b>): register, matrix, EMV, Monte Carlo cơ bản.</li>
+        <li>Work trackers: <b>Jira, Azure DevOps, MS Project, Asana</b>.</li>
+        <li>Simulators chuyên dụng: <b>@RISK, Primavera Risk Analysis, Safran Risk</b>.</li>
+        <li>GRC platforms: <b>ServiceNow, Archer</b>.</li>
+        <li><b>Python/R</b> cho mô hình tùy biến.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SOURCES ================= -->
+<section id="sources">
+  <details open>
+    <summary>📚 Sources and scope</summary>
+    <ul>
+      <li><b>Primary source:</b> <code>10. Quản trị rủi ro dự án.pdf</code> (29 trang, lecture notes tiếng Việt cho IT Project Management Chapter 6), dựa trên Phạm Ngọc Hùng &amp; Trần Hoàng Việt 2022, Schwalbe 2019, PMBOK 6th/7th ed., ISO 31000:2018, Ibbs &amp; Kwak 2000, NIST AI RMF 1.0, Decree 13/2023/NĐ-CP và Law on Personal Data Protection 2025 của Việt Nam.</li>
+      <li><b>Additional sources:</b> không có. Không thực hiện web search ngoài.</li>
+      <li><b>Limitations:</b> Theo cấu trúc learning notes, quiz, đề tự luận và bài tập thực hành cuối chương của PDF được lược bỏ. Tham số O/M/P mặc định ở Lab 4 là giá trị minh họa do người soạn chọn.</li>
+    </ul>
+  </details>
+</section>
+
+    <nav class="chapter-footer-nav" aria-label="Điều hướng chương">
+      <a class="nav-card" href="chapter_7_project_quality_management.html"><span class="label">← Chương trước</span><strong>Chapter 07: Project Quality Management</strong></a>
+      <a class="nav-card right" href="chapter_9_project_configuration_management_scrapbook.html"><span class="label">Chương tiếp theo →</span><strong>Chapter 09: Project Configuration Management</strong></a>
+    </nav>
+  </main>
+
+  <button class="to-top" id="toTopBtn" type="button" title="Lên đầu trang" aria-label="Lên đầu trang">↑</button>
+
+  <footer class="footer-note">
+    IT-PM — Project Management for IT • Scrapbook Study Guide (Việt hóa giữ thuật ngữ chuyên ngành)
+  </footer>
+<script>
+(function(){
+  var $ = function(id){return document.getElementById(id)};
+  var num = function(id){var v=parseFloat($(id).value); return isNaN(v)?0:v};
+  var f1 = function(x){return isFinite(x)? x.toLocaleString('en-US',{minimumFractionDigits:1,maximumFractionDigits:1}) : '—'};
+  var f0 = function(x){return isFinite(x)? x.toLocaleString('en-US',{maximumFractionDigits:0}) : '—'};
+  var cell = function(cls,label,val){return '<div class="'+cls+'">'+label+'<b>'+val+'</b></div>'};
+
+  /* ---------- Lab 1: P x I matrix ---------- */
+  function level(s){ return s>=15?['lv-vh','Very High','Cần response ngay']: s>=10?['lv-h','High','Theo dõi và chuẩn bị response plan']: s>=5?['lv-m','Medium','Theo dõi và chuẩn bị response plan']:['lv-l','Low','Đưa vào watchlist; review định kỳ']; }
+  function matrix(){
+    var p=parseInt($('pi-p').value,10), i=parseInt($('pi-i').value,10), h='<div class="ax"></div>';
+    for(var c=1;c<=5;c++) h+='<div class="ax">I='+c+'</div>';
+    for(var r=5;r>=1;r--){
+      h+='<div class="ax">P='+r+'</div>';
+      for(var k=1;k<=5;k++){ var s=r*k; h+='<div class="c '+level(s)[0]+((r===p&&k===i)?' hit':'')+'">'+s+((r===p&&k===i)?'<span class="dot">●</span>':'')+'</div>'; }
+    }
+    $('pi-matrix').innerHTML=h;
+    var sc=p*i, L=level(sc);
+    $('pi-out').innerHTML = cell('neu','Score (P × I)',sc) + cell(sc>=15?'bad':(sc>=10?'neu':'good'),'Level',L[1]) + cell('neu','Hành động',L[2]);
+  }
+
+  /* ---------- Lab 2: EMV ---------- */
+  function emvOf(pre){
+    var e=0, sp=0;
+    for(var k=1;k<=3;k++){ var p=num(pre+'-p'+k)/100, v=num(pre+'-v'+k); e+=p*v; sp+=p; }
+    return {e:e, sp:sp};
+  }
+  function emv(){
+    var A=emvOf('a'), B=emvOf('b');
+    var best = A.e===B.e ? 'Hòa' : (A.e>B.e?'Project A':'Project B');
+    $('emv-out').innerHTML =
+      cell(A.e>=0?'good':'bad','EMV(A) (M)',(A.e>=0?'+':'')+f1(A.e)) +
+      cell(B.e>=0?'good':'bad','EMV(B) (M)',(B.e>=0?'+':'')+f1(B.e)) +
+      cell('neu','Chọn theo EMV',best);
+    var msg=[];
+    if(Math.abs(A.sp-1)>0.0001) msg.push('Tổng xác suất của A = '+f1(A.sp*100)+'% (cần đúng 100%)');
+    if(Math.abs(B.sp-1)>0.0001) msg.push('Tổng xác suất của B = '+f1(B.sp*100)+'% (cần đúng 100%)');
+    $('emv-note').innerHTML = msg.length? '⚠️ '+msg.join('; ') : 'Σ P = 100% cho cả hai project.';
+  }
+
+  /* ---------- Lab 3: contingency reserve ---------- */
+  function reserve(){
+    var t=0; for(var k=1;k<=4;k++) t+=Math.abs(num('cr-t'+k));
+    var o=Math.abs(num('cr-o1')), r=t-o;
+    $('cr-out').innerHTML = cell('bad','Tổng threats (M)',f0(t)) + cell('good','Opportunity (M)',f0(o)) + cell('neu','Contingency reserve ròng (M)',f0(r));
+  }
+
+  /* ---------- Lab 4: Monte Carlo ---------- */
+  function tri(o,m,p){
+    if(p<=o) return o;
+    var u=Math.random(), fc=(m-o)/(p-o);
+    return u<fc ? o+Math.sqrt(u*(p-o)*(m-o)) : p-Math.sqrt((1-u)*(p-o)*(p-m));
+  }
+  function mc(){
+    var T=[], ml=0;
+    for(var k=1;k<=4;k++){ var o=num('mc-o'+k), m=num('mc-m'+k), p=num('mc-p'+k); T.push([o,m,p]); ml+=m; }
+    var N=10000, r=new Array(N), within=0;
+    for(var n=0;n<N;n++){ var s=0; for(var j=0;j<4;j++) s+=tri(T[j][0],T[j][1],T[j][2]); r[n]=s; if(s<=ml) within++; }
+    r.sort(function(a,b){return a-b});
+    var q=function(x){return r[Math.min(N-1,Math.floor(x*N))]};
+    $('mc-out').innerHTML =
+      cell('neu','Tổng most-likely (ngày)',f1(ml)) +
+      cell('bad','P(xong ≤ '+f0(ml)+' ngày)',f1(within/N*100)+'%') +
+      cell('neu','P50 (ngày)',f1(q(.5))) +
+      cell('neu','P80 (ngày)',f1(q(.8))) +
+      cell('neu','P90 (ngày)',f1(q(.9)));
+    $('mc-note').innerHTML = 'Mỗi lần bấm là một mẫu ngẫu nhiên mới nên số liệu dao động nhẹ giữa các lần chạy.';
+    // histogram
+    var lo=r[0], hi=r[N-1], B=30, bins=new Array(B).fill(0), w=(hi-lo)/B||1;
+    for(var i=0;i<N;i++){ var b=Math.min(B-1,Math.floor((r[i]-lo)/w)); bins[b]++; }
+    var mx=Math.max.apply(null,bins), svg='', W=640, H=180, pad=28, bw=(W-2*pad)/B;
+    for(var b2=0;b2<B;b2++){
+      var h=bins[b2]/mx*(H-50), x=pad+b2*bw, y=H-28-h, mid=lo+(b2+.5)*w;
+      svg+='<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+(bw-1.5).toFixed(1)+'" height="'+h.toFixed(1)+'" fill="'+(mid<=ml?'#f4a49a':'#9fcfb8')+'" stroke="#2b2b2b" stroke-width=".6"/>';
+    }
+    var xm=pad+(ml-lo)/(hi-lo||1)*(W-2*pad);
+    svg+='<line x1="'+xm.toFixed(1)+'" y1="10" x2="'+xm.toFixed(1)+'" y2="'+(H-28)+'" stroke="#2b2b2b" stroke-width="2" stroke-dasharray="5 4"/>';
+    svg+='<text x="'+Math.min(W-150,xm+6).toFixed(1)+'" y="22" font-size="14">tổng most-likely = '+f0(ml)+'</text>';
+    svg+='<text x="'+pad+'" y="'+(H-8)+'" font-size="13">'+f0(lo)+' ngày</text><text x="'+(W-pad)+'" y="'+(H-8)+'" font-size="13" text-anchor="end">'+f0(hi)+' ngày</text>';
+    $('mc-hist').innerHTML=svg;
+  }
+
+  var bind=function(ids,fn){ ids.forEach(function(id){ var el=$(id); el.addEventListener('input',fn); el.addEventListener('change',fn); }); fn(); };
+  bind(['pi-p','pi-i'],matrix);
+  bind(['a-p1','a-v1','a-p2','a-v2','a-p3','a-v3','b-p1','b-v1','b-p2','b-v2','b-p3','b-v3'],emv);
+  bind(['cr-t1','cr-t2','cr-t3','cr-t4','cr-o1'],reserve);
+  $('mc-run').addEventListener('click',mc);
+  mc();
+})();
+
+    (function () {
+      const ITPM_STORAGE_KEY = "scrapbook_itpm_9ch_progress_v1";
+      function loadProgress() {
+        try { return JSON.parse(localStorage.getItem(ITPM_STORAGE_KEY) || "{}"); }
+        catch { return {}; }
+      }
+      function saveProgress(obj) {
+        try { localStorage.setItem(ITPM_STORAGE_KEY, JSON.stringify(obj)); }
+        catch {}
+      }
+      function initItpmChrome() {
+        const chk = document.getElementById("chapterDoneChk");
+        const lbl = document.getElementById("doneToggleLabel");
+        const chId = document.body.dataset.chapterId;
+        if (chk && chId) {
+          const syncUI = (val) => {
+            chk.checked = val;
+            if (lbl) lbl.classList.toggle("checked", val);
+            const txt = document.getElementById("chapterDoneText");
+            if (txt) txt.textContent = val ? "Đã đọc xong" : "Đánh dấu đã đọc";
+          };
+          syncUI(Boolean(loadProgress()[chId]));
+          chk.addEventListener("change", (e) => {
+            const s = loadProgress();
+            s[chId] = e.target.checked;
+            saveProgress(s);
+            syncUI(e.target.checked);
+          });
+        }
+        const bar = document.getElementById("scrollProgressBar");
+        const topBtn = document.getElementById("toTopBtn");
+        const onScroll = () => {
+          const doc = document.documentElement;
+          const max = doc.scrollHeight - doc.clientHeight;
+          const pct = max > 0 ? (window.scrollY / max) * 100 : 0;
+          if (bar) bar.style.width = Math.min(100, Math.max(0, pct)) + "%";
+          if (topBtn) topBtn.classList.toggle("show", window.scrollY > 360);
+        };
+        window.addEventListener("scroll", onScroll, { passive: true });
+        onScroll();
+        if (topBtn) topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+        const ribbon = document.querySelector(".ribbon");
+        if (ribbon) {
+          const setH = () => document.documentElement.style.setProperty("--ribbon-h", ribbon.offsetHeight + "px");
+          setH();
+          window.addEventListener("resize", setH);
+        }
+        const pills = Array.from(document.querySelectorAll(".toc-pill"));
+        const sections = pills.map((p) => document.querySelector(p.getAttribute("href"))).filter(Boolean);
+        if ("IntersectionObserver" in window && sections.length) {
+          const io = new IntersectionObserver((entries) => {
+            const visible = entries.filter((e) => e.isIntersecting)
+              .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+            if (!visible.length) return;
+            const id = "#" + visible[0].target.id;
+            pills.forEach((p) => p.classList.toggle("active", p.getAttribute("href") === id));
+          }, { rootMargin: "-130px 0px -65% 0px", threshold: 0.01 });
+          sections.forEach((s) => io.observe(s));
+        }
+      }
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initItpmChrome);
+      else initItpmChrome();
+    })();
+
+  </script>
+</body>
+</html>

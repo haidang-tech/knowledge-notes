@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 07: Project Quality Management — IT-PM Study Scrapbook</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Patrick+Hand&display=swap" rel="stylesheet" />
+  <style>
+
+:root {
+  --paper-bg: #fbf8f1;
+  --paper-card: #fffdf8;
+  --ink: #2b2b2b;
+  --ink-muted: #5a564c;
+  --grid-line: rgba(120, 110, 90, 0.14);
+  --yellow: #fff3b0;
+  --mint: #d8f3dc;
+  --coral: #ffd6d6;
+  --sky: #d6ecfa;
+  --lavender: #e9d8fd;
+  --tape-yellow: rgba(255, 224, 130, 0.72);
+  --tape-mint: rgba(168, 224, 185, 0.72);
+  --tape-coral: rgba(255, 179, 179, 0.72);
+  --tape-sky: rgba(160, 210, 245, 0.72);
+  --accent-red: #c0392b;
+  --accent-blue: #1d5b8c;
+  --accent-green: #2d6a4f;
+  --shadow: 0 4px 14px rgba(43, 43, 43, 0.08);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  padding: 0;
+  color: var(--ink);
+  font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+  line-height: 1.65;
+  background-color: var(--paper-bg);
+  background-image: radial-gradient(var(--grid-line) 1.2px, transparent 1.2px);
+  background-size: 22px 22px;
+}
+
+h1, h2, h3, .hand {
+  font-family: 'Patrick Hand', 'Be Vietnam Pro', cursive, sans-serif;
+  letter-spacing: 0.01em;
+}
+
+/* Sticky Ribbon Navigation */
+.toc-ribbon {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(251, 248, 241, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 2px dashed rgba(90, 86, 76, 0.35);
+  padding: 10px 16px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+.toc-ribbon a {
+  text-decoration: none;
+  color: var(--ink);
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--paper-card);
+  border: 1.5px solid rgba(43, 43, 43, 0.2);
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+.toc-ribbon a:hover {
+  background: var(--yellow);
+  transform: translateY(-1px);
+}
+
+.container {
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: 28px 18px 80px;
+}
+
+/* Hero Header */
+.hero {
+  position: relative;
+  background: var(--paper-card);
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  padding: 32px 28px;
+  box-shadow: 6px 6px 0 rgba(43, 43, 43, 0.12);
+  margin-bottom: 36px;
+  transform: rotate(-0.4deg);
+  transition: transform 0.2s ease;
+}
+.hero:hover { transform: rotate(0deg); }
+.hero h1 {
+  font-size: clamp(2rem, 4vw, 2.9rem);
+  margin: 0 0 8px;
+  line-height: 1.15;
+}
+.hero-tag {
+  display: inline-block;
+  background: var(--sky);
+  border: 1.5px solid var(--ink);
+  padding: 3px 12px;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+/* Washi Tape */
+.tape {
+  position: absolute;
+  width: 110px;
+  height: 24px;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-2.5deg);
+  background: var(--tape-yellow);
+  border-left: 2px dashed rgba(43,43,43,0.12);
+  border-right: 2px dashed rgba(43,43,43,0.12);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+  pointer-events: none;
+}
+.tape.mint { background: var(--tape-mint); transform: translateX(-50%) rotate(2deg); }
+.tape.coral { background: var(--tape-coral); transform: translateX(-50%) rotate(-1.5deg); }
+.tape.sky { background: var(--tape-sky); transform: translateX(-50%) rotate(1.8deg); }
+
+/* Scrapbook Section Card */
+.section-card {
+  position: relative;
+  background: var(--paper-card);
+  border: 1.8px solid rgba(43, 43, 43, 0.78);
+  border-radius: 10px;
+  padding: 26px 24px;
+  margin-bottom: 34px;
+  box-shadow: var(--shadow);
+}
+.section-card h2 {
+  font-size: 1.9rem;
+  margin: 0 0 14px;
+  padding-bottom: 6px;
+  border-bottom: 2px dashed rgba(43, 43, 43, 0.22);
+}
+.section-card h3 {
+  font-size: 1.4rem;
+  margin: 22px 0 8px;
+  color: var(--accent-blue);
+}
+
+/* Sticky Note Callouts */
+.sticky {
+  position: relative;
+  padding: 16px 18px;
+  border-radius: 4px 12px 4px 12px;
+  margin: 18px 0;
+  box-shadow: 3px 4px 10px rgba(0,0,0,0.08);
+  border-left: 5px solid rgba(43,43,43,0.3);
+  transform: rotate(-0.5deg);
+  transition: transform 0.18s ease;
+}
+.sticky:hover { transform: rotate(0deg); }
+.sticky.abstract { background: var(--sky); border-left-color: var(--accent-blue); }
+.sticky.warning { background: var(--coral); border-left-color: var(--accent-red); }
+.sticky.example { background: var(--mint); border-left-color: var(--accent-green); }
+.sticky.tip { background: var(--yellow); border-left-color: #b7791f; }
+.sticky.note { background: var(--lavender); border-left-color: #6b46c1; }
+.sticky-title {
+  font-family: 'Patrick Hand', cursive;
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+  display: block;
+}
+
+/* Tables */
+.table-wrap {
+  overflow-x: auto;
+  margin: 16px 0;
+  border: 1.5px solid var(--ink);
+  border-radius: 8px;
+  background: #fff;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+th, td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid rgba(43, 43, 43, 0.15);
+}
+th {
+  background: var(--yellow);
+  font-family: 'Patrick Hand', cursive;
+  font-size: 1.1rem;
+}
+tr:last-child td { border-bottom: none; }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* Grid cards */
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+  margin: 16px 0;
+}
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  margin: 16px 0;
+}
+.mini-card {
+  background: #fff;
+  border: 1.5px dashed rgba(43, 43, 43, 0.45);
+  border-radius: 8px;
+  padding: 14px 16px;
+}
+
+/* Interactive Lab */
+.lab-card {
+  background: #fffdf4;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  padding: 18px 20px;
+  margin: 20px 0;
+  box-shadow: 4px 4px 0 rgba(43, 43, 43, 0.1);
+}
+.lab-card h4 {
+  margin: 0 0 12px;
+  font-family: 'Patrick Hand', cursive;
+  font-size: 1.35rem;
+  color: var(--accent-green);
+}
+.lab-inputs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.lab-field label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+  color: var(--ink-muted);
+}
+.lab-field input, .lab-field select {
+  width: 100%;
+  padding: 7px 10px;
+  border: 1.5px solid var(--ink);
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  background: #fff;
+}
+.lab-output {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 12px;
+  background: var(--mint);
+  border-radius: 8px;
+  border: 1.5px dashed var(--accent-green);
+}
+.metric-pill {
+  background: #fff;
+  border: 1px solid rgba(43, 43, 43, 0.25);
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+.metric-pill strong {
+  font-size: 1.05rem;
+  color: var(--accent-blue);
+}
+
+.formula {
+  background: #f5f2e9;
+  border: 1.5px dashed var(--ink);
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-family: 'Courier New', monospace;
+  font-weight: 700;
+  text-align: center;
+  margin: 12px 0;
+  overflow-x: auto;
+}
+
+.diagram-box {
+  background: #fff;
+  border: 1.8px solid rgba(43, 43, 43, 0.35);
+  border-radius: 8px;
+  padding: 14px;
+  overflow-x: auto;
+  margin: 16px 0;
+  text-align: center;
+}
+
+details {
+  background: #fff;
+  border: 1.5px solid rgba(43, 43, 43, 0.3);
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin: 12px 0;
+}
+summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-family: 'Patrick Hand', cursive;
+  font-size: 1.15rem;
+}
+
+footer {
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+  margin-top: 24px;
+}
+  
+
+/* ===== Unified chapter chrome (IT-PM) ===== */
+.ribbon {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(251, 248, 241, 0.95);
+  backdrop-filter: blur(8px);
+  border-bottom: 1.5px dashed #d5cab8;
+  padding: 0.5rem 1rem;
+}
+.ribbon-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+.ribbon-left { display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap; }
+.back-home {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1rem;
+  text-decoration: none;
+  color: var(--ink, #2b2b2b);
+  background: var(--butter, #fff3b0);
+  border: 1px solid #e2cc6f;
+  padding: 0.18rem 0.7rem;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.back-home:hover { transform: translateY(-1px); box-shadow: 0 3px 6px rgba(0, 0, 0, 0.08); }
+.ribbon-brand {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.15rem;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--ink, #2b2b2b);
+}
+.ribbon-brand .dot-badge {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent-dot, #3f9c6d);
+  display: inline-block;
+  box-shadow: inset -1.5px -1.5px 0 rgba(0, 0, 0, 0.18);
+}
+.ribbon-right { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+.nav-mini {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 0.95rem;
+  text-decoration: none;
+  color: var(--ink-muted, #5a554c);
+  background: var(--paper-card, #fffdf9);
+  border: 1px solid var(--line, #ddd5c4);
+  padding: 0.16rem 0.6rem;
+  border-radius: 999px;
+  transition: all 0.18s ease;
+  white-space: nowrap;
+}
+.nav-mini:hover { color: var(--ink, #2b2b2b); border-color: var(--ink, #2b2b2b); }
+.done-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink-muted, #5a554c);
+  cursor: pointer;
+  background: var(--paper-card, #fffdf9);
+  border: 1px solid var(--line, #ddd5c4);
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  user-select: none;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.done-toggle.checked {
+  background: var(--ch-color, #d8f3dc);
+  border-color: var(--ch-color-dark, #1f6b4a);
+  color: var(--ch-color-dark, #1f6b4a);
+}
+.done-toggle input { accent-color: var(--accent-dot, #3f9c6d); cursor: pointer; }
+.scroll-progress-wrap {
+  position: absolute;
+  left: 0;
+  bottom: -1.5px;
+  width: 100%;
+  height: 3px;
+  background: transparent;
+  pointer-events: none;
+}
+.scroll-progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #7ec8a0, #5b9bd5, #d9825c);
+  transition: width 0.08s linear;
+}
+
+.toc-bar {
+  position: sticky;
+  top: var(--ribbon-h, 52px);
+  z-index: 90;
+  background: rgba(255, 253, 249, 0.92);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid rgba(221, 213, 196, 0.75);
+}
+.toc-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0.42rem 1.2rem;
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  gap: 0.38rem;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  white-space: nowrap;
+}
+.toc-pill {
+  flex-shrink: 0;
+  text-decoration: none;
+  font-family: "Be Vietnam Pro", system-ui, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-muted, #5a554c);
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  transition: all 0.18s;
+  white-space: nowrap;
+}
+.toc-pill:hover { color: var(--ink, #2b2b2b); background: #f4efe6; }
+.toc-pill.active {
+  color: var(--ink, #2b2b2b);
+  background: var(--ch-color, #fef0b3);
+  border-color: rgba(43, 43, 43, 0.16);
+}
+.toc-inner .btn-print { margin-left: auto; flex-shrink: 0; }
+
+section[id] { scroll-margin-top: 120px; }
+
+/* Bottom chapter nav (2 colored cards) */
+.chapter-footer-nav {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-top: 2.2rem;
+  padding-top: 1.4rem;
+  border-top: 1.5px dashed var(--line, #ddd5c4);
+}
+.nav-card {
+  text-decoration: none;
+  color: var(--ink, #2b2b2b);
+  background: var(--butter, #fff3b0);
+  border: 1.5px solid #e2cc6f;
+  border-radius: 8px;
+  padding: 0.85rem 1.1rem;
+  box-shadow: 0 4px 12px rgba(43, 39, 32, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+.nav-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 22px rgba(43, 39, 32, 0.13);
+  border-color: rgba(43, 43, 43, 0.35);
+}
+.nav-card.right {
+  text-align: right;
+  background: var(--ch-color, #d8f3dc);
+  border-color: rgba(43, 43, 43, 0.18);
+  color: var(--ch-color-dark, #1f6b4a);
+}
+.nav-card .label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--ink-muted, #5a554c);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.nav-card strong {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.2rem;
+  font-weight: 400;
+  margin-top: 0.1rem;
+}
+
+footer.footer-note {
+  text-align: center;
+  padding: 1.4rem 1rem 2rem;
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.02rem;
+  color: var(--ink-muted, #5a554c);
+  border-top: 1.5px dashed var(--line, #ddd5c4);
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+.to-top {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1.5px solid #c7ba9f;
+  background: var(--butter, #fff3b0);
+  color: var(--ink, #2b2b2b);
+  font-size: 1.15rem;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(43, 39, 32, 0.08);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+  z-index: 95;
+}
+.to-top.show { opacity: 1; pointer-events: auto; }
+.to-top:hover { transform: translateY(-3px); }
+
+@media (max-width: 640px) {
+  .chapter-footer-nav { grid-template-columns: 1fr; }
+  .nav-card.right { text-align: left; }
+  .ribbon { padding: 0.45rem 0.7rem; }
+  .toc-inner { padding: 0.4rem 0.7rem; }
+}
+
+@media print {
+  .ribbon, .toc-bar, .to-top, .chapter-footer-nav { display: none !important; }
+}
+
+/* IT-PM chapter accent override */
+:root {
+  --ch-color: #ffd6d6;
+  --ch-color-dark: #9c2b2b;
+  --ch-tape: #d9ecff;
+  --accent-dot: #d94f4f;
+}
+
+  </style>
+</head>
+<body data-chapter-id="ch7">
+
+    <nav class="ribbon" aria-label="Điều hướng chương học">
+    <div class="ribbon-inner">
+      <div class="ribbon-left">
+        <a class="back-home" href="../index.html">← Mục lục</a>
+        <div class="ribbon-brand">
+          <span class="dot-badge" aria-hidden="true"></span>
+          <span>Chapter 07 • Project Quality Management</span>
+        </div>
+      </div>
+      <div class="ribbon-right">
+        <a class="nav-mini" href="chapter_6_project_cost_management.html">← Ch 06</a><a class="nav-mini" href="chapter_8_project_risk_management.html">Ch 08 →</a>
+        <label class="done-toggle" id="doneToggleLabel">
+          <input type="checkbox" id="chapterDoneChk" />
+          <span id="chapterDoneText">Đánh dấu đã đọc</span>
+        </label>
+      </div>
+    </div>
+    <div class="scroll-progress-wrap"><div class="scroll-progress-bar" id="scrollProgressBar"></div></div>
+  </nav>
+
+  <nav class="toc-bar" aria-label="Mục lục nhanh chương">
+    <div class="toc-inner">
+        <a class="toc-pill" href="#overview">Tổng quan</a>
+        <a class="toc-pill" href="#big-picture">1. Bức tranh lớn</a>
+        <a class="toc-pill" href="#fundamentals">2. Khái niệm & ISO 25010</a>
+        <a class="toc-pill" href="#gurus">3. Quality Gurus & PDCA</a>
+        <a class="toc-pill" href="#processes">4. 3 Quy trình, CoQ & 7 Tools</a>
+        <a class="toc-pill" href="#agile">5. Agile, DevOps & AI</a>
+    </div>
+  </nav>
+
+  <main class="container" id="top">
+
+    <!-- HERO -->
+    <header class="hero" id="overview">
+      <div class="tape"></div>
+      <span class="hero-tag">IT Project Management • Scrapbook Study Guide (Việt hóa)</span>
+      <h1>Chapter 7: Project Quality Management</h1>
+      <p style="margin: 0; color: var(--ink-muted);">
+        Sổ tay tương tác về cách định nghĩa chất lượng đo lường được cho sản phẩm IT, xây dựng chất lượng ngay trong quy trình phát triển thay vì trông chờ kiểm thử cuối giai đoạn, và chẩn đoán nguyên nhân gốc rễ khi sự cố xảy ra.
+      </p>
+
+      <div class="sticky abstract">
+        <span class="sticky-title">📌 Chapter Overview — Tổng quan chương</span>
+        <p style="margin: 4px 0;"><strong>Câu hỏi trung tâm:</strong> Làm sao định nghĩa chất lượng có thể đo lường cho sản phẩm IT, tích hợp chất lượng vào quy trình phát triển, và tìm đúng nguyên nhân gốc rễ khi hệ thống lỗi?</p>
+        <p style="margin: 4px 0;"><strong>Kiến thức nền tảng:</strong> Cách hoạt động của các đường cơ sở <em>scope, schedule, cost baselines</em> (Chapters 4–6) và lý do thay đổi muộn làm chi phí tăng theo cấp số nhân.</p>
+        <ul style="margin: 6px 0 0; padding-left: 20px;">
+          <li>Phân biệt <strong>conformance to requirements</strong> vs. <strong>fitness for use</strong>, <strong>quality vs. grade</strong>, <strong>precision vs. accuracy</strong>, và <strong>QA vs. QC</strong>.</li>
+          <li>Áp dụng mô hình chất lượng <strong>ISO/IEC 25010:2023</strong> (9 đặc tính), viết <em>quality metrics</em> đo lường được và phân tích <strong>Cost of Quality (CoQ)</strong>.</li>
+          <li>Nắm vững <strong>3 quality management processes</strong>: Plan Quality Management, Manage Quality (QA), và Control Quality (QC).</li>
+          <li>Sử dụng <strong>7 Basic Quality Tools</strong>, <strong>statistical sampling</strong>, <strong>Six Sigma (DMAIC & DPMO)</strong>, và <strong>V-Model</strong> kiểm thử.</li>
+          <li>Tích hợp chất lượng vào <strong>Agile & DevOps</strong> (<em>Definition of Done, shift-left, test pyramid, DORA metrics, SLOs/error budgets</em>) và đánh giá hệ thống <strong>AI-enabled</strong>.</li>
+        </ul>
+      </div>
+    </header>
+
+    <!-- SECTION 1 -->
+    <section class="section-card" id="big-picture">
+      <div class="tape mint"></div>
+      <h2>1. The Big Picture — Bức tranh lớn</h2>
+      <p>
+        Gặp gỡ <strong>Ms. Lan</strong>, một chuyên gia tư vấn chất lượng được mời đến một công ty phân phối thiết bị y tế tại Đà Nẵng. Hệ thống báo cáo điều hành trên web chạy rất tốt khi thử nghiệm (pilot) quy mô nhỏ, nhưng vài tháng sau khi triển khai cho toàn bộ quản lý, phàn nàn bùng nổ: <em>không đăng nhập được, hệ thống đơ mỗi tháng và chậm dần, quên mật khẩu, báo cáo tổng hợp không khớp báo cáo chi tiết</em>.
+      </p>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <strong>Therac-25 (1985–1987)</strong>
+          <p style="margin: 6px 0 0; font-size: 0.9rem;">Lỗi phần mềm điều khiển gây phóng tia xạ liều chết người.</p>
+        </div>
+        <div class="mini-card">
+          <strong>Ariane 5 Flight 501 (1996)</strong>
+          <p style="margin: 6px 0 0; font-size: 0.9rem;">Tái sử dụng mã nguồn Ariane 4 gây tràn số; tên lửa tự hủy sau ~40 giây.</p>
+        </div>
+        <div class="mini-card">
+          <strong>Knight Capital (2012)</strong>
+          <p style="margin: 6px 0 0; font-size: 0.9rem;">Mã cũ còn sót trên 1 máy chủ kích hoạt giao dịch lỗi trong 45 phút (~$440M thiệt hại).</p>
+        </div>
+        <div class="mini-card">
+          <strong>CrowdStrike (July 2024)</strong>
+          <p style="margin: 6px 0 0; font-size: 0.9rem;">Bản cập nhật cấu hình lỗi làm sập ~8.5 triệu máy Windows trên toàn cầu.</p>
+        </div>
+      </div>
+
+      <div class="diagram-box" aria-label="3 Quality Management Processes">
+        <svg viewBox="0 0 760 130" width="760" height="130">
+          <defs>
+            <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+              <path d="M0,0 L0,6 L9,3 z" fill="#2b2b2b" />
+            </marker>
+          </defs>
+          <rect x="20" y="20" width="200" height="68" rx="8" fill="#d6ecfa" stroke="#2b2b2b" stroke-width="2"/>
+          <text x="120" y="48" text-anchor="middle" font-size="13" font-weight="700">1. Plan Quality</text>
+          <text x="120" y="68" text-anchor="middle" font-size="13">Management</text>
+
+          <line x1="220" y1="54" x2="275" y2="54" stroke="#2b2b2b" stroke-width="2" marker-end="url(#arr)"/>
+
+          <rect x="280" y="20" width="200" height="68" rx="8" fill="#d8f3dc" stroke="#2b2b2b" stroke-width="2"/>
+          <text x="380" y="48" text-anchor="middle" font-size="13" font-weight="700">2. Manage Quality</text>
+          <text x="380" y="68" text-anchor="middle" font-size="12">(Quality Assurance - QA)</text>
+
+          <line x1="480" y1="54" x2="535" y2="54" stroke="#2b2b2b" stroke-width="2" marker-end="url(#arr)"/>
+
+          <rect x="540" y="20" width="200" height="68" rx="8" fill="#ffd6d6" stroke="#2b2b2b" stroke-width="2"/>
+          <text x="640" y="48" text-anchor="middle" font-size="13" font-weight="700">3. Control Quality</text>
+          <text x="640" y="68" text-anchor="middle" font-size="12">(Quality Control - QC)</text>
+
+          <path d="M 640 88 L 640 114 L 380 114 L 380 92" fill="none" stroke="#c0392b" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#arr)"/>
+          <text x="510" y="109" text-anchor="middle" font-size="11.5" fill="#c0392b" font-weight="600">process adjustments &amp; change requests</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- SECTION 2 -->
+    <section class="section-card" id="fundamentals">
+      <div class="tape coral"></div>
+      <h2>2. Quality & Software Quality Fundamentals</h2>
+      <p>
+        Theo <strong>ISO 9000:2015</strong>, <strong>quality</strong> là <em>"mức độ mà một tập hợp các đặc tính vốn có của đối tượng đáp ứng các yêu cầu"</em>, gồm 2 mặt bổ trợ: <strong>Conformance to requirements</strong> (khớp tài liệu đặc tả) và <strong>Fitness for use</strong> (Juran — thực sự dùng được đúng mục đích).
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Cặp khái niệm</th>
+              <th>Sự khác biệt</th>
+              <th>Ví dụ IT</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Quality vs. Grade</strong></td><td>Quality = đạt yêu cầu; Grade = phân khúc tính năng. <em>Low grade</em> chấp nhận được, <strong>low quality thì không</strong>.</td><td>Gói cloud cơ bản ít tính năng (low grade) nhưng vẫn phải chạy ổn định (high quality).</td></tr>
+            <tr><td><strong>Accuracy vs. Precision</strong></td><td>Accuracy = gần giá trị thật; Precision = đo lặp lại nhất quán.</td><td>Công cụ luôn báo 200 ms (precise) trong khi độ trễ thật là 350 ms (inaccurate).</td></tr>
+            <tr><td><strong>Prevention vs. Inspection</strong></td><td>Prevention ngăn lỗi xảy ra; Inspection chặn lỗi lọt ra khách hàng.</td><td>Coding standards &amp; review (prevention) vs. kiểm thử trước phát hành (inspection).</td></tr>
+            <tr><td><strong>Tolerance vs. Control Limits</strong></td><td>Tolerance = khoảng khách hàng chấp nhận; Control limits = quy trình có ổn định không.</td><td>Khách chấp nhận 600–1,000 ms; quy trình ổn định chạy trong 650–950 ms.</td></tr>
+            <tr><td><strong>QA vs. QC</strong></td><td><strong>QA</strong> hướng về <strong>process</strong> (chủ động, phòng ngừa); <strong>QC</strong> hướng về <strong>product</strong> (phản ứng, phát hiện).</td><td>Kiểm toán tuân thủ code-review (QA) vs. chạy automated tests trên build (QC).</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>2.2. Software Defects & ISO/IEC 25010:2023</h3>
+      <ul>
+        <li><strong>Error (Mistake):</strong> Hành động sai của con người (hiểu nhầm quy tắc làm tròn).</li>
+        <li><strong>Defect (Fault / Bug):</strong> Khiếm khuyết nằm trong code, tài liệu hoặc cấu hình (làm tròn từng dòng thay vì tổng).</li>
+        <li><strong>Failure:</strong> Hành vi sai bên ngoài khi defect được thực thi (báo cáo tổng lệch vài đồng).</li>
+      </ul>
+      <p style="font-size: 0.92rem;">Theo <strong>Watts Humphrey</strong>, lập trình viên tạo khoảng 1 defect trên mỗi 9–10 dòng code; ngay cả sau khi test đầy đủ, phần mềm hoàn chỉnh vẫn còn ~5–6 defects trên 1,000 dòng code.</p>
+
+      <div class="grid-3">
+        <div class="mini-card"><strong>1. Functional Suitability</strong><br/><span style="font-size:0.86rem;">Tính đầy đủ, chính xác, phù hợp</span></div>
+        <div class="mini-card"><strong>2. Performance Efficiency</strong><br/><span style="font-size:0.86rem;">vd: p95 ≤ 2s tại 300 users</span></div>
+        <div class="mini-card"><strong>3. Compatibility</strong><br/><span style="font-size:0.86rem;">Tương tác giữa các API</span></div>
+        <div class="mini-card"><strong>4. Interaction Capability</strong><br/><span style="font-size:0.86rem;">Usability, WCAG</span></div>
+        <div class="mini-card"><strong>5. Reliability</strong><br/><span style="font-size:0.86rem;">Uptime ≥ 99.5%, MTBF</span></div>
+        <div class="mini-card"><strong>6. Security</strong><br/><span style="font-size:0.86rem;">Bảo mật, toàn vẹn, xác thực</span></div>
+        <div class="mini-card"><strong>7. Maintainability</strong><br/><span style="font-size:0.86rem;">Module hóa, technical debt thấp</span></div>
+        <div class="mini-card"><strong>8. Flexibility</strong><br/><span style="font-size:0.86rem;">Thích ứng, mở rộng, cài đặt</span></div>
+        <div class="mini-card"><strong>9. Safety</strong><br/><span style="font-size:0.86rem;">Ràng buộc an toàn, cảnh báo</span></div>
+      </div>
+    </section>
+
+    <!-- SECTION 3 -->
+    <section class="section-card" id="gurus">
+      <div class="tape sky"></div>
+      <h2>3. Quality Gurus, PDCA & ISO 9001</h2>
+      <p>Nền tảng hiện đại dựa trên vòng lặp <strong>Deming's PDCA</strong> (<em>Plan → Do → Check → Act</em>) và 6 bậc thầy chất lượng:</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Pioneer</th>
+              <th>Đóng góp chính</th>
+              <th>Ứng dụng trong dự án IT</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>W. Edwards Deming</strong></td><td>PDCA cycle; 14 nguyên tắc (giảm phụ thuộc kiểm tra cuối, xua tan nỗi sợ)</td><td>Sprint retrospectives &amp; <em>blameless postmortems</em></td></tr>
+            <tr><td><strong>Joseph M. Juran</strong></td><td>Quality Trilogy (plan, control, improve); <em>fitness for use</em></td><td>Tương ứng 3 quy trình quản lý chất lượng của PMBOK</td></tr>
+            <tr><td><strong>Philip B. Crosby</strong></td><td><em>Quality Is Free (1979)</em>; <strong>zero defects</strong>; Cost of Poor Quality</td><td>Làm đúng ngay từ đầu; tiền thân của CMMI</td></tr>
+            <tr><td><strong>Kaoru Ishikawa</strong></td><td>Fishbone diagram; Quality Circles</td><td>Phân tích nguyên nhân gốc rễ (<em>root-cause analysis</em>)</td></tr>
+            <tr><td><strong>Genichi Taguchi</strong></td><td>Robust design; giảm phương sai quanh giá trị mục tiêu</td><td>Thiết kế độ trễ phản hồi ít biến động</td></tr>
+            <tr><td><strong>Armand V. Feigenbaum</strong></td><td>Total Quality Control; nhân viên có quyền <strong>dừng dây chuyền</strong></td><td>Dev tự chịu trách nhiệm; CI gates chặn deploy lỗi</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 4 -->
+    <section class="section-card" id="processes">
+      <div class="tape yellow"></div>
+      <h2>4. The Three Quality Processes, CoQ & Seven Tools</h2>
+
+      <h3>4.1. Cost of Quality (CoQ) Lab</h3>
+      <p><strong>CoQ = Cost of Conformance</strong> (Prevention + Appraisal + Measurement Tools) <strong>+ Cost of Nonconformance</strong> (Internal Failure + External Failure).</p>
+
+      <div class="lab-card">
+        <h4>🧪 Interactive Lab: Cost of Quality (CoQ) Breakdown (triệu VND)</h4>
+        <div class="lab-inputs">
+          <div class="lab-field"><label for="coq-budget">Tổng ngân sách (triệu)</label><input type="number" id="coq-budget" value="3000" oninput="calcCoQ()" /></div>
+          <div class="lab-field"><label for="coq-prev">Prevention</label><input type="number" id="coq-prev" value="90" oninput="calcCoQ()" /></div>
+          <div class="lab-field"><label for="coq-app">Appraisal</label><input type="number" id="coq-app" value="360" oninput="calcCoQ()" /></div>
+          <div class="lab-field"><label for="coq-tool">Test Equipment</label><input type="number" id="coq-tool" value="50" oninput="calcCoQ()" /></div>
+          <div class="lab-field"><label for="coq-int">Internal Failure</label><input type="number" id="coq-int" value="240" oninput="calcCoQ()" /></div>
+          <div class="lab-field"><label for="coq-ext">External Failure</label><input type="number" id="coq-ext" value="310" oninput="calcCoQ()" /></div>
+        </div>
+        <div class="lab-output">
+          <div class="metric-pill">Conformance: <strong id="out-conf">500</strong>M</div>
+          <div class="metric-pill">Nonconformance: <strong id="out-nonconf">550</strong>M</div>
+          <div class="metric-pill">Total CoQ: <strong id="out-coq-total">1,050</strong>M (<strong id="out-coq-pct">35.0%</strong>)</div>
+        </div>
+      </div>
+
+      <h3>4.2. The Seven Basic Quality Tools & Control Quality</h3>
+      <ol>
+        <li><strong>Fishbone (Ishikawa) Diagram + 5 Whys:</strong> Truy tìm nguyên nhân gốc rễ. <em>(Trong ca của Ms. Lan, 5 Whys phát hiện người dùng bị khóa tài khoản vì không biết có tính năng tự reset mật khẩu — lỗi đào tạo, không phải phần cứng.)</em></li>
+        <li><strong>Control Chart:</strong> Theo dõi tính ổn định qua giới hạn ±3σ. <strong>Rule of 7:</strong> 7 điểm liên tiếp cùng nằm một phía đường trung bình — hoặc tăng/giảm liên tục — báo hiệu nguyên nhân bất thường.</li>
+        <li><strong>Checksheet:</strong> Bảng kiểm đếm dữ liệu có cấu trúc.</li>
+        <li><strong>Scatter Diagram:</strong> Kiểm tra tương quan giữa hai biến (lưu ý: <em>tương quan ≠ nhân quả</em>).</li>
+        <li><strong>Histogram:</strong> Biểu đồ cột phân bố tần suất.</li>
+        <li><strong>Pareto Chart (80/20 Rule):</strong> Tìm ra <em>"vital few"</em> gây ra phần lớn sự cố (lỗi đăng nhập 55% + đơ hệ thống ~24% ≈ 79% tổng phàn nàn!).</li>
+        <li><strong>Flowchart:</strong> Sơ đồ bước quy trình, điểm quyết định và vòng lặp làm lại (kết hợp <em>run charts</em>).</li>
+      </ol>
+
+      <h3>4.3. Statistical Sampling & Six Sigma (DPMO) Lab</h3>
+      <div class="formula">Sample Size = 0.25 × (Certainty Factor / Acceptable Error)² &nbsp;&nbsp;|&nbsp;&nbsp; DPMO = (Defects / Opportunities) × 1,000,000</div>
+
+      <div class="grid-2">
+        <div class="lab-card" style="margin: 0;">
+          <h4>📏 Sample Size Calculator</h4>
+          <div class="lab-inputs">
+            <div class="lab-field">
+              <label for="samp-cf">Mức độ tin cậy (Certainty Factor)</label>
+              <select id="samp-cf" onchange="calcSample()">
+                <option value="1.96">95% (1.960)</option>
+                <option value="1.645">90% (1.645)</option>
+                <option value="1.281">80% (1.281)</option>
+              </select>
+            </div>
+            <div class="lab-field">
+              <label for="samp-err">Acceptable Error</label>
+              <input type="number" id="samp-err" value="0.05" step="0.01" min="0.01" oninput="calcSample()" />
+            </div>
+          </div>
+          <div class="lab-output">
+            <div class="metric-pill">Cỡ mẫu cần thiết: <strong id="out-sample">384</strong></div>
+          </div>
+        </div>
+
+        <div class="lab-card" style="margin: 0;">
+          <h4>⚡ Six Sigma DPMO Calculator</h4>
+          <div class="lab-inputs">
+            <div class="lab-field"><label for="dpmo-def">Số lỗi (Defects)</label><input type="number" id="dpmo-def" value="340" min="0" oninput="calcDPMO()" /></div>
+            <div class="lab-field"><label for="dpmo-opp">Tổng cơ hội (Opportunities)</label><input type="number" id="dpmo-opp" value="100000" min="1" oninput="calcDPMO()" /></div>
+          </div>
+          <div class="lab-output">
+            <div class="metric-pill"><strong>DPMO</strong>: <strong id="out-dpmo">3,400</strong></div>
+            <div class="metric-pill">Mức xấp xỉ: <strong id="out-sigma">~4σ – 5σ</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <h3>4.4. Software Testing Levels (V-Model)</h3>
+      <p>Mỗi tài liệu đặc tả bên trái tương ứng trực tiếp với một cấp độ kiểm thử bên phải: <strong>Unit Testing</strong> ↔ Detailed design; <strong>Integration Testing</strong> ↔ Architecture design; <strong>System Testing</strong> ↔ System specs; <strong>User Acceptance Testing (UAT)</strong> ↔ Business requirements.</p>
+      <div class="sticky tip">
+        <span class="sticky-title">🎯 Exit criteria thắng "cảm giác ổn rồi"</span>
+        Kiểm thử chỉ chứng minh sự <strong>tồn tại</strong> của lỗi, không bao giờ chứng minh được <strong>không có lỗi</strong>. Chỉ dừng test khi đạt <strong>exit criteria</strong> đã thống nhất trước (chạy hết test ưu tiên cao, 0 lỗi nghiêm trọng mở, tốc độ lỗi mới giảm).
+      </div>
+    </section>
+
+    <!-- SECTION 5 -->
+    <section class="section-card" id="agile">
+      <div class="tape mint"></div>
+      <h2>5. Quality in Agile, DevOps & AI Systems</h2>
+      <ul>
+        <li><strong>Scrum Practices:</strong> <strong>Definition of Done (DoD)</strong>, per-story <em>acceptance criteria</em>, Sprint Review, Retrospectives (PDCA), pair programming / code review, và <strong>Test-Driven Development (TDD)</strong>.</li>
+        <li><strong>Shift-Left & Shift-Right:</strong> Đưa kiểm thử, bảo mật và hiệu năng lên sớm ngay từ bước yêu cầu &amp; commit (<strong>shift-left</strong>), đồng thời giám sát telemetry thực tế trên production (<strong>shift-right</strong>).</li>
+        <li><strong>Test Pyramid:</strong> Nhiều <strong>unit tests</strong> nhanh, rẻ ở đáy → ít hơn ở tầng <strong>integration/API tests</strong> → một tập nhỏ <strong>E2E UI tests</strong> ở đỉnh (+ exploratory manual testing).</li>
+        <li><strong>DORA Metrics:</strong> <em>Deployment frequency, lead time for changes, change failure rate,</em> và <em>time to restore service</em>.</li>
+        <li><strong>SLOs & Error Budgets (SRE):</strong> Mục tiêu 99.9% reliability cho phép <strong>0.1% error budget</strong>; nếu cạn kiệt, đóng băng phát hành tính năng mới để tập trung sửa độ tin cậy.</li>
+        <li><strong>AI-Enabled Systems:</strong> LLMs mang tính phi tất định (<em>non-deterministic</em>) và có thể <em>hallucinate</em>. Cần bộ dữ liệu đánh giá, chỉ số accuracy/safety, <em>adversarial testing</em> và giám sát liên tục (tham khảo <strong>ISO/IEC 25059</strong> &amp; <strong>ISO/IEC 42001</strong>).</li>
+      </ul>
+
+      <details>
+        <summary>📚 Nguồn tài liệu & phạm vi (Sources & Scope)</summary>
+        <p style="margin: 6px 0 0; font-size: 0.9rem;">
+          Nguồn chính: <code>09. Quản trị chất lượng dự án.pdf</code> (35 trang, tài liệu bài giảng IT Project Management dựa trên Phạm Ngọc Hùng &amp; Trần Hoàng Việt 2022, Schwalbe 2019, PMBOK 6th/7th ed., ISO 9001:2015, ISO/IEC 25010:2023, CMMI V3.0, Crosby, Deming, DORA và Google SRE).
+        </p>
+      </details>
+    </section>
+
+        <nav class="chapter-footer-nav" aria-label="Điều hướng chương">
+      <a class="nav-card" href="chapter_6_project_cost_management.html"><span class="label">← Chương trước</span><strong>Chapter 06: Project Cost Management</strong></a>
+      <a class="nav-card right" href="chapter_8_project_risk_management.html"><span class="label">Chương tiếp theo →</span><strong>Chapter 08: Project Risk Management</strong></a>
+    </nav>
+  </main>
+
+  <button class="to-top" id="toTopBtn" type="button" title="Lên đầu trang" aria-label="Lên đầu trang">↑</button>
+
+  <footer class="footer-note">
+    IT-PM — Project Management for IT • Scrapbook Study Guide (Việt hóa giữ thuật ngữ chuyên ngành)
+  </footer>
+
+  <script>
+    function calcCoQ() {
+      const b = parseFloat(document.getElementById('coq-budget').value) || 1;
+      const prev = parseFloat(document.getElementById('coq-prev').value) || 0;
+      const app = parseFloat(document.getElementById('coq-app').value) || 0;
+      const tool = parseFloat(document.getElementById('coq-tool').value) || 0;
+      const intF = parseFloat(document.getElementById('coq-int').value) || 0;
+      const extF = parseFloat(document.getElementById('coq-ext').value) || 0;
+      const conf = prev + app + tool;
+      const nonconf = intF + extF;
+      const total = conf + nonconf;
+      document.getElementById('out-conf').textContent = conf.toLocaleString();
+      document.getElementById('out-nonconf').textContent = nonconf.toLocaleString();
+      document.getElementById('out-coq-total').textContent = total.toLocaleString();
+      document.getElementById('out-coq-pct').textContent = ((total / b) * 100).toFixed(1) + '%';
+    }
+
+    function calcSample() {
+      const cf = parseFloat(document.getElementById('samp-cf').value) || 1.96;
+      const err = Math.max(0.001, parseFloat(document.getElementById('samp-err').value) || 0.05);
+      const n = Math.ceil(0.25 * Math.pow(cf / err, 2));
+      document.getElementById('out-sample').textContent = n.toLocaleString();
+    }
+
+    function calcDPMO() {
+      const def = parseFloat(document.getElementById('dpmo-def').value) || 0;
+      const opp = Math.max(1, parseFloat(document.getElementById('dpmo-opp').value) || 1);
+      const dpmo = (def / opp) * 1000000;
+      document.getElementById('out-dpmo').textContent = Math.round(dpmo).toLocaleString();
+      let sig = '< 1σ';
+      if (dpmo <= 3.4) sig = '≥ 6σ';
+      else if (dpmo <= 230) sig = '5σ – 6σ';
+      else if (dpmo <= 6210) sig = '4σ – 5σ';
+      else if (dpmo <= 66800) sig = '3σ – 4σ';
+      else if (dpmo <= 308000) sig = '2σ – 3σ';
+      else if (dpmo <= 690000) sig = '1σ – 2σ';
+      document.getElementById('out-sigma').textContent = sig;
+    }
+
+    calcCoQ(); calcSample(); calcDPMO();
+  
+    (function () {
+      const ITPM_STORAGE_KEY = "scrapbook_itpm_9ch_progress_v1";
+      function loadProgress() {
+        try { return JSON.parse(localStorage.getItem(ITPM_STORAGE_KEY) || "{}"); }
+        catch { return {}; }
+      }
+      function saveProgress(obj) {
+        try { localStorage.setItem(ITPM_STORAGE_KEY, JSON.stringify(obj)); }
+        catch {}
+      }
+      function initItpmChrome() {
+        const chk = document.getElementById("chapterDoneChk");
+        const lbl = document.getElementById("doneToggleLabel");
+        const chId = document.body.dataset.chapterId;
+        if (chk && chId) {
+          const syncUI = (val) => {
+            chk.checked = val;
+            if (lbl) lbl.classList.toggle("checked", val);
+            const txt = document.getElementById("chapterDoneText");
+            if (txt) txt.textContent = val ? "Đã đọc xong" : "Đánh dấu đã đọc";
+          };
+          syncUI(Boolean(loadProgress()[chId]));
+          chk.addEventListener("change", (e) => {
+            const s = loadProgress();
+            s[chId] = e.target.checked;
+            saveProgress(s);
+            syncUI(e.target.checked);
+          });
+        }
+        const bar = document.getElementById("scrollProgressBar");
+        const topBtn = document.getElementById("toTopBtn");
+        const onScroll = () => {
+          const doc = document.documentElement;
+          const max = doc.scrollHeight - doc.clientHeight;
+          const pct = max > 0 ? (window.scrollY / max) * 100 : 0;
+          if (bar) bar.style.width = Math.min(100, Math.max(0, pct)) + "%";
+          if (topBtn) topBtn.classList.toggle("show", window.scrollY > 360);
+        };
+        window.addEventListener("scroll", onScroll, { passive: true });
+        onScroll();
+        if (topBtn) topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+        const ribbon = document.querySelector(".ribbon");
+        if (ribbon) {
+          const setH = () => document.documentElement.style.setProperty("--ribbon-h", ribbon.offsetHeight + "px");
+          setH();
+          window.addEventListener("resize", setH);
+        }
+        const pills = Array.from(document.querySelectorAll(".toc-pill"));
+        const sections = pills.map((p) => document.querySelector(p.getAttribute("href"))).filter(Boolean);
+        if ("IntersectionObserver" in window && sections.length) {
+          const io = new IntersectionObserver((entries) => {
+            const visible = entries.filter((e) => e.isIntersecting)
+              .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+            if (!visible.length) return;
+            const id = "#" + visible[0].target.id;
+            pills.forEach((p) => p.classList.toggle("active", p.getAttribute("href") === id));
+          }, { rootMargin: "-130px 0px -65% 0px", threshold: 0.01 });
+          sections.forEach((s) => io.observe(s));
+        }
+      }
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initItpmChrome);
+      else initItpmChrome();
+    })();
+
+  </script>
+</body>
+</html>

@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 06: Project Cost Management — IT-PM Study Scrapbook</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap&subset=vietnamese" rel="stylesheet" />
+  <style>
+
+:root {
+  --paper:#fbf8f1; --paper2:#f4efe6; --ink:#2b2b2b;
+  --mint:#cdeedd; --butter:#fff0a8; --coral:#ffc9c0; --sky:#cfe6fb; --lav:#e3d7f7;
+  --line:#d9cfbd;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; color:var(--ink); font-family:'Be Vietnam Pro',system-ui,sans-serif; line-height:1.65; font-size:16px;
+  background-color:var(--paper);
+  background-image:radial-gradient(#d8cfbd 1px, transparent 1px);
+  background-size:22px 22px;
+}
+.hand{font-family:'Patrick Hand','Be Vietnam Pro',cursive; letter-spacing:.2px}
+header.hero{max-width:1040px; margin:0 auto; padding:40px 20px 10px; text-align:center}
+.hero h1{font-family:'Patrick Hand','Be Vietnam Pro',cursive; font-size:clamp(2rem,6vw,3.4rem); margin:.2em 0; line-height:1.15}
+.hero .tag{display:inline-block; background:var(--butter); padding:4px 16px; transform:rotate(-1.5deg); box-shadow:2px 3px 0 rgba(0,0,0,.12); font-family:'Patrick Hand',cursive; font-size:1.2rem}
+main{max-width:1040px; margin:0 auto; padding:10px 20px 60px}
+section{margin:46px 0; scroll-margin-top:60px}
+h2{font-family:'Patrick Hand','Be Vietnam Pro',cursive; font-size:2.1rem; margin:0 0 14px; display:inline-block; background:linear-gradient(transparent 58%, var(--butter) 58%); padding:0 6px}
+h3{font-family:'Patrick Hand','Be Vietnam Pro',cursive; font-size:1.5rem; margin:20px 0 8px}
+.card{
+  position:relative; background:#fff; border-radius:4px; padding:22px 22px 18px; margin:22px 0;
+  box-shadow:0 2px 8px rgba(60,40,10,.15), 0 0 0 1px rgba(0,0,0,.04); transform:rotate(-.5deg); transition:transform .25s;
+}
+.card:nth-of-type(2n){transform:rotate(.6deg)}
+.card:hover{transform:rotate(0)}
+.card.polaroid{padding:22px 22px 30px; border:10px solid #fff; box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.tape{position:absolute; top:-13px; left:50%; width:96px; height:26px; margin-left:-48px; transform:rotate(-3deg); background:rgba(255,226,140,.7); box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.tape.mint{background:rgba(160,225,195,.7); transform:rotate(2deg)}
+.tape.pink{background:rgba(255,170,160,.65); transform:rotate(-2deg)}
+.tape.sky{background:rgba(160,205,245,.7); transform:rotate(3deg)}
+.pin{position:absolute; top:-10px; right:18px; font-size:1.6rem}
+.note{position:relative; padding:16px 18px 14px; margin:20px 0; border-radius:2px; box-shadow:3px 4px 0 rgba(0,0,0,.1); transform:rotate(.7deg)}
+.note::before{content:attr(data-label); display:block; font-family:'Patrick Hand',cursive; font-size:1.25rem; margin-bottom:4px}
+.note.abstract{background:var(--sky)} .note.warning{background:var(--coral)} .note.tip{background:var(--mint)} .note.example{background:var(--butter)} .note.info{background:var(--lav)}
+.note ul,.note ol{margin:6px 0 0 20px; padding:0}
+table{width:100%; border-collapse:collapse; background:#fffef9; font-size:.95rem}
+.tbl{overflow-x:auto; border-radius:4px; box-shadow:0 2px 6px rgba(0,0,0,.12); background:
+  repeating-linear-gradient(#fffef9 0 31px, #e6dfd0 31px 32px); padding:0; margin:16px 0}
+th,td{padding:8px 12px; text-align:left; vertical-align:top; border-bottom:1px solid var(--line)}
+th{background:var(--mint); font-family:'Patrick Hand','Be Vietnam Pro',cursive; font-size:1.1rem; border-bottom:2px solid #9fcfb8}
+code,.f{background:#f6f0dd; padding:1px 6px; border-radius:4px; font-family:ui-monospace,Consolas,monospace; font-size:.9em; white-space:nowrap}
+.formula{display:block; text-align:center; margin:10px auto; padding:10px 14px; background:#fffbe6; border:1.5px dashed #d8c987; border-radius:6px; font-family:ui-monospace,Consolas,monospace; font-size:.98rem; overflow-x:auto}
+.grid2{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:18px}
+.grid3{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px}
+.mini{background:#fff; padding:14px 16px; border-radius:4px; box-shadow:0 2px 6px rgba(0,0,0,.14); position:relative}
+.mini:nth-child(1){transform:rotate(-1deg)} .mini:nth-child(2){transform:rotate(.8deg)} .mini:nth-child(3){transform:rotate(-.6deg)} .mini:nth-child(4){transform:rotate(1deg)}
+.mini h4{margin:0 0 4px; font-family:'Patrick Hand',cursive; font-size:1.3rem}
+.stat{font-family:'Patrick Hand',cursive; font-size:2.4rem; line-height:1}
+.flow{display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:center; margin:16px 0}
+.flow .step{padding:10px 16px; border-radius:6px; font-family:'Patrick Hand','Be Vietnam Pro',cursive; font-size:1.15rem; box-shadow:2px 3px 0 rgba(0,0,0,.12); text-align:center}
+.flow .arrow{font-size:1.6rem}
+.flow .s1{background:var(--sky)} .flow .s2{background:var(--mint)} .flow .s3{background:var(--butter)} .flow .s4{background:var(--coral)}
+.lab label{display:block; margin:8px 0 2px; font-size:.9rem; font-weight:600}
+.lab input[type=number]{width:100%; padding:7px 10px; border:2px solid #cbbf9e; border-radius:6px; font-size:1rem; background:#fffef6; font-family:inherit}
+.lab select{width:100%; padding:7px 10px; border:2px solid #cbbf9e; border-radius:6px; font-size:1rem; background:#fffef6; font-family:inherit}
+.out{margin-top:12px; display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px}
+.out div{background:var(--mint); padding:8px 10px; border-radius:6px; font-size:.88rem}
+.out div b{display:block; font-family:'Patrick Hand',cursive; font-size:1.45rem; font-weight:400}
+.out div.bad{background:var(--coral)} .out div.good{background:var(--mint)} .out div.neu{background:var(--sky)}
+details{background:#fff; border-radius:4px; padding:10px 16px; margin:12px 0; box-shadow:0 1px 5px rgba(0,0,0,.13)}
+summary{cursor:pointer; font-family:'Patrick Hand','Be Vietnam Pro',cursive; font-size:1.25rem}
+.small{font-size:.88rem; color:#555}
+svg text{font-family:'Patrick Hand','Be Vietnam Pro',cursive}
+footer{max-width:1040px; margin:0 auto 40px; padding:0 20px}
+@media (max-width:600px){ body{font-size:15px} .card{padding:18px 14px} h2{font-size:1.7rem} }
+
+
+/* ===== Unified chapter chrome (IT-PM) ===== */
+.ribbon {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(251, 248, 241, 0.95);
+  backdrop-filter: blur(8px);
+  border-bottom: 1.5px dashed #d5cab8;
+  padding: 0.5rem 1rem;
+}
+.ribbon-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+.ribbon-left { display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap; }
+.back-home {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1rem;
+  text-decoration: none;
+  color: var(--ink, #2b2b2b);
+  background: var(--butter, #fff3b0);
+  border: 1px solid #e2cc6f;
+  padding: 0.18rem 0.7rem;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.back-home:hover { transform: translateY(-1px); box-shadow: 0 3px 6px rgba(0, 0, 0, 0.08); }
+.ribbon-brand {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.15rem;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--ink, #2b2b2b);
+}
+.ribbon-brand .dot-badge {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent-dot, #3f9c6d);
+  display: inline-block;
+  box-shadow: inset -1.5px -1.5px 0 rgba(0, 0, 0, 0.18);
+}
+.ribbon-right { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+.nav-mini {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 0.95rem;
+  text-decoration: none;
+  color: var(--ink-muted, #5a554c);
+  background: var(--paper-card, #fffdf9);
+  border: 1px solid var(--line, #ddd5c4);
+  padding: 0.16rem 0.6rem;
+  border-radius: 999px;
+  transition: all 0.18s ease;
+  white-space: nowrap;
+}
+.nav-mini:hover { color: var(--ink, #2b2b2b); border-color: var(--ink, #2b2b2b); }
+.done-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink-muted, #5a554c);
+  cursor: pointer;
+  background: var(--paper-card, #fffdf9);
+  border: 1px solid var(--line, #ddd5c4);
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  user-select: none;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.done-toggle.checked {
+  background: var(--ch-color, #d8f3dc);
+  border-color: var(--ch-color-dark, #1f6b4a);
+  color: var(--ch-color-dark, #1f6b4a);
+}
+.done-toggle input { accent-color: var(--accent-dot, #3f9c6d); cursor: pointer; }
+.scroll-progress-wrap {
+  position: absolute;
+  left: 0;
+  bottom: -1.5px;
+  width: 100%;
+  height: 3px;
+  background: transparent;
+  pointer-events: none;
+}
+.scroll-progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #7ec8a0, #5b9bd5, #d9825c);
+  transition: width 0.08s linear;
+}
+
+.toc-bar {
+  position: sticky;
+  top: var(--ribbon-h, 52px);
+  z-index: 90;
+  background: rgba(255, 253, 249, 0.92);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid rgba(221, 213, 196, 0.75);
+}
+.toc-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0.42rem 1.2rem;
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  gap: 0.38rem;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  white-space: nowrap;
+}
+.toc-pill {
+  flex-shrink: 0;
+  text-decoration: none;
+  font-family: "Be Vietnam Pro", system-ui, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-muted, #5a554c);
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  transition: all 0.18s;
+  white-space: nowrap;
+}
+.toc-pill:hover { color: var(--ink, #2b2b2b); background: #f4efe6; }
+.toc-pill.active {
+  color: var(--ink, #2b2b2b);
+  background: var(--ch-color, #fef0b3);
+  border-color: rgba(43, 43, 43, 0.16);
+}
+.toc-inner .btn-print { margin-left: auto; flex-shrink: 0; }
+
+section[id] { scroll-margin-top: 120px; }
+
+/* Bottom chapter nav (2 colored cards) */
+.chapter-footer-nav {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-top: 2.2rem;
+  padding-top: 1.4rem;
+  border-top: 1.5px dashed var(--line, #ddd5c4);
+}
+.nav-card {
+  text-decoration: none;
+  color: var(--ink, #2b2b2b);
+  background: var(--butter, #fff3b0);
+  border: 1.5px solid #e2cc6f;
+  border-radius: 8px;
+  padding: 0.85rem 1.1rem;
+  box-shadow: 0 4px 12px rgba(43, 39, 32, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+.nav-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 22px rgba(43, 39, 32, 0.13);
+  border-color: rgba(43, 43, 43, 0.35);
+}
+.nav-card.right {
+  text-align: right;
+  background: var(--ch-color, #d8f3dc);
+  border-color: rgba(43, 43, 43, 0.18);
+  color: var(--ch-color-dark, #1f6b4a);
+}
+.nav-card .label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--ink-muted, #5a554c);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.nav-card strong {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.2rem;
+  font-weight: 400;
+  margin-top: 0.1rem;
+}
+
+footer.footer-note {
+  text-align: center;
+  padding: 1.4rem 1rem 2rem;
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.02rem;
+  color: var(--ink-muted, #5a554c);
+  border-top: 1.5px dashed var(--line, #ddd5c4);
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+.to-top {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1.5px solid #c7ba9f;
+  background: var(--butter, #fff3b0);
+  color: var(--ink, #2b2b2b);
+  font-size: 1.15rem;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(43, 39, 32, 0.08);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+  z-index: 95;
+}
+.to-top.show { opacity: 1; pointer-events: auto; }
+.to-top:hover { transform: translateY(-3px); }
+
+@media (max-width: 640px) {
+  .chapter-footer-nav { grid-template-columns: 1fr; }
+  .nav-card.right { text-align: left; }
+  .ribbon { padding: 0.45rem 0.7rem; }
+  .toc-inner { padding: 0.4rem 0.7rem; }
+}
+
+@media print {
+  .ribbon, .toc-bar, .to-top, .chapter-footer-nav { display: none !important; }
+}
+
+/* IT-PM chapter accent override */
+:root {
+  --ch-color: #fff0a8;
+  --ch-color-dark: #806312;
+  --ch-tape: #cdeedd;
+  --accent-dot: #c98a1c;
+}
+
+  </style>
+</head>
+<body data-chapter-id="ch6">
+
+<header class="hero">
+  <span class="tag">📒 Ghi chú học tập · IT Project Management</span>
+  <h1>Chapter 6: Project Cost Management</h1>
+  <p class="hand" style="font-size:1.3rem;margin:.2em 0">Ước lượng chi phí, lập budget và phát hiện overrun trước khi hết tiền</p>
+</header>
+
+  <nav class="ribbon" aria-label="Điều hướng chương học">
+    <div class="ribbon-inner">
+      <div class="ribbon-left">
+        <a class="back-home" href="../index.html">← Mục lục</a>
+        <div class="ribbon-brand">
+          <span class="dot-badge" aria-hidden="true"></span>
+          <span>Chapter 06 • Project Cost Management</span>
+        </div>
+      </div>
+      <div class="ribbon-right">
+        <a class="nav-mini" href="chapter_5_project_time_management.html">← Ch 05</a><a class="nav-mini" href="chapter_7_project_quality_management.html">Ch 07 →</a>
+        <label class="done-toggle" id="doneToggleLabel">
+          <input type="checkbox" id="chapterDoneChk" />
+          <span id="chapterDoneText">Đánh dấu đã đọc</span>
+        </label>
+      </div>
+    </div>
+    <div class="scroll-progress-wrap"><div class="scroll-progress-bar" id="scrollProgressBar"></div></div>
+  </nav>
+
+  <nav class="toc-bar" aria-label="Mục lục nhanh chương">
+    <div class="toc-inner">
+        <a class="toc-pill" href="#overview">Tổng quan</a>
+        <a class="toc-pill" href="#bigpicture">Big Picture</a>
+        <a class="toc-pill" href="#fundamentals">Financial Concepts</a>
+        <a class="toc-pill" href="#processes">4 Processes</a>
+        <a class="toc-pill" href="#cocomo">COCOMO</a>
+        <a class="toc-pill" href="#evm">EVM</a>
+        <a class="toc-pill" href="#modern">Agile · FinOps · VN</a>
+        <a class="toc-pill" href="#sources">Nguồn</a>
+    </div>
+  </nav>
+
+<main id="top">
+
+<!-- ================= OVERVIEW ================= -->
+<section id="overview">
+  <div class="note abstract" data-label="📌 Chapter overview">
+    <p><b>Câu hỏi trung tâm:</b> Làm thế nào để ước lượng chi phí dự án IT một cách thực tế, xây dựng time-phased budget có thể bảo vệ được, và phát hiện cost overrun đủ sớm để sửa trước khi hết tiền?</p>
+    <p><b>Bạn cần biết trước:</b> cách xây dựng <i>Work Breakdown Structure (WBS)</i> và schedule baseline (Chapter 4 và 5), cùng các khái niệm cơ bản về NPV, ROI và payback.</p>
+    <p><b>Sau chương này bạn có thể:</b></p>
+    <ul>
+      <li>Giải thích các khái niệm tài chính cốt lõi: <b>profit, profit margin, life-cycle cost, cash flow, tangible/intangible, direct/indirect, sunk cost, learning curve, contingency vs. management reserves</b>.</li>
+      <li>Mô tả <b>4 cost management processes</b> của PMBOK: Plan Cost Management, Estimate Costs, Determine Budget, Control Costs.</li>
+      <li>Phân biệt estimate <b>ROM, budgetary, definitive</b> và áp dụng kỹ thuật analogous, bottom-up, parametric, three-point, kể cả <b>COCOMO</b>.</li>
+      <li>Xây dựng <b>cost baseline (S-curve)</b>, tính và diễn giải các metric của <b>Earned Value Management</b>: PV, EV, AC, CV, SV, CPI, SPI, EAC, ETC, VAC, TCPI.</li>
+      <li>Điều chỉnh cost management cho <b>Agile</b> (cost per sprint/point, burn-up chart), <b>cloud (FinOps)</b> và quy định chi phí CNTT khu vực công của <b>Việt Nam</b>.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= BIG PICTURE ================= -->
+<section id="bigpicture">
+  <h2>1. The Big Picture</h2>
+  <div class="card polaroid">
+    <span class="tape"></span>
+    <h3>👷 Câu chuyện của Mr. Tuan</h3>
+    <p><b>Mr. Tuan</b> là systems and network engineer của công ty cấp nước một thành phố lớn, đang muốn trở thành project manager. Anh ngồi dự buổi executive IT portfolio review của dự án <b>"Digital Survey"</b> (thiết bị cầm tay, bản đồ số, spatial database và kết nối không dây cho đội hiện trường). Bất ngờ là cuộc họp gần như không bàn về công nghệ: các lãnh đạo dành gần hết thời gian tranh luận về <i>costs</i>, <i>budgets</i> và <i>earned value</i> trước khi duyệt thêm vốn.</p>
+  </div>
+
+  <div class="grid3">
+    <div class="mini" style="background:var(--butter)"><h4>Average overrun</h4><div class="stat">27%</div><p class="small">Nghiên cứu <i>Harvard Business Review</i> 2011 trên gần 1,500 IT change projects.</p></div>
+    <div class="mini" style="background:var(--coral)"><h4>"Black swan"</h4><div class="stat">1 / 6</div><p class="small">Cứ 6 dự án có 1 dự án là black swan.</p></div>
+    <div class="mini" style="background:var(--lav)"><h4>Black swan overrun</h4><div class="stat">200% cost<br>~70% schedule</div><p class="small">Mức vượt trung bình của nhóm black swan.</p></div>
+  </div>
+
+  <h3>Bốn cost processes của chương</h3>
+  <div class="flow">
+    <div class="step s1">1. Plan Cost<br>Management</div><div class="arrow">➜</div>
+    <div class="step s2">2. Estimate<br>Costs</div><div class="arrow">➜</div>
+    <div class="step s3">3. Determine<br>Budget</div><div class="arrow">➜</div>
+    <div class="step s4">4. Control<br>Costs</div>
+  </div>
+  <p class="small" style="text-align:center">↩ Control Costs quay lại Determine Budget thông qua <i>approved changes</i> (nét đứt trong sơ đồ gốc).</p>
+
+  <p>Chương đi theo thứ tự: bắt đầu bằng từ vựng tài chính (vì lãnh đạo "nói tiếng tài chính" tốt hơn tiếng công nghệ), rồi các kỹ thuật estimating, <b>COCOMO</b> và <b>S-curve cost baseline</b>; tiếp theo là <b>Earned Value Management (EVM)</b> để tích hợp scope, time, cost theo thời gian thực; cuối cùng là các bối cảnh hiện đại: <b>Function Points / Use Case Points</b>, <b>Agile costing</b>, <b>Cloud FinOps</b> và quy định khu vực công của Việt Nam.</p>
+</section>
+
+<!-- ================= FUNDAMENTALS ================= -->
+<section id="fundamentals">
+  <h2>2. Cost Fundamentals &amp; Financial Concepts</h2>
+  <p>Trong cost accounting, <b>cost</b> là nguồn lực bị hy sinh hoặc từ bỏ để đạt một mục tiêu cụ thể, thường đo bằng tiền. <b>Project Cost Management</b> đảm bảo dự án hoàn thành trong <b>approved budget</b>, nghĩa là dự án được định nghĩa rõ, estimate thực tế, và PM thực sự tham gia xây dựng budget.</p>
+
+  <h3>2.1. Profit, Life-Cycle Cost và Cash Flow</h3>
+  <div class="grid2">
+    <div class="card"><span class="tape mint"></span>
+      <h4 class="hand" style="font-size:1.35rem;margin:0">Profit &amp; Profit Margin</h4>
+      <span class="formula">Profit = Revenue − Cost</span>
+      <span class="formula">Profit Margin = Profit / Revenue</span>
+      <p>Luôn chỉ ra tác động của khoản đầu tư IT lên <b>profit</b>, không chỉ lên revenue. Ví dụ: doanh thu tăng 10% trên doanh nghiệp 100B VND (+10B VND) chỉ tạo ra <b>200M VND</b> lợi nhuận nếu margin là 2%.</p>
+    </div>
+    <div class="card"><span class="tape pink"></span>
+      <h4 class="hand" style="font-size:1.35rem;margin:0">Life-Cycle Cost (TCO)</h4>
+      <p><b>Total Cost of Ownership</b> = chi phí phát triển <b>cộng</b> chi phí vận hành, hỗ trợ và bảo trì trong toàn bộ vòng đời sản phẩm (ví dụ 1–2 năm xây dựng, 10 năm vận hành).</p>
+      <div class="note warning" data-label="⚠️ Nhớ con số này" style="margin:10px 0 0"><p style="margin:0">Sửa một defect ở giai đoạn <b>operations</b> có thể tốn gấp <b>100×</b> so với bắt lỗi ở giai đoạn <b>requirements</b>.</p></div>
+    </div>
+  </div>
+
+  <div class="card"><span class="tape sky"></span>
+    <h4 class="hand" style="font-size:1.35rem;margin:0">Cash Flow Analysis</h4>
+    <p>Theo dõi chi phí, lợi ích và net cash flow dự kiến theo từng năm để tổ chức không tài trợ quá nhiều dự án tốn tiền mặt trong cùng một năm. Từ cash flow ta tính:</p>
+    <ul>
+      <li><b>NPV</b>: giá trị hiện tại của các net cash flow tương lai trừ khoản đầu tư ban đầu; đầu tư nếu <code>NPV &gt; 0</code>.</li>
+      <li><b>ROI</b> và <b>Payback Period</b>.</li>
+    </ul>
+  </div>
+
+  <div class="note example" data-label="✏️ Quick NPV, ROI &amp; Payback check">
+    <p>Initial investment (Year 0) = <b>1,000M VND</b>. Net benefits = <b>300, 450, 550M VND</b> ở Years 1–3; discount rate = <b>10%</b>.</p>
+    <ul>
+      <li>PV of benefits = 272.7 + 371.9 + 413.2 = <b>1,057.9M VND</b></li>
+      <li>NPV = 1,057.9 − 1,000 = <b>+57.9M VND</b> &gt; 0 (đáng đầu tư)</li>
+      <li>Discounted ROI = 57.9 / 1,000 ≈ <b>5.8%</b></li>
+      <li>Undiscounted payback = 2 + (1,000 − 750)/550 ≈ <b>2.45 năm</b></li>
+    </ul>
+  </div>
+
+  <div class="card lab" id="lab-npv"><span class="tape"></span><span class="pin">📌</span>
+    <h3 style="margin-top:0">🧪 Lab 1: NPV, ROI &amp; Payback calculator</h3>
+    <p class="small">Thay số để xem kết quả cập nhật trực tiếp (đơn vị: triệu VND). Mặc định là ví dụ ở trên.</p>
+    <div class="grid2">
+      <div>
+        <label>Initial investment – Year 0 (M VND)</label><input type="number" id="npv-inv" value="1000">
+        <label>Discount rate (%)</label><input type="number" id="npv-rate" value="10" step="0.5">
+      </div>
+      <div>
+        <label>Net benefit Year 1</label><input type="number" id="npv-y1" value="300">
+        <label>Net benefit Year 2</label><input type="number" id="npv-y2" value="450">
+        <label>Net benefit Year 3</label><input type="number" id="npv-y3" value="550">
+      </div>
+    </div>
+    <div class="out" id="npv-out"></div>
+  </div>
+
+  <h3>2.2. Cost Classifications</h3>
+  <div class="tbl"><table>
+    <tr><th>Type</th><th>Meaning</th><th>IT Project Example</th></tr>
+    <tr><td><b>Tangible vs. Intangible</b></td><td>Dễ đo bằng tiền vs. khó định lượng bằng tiền</td><td>Tangible: phí tư vấn feasibility. Intangible: brand reputation, thời gian tình nguyện của nhân viên</td></tr>
+    <tr><td><b>Direct vs. Indirect</b></td><td>Gắn trực tiếp với việc tạo deliverables (PM kiểm soát) vs. overhead dùng chung được phân bổ vào dự án</td><td>Direct: lương dev full-time, server chuyên dụng. Indirect: điện, thuê văn phòng, HR dùng chung</td></tr>
+    <tr><td><b>Fixed vs. Variable</b></td><td>Không đổi theo volume vs. thay đổi theo usage/volume</td><td>Fixed: license phần mềm hằng năm. Variable: cloud compute pay-as-you-go</td></tr>
+    <tr><td><b>CapEx vs. OpEx</b></td><td>Đầu tư vốn tạo tài sản dài hạn có khấu hao vs. chi phí vận hành định kỳ</td><td>CapEx: mua server vật lý. OpEx: subscription cloud hằng tháng</td></tr>
+    <tr><td><b>Sunk Cost</b></td><td>Tiền <b>đã chi</b> và không thu hồi được. <b>Không bao giờ</b> được dùng để quyết định tiếp tục hay dừng</td><td>Đã tốn 1B VND cho một app thất bại không biện minh cho việc chi thêm để "cứu" nó</td></tr>
+  </table></div>
+
+  <h3>2.3. Learning Curve &amp; Reserves</h3>
+  <div class="grid3">
+    <div class="mini" style="background:var(--butter)"><h4>📉 Learning Curve Theory</h4><p>Khi task được lặp lại, unit cost và thời gian giảm theo quy luật dự đoán được. Đội có kinh nghiệm cần estimate effort thấp hơn đội đang học stack mới.</p></div>
+    <div class="mini" style="background:var(--sky)"><h4>🧩 Contingency Reserve</h4><p>Quỹ cho <b>"known unknowns"</b>: rủi ro nhận diện được (ví dụ turnover nhân sự điển hình 20%). Nằm <b>bên trong</b> cost baseline.</p></div>
+    <div class="mini" style="background:var(--coral)"><h4>🦢 Management Reserve</h4><p>Quỹ cho <b>"unknown unknowns"</b>: cú sốc không đoán trước (ví dụ vendor chính phá sản). Nằm <b>bên ngoài</b> cost baseline, do senior management nắm giữ.</p></div>
+  </div>
+</section>
+
+<!-- ================= PROCESSES ================= -->
+<section id="processes">
+  <h2>3. The Four Cost Management Processes</h2>
+  <div class="tbl"><table>
+    <tr><th>Process</th><th>Core Purpose</th><th>Key Outputs</th></tr>
+    <tr><td><b>1. Plan Cost Management</b></td><td>Đặt policy, độ chính xác, đơn vị đo, ngưỡng kiểm soát và định dạng báo cáo</td><td>Cost management plan</td></tr>
+    <tr><td><b>2. Estimate Costs</b></td><td>Xấp xỉ nguồn lực tài chính cần để hoàn thành dự án</td><td>Cost estimates, basis of estimates</td></tr>
+    <tr><td><b>3. Determine Budget</b></td><td>Phân bổ estimate vào các WBS item theo thời gian</td><td>Cost baseline (S-curve), funding requirements</td></tr>
+    <tr><td><b>4. Control Costs</b></td><td>Giám sát chi tiêu, dự báo final cost và quản lý thay đổi baseline</td><td>Work performance info, cost forecasts, change requests</td></tr>
+  </table></div>
+
+  <h3>3.1. Types &amp; Techniques of Cost Estimates</h3>
+  <p>Estimate càng chính xác khi dự án càng tiến triển:</p>
+  <div class="tbl"><table>
+    <tr><th>Estimate Type</th><th>Timing</th><th>Purpose</th><th>Accuracy (Schwalbe)</th></tr>
+    <tr><td><b>Rough Order of Magnitude (ROM)</b></td><td>Rất sớm (3+ năm trước)</td><td>Project selection / screening</td><td>−50% đến +100% <span class="small">(PMBOK: −25% đến +75%)</span></td></tr>
+    <tr><td><b>Budgetary</b></td><td>1–2 năm trước</td><td>Đưa tiền vào annual budget</td><td>−10% đến +25%</td></tr>
+    <tr><td><b>Definitive</b></td><td>≤ 1 năm trước</td><td>Procurement, final baseline</td><td>−5% đến +10%</td></tr>
+  </table></div>
+
+  <p>Luôn đi kèm mỗi estimate một <b>Basis of Estimates</b> (rules, assumptions, constraints, risks, method, confidence level). Bốn kỹ thuật cốt lõi tạo ra các con số đó:</p>
+  <div class="grid2">
+    <div class="mini" style="background:var(--sky)"><h4>Analogous (Top-down)</h4><p>Dùng actual cost của dự án tương tự trước đây, điều chỉnh theo khác biệt. Nhanh, rẻ, <b>kém chính xác nhất</b>.</p></div>
+    <div class="mini" style="background:var(--mint)"><h4>Bottom-up</h4><p>Estimate từng work package trong WBS rồi roll up. <b>Chính xác nhất</b> và tạo buy-in của đội, nhưng tốn thời gian.</p></div>
+    <div class="mini" style="background:var(--butter)"><h4>Parametric</h4><p>Nhân một project metric với mô hình toán đã được kiểm chứng (ví dụ cost per LOC, Function Point, <b>COCOMO</b>).</p></div>
+    <div class="mini" style="background:var(--lav)"><h4>Three-Point (PERT)</h4><p>Trung bình có trọng số của Optimistic (O), Most Likely (M), Pessimistic (P):</p><span class="formula" style="margin:4px 0">(O + 4M + P) / 6</span></div>
+  </div>
+
+  <div class="card lab"><span class="tape pink"></span>
+    <h3 style="margin-top:0">🧪 Lab 2: Three-Point (PERT) estimate</h3>
+    <div class="grid3">
+      <div><label>Optimistic (O)</label><input type="number" id="pert-o" value="80"></div>
+      <div><label>Most Likely (M)</label><input type="number" id="pert-m" value="100"></div>
+      <div><label>Pessimistic (P)</label><input type="number" id="pert-p" value="160"></div>
+    </div>
+    <div class="out" id="pert-out"></div>
+    <p class="small">Đơn vị tùy bạn chọn (triệu VND, person-days...). Công thức: (O + 4M + P) / 6.</p>
+  </div>
+
+  <div class="note warning" data-label="⚠️ Tom DeMarco: 4 nguyên nhân khiến estimate IT tệ">
+    <ol>
+      <li><b>Làm quá nhanh</b> khi requirements chưa rõ.</li>
+      <li><b>Thiếu kinh nghiệm estimating</b> và thiếu dữ liệu lịch sử.</li>
+      <li><b>Thiên kiến đánh giá thấp</b>: senior estimate theo năng lực của chính mình, quên mất junior dev và phần testing/integration.</li>
+      <li><b>Áp lực từ management</b> đòi một "con số đẹp" để thắng thầu hoặc xin duyệt.</li>
+    </ol>
+  </div>
+
+  <h3>3.2. Determining the Budget &amp; Cost Baseline (S-Curve)</h3>
+  <p>Chi phí được xếp thành từng lớp:</p>
+  <span class="formula">Work Package = Activity Estimates + Activity Reserve</span>
+  <span class="formula">Cost Baseline (BAC) = Σ Work Packages + Contingency Reserve</span>
+  <span class="formula">Total Project Budget = Cost Baseline (BAC) + Management Reserve</span>
+
+  <div class="card polaroid"><span class="tape sky"></span>
+    <h4 class="hand" style="font-size:1.35rem;margin:0 0 6px">📈 S-curve minh họa</h4>
+    <svg viewBox="0 0 640 320" width="100%" role="img" aria-label="S-curve cost baseline với funding requirements">
+      <rect x="0" y="0" width="640" height="320" fill="#fffef9"/>
+      <g stroke="#e0d7c2" stroke-dasharray="4 4"><line x1="60" y1="60" x2="610" y2="60"/><line x1="60" y1="120" x2="610" y2="120"/><line x1="60" y1="180" x2="610" y2="180"/><line x1="60" y1="240" x2="610" y2="240"/></g>
+      <line x1="60" y1="270" x2="610" y2="270" stroke="#2b2b2b" stroke-width="2"/>
+      <line x1="60" y1="270" x2="60" y2="30" stroke="#2b2b2b" stroke-width="2"/>
+      <!-- funding steps -->
+      <path d="M60 255 H190 V205 H320 V135 H450 V75 H580 V55" fill="none" stroke="#e8836f" stroke-width="3" stroke-dasharray="7 5"/>
+      <!-- S curve -->
+      <path d="M60 270 C150 268, 200 262, 260 215 C320 170, 360 120, 420 90 C480 62, 540 58, 580 58" fill="none" stroke="#2f7f62" stroke-width="4"/>
+      <text x="470" y="46" fill="#2f7f62" font-size="18">Cost baseline (S-curve)</text>
+      <text x="200" y="190" fill="#c5543f" font-size="18">Funding requirements</text>
+      <text x="62" y="292" font-size="16">Thời gian →</text>
+      <text x="8" y="40" font-size="16">Cumulative</text><text x="8" y="58" font-size="16">cost</text>
+      <text x="100" y="250" font-size="15" fill="#555">chậm lúc đầu</text>
+      <text x="290" y="150" font-size="15" fill="#555" transform="rotate(-32 290 150)">burn nhanh giữa dự án</text>
+      <text x="500" y="90" font-size="15" fill="#555">thu hẹp khi đóng</text>
+    </svg>
+    <p class="small">Chi tiêu thấp lúc đầu, tăng nhanh ở giữa, thu hẹp lúc kết thúc. <b>Funding requirements</b> tăng theo bậc thang hằng quý và luôn nằm <b>trên</b> đường chi tiêu để dự án không bao giờ hết tiền mặt.</p>
+  </div>
+  <div class="note tip" data-label="💡 Nhớ nhanh"><p style="margin:0">Cost baseline chỉ thay đổi thông qua <b>formal change control</b>.</p></div>
+</section>
+
+<!-- ================= COCOMO ================= -->
+<section id="cocomo">
+  <h2>4. Quantitative Tools: COCOMO &amp; EVM</h2>
+  <h3>4.1. COCOMO (Constructive Cost Model)</h3>
+  <p>Được <b>Barry Boehm (1981)</b> công bố dựa trên 63 dự án phần mềm. <b>Basic COCOMO</b> ước lượng effort (E, person-months), duration (D, months) và average staff (P = E/D) từ kích thước phần mềm tính bằng <b>thousands of lines of code (KLOC)</b>:</p>
+  <span class="formula">E = a × (KLOC)^b &nbsp;&nbsp;|&nbsp;&nbsp; D = c × E^d &nbsp;&nbsp;|&nbsp;&nbsp; P = E / D</span>
+
+  <div class="tbl"><table>
+    <tr><th>Mode</th><th>Characteristics</th><th>a</th><th>b</th><th>c</th><th>d</th></tr>
+    <tr><td><b>Organic</b></td><td>Nhỏ, đội có kinh nghiệm, môi trường quen thuộc (ví dụ business app đơn giản)</td><td>2.4</td><td>1.05</td><td>2.5</td><td>0.38</td></tr>
+    <tr><td><b>Semi-detached</b></td><td>Quy mô/độ phức tạp trung bình, kinh nghiệm hỗn hợp (ví dụ hệ thống transaction/DB)</td><td>3.0</td><td>1.12</td><td>2.5</td><td>0.35</td></tr>
+    <tr><td><b>Embedded</b></td><td>Ràng buộc chặt về hardware/software/vận hành (ví dụ real-time, core banking)</td><td>3.6</td><td>1.20</td><td>2.5</td><td>0.32</td></tr>
+  </table></div>
+
+  <div class="note example" data-label="✏️ Ví dụ: 32 KLOC, Organic, 30M VND/person-month">
+    <ul>
+      <li>E = 2.4 × 32^1.05 ≈ <b>91.3 PM</b></li>
+      <li>D = 2.5 × 91.3^0.38 ≈ <b>13.9 months</b></li>
+      <li>P ≈ <b>6.6 people</b></li>
+      <li>Labor cost ≈ <b>2,740M VND</b></li>
+    </ul>
+  </div>
+
+  <div class="card lab"><span class="tape mint"></span><span class="pin">📌</span>
+    <h3 style="margin-top:0">🧪 Lab 3: Basic COCOMO calculator</h3>
+    <div class="grid3">
+      <div><label>Size (KLOC)</label><input type="number" id="co-kloc" value="32" min="0.1" step="0.5"></div>
+      <div><label>Mode</label>
+        <select id="co-mode">
+          <option value="organic">Organic</option>
+          <option value="semi">Semi-detached</option>
+          <option value="embedded">Embedded</option>
+        </select></div>
+      <div><label>Cost per person-month (M VND)</label><input type="number" id="co-rate" value="30" step="1"></div>
+    </div>
+    <div class="out" id="co-out"></div>
+  </div>
+
+  <div class="grid2">
+    <div class="mini" style="background:var(--sky)"><h4>Intermediate COCOMO</h4><p>Nhân nominal effort với <b>Effort Adjustment Factor (EAF)</b> tính từ 15 cost drivers (product, hardware, personnel, project).</p></div>
+    <div class="mini" style="background:var(--lav)"><h4>COCOMO II (2000)</h4><p>Thích ứng với phát triển iterative hiện đại, dùng object points, function points hoặc LOC, cùng <b>5 scale factors</b> và <b>17 effort multipliers</b>.</p></div>
+  </div>
+</section>
+
+<!-- ================= EVM ================= -->
+<section id="evm">
+  <h3>4.2. Earned Value Management (EVM)</h3>
+  <p>Chỉ so sánh <i>actual cost</i> với <i>planned cost</i> không cho biết chi ít hơn nghĩa là <b>đang tiết kiệm</b> hay <b>đang bị chậm</b>. <b>EVM</b> tích hợp scope, time và cost qua ba giá trị cốt lõi:</p>
+  <div class="grid3">
+    <div class="mini" style="background:var(--sky)"><h4>PV – Planned Value</h4><p>Budget được duyệt cho công việc <i>được lên lịch</i> hoàn thành đến ngày báo cáo.</p></div>
+    <div class="mini" style="background:var(--coral)"><h4>AC – Actual Cost</h4><p>Tiền <i>thực tế đã chi</i> cho công việc đã thực hiện.</p></div>
+    <div class="mini" style="background:var(--mint)"><h4>EV – Earned Value</h4><p>Giá trị budget của công việc <i>thực sự hoàn thành</i>: Budget × %Complete.</p></div>
+  </div>
+
+  <div class="note tip" data-label="💡 Quy tắc vàng">
+    <p style="margin:0">Mọi variance và index đều bắt đầu từ <b>EV</b>, nên <b>variance âm</b> và <b>index &lt; 1</b> luôn báo hiệu có vấn đề.</p>
+  </div>
+
+  <div class="tbl"><table>
+    <tr><th>Metric</th><th>Formula</th><th>Interpretation</th></tr>
+    <tr><td><b>Cost Variance (CV)</b></td><td><code>EV − AC</code></td><td>&lt; 0: over budget; &gt; 0: under budget</td></tr>
+    <tr><td><b>Schedule Variance (SV)</b></td><td><code>EV − PV</code></td><td>&lt; 0: behind schedule; &gt; 0: ahead</td></tr>
+    <tr><td><b>Cost Performance Index (CPI)</b></td><td><code>EV / AC</code></td><td>&lt; 1: over budget (ví dụ 0.86 = 86¢ giá trị trên mỗi $1 chi)</td></tr>
+    <tr><td><b>Schedule Performance Index (SPI)</b></td><td><code>EV / PV</code></td><td>&lt; 1: behind schedule</td></tr>
+    <tr><td><b>Estimate at Completion (EAC)</b></td><td><code>BAC / CPI</code> (typical)<br><code>AC + (BAC − EV)</code> (one-off)<br><code>AC + (BAC − EV) / (CPI × SPI)</code> (cả hai ảnh hưởng)</td><td>Tổng cost dự báo khi kết thúc dự án</td></tr>
+    <tr><td><b>Estimate to Complete (ETC)</b></td><td><code>EAC − AC</code></td><td>Tiền mặt còn cần để hoàn thành</td></tr>
+    <tr><td><b>Variance at Completion (VAC)</b></td><td><code>BAC − EAC</code></td><td>&lt; 0: dự báo vượt budget</td></tr>
+    <tr><td><b>To-Complete Performance Index (TCPI)</b></td><td><code>(BAC − EV) / (BAC − AC)</code></td><td>Hiệu suất cần đạt ở phần việc còn lại để đạt BAC (&gt; 1 = khó hơn)</td></tr>
+  </table></div>
+
+  <div class="note example" data-label="✏️ Full EVM check ở Month 5 (BAC = 1,200M VND, 12 months)">
+    <p>Cho <b>PV = 420</b>, <b>EV = 370</b>, <b>AC = 430</b>:</p>
+    <ul>
+      <li>CV = 370 − 430 = <b>−60M</b>; CPI = 370/430 ≈ <b>0.860</b> (over budget)</li>
+      <li>SV = 370 − 420 = <b>−50M</b>; SPI = 370/420 ≈ <b>0.881</b> (behind schedule)</li>
+      <li>EAC = 1,200 / 0.860 ≈ <b>1,394.6M</b>; ETC = 1,394.6 − 430 = <b>964.6M</b>; VAC ≈ <b>−194.6M</b></li>
+      <li>TCPI<sub>BAC</sub> = (1,200 − 370)/(1,200 − 430) ≈ <b>1.078</b>: phải tăng hiệu suất từ 0.86 lên 1.08 mới đạt BAC!</li>
+      <li>Estimated duration ≈ 12 / 0.881 ≈ <b>13.6 months</b></li>
+    </ul>
+  </div>
+
+  <div class="card lab"><span class="tape"></span><span class="pin">📌</span>
+    <h3 style="margin-top:0">🧪 Lab 4: EVM dashboard</h3>
+    <p class="small">Đơn vị: triệu VND. Mặc định là ví dụ Month 5 ở trên.</p>
+    <div class="grid3">
+      <div><label>BAC</label><input type="number" id="ev-bac" value="1200"></div>
+      <div><label>Total duration (months)</label><input type="number" id="ev-dur" value="12"></div>
+      <div><label>PV</label><input type="number" id="ev-pv" value="420"></div>
+      <div><label>EV</label><input type="number" id="ev-ev" value="370"></div>
+      <div><label>AC</label><input type="number" id="ev-ac" value="430"></div>
+    </div>
+    <div class="out" id="ev-out"></div>
+    <p class="small" id="ev-eac-note"></p>
+  </div>
+
+  <div class="note info" data-label="🛰️ Early-warning system">
+    <p style="margin:0">Một nghiên cứu cổ điển của quốc phòng Hoa Kỳ trên hơn 700 dự án cho thấy khi dự án vượt khoảng <b>20% completion</b>, một <b>CPI</b> kém hiếm khi tự phục hồi. Vì vậy EVM là hệ thống cảnh báo sớm không thể thiếu.</p>
+  </div>
+</section>
+
+<!-- ================= MODERN ================= -->
+<section id="modern">
+  <h2>5. Modern Cost Management Contexts</h2>
+
+  <div class="grid2">
+    <div class="card"><span class="tape sky"></span>
+      <h3 style="margin-top:0">📐 Functional Sizing</h3>
+      <p>Dùng để estimate sớm, khi chưa có code.</p>
+      <ul>
+        <li><b>Function Points (IFPUG / ISO 20926):</b> đo phần mềm qua external inputs, outputs, inquiries, internal logical files và external interface files, có trọng số theo độ phức tạp.</li>
+        <li><b>Use Case Points (Karner, 1993):</b> đếm actors và use cases có trọng số, điều chỉnh theo technical/environmental factors (~20 giờ/point).</li>
+      </ul>
+      <div class="note info" data-label="🇻🇳 Quy định khu vực công Việt Nam" style="transform:none">
+        <p style="margin:0">Use Case Points là nền tảng của quy định chi phí CNTT khu vực công: <b>Decree 73/2019/NĐ-CP</b> (sửa đổi bởi <b>Decree 82/2024/NĐ-CP</b>) và <b>Circular 04/2020/TT-BTTTT</b>.</p>
+      </div>
+    </div>
+    <div class="card"><span class="tape pink"></span>
+      <h3 style="margin-top:0">☁️ Cloud Cost Management (FinOps)</h3>
+      <p>Cloud chuyển CapEx sang OpEx theo usage, kéo theo nguy cơ hóa đơn "phình" do idle test servers, instance quá lớn, egress traffic hoặc AI API tokens.</p>
+      <p><b>FinOps</b> chạy vòng lặp liên tục: <b>Inform → Optimize → Operate</b>.</p>
+      <ul>
+        <li>Tag mọi resource theo project/owner.</li>
+        <li>Đặt budget alerts.</li>
+        <li>Auto-shutdown môi trường non-prod ngoài giờ làm việc.</li>
+        <li>Theo dõi unit cost (cost per transaction / active user).</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card"><span class="tape mint"></span>
+    <h3 style="margin-top:0">🏃 Agile Costing</h3>
+    <p>Team size cố định nên <b>cost per sprint gần như không đổi</b>. Chia story points của backlog cho average velocity để ra số sprint, rồi nhân với sprint cost. Theo dõi tiến độ bằng <b>burn-up chart</b>.</p>
+    <div class="note example" data-label="✏️ Ví dụ" style="transform:none">
+      <p style="margin:0">7 devs × 10 days × 2M/day = <b>140M/sprint</b>; 420 pts ÷ 35 pts/sprint = <b>12 sprints</b> = <b>1,680M VND</b>, tức <b>4M VND/point</b>.</p>
+    </div>
+    <div class="lab">
+      <h3>🧪 Lab 5: Agile cost calculator</h3>
+      <div class="grid3">
+        <div><label>Số developers</label><input type="number" id="ag-dev" value="7"></div>
+        <div><label>Ngày/sprint</label><input type="number" id="ag-days" value="10"></div>
+        <div><label>Cost/dev/day (M VND)</label><input type="number" id="ag-rate" value="2" step="0.1"></div>
+        <div><label>Backlog (story points)</label><input type="number" id="ag-pts" value="420"></div>
+        <div><label>Average velocity (pts/sprint)</label><input type="number" id="ag-vel" value="35"></div>
+      </div>
+      <div class="out" id="ag-out"></div>
+    </div>
+  </div>
+
+  <div class="note tip" data-label="🤖 AI in Cost Management">
+    <p style="margin:0">Mô hình ML huấn luyện trên dự án lịch sử có thể đánh dấu estimate bất thường và dự báo overrun sớm hơn EVM đơn thuần. Đồng thời, công cụ AI coding làm thay đổi năng suất (cần <b>recalibrate COCOMO</b>) và đưa thêm chi phí <b>API token</b> vào budget.</p>
+  </div>
+</section>
+
+<!-- ================= SOURCES ================= -->
+<section id="sources">
+  <details open>
+    <summary>📚 Sources and scope</summary>
+    <ul>
+      <li><b>Primary source:</b> <code>05. Quản trị chi phí dự án.pdf</code> (28 trang, lecture notes tiếng Việt cho IT Project Management Chapter 4), dựa trên Phạm Ngọc Hùng &amp; Trần Hoàng Việt 2022, Schwalbe 2019, PMBOK 6th ed., Boehm 1981/2000, Fleming &amp; Koppelman 2010 và FinOps Foundation.</li>
+      <li><b>Additional sources:</b> không có. Không thực hiện web search ngoài.</li>
+      <li><b>Limitations:</b> Theo cấu trúc learning notes, phần quiz trắc nghiệm, đề tự luận và bài tập thực hành cuối chương của PDF được lược bỏ.</li>
+    </ul>
+  </details>
+</section>
+
+    <nav class="chapter-footer-nav" aria-label="Điều hướng chương">
+      <a class="nav-card" href="chapter_5_project_time_management.html"><span class="label">← Chương trước</span><strong>Chapter 05: Project Time Management</strong></a>
+      <a class="nav-card right" href="chapter_7_project_quality_management.html"><span class="label">Chương tiếp theo →</span><strong>Chapter 07: Project Quality Management</strong></a>
+    </nav>
+  </main>
+
+  <button class="to-top" id="toTopBtn" type="button" title="Lên đầu trang" aria-label="Lên đầu trang">↑</button>
+
+  <footer class="footer-note">
+    IT-PM — Project Management for IT • Scrapbook Study Guide (Việt hóa giữ thuật ngữ chuyên ngành)
+  </footer>
+<script>
+(function(){
+  var $ = function(id){return document.getElementById(id)};
+  var num = function(id){var v=parseFloat($(id).value); return isNaN(v)?0:v};
+  var f1 = function(x){return isFinite(x)? x.toLocaleString('en-US',{minimumFractionDigits:1,maximumFractionDigits:1}) : '—'};
+  var f3 = function(x){return isFinite(x)? x.toFixed(3) : '—'};
+  var f0 = function(x){return isFinite(x)? x.toLocaleString('en-US',{maximumFractionDigits:0}) : '—'};
+  var cell = function(cls,label,val){return '<div class="'+cls+'">'+label+'<b>'+val+'</b></div>'};
+
+  function npv(){
+    var inv=num('npv-inv'), r=num('npv-rate')/100;
+    var b=[num('npv-y1'),num('npv-y2'),num('npv-y3')];
+    var pv=0, pvs=[];
+    for(var i=0;i<3;i++){var p=b[i]/Math.pow(1+r,i+1); pvs.push(p); pv+=p;}
+    var n=pv-inv, roi=inv? n/inv*100 : NaN;
+    var cum=0, pay='> 3 năm';
+    for(var j=0;j<3;j++){
+      if(cum+b[j]>=inv){ pay=(j+(b[j]? (inv-cum)/b[j]:0)).toFixed(2)+' năm'; break; }
+      cum+=b[j];
+    }
+    $('npv-out').innerHTML =
+      cell('neu','PV of benefits (M)',f1(pv)) +
+      cell(n>=0?'good':'bad','NPV (M)',(n>=0?'+':'')+f1(n)) +
+      cell(roi>=0?'good':'bad','Discounted ROI',f1(roi)+'%') +
+      cell('neu','Undiscounted payback',pay) +
+      cell('neu','Quyết định', n>0?'Đáng đầu tư':'Không nên đầu tư');
+  }
+
+  function pert(){
+    var o=num('pert-o'), m=num('pert-m'), p=num('pert-p');
+    var e=(o+4*m+p)/6, sd=(p-o)/6;
+    $('pert-out').innerHTML =
+      cell('good','Expected (O+4M+P)/6',f1(e)) +
+      cell('neu','Std. deviation (P−O)/6',f1(sd)) +
+      cell('neu','Simple average',f1((o+m+p)/3));
+  }
+
+  var COCO={organic:[2.4,1.05,2.5,0.38], semi:[3.0,1.12,2.5,0.35], embedded:[3.6,1.20,2.5,0.32]};
+  function cocomo(){
+    var k=num('co-kloc'), rate=num('co-rate'), c=COCO[$('co-mode').value];
+    var E=c[0]*Math.pow(k,c[1]), D=c[2]*Math.pow(E,c[3]), P=D? E/D : NaN;
+    $('co-out').innerHTML =
+      cell('neu','Effort E (person-months)',f1(E)) +
+      cell('neu','Duration D (months)',f1(D)) +
+      cell('neu','Avg. staff P (people)',f1(P)) +
+      cell('good','Labor cost (M VND)',f0(E*rate));
+  }
+
+  function evm(){
+    var bac=num('ev-bac'), dur=num('ev-dur'), pv=num('ev-pv'), ev=num('ev-ev'), ac=num('ev-ac');
+    var cv=ev-ac, sv=ev-pv, cpi=ac? ev/ac : NaN, spi=pv? ev/pv : NaN;
+    var eac=bac/cpi, eacOne=ac+(bac-ev), eacBoth=ac+(bac-ev)/(cpi*spi);
+    var etc=eac-ac, vac=bac-eac, tcpi=(bac-ac)? (bac-ev)/(bac-ac) : NaN;
+    var est=dur/spi;
+    $('ev-out').innerHTML =
+      cell(cv<0?'bad':'good','CV (EV − AC)',f1(cv)) +
+      cell(sv<0?'bad':'good','SV (EV − PV)',f1(sv)) +
+      cell(cpi<1?'bad':'good','CPI (EV / AC)',f3(cpi)) +
+      cell(spi<1?'bad':'good','SPI (EV / PV)',f3(spi)) +
+      cell('neu','EAC = BAC / CPI',f1(eac)) +
+      cell('neu','ETC = EAC − AC',f1(etc)) +
+      cell(vac<0?'bad':'good','VAC = BAC − EAC',f1(vac)) +
+      cell(tcpi>1?'bad':'good','TCPI (BAC)',f3(tcpi)) +
+      cell('neu','Est. duration (months)',f1(est));
+    $('ev-eac-note').innerHTML = 'Các biến thể EAC khác: one-off = <b>'+f1(eacOne)+'</b>; cả CPI và SPI ảnh hưởng = <b>'+f1(eacBoth)+'</b> (triệu VND). Giá trị trong ô EAC/ETC/VAC dùng công thức typical BAC / CPI.';
+  }
+
+  function agile(){
+    var dev=num('ag-dev'), days=num('ag-days'), rate=num('ag-rate'), pts=num('ag-pts'), vel=num('ag-vel');
+    var sc=dev*days*rate, sprints=vel? Math.ceil(pts/vel) : NaN, total=sc*sprints, ppt=pts? total/pts : NaN;
+    $('ag-out').innerHTML =
+      cell('neu','Cost per sprint (M)',f0(sc)) +
+      cell('neu','Số sprints',isFinite(sprints)? sprints : '—') +
+      cell('good','Total cost (M VND)',f0(total)) +
+      cell('neu','Cost per point (M)',f1(ppt));
+  }
+
+  var groups={npv:['npv-inv','npv-rate','npv-y1','npv-y2','npv-y3'], pert:['pert-o','pert-m','pert-p'],
+    co:['co-kloc','co-mode','co-rate'], ev:['ev-bac','ev-dur','ev-pv','ev-ev','ev-ac'], ag:['ag-dev','ag-days','ag-rate','ag-pts','ag-vel']};
+  var fns={npv:npv,pert:pert,co:cocomo,ev:evm,ag:agile};
+  Object.keys(groups).forEach(function(g){
+    groups[g].forEach(function(id){
+      var el=$(id); el.addEventListener('input',fns[g]); el.addEventListener('change',fns[g]);
+    });
+    fns[g]();
+  });
+})();
+
+    (function () {
+      const ITPM_STORAGE_KEY = "scrapbook_itpm_9ch_progress_v1";
+      function loadProgress() {
+        try { return JSON.parse(localStorage.getItem(ITPM_STORAGE_KEY) || "{}"); }
+        catch { return {}; }
+      }
+      function saveProgress(obj) {
+        try { localStorage.setItem(ITPM_STORAGE_KEY, JSON.stringify(obj)); }
+        catch {}
+      }
+      function initItpmChrome() {
+        const chk = document.getElementById("chapterDoneChk");
+        const lbl = document.getElementById("doneToggleLabel");
+        const chId = document.body.dataset.chapterId;
+        if (chk && chId) {
+          const syncUI = (val) => {
+            chk.checked = val;
+            if (lbl) lbl.classList.toggle("checked", val);
+            const txt = document.getElementById("chapterDoneText");
+            if (txt) txt.textContent = val ? "Đã đọc xong" : "Đánh dấu đã đọc";
+          };
+          syncUI(Boolean(loadProgress()[chId]));
+          chk.addEventListener("change", (e) => {
+            const s = loadProgress();
+            s[chId] = e.target.checked;
+            saveProgress(s);
+            syncUI(e.target.checked);
+          });
+        }
+        const bar = document.getElementById("scrollProgressBar");
+        const topBtn = document.getElementById("toTopBtn");
+        const onScroll = () => {
+          const doc = document.documentElement;
+          const max = doc.scrollHeight - doc.clientHeight;
+          const pct = max > 0 ? (window.scrollY / max) * 100 : 0;
+          if (bar) bar.style.width = Math.min(100, Math.max(0, pct)) + "%";
+          if (topBtn) topBtn.classList.toggle("show", window.scrollY > 360);
+        };
+        window.addEventListener("scroll", onScroll, { passive: true });
+        onScroll();
+        if (topBtn) topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+        const ribbon = document.querySelector(".ribbon");
+        if (ribbon) {
+          const setH = () => document.documentElement.style.setProperty("--ribbon-h", ribbon.offsetHeight + "px");
+          setH();
+          window.addEventListener("resize", setH);
+        }
+        const pills = Array.from(document.querySelectorAll(".toc-pill"));
+        const sections = pills.map((p) => document.querySelector(p.getAttribute("href"))).filter(Boolean);
+        if ("IntersectionObserver" in window && sections.length) {
+          const io = new IntersectionObserver((entries) => {
+            const visible = entries.filter((e) => e.isIntersecting)
+              .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+            if (!visible.length) return;
+            const id = "#" + visible[0].target.id;
+            pills.forEach((p) => p.classList.toggle("active", p.getAttribute("href") === id));
+          }, { rootMargin: "-130px 0px -65% 0px", threshold: 0.01 });
+          sections.forEach((s) => io.observe(s));
+        }
+      }
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initItpmChrome);
+      else initItpmChrome();
+    })();
+
+  </script>
+</body>
+</html>

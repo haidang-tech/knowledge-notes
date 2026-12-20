@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 05: Project Time Management — IT-PM Study Scrapbook</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Patrick+Hand&display=swap" rel="stylesheet" />
+  <style>
+
+:root {
+  --paper-bg: #fbf8f1;
+  --paper-card: #fffdf8;
+  --ink: #2b2b2b;
+  --ink-muted: #5a564c;
+  --grid-line: rgba(120, 110, 90, 0.14);
+  --yellow: #fff3b0;
+  --mint: #d8f3dc;
+  --coral: #ffd6d6;
+  --sky: #d6ecfa;
+  --lavender: #e9d8fd;
+  --tape-yellow: rgba(255, 224, 130, 0.72);
+  --tape-mint: rgba(168, 224, 185, 0.72);
+  --tape-coral: rgba(255, 179, 179, 0.72);
+  --tape-sky: rgba(160, 210, 245, 0.72);
+  --accent-red: #c0392b;
+  --accent-blue: #1d5b8c;
+  --accent-green: #2d6a4f;
+  --shadow: 0 4px 14px rgba(43, 43, 43, 0.08);
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  padding: 0;
+  color: var(--ink);
+  font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+  line-height: 1.65;
+  background-color: var(--paper-bg);
+  background-image:
+    radial-gradient(var(--grid-line) 1.2px, transparent 1.2px);
+  background-size: 22px 22px;
+}
+
+h1, h2, h3, .hand {
+  font-family: 'Patrick Hand', 'Be Vietnam Pro', cursive, sans-serif;
+  letter-spacing: 0.01em;
+}
+
+/* Sticky Ribbon Navigation */
+.toc-ribbon {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(251, 248, 241, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 2px dashed rgba(90, 86, 76, 0.35);
+  padding: 10px 16px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+.toc-ribbon a {
+  text-decoration: none;
+  color: var(--ink);
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--paper-card);
+  border: 1.5px solid rgba(43, 43, 43, 0.2);
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+.toc-ribbon a:hover {
+  background: var(--yellow);
+  transform: translateY(-1px);
+}
+
+.container {
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: 28px 18px 80px;
+}
+
+/* Hero Header */
+.hero {
+  position: relative;
+  background: var(--paper-card);
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  padding: 32px 28px;
+  box-shadow: 6px 6px 0 rgba(43, 43, 43, 0.12);
+  margin-bottom: 36px;
+  transform: rotate(-0.4deg);
+  transition: transform 0.2s ease;
+}
+.hero:hover { transform: rotate(0deg); }
+.hero h1 {
+  font-size: clamp(2rem, 4vw, 2.9rem);
+  margin: 0 0 8px;
+  line-height: 1.15;
+}
+.hero-tag {
+  display: inline-block;
+  background: var(--sky);
+  border: 1.5px solid var(--ink);
+  padding: 3px 12px;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+/* Washi Tape */
+.tape {
+  position: absolute;
+  width: 110px;
+  height: 24px;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-2.5deg);
+  background: var(--tape-yellow);
+  border-left: 2px dashed rgba(43,43,43,0.12);
+  border-right: 2px dashed rgba(43,43,43,0.12);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+  pointer-events: none;
+}
+.tape.mint { background: var(--tape-mint); transform: translateX(-50%) rotate(2deg); }
+.tape.coral { background: var(--tape-coral); transform: translateX(-50%) rotate(-1.5deg); }
+.tape.sky { background: var(--tape-sky); transform: translateX(-50%) rotate(1.8deg); }
+
+/* Scrapbook Section Card */
+.section-card {
+  position: relative;
+  background: var(--paper-card);
+  border: 1.8px solid rgba(43, 43, 43, 0.78);
+  border-radius: 10px;
+  padding: 26px 24px;
+  margin-bottom: 34px;
+  box-shadow: var(--shadow);
+}
+.section-card h2 {
+  font-size: 1.9rem;
+  margin: 0 0 14px;
+  padding-bottom: 6px;
+  border-bottom: 2px dashed rgba(43, 43, 43, 0.22);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.section-card h3 {
+  font-size: 1.4rem;
+  margin: 22px 0 8px;
+  color: var(--accent-blue);
+}
+
+/* Sticky Note Callouts */
+.sticky {
+  position: relative;
+  padding: 16px 18px;
+  border-radius: 4px 12px 4px 12px;
+  margin: 18px 0;
+  box-shadow: 3px 4px 10px rgba(0,0,0,0.08);
+  border-left: 5px solid rgba(43,43,43,0.3);
+  transform: rotate(-0.5deg);
+  transition: transform 0.18s ease;
+}
+.sticky:hover { transform: rotate(0deg); }
+.sticky.abstract { background: var(--sky); border-left-color: var(--accent-blue); }
+.sticky.warning { background: var(--coral); border-left-color: var(--accent-red); }
+.sticky.example { background: var(--mint); border-left-color: var(--accent-green); }
+.sticky.tip { background: var(--yellow); border-left-color: #b7791f; }
+.sticky.note { background: var(--lavender); border-left-color: #6b46c1; }
+.sticky-title {
+  font-family: 'Patrick Hand', cursive;
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+  display: block;
+}
+
+/* Tables */
+.table-wrap {
+  overflow-x: auto;
+  margin: 16px 0;
+  border: 1.5px solid var(--ink);
+  border-radius: 8px;
+  background: #fff;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+th, td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid rgba(43, 43, 43, 0.15);
+}
+th {
+  background: var(--yellow);
+  font-family: 'Patrick Hand', cursive;
+  font-size: 1.1rem;
+  letter-spacing: 0.02em;
+}
+tr:last-child td { border-bottom: none; }
+tr.crit-row { background: rgba(255, 214, 214, 0.45); font-weight: 600; }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* Grid cards */
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+  margin: 16px 0;
+}
+.mini-card {
+  background: #fff;
+  border: 1.5px dashed rgba(43, 43, 43, 0.45);
+  border-radius: 8px;
+  padding: 14px 16px;
+}
+
+/* Interactive Lab */
+.lab-card {
+  background: #fffdf4;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  padding: 18px 20px;
+  margin: 20px 0;
+  box-shadow: 4px 4px 0 rgba(43, 43, 43, 0.1);
+}
+.lab-card h4 {
+  margin: 0 0 12px;
+  font-family: 'Patrick Hand', cursive;
+  font-size: 1.35rem;
+  color: var(--accent-green);
+}
+.lab-inputs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.lab-field label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+  color: var(--ink-muted);
+}
+.lab-field input {
+  width: 100%;
+  padding: 7px 10px;
+  border: 1.5px solid var(--ink);
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  background: #fff;
+}
+.lab-output {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 12px;
+  background: var(--mint);
+  border-radius: 8px;
+  border: 1.5px dashed var(--accent-green);
+}
+.metric-pill {
+  background: #fff;
+  border: 1px solid rgba(43, 43, 43, 0.25);
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+.metric-pill strong {
+  font-size: 1.05rem;
+  color: var(--accent-blue);
+}
+
+/* Formula Box */
+.formula {
+  background: #f5f2e9;
+  border: 1.5px dashed var(--ink);
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-family: 'Courier New', monospace;
+  font-weight: 700;
+  text-align: center;
+  margin: 12px 0;
+  overflow-x: auto;
+}
+
+/* SVG Diagram Container */
+.diagram-box {
+  background: #fff;
+  border: 1.8px solid rgba(43, 43, 43, 0.35);
+  border-radius: 8px;
+  padding: 14px;
+  overflow-x: auto;
+  margin: 16px 0;
+  text-align: center;
+}
+.diagram-box svg {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Collapsible */
+details {
+  background: #fff;
+  border: 1.5px solid rgba(43, 43, 43, 0.3);
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin: 12px 0;
+}
+summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-family: 'Patrick Hand', cursive;
+  font-size: 1.15rem;
+}
+
+.badge-crit {
+  display: inline-block;
+  background: var(--coral);
+  color: var(--accent-red);
+  border: 1px solid var(--accent-red);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: 4px;
+}
+
+footer {
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+  margin-top: 24px;
+}
+  
+
+/* ===== Unified chapter chrome (IT-PM) ===== */
+.ribbon {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(251, 248, 241, 0.95);
+  backdrop-filter: blur(8px);
+  border-bottom: 1.5px dashed #d5cab8;
+  padding: 0.5rem 1rem;
+}
+.ribbon-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+.ribbon-left { display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap; }
+.back-home {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1rem;
+  text-decoration: none;
+  color: var(--ink, #2b2b2b);
+  background: var(--butter, #fff3b0);
+  border: 1px solid #e2cc6f;
+  padding: 0.18rem 0.7rem;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.back-home:hover { transform: translateY(-1px); box-shadow: 0 3px 6px rgba(0, 0, 0, 0.08); }
+.ribbon-brand {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.15rem;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--ink, #2b2b2b);
+}
+.ribbon-brand .dot-badge {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent-dot, #3f9c6d);
+  display: inline-block;
+  box-shadow: inset -1.5px -1.5px 0 rgba(0, 0, 0, 0.18);
+}
+.ribbon-right { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+.nav-mini {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 0.95rem;
+  text-decoration: none;
+  color: var(--ink-muted, #5a554c);
+  background: var(--paper-card, #fffdf9);
+  border: 1px solid var(--line, #ddd5c4);
+  padding: 0.16rem 0.6rem;
+  border-radius: 999px;
+  transition: all 0.18s ease;
+  white-space: nowrap;
+}
+.nav-mini:hover { color: var(--ink, #2b2b2b); border-color: var(--ink, #2b2b2b); }
+.done-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink-muted, #5a554c);
+  cursor: pointer;
+  background: var(--paper-card, #fffdf9);
+  border: 1px solid var(--line, #ddd5c4);
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  user-select: none;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.done-toggle.checked {
+  background: var(--ch-color, #d8f3dc);
+  border-color: var(--ch-color-dark, #1f6b4a);
+  color: var(--ch-color-dark, #1f6b4a);
+}
+.done-toggle input { accent-color: var(--accent-dot, #3f9c6d); cursor: pointer; }
+.scroll-progress-wrap {
+  position: absolute;
+  left: 0;
+  bottom: -1.5px;
+  width: 100%;
+  height: 3px;
+  background: transparent;
+  pointer-events: none;
+}
+.scroll-progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #7ec8a0, #5b9bd5, #d9825c);
+  transition: width 0.08s linear;
+}
+
+.toc-bar {
+  position: sticky;
+  top: var(--ribbon-h, 52px);
+  z-index: 90;
+  background: rgba(255, 253, 249, 0.92);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid rgba(221, 213, 196, 0.75);
+}
+.toc-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0.42rem 1.2rem;
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  gap: 0.38rem;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  white-space: nowrap;
+}
+.toc-pill {
+  flex-shrink: 0;
+  text-decoration: none;
+  font-family: "Be Vietnam Pro", system-ui, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-muted, #5a554c);
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  transition: all 0.18s;
+  white-space: nowrap;
+}
+.toc-pill:hover { color: var(--ink, #2b2b2b); background: #f4efe6; }
+.toc-pill.active {
+  color: var(--ink, #2b2b2b);
+  background: var(--ch-color, #fef0b3);
+  border-color: rgba(43, 43, 43, 0.16);
+}
+.toc-inner .btn-print { margin-left: auto; flex-shrink: 0; }
+
+section[id] { scroll-margin-top: 120px; }
+
+/* Bottom chapter nav (2 colored cards) */
+.chapter-footer-nav {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-top: 2.2rem;
+  padding-top: 1.4rem;
+  border-top: 1.5px dashed var(--line, #ddd5c4);
+}
+.nav-card {
+  text-decoration: none;
+  color: var(--ink, #2b2b2b);
+  background: var(--butter, #fff3b0);
+  border: 1.5px solid #e2cc6f;
+  border-radius: 8px;
+  padding: 0.85rem 1.1rem;
+  box-shadow: 0 4px 12px rgba(43, 39, 32, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+.nav-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 22px rgba(43, 39, 32, 0.13);
+  border-color: rgba(43, 43, 43, 0.35);
+}
+.nav-card.right {
+  text-align: right;
+  background: var(--ch-color, #d8f3dc);
+  border-color: rgba(43, 43, 43, 0.18);
+  color: var(--ch-color-dark, #1f6b4a);
+}
+.nav-card .label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--ink-muted, #5a554c);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.nav-card strong {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.2rem;
+  font-weight: 400;
+  margin-top: 0.1rem;
+}
+
+footer.footer-note {
+  text-align: center;
+  padding: 1.4rem 1rem 2rem;
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.02rem;
+  color: var(--ink-muted, #5a554c);
+  border-top: 1.5px dashed var(--line, #ddd5c4);
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+.to-top {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1.5px solid #c7ba9f;
+  background: var(--butter, #fff3b0);
+  color: var(--ink, #2b2b2b);
+  font-size: 1.15rem;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(43, 39, 32, 0.08);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+  z-index: 95;
+}
+.to-top.show { opacity: 1; pointer-events: auto; }
+.to-top:hover { transform: translateY(-3px); }
+
+@media (max-width: 640px) {
+  .chapter-footer-nav { grid-template-columns: 1fr; }
+  .nav-card.right { text-align: left; }
+  .ribbon { padding: 0.45rem 0.7rem; }
+  .toc-inner { padding: 0.4rem 0.7rem; }
+}
+
+@media print {
+  .ribbon, .toc-bar, .to-top, .chapter-footer-nav { display: none !important; }
+}
+
+/* IT-PM chapter accent override */
+:root {
+  --ch-color: #cdeedd;
+  --ch-color-dark: #1f6b4a;
+  --ch-tape: #ffe3c8;
+  --accent-dot: #3f9c6d;
+}
+
+  </style>
+</head>
+<body data-chapter-id="ch5">
+
+    <nav class="ribbon" aria-label="Điều hướng chương học">
+    <div class="ribbon-inner">
+      <div class="ribbon-left">
+        <a class="back-home" href="../index.html">← Mục lục</a>
+        <div class="ribbon-brand">
+          <span class="dot-badge" aria-hidden="true"></span>
+          <span>Chapter 05 • Project Time Management</span>
+        </div>
+      </div>
+      <div class="ribbon-right">
+        <a class="nav-mini" href="chapter_4-project-scope-management-scrapbook.html">← Ch 04</a><a class="nav-mini" href="chapter_6_project_cost_management.html">Ch 06 →</a>
+        <label class="done-toggle" id="doneToggleLabel">
+          <input type="checkbox" id="chapterDoneChk" />
+          <span id="chapterDoneText">Đánh dấu đã đọc</span>
+        </label>
+      </div>
+    </div>
+    <div class="scroll-progress-wrap"><div class="scroll-progress-bar" id="scrollProgressBar"></div></div>
+  </nav>
+
+  <nav class="toc-bar" aria-label="Mục lục nhanh chương">
+    <div class="toc-inner">
+        <a class="toc-pill" href="#overview">Tổng quan</a>
+        <a class="toc-pill" href="#big-picture">1. Bức tranh lớn</a>
+        <a class="toc-pill" href="#fundamentals">2. Khái niệm cốt lõi</a>
+        <a class="toc-pill" href="#processes">3. 7 Quy trình</a>
+        <a class="toc-pill" href="#cpm">4. Gantt, CPM & Crashing</a>
+        <a class="toc-pill" href="#control">5. Control & Tools</a>
+        <a class="toc-pill" href="#agile">6. Agile & Kanban</a>
+    </div>
+  </nav>
+
+  <main class="container" id="top">
+
+    <!-- HERO -->
+    <header class="hero" id="overview">
+      <div class="tape"></div>
+      <span class="hero-tag">IT Project Management • Scrapbook Study Guide (Việt hóa)</span>
+      <h1>Chapter 5: Project Time Management</h1>
+      <p style="margin: 0; color: var(--ink-muted);">
+        Sổ tay tương tác về cách xây dựng <strong>project schedule</strong> thực tế, xác định <strong>critical path</strong>, tối ưu hóa nguồn lực và kiểm soát tiến độ theo cả hướng truyền thống lẫn <strong>Agile</strong>.
+      </p>
+
+      <div class="sticky abstract">
+        <span class="sticky-title">📌 Chapter Overview — Tổng quan chương</span>
+        <p style="margin: 4px 0;"><strong>Câu hỏi trung tâm:</strong> Làm sao xây dựng một <em>project schedule</em> khả thi, tìm ra các đầu việc thực sự quyết định ngày hoàn thành, và giữ dự án đúng tiến độ khi có sự cố chậm trễ?</p>
+        <p style="margin: 4px 0;"><strong>Kiến thức nền tảng:</strong> Đã biết cách xác định <em>deliverables</em> và phân rã thành <em>work packages</em> bằng <strong>WBS</strong> và <strong>WBS Dictionary</strong> từ Chapter 4.</p>
+        <p style="margin: 6px 0 4px;"><strong>Mục tiêu sau chương:</strong></p>
+        <ul style="margin: 0; padding-left: 20px;">
+          <li>Giải thích <strong>Project Time Management</strong>, phân biệt <strong>effort</strong> vs. <strong>duration</strong>, và <strong>activities</strong> vs. <strong>milestones</strong>.</li>
+          <li>Nắm vững <strong>7 schedule management processes</strong> từ lập kế hoạch đến giám sát và kiểm soát.</li>
+          <li>Phân loại <em>dependencies</em>, mô hình hóa 4 mối quan hệ logic (<strong>FS, SS, FF, SF</strong>) trên sơ đồ <strong>Activity-on-Node (AON)</strong>, cùng <strong>leads</strong> và <strong>lags</strong>.</li>
+          <li>Ước lượng nguồn lực & thời lượng bằng <em>analogous, parametric, bottom-up, three-point, PERT</em> — nhận diện các bẫy hành vi: <strong>Parkinson's Law</strong>, <strong>Student Syndrome</strong>, <strong>multitasking</strong>, và <strong>Brooks's Law</strong>.</li>
+          <li>Thực hiện <strong>CPM</strong> (<em>forward/backward pass</em>) tìm <strong>ES, EF, LS, LF</strong>, <em>total/free float</em>, <em>crashing</em> tối ưu, <strong>Critical Chain</strong> và <strong>resource leveling</strong>.</li>
+          <li>Theo dõi tiến độ bằng <strong>Gantt charts</strong>, chỉ số <em>SV/SPI</em>, phần mềm quản lý, và dự báo kiểu <strong>Agile</strong> (<strong>velocity, burndown charts, Little's Law</strong>).</li>
+        </ul>
+      </div>
+    </header>
+
+    <!-- SECTION 1 -->
+    <section class="section-card" id="big-picture">
+      <div class="tape mint"></div>
+      <h2>1. The Big Picture — Bức tranh lớn</h2>
+      <p>
+        Gặp gỡ <strong>Ms. Thu</strong>, một <em>project manager</em> tại công ty tư vấn phần mềm vừa ký hợp đồng 9 tháng xây dựng hệ thống đăng ký học phần trực tuyến cho một trường đại học. Hệ thống <strong>bắt buộc phải go-live trước ngày 1/5</strong> để sinh viên đăng ký học kỳ mới, kèm điều khoản phạt nặng nếu trễ và thưởng nếu bàn giao đúng hạn. Lập lịch và vẽ sơ đồ mạng hóa ra chỉ là phần dễ; giữ dự án chạy đúng đường ray mới là phần khó khi nhân sự phía trường nghỉ phép đột xuất làm dời lịch ký duyệt, còn <em>lead developer</em> thì nghỉ việc để lại mã nguồn tích hợp không có tài liệu.
+      </p>
+
+      <div class="diagram-box" aria-label="7 Schedule Management Processes">
+        <svg viewBox="0 0 920 110" width="920" height="110">
+          <defs>
+            <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+              <path d="M0,0 L0,6 L9,3 z" fill="#2b2b2b" />
+            </marker>
+          </defs>
+          <!-- Boxes -->
+          <rect x="8" y="20" width="112" height="66" rx="8" fill="#d6ecfa" stroke="#2b2b2b" stroke-width="2"/>
+          <text x="64" y="47" text-anchor="middle" font-size="12" font-weight="700">1. Plan Schedule</text>
+          <text x="64" y="65" text-anchor="middle" font-size="12">Management</text>
+
+          <line x1="120" y1="53" x2="136" y2="53" stroke="#2b2b2b" stroke-width="2" marker-end="url(#arrow)"/>
+
+          <rect x="140" y="20" width="112" height="66" rx="8" fill="#fff3b0" stroke="#2b2b2b" stroke-width="2"/>
+          <text x="196" y="47" text-anchor="middle" font-size="12" font-weight="700">2. Define</text>
+          <text x="196" y="65" text-anchor="middle" font-size="12">Activities</text>
+
+          <line x1="252" y1="53" x2="268" y2="53" stroke="#2b2b2b" stroke-width="2" marker-end="url(#arrow)"/>
+
+          <rect x="272" y="20" width="112" height="66" rx="8" fill="#d8f3dc" stroke="#2b2b2b" stroke-width="2"/>
+          <text x="328" y="47" text-anchor="middle" font-size="12" font-weight="700">3. Sequence</text>
+          <text x="328" y="65" text-anchor="middle" font-size="12">Activities</text>
+
+          <line x1="384" y1="53" x2="400" y2="53" stroke="#2b2b2b" stroke-width="2" marker-end="url(#arrow)"/>
+
+          <rect x="404" y="20" width="112" height="66" rx="8" fill="#e9d8fd" stroke="#2b2b2b" stroke-width="2"/>
+          <text x="460" y="47" text-anchor="middle" font-size="12" font-weight="700">4. Estimate</text>
+          <text x="460" y="65" text-anchor="middle" font-size="12">Resources</text>
+
+          <line x1="516" y1="53" x2="532" y2="53" stroke="#2b2b2b" stroke-width="2" marker-end="url(#arrow)"/>
+
+          <rect x="536" y="20" width="112" height="66" rx="8" fill="#ffd6d6" stroke="#2b2b2b" stroke-width="2"/>
+          <text x="592" y="47" text-anchor="middle" font-size="12" font-weight="700">5. Estimate</text>
+          <text x="592" y="65" text-anchor="middle" font-size="12">Durations</text>
+
+          <line x1="648" y1="53" x2="664" y2="53" stroke="#2b2b2b" stroke-width="2" marker-end="url(#arrow)"/>
+
+          <rect x="668" y="20" width="112" height="66" rx="8" fill="#d6ecfa" stroke="#2b2b2b" stroke-width="2"/>
+          <text x="724" y="47" text-anchor="middle" font-size="12" font-weight="700">6. Develop</text>
+          <text x="724" y="65" text-anchor="middle" font-size="12">Schedule</text>
+
+          <line x1="780" y1="53" x2="796" y2="53" stroke="#2b2b2b" stroke-width="2" marker-end="url(#arrow)"/>
+
+          <rect x="800" y="20" width="112" height="66" rx="8" fill="#d8f3dc" stroke="#2b2b2b" stroke-width="2"/>
+          <text x="856" y="47" text-anchor="middle" font-size="12" font-weight="700">7. Control</text>
+          <text x="856" y="65" text-anchor="middle" font-size="12">Schedule</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- SECTION 2 -->
+    <section class="section-card" id="fundamentals">
+      <div class="tape coral"></div>
+      <h2>2. Time Management Fundamentals</h2>
+      <p>
+        <strong>Project Time Management</strong> (gọi là <em>Project Schedule Management</em> trong PMBOK 6th ed.) bao gồm các quy trình đảm bảo dự án hoàn thành đúng hạn. Đầu ra trung tâm là <strong>project schedule</strong> — tập hợp các công việc được liên kết kèm ngày bắt đầu/kết thúc dự kiến, thời lượng, <em>milestones</em> và nguồn lực.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Term</th>
+              <th>Ý nghĩa (Meaning)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Activity</strong></td><td>Một công việc được lập lịch (thường phân rã từ cấp thấp nhất của WBS), có thời lượng, chi phí và nguồn lực ước tính.</td></tr>
+            <tr><td><strong>Milestone</strong></td><td>Một cột mốc sự kiện quan trọng có <strong>duration = 0</strong> đánh dấu hoàn thành một <em>deliverable</em> hoặc giai đoạn (vd: <em>Customer signs off design</em>).</td></tr>
+            <tr><td><strong>Duration</strong></td><td>Tổng số đơn vị thời gian làm việc từ lúc bắt đầu đến kết thúc (ngày, tuần), không tính cuối tuần/ngày lễ.</td></tr>
+            <tr><td><strong>Effort</strong></td><td>Số <em>person-days</em> hoặc <em>person-hours</em> cần thiết. Công việc 10 <em>person-days</em> do 2 người làm full-time sẽ mất ~5 ngày <em>duration</em>.</td></tr>
+            <tr><td><strong>Dependency</strong></td><td>Trình tự logic chỉ ra công việc nào phải kết thúc/bắt đầu trước công việc khác.</td></tr>
+            <tr><td><strong>Critical Path</strong></td><td><strong>Đường dài nhất</strong> đi qua sơ đồ mạng; quyết định ngày hoàn thành sớm nhất có thể của dự án.</td></tr>
+            <tr><td><strong>Float / Slack</strong></td><td>Khoảng thời gian một công việc có thể trễ mà không làm trễ công việc kế tiếp (<strong>free float</strong>) hoặc ngày kết thúc dự án (<strong>total float</strong>).</td></tr>
+            <tr><td><strong>Schedule Baseline</strong></td><td>Phiên bản lịch trình đã được phê duyệt dùng làm mốc đối chiếu; chỉ thay đổi qua quy trình <em>formal change control</em>.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="sticky warning">
+        <span class="sticky-title">⚠️ Đừng bao giờ nhầm lẫn Effort với Duration</span>
+        Ước lượng <em>"module này mất 20 person-days"</em> <strong>không</strong> có nghĩa là nó sẽ xong trong 20 ngày lịch nếu lập trình viên chỉ được phân bổ 50% thời gian hoặc vướng kỳ nghỉ lễ (như <strong>Tết Nguyên đán</strong> ở Việt Nam).
+      </div>
+
+      <h3>Vì sao lịch trình dễ gây xung đột nhất?</h3>
+      <p>
+        Thời gian là biến số <strong>ít linh hoạt nhất</strong> trong <em>triple constraint</em> — nó vẫn trôi bất kể chuyện gì xảy ra — và dễ nhớ, dễ đo lường nhất. Các bên liên quan có thể tranh cãi về phạm vi hay chi phí, nhưng ai cũng nhớ ngày ra mắt đã hứa.
+      </p>
+      <div class="grid-2">
+        <div class="mini-card">
+          <strong>FBI Trilogy & Sentinel (USA)</strong>
+          <p style="margin: 6px 0 0; font-size: 0.9rem;">Triển khai vội sau 2001 với yêu cầu mơ hồ, thiếu <em>milestones</em>; Trilogy xong năm 2006 với chi phí ><strong>$537M</strong> (trễ hơn 1 năm, vượt ngân sách $200M). Hệ thống thay thế <strong>Sentinel</strong> trễ 2 năm cho đến khi chuyển sang <strong>Scrum</strong> năm 2010.</p>
+        </div>
+        <div class="mini-card">
+          <strong>Athens 2004 & Sochi 2014</strong>
+          <p style="margin: 6px 0 0; font-size: 0.9rem;">Athens kịp tiến độ nhờ <strong>gấp đôi ngân sách</strong>; Sochi đội vốn từ $12B dự kiến lên hơn <strong>$51B</strong>.</p>
+        </div>
+        <div class="mini-card">
+          <strong>Cổng dịch vụ công trực tuyến (VN)</strong>
+          <p style="margin: 6px 0 0; font-size: 0.9rem;">Nhiều cổng đăng ký học phần, tuyển sinh và dịch vụ công bị trễ hoặc kiểm thử sơ sài vì thủ tục đấu thầu, giải ngân và phê duyệt bóp nghẹt thời gian phát triển.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3 -->
+    <section class="section-card" id="processes">
+      <div class="tape sky"></div>
+      <h2>3. The Seven Schedule Management Processes</h2>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Process</th>
+              <th>Mục đích cốt lõi</th>
+              <th>Key Outputs</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>1. Plan Schedule Management</strong></td><td>Thiết lập chính sách, thủ tục, quy tắc xây dựng và kiểm soát lịch trình</td><td>Schedule management plan</td></tr>
+            <tr><td><strong>2. Define Activities</strong></td><td>Phân rã <em>work packages</em> trong WBS thành hành động cụ thể và <em>milestones</em></td><td>Activity list, activity attributes, milestone list</td></tr>
+            <tr><td><strong>3. Sequence Activities</strong></td><td>Xác định và tài liệu hóa quan hệ logic giữa các <em>activities</em></td><td>Project schedule network diagram</td></tr>
+            <tr><td><strong>4. Estimate Activity Resources</strong></td><td>Xác định loại và số lượng nhân sự, thiết bị, vật tư cần thiết</td><td>Resource requirements, RBS</td></tr>
+            <tr><td><strong>5. Estimate Activity Durations</strong></td><td>Ước lượng thời gian làm việc để hoàn thành từng <em>activity</em></td><td>Duration estimates, basis of estimates</td></tr>
+            <tr><td><strong>6. Develop Schedule</strong></td><td>Phân tích trình tự, thời lượng, nguồn lực và ràng buộc để lập lịch</td><td>Project schedule, schedule baseline</td></tr>
+            <tr><td><strong>7. Control Schedule</strong></td><td>Giám sát trạng thái, cập nhật tiến độ và quản lý thay đổi</td><td>Work performance info, forecasts, change requests</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>3.1. Plan Schedule Management & Define Activities</h3>
+      <p>
+        <strong>Schedule Management Plan</strong> quy định mô hình/công cụ lập lịch (vd: CPM trên MS Project hay iterations trên Jira), đơn vị/độ chính xác, ngưỡng kiểm soát (vd: ±10% hoặc <code>SPI &lt; 0.9</code>), cách đo tiến độ, định dạng báo cáo và liên kết WBS.
+      </p>
+      <p>
+        <strong>Define Activities</strong> dùng <strong>decomposition</strong> (chuyển WBS dạng danh từ thành <em>activities</em> dạng động từ như <em>"Design registration screen"</em>) và <strong>rolling wave planning</strong> (lên chi tiết việc gần, giữ mức tổng quan cho việc xa). <em>Milestones</em> nên tuân theo tiêu chí <strong>SMART</strong> (Specific, Measurable, Assignable, Realistic, Time-bound).
+      </p>
+
+      <h3>3.2. Sequence Activities: Dependencies & AON Network</h3>
+      <ul>
+        <li><strong>Mandatory (Hard logic):</strong> Bắt buộc do bản chất công việc (không thể test code trước khi viết code).</li>
+        <li><strong>Discretionary (Soft logic):</strong> Theo ưu tiên của đội hoặc <em>best practice</em> (chờ ký duyệt thiết kế rồi mới code).</li>
+        <li><strong>External:</strong> Phụ thuộc bên ngoài (nhà cung cấp giao server; ngân hàng cấp test API keys).</li>
+        <li><strong>Internal:</strong> Trong tầm kiểm soát của đội dự án (testing chờ dev build).</li>
+      </ul>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Relationship</th>
+              <th>Ý nghĩa</th>
+              <th>Ví dụ phần mềm</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Finish-to-Start (FS)</strong></td><td>Việc sau bắt đầu sau khi việc trước kết thúc <em>(phổ biến nhất)</em></td><td>Deploy app chỉ sau khi cài xong server</td></tr>
+            <tr><td><strong>Start-to-Start (SS)</strong></td><td>Việc sau bắt đầu khi việc trước đã bắt đầu</td><td>Viết <em>test plan</em> ngay khi bắt đầu thiết kế chi tiết</td></tr>
+            <tr><td><strong>Finish-to-Finish (FF)</strong></td><td>Việc sau chỉ kết thúc khi việc trước kết thúc</td><td>QA sign-off chỉ xong khi lắp đặt xong toàn bộ thiết bị</td></tr>
+            <tr><td><strong>Start-to-Finish (SF)</strong></td><td>Việc sau chỉ kết thúc khi việc trước bắt đầu <em>(hiếm)</em></td><td>Tắt hệ thống cũ chỉ khi hệ thống mới bắt đầu chạy</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Có thể thêm <strong>lead</strong> (chồng lấp — bắt đầu viết hướng dẫn sử dụng trước khi UI code xong 5 ngày) hoặc <strong>lag</strong> (chờ bắt buộc — chờ 3 ngày sau khi gửi specs mới họp review).</p>
+
+      <h3>3.3. Estimate Resources & Durations + PERT Lab</h3>
+      <p>
+        Ghi nhớ <strong>Brooks's Law</strong>: <em>thêm người vào một dự án phần mềm đang trễ chỉ làm nó trễ hơn</em>, vì nhân sự mới cần <em>onboarding</em>, dev kỳ cựu tốn thời gian kèm cặp và số kênh giao tiếp tăng theo hàm bậc hai:
+      </p>
+      <div class="formula">Channels = n(n - 1) / 2</div>
+
+      <p>6 kỹ thuật ước lượng: <strong>analogous</strong>, <strong>parametric</strong> (vd: 40 screens × 1.5 days = 60 person-days), <strong>three-point / PERT</strong>, <strong>bottom-up</strong>, <strong>group decision</strong> (Delphi, Planning Poker), và <strong>reserve analysis</strong>.</p>
+
+      <div class="formula">
+        PERT: tE = (O + 4M + P) / 6 &nbsp;|&nbsp; σ = (P - O) / 6 &nbsp;|&nbsp; σ² = ((P - O) / 6)² &nbsp;|&nbsp; Triangular: (O + M + P) / 3
+      </div>
+
+      <!-- INTERACTIVE LAB 1: PERT -->
+      <div class="lab-card">
+        <h4>🧪 Interactive Lab: Three-Point & PERT Calculator</h4>
+        <div class="lab-inputs">
+          <div class="lab-field">
+            <label for="pert-o">Optimistic (O - ngày)</label>
+            <input type="number" id="pert-o" value="8" min="0" step="0.5" oninput="calcPERT()" />
+          </div>
+          <div class="lab-field">
+            <label for="pert-m">Most Likely (M - ngày)</label>
+            <input type="number" id="pert-m" value="10" min="0" step="0.5" oninput="calcPERT()" />
+          </div>
+          <div class="lab-field">
+            <label for="pert-p">Pessimistic (P - ngày)</label>
+            <input type="number" id="pert-p" value="24" min="0" step="0.5" oninput="calcPERT()" />
+          </div>
+        </div>
+        <div class="lab-output">
+          <div class="metric-pill">PERT <strong>tE</strong>: <strong id="out-te">12.00</strong> ngày</div>
+          <div class="metric-pill">Triangular: <strong id="out-tri">14.00</strong> ngày</div>
+          <div class="metric-pill">Std Dev (<strong>σ</strong>): <strong id="out-sd">2.67</strong> ngày</div>
+          <div class="metric-pill">Variance (<strong>σ²</strong>): <strong id="out-var">7.11</strong></div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="mini-card"><strong>Parkinson's Law:</strong> Công việc luôn tự giãn ra để lấp đầy toàn bộ thời gian được cấp.</div>
+        <div class="mini-card"><strong>Student Syndrome:</strong> Nước đến chân mới nhảy, đốt sạch <em>buffer</em> ngay từ đầu.</div>
+        <div class="mini-card"><strong>Murphy's Law:</strong> Cái gì có thể sai sẽ sai — khiến ai cũng tự độn thêm <em>padding</em> vào ước lượng.</div>
+        <div class="mini-card"><strong>Multitasking:</strong> Nhảy qua lại giữa nhiều việc làm trễ <em>tất cả</em> công việc vì tốn chi phí chuyển đổi ngữ cảnh.</div>
+      </div>
+    </section>
+
+    <!-- SECTION 4 -->
+    <section class="section-card" id="cpm">
+      <div class="tape yellow"></div>
+      <h2>4. Developing the Schedule: Gantt, CPM, Crashing & Critical Chain</h2>
+
+      <h3>4.1. Tracking Gantt Charts</h3>
+      <p>
+        <strong>Tracking Gantt chart</strong> hiển thị <strong>2 thanh cho mỗi hoạt động</strong>: thanh <em>baseline</em> đã duyệt và thanh <em>actual/forecast</em>, dùng hình thoi cho <em>milestones</em> (hình thoi rỗng nếu bị trượt) và một đường dọc cho ngày hiện tại (<em>today</em>).
+      </p>
+
+      <h3>4.2. Critical Path Method (CPM) — Course Registration App</h3>
+      <p>
+        Thực hiện <strong>Forward pass</strong> (<code>ES = max(EF của việc trước)</code>, <code>EF = ES + d</code>) và <strong>Backward pass</strong> (<code>LF = min(LS của việc sau)</code>, <code>LS = LF - d</code>). Tất cả các hoạt động có <strong>Total Float = LS - ES = 0</strong> tạo thành <span class="badge-crit">Critical Path</span>.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Activity</th>
+              <th>Pred.</th>
+              <th class="num">Dur.</th>
+              <th class="num">ES</th>
+              <th class="num">EF</th>
+              <th class="num">LS</th>
+              <th class="num">LF</th>
+              <th class="num">Total Float</th>
+              <th class="num">Free Float</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="crit-row"><td>A. Requirements</td><td>—</td><td class="num">5</td><td class="num">0</td><td class="num">5</td><td class="num">0</td><td class="num">5</td><td class="num">0</td><td class="num">0</td></tr>
+            <tr class="crit-row"><td>B. DB Design</td><td>A</td><td class="num">4</td><td class="num">5</td><td class="num">9</td><td class="num">5</td><td class="num">9</td><td class="num">0</td><td class="num">0</td></tr>
+            <tr><td>C. UI Design</td><td>A</td><td class="num">6</td><td class="num">5</td><td class="num">11</td><td class="num">6</td><td class="num">12</td><td class="num">1</td><td class="num">0</td></tr>
+            <tr class="crit-row"><td>D. Backend Coding</td><td>B</td><td class="num">10</td><td class="num">9</td><td class="num">19</td><td class="num">9</td><td class="num">19</td><td class="num">0</td><td class="num">0</td></tr>
+            <tr><td>E. Frontend Coding</td><td>C</td><td class="num">7</td><td class="num">11</td><td class="num">18</td><td class="num">12</td><td class="num">19</td><td class="num">1</td><td class="num">1</td></tr>
+            <tr class="crit-row"><td>F. Integration</td><td>D, E</td><td class="num">4</td><td class="num">19</td><td class="num">23</td><td class="num">19</td><td class="num">23</td><td class="num">0</td><td class="num">0</td></tr>
+            <tr><td>G. User Docs</td><td>C</td><td class="num">5</td><td class="num">11</td><td class="num">16</td><td class="num">24</td><td class="num">29</td><td class="num">13</td><td class="num">13</td></tr>
+            <tr class="crit-row"><td>H. System Test</td><td>F</td><td class="num">6</td><td class="num">23</td><td class="num">29</td><td class="num">23</td><td class="num">29</td><td class="num">0</td><td class="num">0</td></tr>
+            <tr class="crit-row"><td>I. Training & Launch</td><td>G, H</td><td class="num">3</td><td class="num">29</td><td class="num">32</td><td class="num">29</td><td class="num">32</td><td class="num">0</td><td class="num">0</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="diagram-box" aria-label="CPM Network Diagram">
+        <svg viewBox="0 0 880 265" width="880" height="265">
+          <defs>
+            <marker id="arr2" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+              <path d="M0,0 L0,6 L8,3 z" fill="#2b2b2b" />
+            </marker>
+          </defs>
+          <!-- Edges -->
+          <line x1="115" y1="110" x2="155" y2="62" stroke="#c0392b" stroke-width="2.5" marker-end="url(#arr2)"/>
+          <line x1="115" y1="115" x2="155" y2="165" stroke="#555" stroke-width="1.8" marker-end="url(#arr2)"/>
+          <line x1="265" y1="60" x2="310" y2="60" stroke="#c0392b" stroke-width="2.5" marker-end="url(#arr2)"/>
+          <line x1="265" y1="165" x2="310" y2="145" stroke="#555" stroke-width="1.8" marker-end="url(#arr2)"/>
+          <line x1="265" y1="175" x2="310" y2="218" stroke="#555" stroke-width="1.8" marker-end="url(#arr2)"/>
+          <line x1="425" y1="60" x2="470" y2="100" stroke="#c0392b" stroke-width="2.5" marker-end="url(#arr2)"/>
+          <line x1="425" y1="145" x2="470" y2="112" stroke="#555" stroke-width="1.8" marker-end="url(#arr2)"/>
+          <line x1="585" y1="108" x2="625" y2="108" stroke="#c0392b" stroke-width="2.5" marker-end="url(#arr2)"/>
+          <line x1="740" y1="108" x2="770" y2="145" stroke="#c0392b" stroke-width="2.5" marker-end="url(#arr2)"/>
+          <line x1="425" y1="222" x2="770" y2="170" stroke="#555" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arr2)"/>
+
+          <!-- Nodes -->
+          <g font-size="11.5" text-anchor="middle">
+            <!-- A -->
+            <rect x="8" y="83" width="107" height="54" rx="7" fill="#ffe0e0" stroke="#c0392b" stroke-width="2.2"/>
+            <text x="61" y="106" font-weight="700">A: Req (5)</text>
+            <text x="61" y="124">[0,5 | 0,5]</text>
+            <!-- B -->
+            <rect x="158" y="32" width="107" height="54" rx="7" fill="#ffe0e0" stroke="#c0392b" stroke-width="2.2"/>
+            <text x="211" y="55" font-weight="700">B: DB (4)</text>
+            <text x="211" y="73">[5,9 | 5,9]</text>
+            <!-- C -->
+            <rect x="158" y="140" width="107" height="54" rx="7" fill="#fffdf8" stroke="#555" stroke-width="1.8"/>
+            <text x="211" y="163" font-weight="700">C: UI (6)</text>
+            <text x="211" y="181">[5,11 | 6,12]</text>
+            <!-- D -->
+            <rect x="313" y="32" width="112" height="54" rx="7" fill="#ffe0e0" stroke="#c0392b" stroke-width="2.2"/>
+            <text x="369" y="55" font-weight="700">D: Backend (10)</text>
+            <text x="369" y="73">[9,19 | 9,19]</text>
+            <!-- E -->
+            <rect x="313" y="118" width="112" height="54" rx="7" fill="#fffdf8" stroke="#555" stroke-width="1.8"/>
+            <text x="369" y="141" font-weight="700">E: Frontend (7)</text>
+            <text x="369" y="159">[11,18 | 12,19]</text>
+            <!-- G -->
+            <rect x="313" y="196" width="112" height="54" rx="7" fill="#fffdf8" stroke="#555" stroke-width="1.8"/>
+            <text x="369" y="219" font-weight="700">G: Docs (5)</text>
+            <text x="369" y="237">[11,16 | 24,29]</text>
+            <!-- F -->
+            <rect x="473" y="80" width="112" height="54" rx="7" fill="#ffe0e0" stroke="#c0392b" stroke-width="2.2"/>
+            <text x="529" y="103" font-weight="700">F: Integr. (4)</text>
+            <text x="529" y="121">[19,23 | 19,23]</text>
+            <!-- H -->
+            <rect x="628" y="80" width="112" height="54" rx="7" fill="#ffe0e0" stroke="#c0392b" stroke-width="2.2"/>
+            <text x="684" y="103" font-weight="700">H: Test (6)</text>
+            <text x="684" y="121">[23,29 | 23,29]</text>
+            <!-- I -->
+            <rect x="768" y="128" width="104" height="54" rx="7" fill="#ffe0e0" stroke="#c0392b" stroke-width="2.2"/>
+            <text x="820" y="151" font-weight="700">I: Launch (3)</text>
+            <text x="820" y="169">[29,32 | 29,32]</text>
+          </g>
+        </svg>
+        <p style="margin: 6px 0 0; font-size: 0.88rem;">
+          <strong>Critical Path:</strong> <code>A → B → D → F → H → I</code> = <strong>32 ngày</strong> &nbsp;|&nbsp;
+          <em>Near-critical path:</em> <code>A → C → E → F → H → I</code> = <strong>31 ngày</strong> (chỉ dư 1 ngày <em>float</em>).
+        </p>
+      </div>
+
+      <h3>4.3. Crashing vs. Fast-Tracking & Critical Chain</h3>
+      <div class="sticky example">
+        <span class="sticky-title">💡 Ví dụ Crashing từ 32 ngày xuống 29 ngày</span>
+        <ol style="margin: 4px 0 0; padding-left: 20px;">
+          <li>Crash <strong>H</strong> 1 ngày (<strong>10M</strong>) → 31 ngày.</li>
+          <li>Crash <strong>H</strong> 1 ngày (<strong>10M</strong>) → 30 ngày <em>(H chạm ngưỡng tối thiểu 4 ngày)</em>.</li>
+          <li>Crash <strong>D</strong> 1 ngày (<strong>15M</strong>) → 29 ngày <em>(cả 2 nhánh A-B-D-F-H-I và A-C-E-F-H-I đều là 29 ngày!)</em>.</li>
+        </ol>
+        <p style="margin: 6px 0 0;">Tổng chi phí thêm: <strong>35M VND</strong>. Nếu chi phí gián tiếp là 12M/ngày, mốc <strong>30 ngày</strong> cho tổng chi phí tối ưu nhất (tiết kiệm ròng 4M).</p>
+      </div>
+
+      <p>
+        <strong>Critical Chain Scheduling</strong> (Eliyahu Goldratt): loại bỏ <em>multitasking</em>, cắt phần dự phòng ẩn ở từng task (ước lượng ở mức ~50% tin cậy) rồi gom thành <strong>project buffer</strong> trước deadline và <strong>feeding buffers</strong> ở các điểm nhập nhánh. Phân biệt <strong>Resource Leveling</strong> (có thể kéo dài ngày kết thúc) với <strong>Resource Smoothing</strong> (chỉ dịch chuyển trong khoảng <em>float</em>).
+      </p>
+    </section>
+
+    <!-- SECTION 5 -->
+    <section class="section-card" id="control">
+      <div class="tape mint"></div>
+      <h2>5. Controlling the Schedule & Software Tools</h2>
+      <div class="formula">SV = EV - PV &nbsp;&nbsp;|&nbsp;&nbsp; SPI = EV / PV</div>
+
+      <!-- INTERACTIVE LAB 2: EVM -->
+      <div class="lab-card">
+        <h4>🧪 Interactive Lab: Earned Value Schedule Tracker (SV & SPI)</h4>
+        <div class="lab-inputs">
+          <div class="lab-field">
+            <label for="ev-val">Earned Value - EV (triệu VND)</label>
+            <input type="number" id="ev-val" value="510" step="10" oninput="calcEVM()" />
+          </div>
+          <div class="lab-field">
+            <label for="pv-val">Planned Value - PV (triệu VND)</label>
+            <input type="number" id="pv-val" value="600" step="10" oninput="calcEVM()" />
+          </div>
+        </div>
+        <div class="lab-output">
+          <div class="metric-pill"><strong>SV</strong>: <strong id="out-sv">-90</strong> triệu</div>
+          <div class="metric-pill"><strong>SPI</strong>: <strong id="out-spi">0.85</strong></div>
+          <div class="metric-pill">Trạng thái: <strong id="out-evm-status">Trễ tiến độ (dưới ngưỡng 0.90)</strong></div>
+        </div>
+      </div>
+
+      <div class="sticky tip">
+        <span class="sticky-title">🎯 Kỷ luật thực tế thắng biểu đồ hào nhoáng</span>
+        Quay lại câu chuyện của <strong>Ms. Thu</strong>: giữa tháng 3 (còn 6 tuần), email báo cáo tự động vẫn báo <em>"on track"</em> dù Ms. Thu chưa từng kiểm tra sản phẩm thật, nhân viên mới tự ký duyệt và đội test dùng dữ liệu cũ. Phần mềm không bao giờ thay thế được việc <strong>kiểm chứng tiến độ thật</strong> và <strong>nói thẳng với stakeholders</strong>.
+      </div>
+      <p style="font-size: 0.92rem;">
+        <strong>Công cụ phổ biến:</strong> CPM truyền thống (<em>MS Project, Primavera P6, ProjectLibre, GanttProject</em>), cộng tác (<em>Smartsheet, Asana, monday.com, ClickUp, Wrike</em>), Agile (<em>Jira, Azure DevOps, Trello, GitHub Projects</em>), bảng tính (<em>Excel / Google Sheets</em>), và trợ lý AI (luôn cần team kiểm chứng).
+      </p>
+    </section>
+
+    <!-- SECTION 6 -->
+    <section class="section-card" id="agile">
+      <div class="tape coral"></div>
+      <h2>6. Time Management in Agile Projects</h2>
+      <p>Trong <strong>Agile (Scrum & Kanban)</strong>, thời gian cố định (<em>time-box</em>) còn <strong>scope linh hoạt</strong> để tối đa hóa giá trị bàn giao qua mỗi chu kỳ.</p>
+
+      <div class="grid-2">
+        <div class="lab-card" style="margin: 0;">
+          <h4>🚀 Scrum Velocity Forecast</h4>
+          <div class="lab-inputs">
+            <div class="lab-field">
+              <label for="sc-backlog">Backlog (story points)</label>
+              <input type="number" id="sc-backlog" value="210" oninput="calcScrum()" />
+            </div>
+            <div class="lab-field">
+              <label for="sc-vel">Velocity TB (pts/sprint)</label>
+              <input type="number" id="sc-vel" value="35" min="1" oninput="calcScrum()" />
+            </div>
+          </div>
+          <div class="lab-output">
+            <div class="metric-pill">Dự kiến: <strong id="out-sprints">6.0</strong> sprints</div>
+            <div class="metric-pill">(2 tuần/sprint ≈ <strong id="out-weeks">12.0</strong> tuần)</div>
+          </div>
+        </div>
+
+        <div class="lab-card" style="margin: 0;">
+          <h4>⚡ Kanban Little's Law</h4>
+          <div class="lab-inputs">
+            <div class="lab-field">
+              <label for="kb-wip">Avg WIP (items)</label>
+              <input type="number" id="kb-wip" value="12" min="0" oninput="calcKanban()" />
+            </div>
+            <div class="lab-field">
+              <label for="kb-tp">Avg Throughput (items/tuần)</label>
+              <input type="number" id="kb-tp" value="4" min="0.1" step="0.5" oninput="calcKanban()" />
+            </div>
+          </div>
+          <div class="lab-output">
+            <div class="metric-pill">Avg Lead Time: <strong id="out-lt">3.0</strong> tuần</div>
+          </div>
+        </div>
+      </div>
+
+      <details>
+        <summary>📚 Nguồn tài liệu & phạm vi (Sources & Scope)</summary>
+        <p style="margin: 6px 0 0; font-size: 0.9rem;">
+          Nguồn chính: <code>03. Quản trị thời gian dự án.pdf</code> (27 trang, tài liệu bài giảng IT Project Management dựa trên Phạm Ngọc Hùng &amp; Trần Hoàng Việt 2022, Schwalbe 2019, PMBOK 6th/7th ed., Goldratt 1997 và Brooks 1995).
+        </p>
+      </details>
+    </section>
+
+        <nav class="chapter-footer-nav" aria-label="Điều hướng chương">
+      <a class="nav-card" href="chapter_4-project-scope-management-scrapbook.html"><span class="label">← Chương trước</span><strong>Chapter 04: Project Scope Management</strong></a>
+      <a class="nav-card right" href="chapter_6_project_cost_management.html"><span class="label">Chương tiếp theo →</span><strong>Chapter 06: Project Cost Management</strong></a>
+    </nav>
+  </main>
+
+  <button class="to-top" id="toTopBtn" type="button" title="Lên đầu trang" aria-label="Lên đầu trang">↑</button>
+
+  <footer class="footer-note">
+    IT-PM — Project Management for IT • Scrapbook Study Guide (Việt hóa giữ thuật ngữ chuyên ngành)
+  </footer>
+
+  <script>
+    function calcPERT() {
+      const o = parseFloat(document.getElementById('pert-o').value) || 0;
+      const m = parseFloat(document.getElementById('pert-m').value) || 0;
+      const p = parseFloat(document.getElementById('pert-p').value) || 0;
+      const te = (o + 4 * m + p) / 6;
+      const tri = (o + m + p) / 3;
+      const sd = (p - o) / 6;
+      const v = sd * sd;
+      document.getElementById('out-te').textContent = te.toFixed(2);
+      document.getElementById('out-tri').textContent = tri.toFixed(2);
+      document.getElementById('out-sd').textContent = sd.toFixed(2);
+      document.getElementById('out-var').textContent = v.toFixed(2);
+    }
+
+    function calcEVM() {
+      const ev = parseFloat(document.getElementById('ev-val').value) || 0;
+      const pv = parseFloat(document.getElementById('pv-val').value) || 1;
+      const sv = ev - pv;
+      const spi = ev / pv;
+      document.getElementById('out-sv').textContent = sv.toFixed(1);
+      document.getElementById('out-spi').textContent = spi.toFixed(2);
+      let status = 'Đúng tiến độ';
+      if (spi < 0.9) status = 'Trễ tiến độ (dưới ngưỡng 0.90)';
+      else if (spi < 1) status = 'Hơi chậm tiến độ';
+      else if (spi > 1) status = 'Vượt tiến độ';
+      document.getElementById('out-evm-status').textContent = status;
+    }
+
+    function calcScrum() {
+      const backlog = parseFloat(document.getElementById('sc-backlog').value) || 0;
+      const vel = Math.max(0.1, parseFloat(document.getElementById('sc-vel').value) || 1);
+      const sprints = backlog / vel;
+      document.getElementById('out-sprints').textContent = sprints.toFixed(1);
+      document.getElementById('out-weeks').textContent = (sprints * 2).toFixed(1);
+    }
+
+    function calcKanban() {
+      const wip = parseFloat(document.getElementById('kb-wip').value) || 0;
+      const tp = Math.max(0.1, parseFloat(document.getElementById('kb-tp').value) || 1);
+      document.getElementById('out-lt').textContent = (wip / tp).toFixed(2);
+    }
+
+    // Init
+    calcPERT(); calcEVM(); calcScrum(); calcKanban();
+  
+    (function () {
+      const ITPM_STORAGE_KEY = "scrapbook_itpm_9ch_progress_v1";
+      function loadProgress() {
+        try { return JSON.parse(localStorage.getItem(ITPM_STORAGE_KEY) || "{}"); }
+        catch { return {}; }
+      }
+      function saveProgress(obj) {
+        try { localStorage.setItem(ITPM_STORAGE_KEY, JSON.stringify(obj)); }
+        catch {}
+      }
+      function initItpmChrome() {
+        const chk = document.getElementById("chapterDoneChk");
+        const lbl = document.getElementById("doneToggleLabel");
+        const chId = document.body.dataset.chapterId;
+        if (chk && chId) {
+          const syncUI = (val) => {
+            chk.checked = val;
+            if (lbl) lbl.classList.toggle("checked", val);
+            const txt = document.getElementById("chapterDoneText");
+            if (txt) txt.textContent = val ? "Đã đọc xong" : "Đánh dấu đã đọc";
+          };
+          syncUI(Boolean(loadProgress()[chId]));
+          chk.addEventListener("change", (e) => {
+            const s = loadProgress();
+            s[chId] = e.target.checked;
+            saveProgress(s);
+            syncUI(e.target.checked);
+          });
+        }
+        const bar = document.getElementById("scrollProgressBar");
+        const topBtn = document.getElementById("toTopBtn");
+        const onScroll = () => {
+          const doc = document.documentElement;
+          const max = doc.scrollHeight - doc.clientHeight;
+          const pct = max > 0 ? (window.scrollY / max) * 100 : 0;
+          if (bar) bar.style.width = Math.min(100, Math.max(0, pct)) + "%";
+          if (topBtn) topBtn.classList.toggle("show", window.scrollY > 360);
+        };
+        window.addEventListener("scroll", onScroll, { passive: true });
+        onScroll();
+        if (topBtn) topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+        const ribbon = document.querySelector(".ribbon");
+        if (ribbon) {
+          const setH = () => document.documentElement.style.setProperty("--ribbon-h", ribbon.offsetHeight + "px");
+          setH();
+          window.addEventListener("resize", setH);
+        }
+        const pills = Array.from(document.querySelectorAll(".toc-pill"));
+        const sections = pills.map((p) => document.querySelector(p.getAttribute("href"))).filter(Boolean);
+        if ("IntersectionObserver" in window && sections.length) {
+          const io = new IntersectionObserver((entries) => {
+            const visible = entries.filter((e) => e.isIntersecting)
+              .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+            if (!visible.length) return;
+            const id = "#" + visible[0].target.id;
+            pills.forEach((p) => p.classList.toggle("active", p.getAttribute("href") === id));
+          }, { rootMargin: "-130px 0px -65% 0px", threshold: 0.01 });
+          sections.forEach((s) => io.observe(s));
+        }
+      }
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initItpmChrome);
+      else initItpmChrome();
+    })();
+
+  </script>
+</body>
+</html>

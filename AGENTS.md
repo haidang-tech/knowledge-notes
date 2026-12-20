@@ -1,6 +1,6 @@
-# AGENTS.md — Study Scrapbook (4 môn học)
+# AGENTS.md — Study Scrapbook (5 môn học)
 
-Tài liệu này giúp AI/coding agent hiểu toàn bộ dự án mà **không cần đọc hết 25 file HTML**.
+Tài liệu này giúp AI/coding agent hiểu toàn bộ dự án mà **không cần đọc hết 34 file HTML**.
 Đọc file này trước khi sửa bất cứ thứ gì. Mọi trạng thái mô tả dưới đây đã được đồng bộ và kiểm tra trên toàn repo.
 
 ---
@@ -8,16 +8,16 @@ Tài liệu này giúp AI/coding agent hiểu toàn bộ dự án mà **không c
 ## 1. Tổng quan
 
 - **Loại dự án:** website tĩnh thuần HTML/CSS/JS (không build, không framework, không package.json, có git).
-- **Mục đích:** sổ tay học tập (study scrapbook) cho **4 môn**, mỗi chương là 1 trang HTML độc lập chứa: bài học tiếng Việt, sơ đồ SVG nội tuyến, code/ví dụ, bài quiz và các **Interactive Lab** chạy bằng JS thuần.
+- **Mục đích:** sổ tay học tập (study scrapbook) cho **5 môn**, mỗi chương là 1 trang HTML độc lập chứa: bài học tiếng Việt, sơ đồ SVG nội tuyến, code/ví dụ, bài quiz và các **Interactive Lab** chạy bằng JS thuần.
 - **Chạy:** mở trực tiếp `index.html` bằng trình duyệt (offline OK). Triển khai tĩnh kiểu GitHub Pages.
 - **Ngôn ngữ UI:** tiếng Việt (giữ thuật ngữ chuyên ngành tiếng Anh). `<html lang="vi">`.
-- **Tổng số file:** **25 HTML** = 1 `index.html` (hub) + **24 chương**.
+- **Tổng số file:** **34 HTML** = 1 `index.html` (hub) + **33 chương**.
 
 ### Cây thư mục
 
 ```
 D:\knowledge-notes\
-├── index.html                          # Hub duy nhất: liệt kê 24 chương của 4 môn
+├── index.html                          # Hub duy nhất: liệt kê 33 chương của 5 môn
 ├── AGENTS.md                           # File này
 ├── README.md                           # Giới thiệu dự án cho người đọc
 ├── DW-DM\                              # MIS3009 — Kho & Khai phá dữ liệu (7 chương)
@@ -42,15 +42,26 @@ D:\knowledge-notes\
 │   ├── chapter-5-tests-of-hypothesis.html
 │   ├── chapter-6-data-mining-regression.html
 │   └── chapter-7-time-series-forecasting.html
-└── Research-method\                    # RMD3001 — Phương pháp nghiên cứu khoa học (5 chương)
+├── Research-method\                    # RMD3001 — Phương pháp nghiên cứu khoa học (5 chương)
     ├── chapter-1-overview-of-scientific-research.html
     ├── chapter-2-identifying-research-urgency-and-the-research-problem.html
     ├── chapter-3-citation-methods.html
     ├── chapter-4-literature-review.html
     └── chapter-5-scale-development-and-questionnaire-design.html
+└── IT-PM\                              # IT-PM — Project Management for IT (9 chương)
+    ├── chapter_1_overview_of_project_management_scrapbook.html
+    ├── chapter_2_software_development_methodologies_scrapbook.html
+    ├── chapter_3-scrum-framework-2017-scrapbook.html
+    ├── chapter_4-project-scope-management-scrapbook.html
+    ├── chapter_5_project_time_management.html
+    ├── chapter_6_project_cost_management.html
+    ├── chapter_7_project_quality_management.html
+    ├── chapter_8_project_risk_management.html
+    └── chapter_9_project_configuration_management_scrapbook.html
 ```
 
-**Không có** `index.html` riêng trong 4 thư mục con. Mọi nút "Trang chủ / Mục lục" của chapter đều trỏ `../index.html`.
+**Không có** `index.html` riêng trong 5 thư mục con. Mọi nút "Trang chủ / Mục lục" của chapter đều trỏ `../index.html`.
+**Lưu ý:** tên file IT-PM giữ nguyên kiểu cũ (`chapter_N_...` / `chapter_N-...`) — không đổi tên để tránh hỏng link; link nội bộ vẫn dùng tên file trực tiếp không `./`.
 
 ---
 
@@ -58,24 +69,24 @@ D:\knowledge-notes\
 
 | Thành phần | Quy ước |
 |---|---|
-| `<!DOCTYPE html>` | Viết hoa, dòng 1 ở **cả 25 file** (kể cả `index.html`). |
+| `<!DOCTYPE html>` | Viết hoa, dòng 1 ở **cả 34 file** (kể cả `index.html`). |
 | `<head>` | `  <meta charset="UTF-8" />`, viewport, `<title>`, 2 `<link rel="preconnect">`, 1 `<link ... rel="stylesheet" />` Google Fonts — **tất cả thụt lề 2 space và self-closing `/>`**. `  <style>` dòng 10, dòng 11 để trống, CSS bắt đầu `:root {` ở cột 0. Cuối file có block `:root` override màu chương ở cột 0 (thuộc tính thụt 2 space), 1 dòng trống, rồi `  </style>` và `</head>` ở cột 0. |
-| `<title>` | `Chapter 0N: <Tên chương> — <Tên môn> Scrapbook` (số 2 chữ số). Hậu tố môn: `MIS3009 Study Scrapbook`, `Digital Transformation Scrapbook`, `Python for Data Analysis Scrapbook`, `Research Method Scrapbook`. |
+| `<title>` | `Chapter 0N: <Tên chương> — <Tên môn> Scrapbook` (số 2 chữ số). Hậu tố môn: `MIS3009 Study Scrapbook`, `Digital Transformation Scrapbook`, `Python for Data Analysis Scrapbook`, `Research Method Scrapbook`, `IT-PM Study Scrapbook`. |
 | CSS | Nhúng trong `<style>`, mỗi bộ có palette CSS riêng — **không dùng file CSS ngoài**. |
 | JS | Nhúng trong `<script>` cuối `<body>`, không import module ngoài. |
 | SVG | Nội tuyến, không load ảnh ngoài (trừ Google Fonts). |
 | Thanh điều hướng trên | Có nút về trang chủ `../index.html`, `nav-mini` prev/next (đầu/cuối bộ chỉ có 1 nút), checkbox "Đánh dấu đã đọc", thanh scroll progress. |
-| Mục lục nhanh (TOC) | DW-DM & DT: `<nav class="toc-bar">` **ngoài `<main>`, sticky dưới ribbon**, gồm `.toc-inner` > `.toc-pill` + scroll-spy `.active`. DA & RM: pill nằm ngay trong ribbon (`.ribbon-links` / `.toc-pills`) + `.active`. Bỏ nhãn "Mục lục:" và khung nét đứt ở DW-DM. |
-| Footer cuối trang | Cả 4 bộ: đúng **2 `nav-card`** trong `<nav class="chapter-footer-nav">` (Chương trước / Chương tiếp theo), **mỗi card có màu nền riêng** (xem bảng dưới). **Không có card "Mục lục / Trang chủ" ở giữa.** Ở ch1 card trái trỏ `../index.html` (nhãn "← Bắt đầu" / "Về trang chủ mục lục"); ở chương cuối card phải trỏ `../index.html` ("Hoàn tất N chương 🎉" / "Xem tiến độ tại trang chủ →"). |
+| Mục lục nhanh (TOC) | DW-DM, DT & IT-PM: `<nav class="toc-bar">` **ngoài `<main>`, sticky dưới ribbon**, gồm `.toc-inner` > `.toc-pill` + scroll-spy `.active`. DA & RM: pill nằm ngay trong ribbon (`.ribbon-links` / `.toc-pills`) + `.active`. Bỏ nhãn "Mục lục:" và khung nét đứt ở DW-DM. |
+| Footer cuối trang | Cả 5 bộ: đúng **2 `nav-card`** trong `<nav class="chapter-footer-nav">` (Chương trước / Chương tiếp theo), **mỗi card có màu nền riêng** (xem bảng dưới). **Không có card "Mục lục / Trang chủ" ở giữa.** Ở ch1 card trái trỏ `../index.html` (nhãn "← Bắt đầu" / "Về trang chủ mục lục"); ở chương cuối card phải trỏ `../index.html` ("Hoàn tất N chương 🎉" / "Xem tiến độ tại trang chủ →"). |
 | Link chapter cùng bộ | Tương đối trong cùng thư mục, **không có `./`** (vd `chapter-2-numpy.html`). |
-| Link về hub | Luôn `../index.html` (trong 4 thư mục con, không viết `./index.html` hay `index.html`). |
+| Link về hub | Luôn `../index.html` (trong 5 thư mục con, không viết `./index.html` hay `index.html`). |
 | Link từ `index.html` | Dạng `./TÊN_THƯ_MỤC/tên-file.html` (vd `./DW-DM/chapter-1-data-warehouse-overview.html`). |
-| Anchor về đầu trang | Mọi chapter có `<main ... id="top">` (DW-DM còn có thêm nút nổi `.to-top`). |
-| Section id | `#sec-1`… (DA), `#sec1`… (DW-DM), `#ch1-s1`… (DT), id mô tả như `#big-picture`, `#foundations`, `#synthesis`… (Research-method) — **giữ đúng convention của bộ đó khi sửa**. |
-| Class chung | Tên class chuẩn hóa ở cả 4 bộ: `.nav-mini`, `.done-toggle`, `.chapter-footer-nav`, `.nav-card`, `.nav-card.right`. |
+| Anchor về đầu trang | Mọi chapter có `<main ... id="top">` (DW-DM & IT-PM còn có thêm nút nổi `.to-top`). |
+| Section id | `#sec-1`… (DA), `#sec1`… (DW-DM), `#ch1-s1`… (DT), id mô tả như `#big-picture`, `#foundations`, `#synthesis`… (Research-method), id mô tả `#big-picture`, `#fundamentals`, `#sec-1`… (IT-PM) — **giữ đúng convention của bộ đó khi sửa**. |
+| Class chung | Tên class chuẩn hóa ở cả 5 bộ: `.nav-mini`, `.done-toggle`, `.chapter-footer-nav`, `.nav-card`, `.nav-card.right`. |
 | Không dùng | Link/ảnh/CSS/JS ngoài; `href="./chapter-*"`; card giữa ở footer nav; `<!doctype html>` chữ thường; meta/link thiếu `/>`. |
 
-### Bốn bộ khác nhau về CSS/JS nội bộ (được phép, không cần đồng nhất 100%)
+### Năm bộ khác nhau về CSS/JS nội bộ (được phép, không cần đồng nhất 100%)
 
 | | DW-DM | Digital-Transformation | DA-with-Python | Research-method |
 |---|---|---|---|---|
@@ -96,7 +107,20 @@ D:\knowledge-notes\
 
 > **Đừng xóa marker** `/* Responsive */` (DA) và `/* Responsive tweaks */` (RM) — script/kiểm tra có thể dựa vào nó.
 
-### localStorage — 4 key tiến độ riêng
+### IT-PM (bộ thứ 5 — 9 chương)
+
+IT-PM dùng **cùng pattern với DW-DM** (đã đồng nhất chrome vào cuối mỗi file):
+
+- Ribbon: `<nav class="ribbon">` > `.ribbon-inner` > `.ribbon-left` (`.back-home` + `.ribbon-brand` có `.dot-badge`) / `.ribbon-right` (`.nav-mini` + `.done-toggle#doneToggleLabel` > `input#chapterDoneChk` + `span#chapterDoneText`), thanh scroll progress `.scroll-progress-wrap` > `#scrollProgressBar`.
+- Class khi đã đọc: `.checked`. Body: `<body data-chapter-id="chN">`.
+- TOC: `<nav class="toc-bar">` ngoài `<main>`, `.toc-inner` > `.toc-pill` + scroll-spy `.active`. Ch3 & ch4 có thêm nút `.btn-print` ("In / Lưu PDF") ở cuối `.toc-inner`.
+- Footer nav: `.nav-card` nền `var(--butter, #fff3b0)`; `.nav-card.right` nền `var(--ch-color)`, chữ `var(--ch-color-dark)`. Credit: `<footer class="footer-note">` ngoài `<main>` (sau nút `.to-top#toTopBtn`).
+- CSS chrome là block `/* ===== Unified chapter chrome (IT-PM) ===== */` ở cuối `<style>`, kết thúc bằng block `:root` override: `--ch-color`, `--ch-color-dark`, `--ch-tape`, `--accent-dot`. CSS cũ (`.toc-ribbon`, `.toc-inner` cũ, `.progress-track`…) còn sót lại nhưng **không còn element nào dùng** — có thể dọn khi sửa file.
+- JS chrome là IIFE `initItpmChrome()` thêm cuối `<script>`: done toggle + scroll progress + `.to-top` + `--ribbon-h` + scroll-spy `.toc-pill`.
+- Section id giữ theo từng file: ch1 `#big-picture, #fundamentals, #framework, #pm-role, #lifecycle, #certs, #summary`; ch2 `#big-picture, #structured, #rad, #agile, #selector`; ch3/ch4 `#overview, #sec-1…, #sec-labs, #sec-quiz`; ch5 `#overview, #big-picture, #fundamentals, #processes, #cpm, #control, #agile`; ch6 `#overview, #bigpicture, #fundamentals, #processes, #cocomo, #evm, #modern, #sources`; ch7 `#overview, #big-picture, #fundamentals, #gurus, #processes, #agile`; ch8 `#overview, #bigpicture, #fundamentals, #plan, #qual, #quant, #responses, #agile, #sources`; ch9 `#overview, #big-picture, #concepts, #process, #practices, #auditing`. **Giữ nguyên id khi sửa.**
+- Ch3 & ch4 giữ khối "Sources and Scope" trong `<div class="sources-box">` (trước đây là `<footer class="sources-box">`) đặt trong `<main>` ngay trước `.chapter-footer-nav`.
+
+### localStorage — 5 key tiến độ riêng
 
 | Môn | `STORAGE_KEY` (trong chapter) | Key trong `index.html` |
 |---|---|---|
@@ -104,10 +128,11 @@ D:\knowledge-notes\
 | Digital-Transformation | `scrapbook_digital_transformation_5ch_progress_v1` | `STORAGE_KEYS.dt` |
 | DA-with-Python | `scrapbook_da_python_7ch_progress_v1` | `STORAGE_KEYS.da` |
 | Research-method | `scrapbook_research_method_5ch_progress_v1` | `STORAGE_KEYS.rm` |
+| IT-PM | `scrapbook_itpm_9ch_progress_v1` | `STORAGE_KEYS.itpm` |
 
 - Dữ liệu lưu: object JSON dạng `{ "ch1": true, "ch2": false, ... }` (id nội bộ `ch1`…`chN`, **không** prefix theo môn).
-- Chapter đọc/ghi key của môn mình; index đọc/ghi cả 4 key, mỗi môn 1 object riêng trong biến `progress = { dwdm, dt, da, rm }`.
-- **Không đổi tên 4 key này** và không đổi id `chN` của chương đang có, nếu không người dùng sẽ mất tiến độ đã tick.
+- Chapter đọc/ghi key của môn mình; index đọc/ghi cả 5 key, mỗi môn 1 object riêng trong biến `progress = { dwdm, dt, da, rm, itpm }`.
+- **Không đổi tên 5 key này** và không đổi id `chN` của chương đang có, nếu không người dùng sẽ mất tiến độ đã tick.
 - **DT** còn dùng key phụ cho checkbox mục tiêu trong hero: `STORAGE_KEY + "_goals_" + CHAPTER_ID + "_" + cb.dataset.goal` (value `"1"`).
 - **Research-method** dùng key phụ cho checklist trong lab: `rmd3001_chk_<data-store-key>` (value JSON object theo id checkbox) — không phải key tiến độ chương.
 
@@ -117,15 +142,15 @@ D:\knowledge-notes\
 
 Cấu trúc code trong `<script>` cuối file:
 
-1. `STORAGE_KEYS` — map 4 môn → 4 key localStorage.
-2. `SUBJECTS` — `{ dwdm: { label: "MIS3009 • DW & DM", total: 7 }, dt: { label: "Chuyển đổi số", total: 5 }, da: { label: "Python for Data Analysis", total: 7 }, rm: { label: "RMD3001 • Research Method", total: 5 } }`.
-3. `chapters` — mảng **24 object**, mỗi object có các trường:
+1. `STORAGE_KEYS` — map 5 môn → 5 key localStorage.
+2. `SUBJECTS` — `{ dwdm: { label: "MIS3009 • DW & DM", total: 7 }, dt: { label: "Chuyển đổi số", total: 5 }, da: { label: "Python for Data Analysis", total: 7 }, rm: { label: "RMD3001 • Research Method", total: 5 }, itpm: { label: "IT-PM • Project Management", total: 9 } }`.
+3. `chapters` — mảng **33 object**, mỗi object có các trường:
    ```js
    {
      id: "ch1",                 // trùng data-chapter-id / CHAPTER_ID của chapter (ch1…chN)
-     subject: "dwdm" | "dt" | "da" | "rm",
+     subject: "dwdm" | "dt" | "da" | "rm" | "itpm",
      number: "Chapter 01",      // hiển thị trên pill
-     partLabel: "DW • Ch 1",    // badge nhỏ: DW • , DM • , DT • , DA • , RM •
+     partLabel: "DW • Ch 1",    // badge nhỏ: DW • , DM • , DT • , DA • , RM • , IT-PM •
      title: "...",              // tên chương hiển thị
      description: "...",        // mô tả ngắn cho card
      lab: "Lab: ...",           // tag lab
@@ -136,24 +161,24 @@ Cấu trúc code trong `<script>` cuối file:
      tapeTilt: "-3deg"          // --tape-tilt
    }
    ```
-   Thứ tự mảng: **7 DW-DM → 5 DT → 7 DA → 5 RM** (tổng 24).
+   Thứ tự mảng: **7 DW-DM → 5 DT → 7 DA → 5 RM → 9 IT-PM** (tổng 33).
 4. Hàm/logic:
    - `loadProgress(subject)` / `saveProgress(subject)` — đọc/ghi `localStorage`.
    - `isDone(ch)` — `progress[ch.subject][ch.id]`.
-   - `updateProgressUI()` — cập nhật `#progressText`, `#progressFill`, `#progressBar`, `#spCount-<subject>`, `#spFill-<subject>` (4 thanh tiến độ môn).
-   - `render()` — lọc theo `currentFilter` (`all | dwdm | dt | da | rm | todo | done`) + keyword search (number, title, description, lab, href, subject label); dựng card `.polaroid` bằng `innerHTML`, gắn listener cho checkbox (`data-subject`, `data-id`).
+   - `updateProgressUI()` — cập nhật `#progressText`, `#progressFill`, `#progressBar`, `#spCount-<subject>`, `#spFill-<subject>` (5 thanh tiến độ môn).
+   - `render()` — lọc theo `currentFilter` (`all | dwdm | dt | da | rm | itpm | todo | done`) + keyword search (number, title, description, lab, href, subject label); dựng card `.polaroid` bằng `innerHTML`, gắn listener cho checkbox (`data-subject`, `data-id`).
    - `filterButtons` — nút `.filter-btn[data-filter]` trong hero; `searchInput` là `#searchInput`; grid là `#chapterGrid`; empty state là `#emptyState`.
 5. HTML chính:
-   - `nav.ribbon`: `.ribbon-brand` "Study Scrapbook • 4 Môn", tổng tiến độ `#progressText` "Đã xem 0 / 24 chapters", `#progressBar` (`aria-valuemax="24"`), `#progressFill`.
-   - `header.hero`: tag, `h1`, mô tả, `.subject-progress` (4 ô `.sp-item[data-subject="dwdm"|"dt"|"da"|"rm"]`), `.controls` (search + filter buttons: Tất cả 24, DW & DM 7, Chuyển đổi số 5, Python DA 7, Research Method 5, Chưa đọc, Đã đọc).
-   - `.divider` ("Danh sách 24 chương học"), `#chapterGrid.grid`, `#emptyState`, `aside.sticky-note` (đoạn khích lệ ngắn bằng tiếng Anh, không chứa số liệu).
+   - `nav.ribbon`: `.ribbon-brand` "Study Scrapbook • 5 Môn", tổng tiến độ `#progressText` "Đã xem 0 / 33 chapters", `#progressBar` (`aria-valuemax="33"`), `#progressFill`.
+   - `header.hero`: tag, `h1`, mô tả, `.subject-progress` (5 ô `.sp-item[data-subject="dwdm"|"dt"|"da"|"rm"|"itpm"]`), `.controls` (search + filter buttons: Tất cả 33, DW & DM 7, Chuyển đổi số 5, Python DA 7, Research Method 5, IT-PM 9, Chưa đọc, Đã đọc).
+   - `.divider` ("Danh sách 33 chương học"), `#chapterGrid.grid`, `#emptyState`, `aside.sticky-note` (đoạn khích lệ ngắn bằng tiếng Anh, không chứa số liệu).
    - `footer`.
 - `index.html` dùng `<!DOCTYPE html>` viết hoa; `<head>` lồng thụt lề theo cấu trúc `html > head` của riêng hub (2 space/level), các thẻ meta/link vẫn self-closing `/>`.
 
 ### Khi thêm/xóa/sửa chương phải cập nhật đồng bộ
 - Mảng `chapters` trong `index.html`.
 - Số đếm trong nhãn filter buttons + text "Danh sách N chương học" + `aria-valuemax` của `#progressBar` + text mặc định "Đã xem 0 / N chapters" + `aria-label` của grid.
-- `SUBJECTS[subject].total` và `spCount-*` mặc định (hiện 7 DW-DM, 5 DT, 7 DA, 5 RM).
+- `SUBJECTS[subject].total` và `spCount-*` mặc định (hiện 7 DW-DM, 5 DT, 7 DA, 5 RM, 9 IT-PM).
 - Sticky-note khích lệ (không chứa số liệu cần đồng bộ).
 - Nếu thêm bộ môn mới: thêm entry `STORAGE_KEYS` + `SUBJECTS`, CSS `.sp-item[data-subject="…"] .sp-fill`, `.part-badge` (dùng chung) / màu pill, filter button `data-filter`, nhánh lọc trong `render()`, 1 ô `.sp-item` trong hero, và cập nhật `progress` khởi tạo + grid `.subject-progress`.
 
@@ -179,15 +204,15 @@ Cấu trúc code trong `<script>` cuối file:
 </head>
 <body [data-chapter-id="chN"]>
   <!-- ribbon/top nav: home link, brand+chapter title, nav-mini prev/next, checkbox đã đọc, scroll progress -->
-  <!-- DW-DM & DT: <nav class="toc-bar"> sticky pill bar (toc-inner > toc-pill) đặt NGOÀI <main>, ngay sau ribbon -->
+  <!-- DW-DM, DT & IT-PM: <nav class="toc-bar"> sticky pill bar (toc-inner > toc-pill) đặt NGOÀI <main>, ngay sau ribbon -->
   <main … id="top">
     <header/hero> Chapter badge, h1, subtitle
-    <div class="note-box note-abstract"> (DW-DM) / <div class="sticky abstract"> (RM/DA) / <section class="hero-card"> (DT) — tổng quan chương
+    <div class="note-box note-abstract"> (DW-DM) / <div class="sticky abstract"> (RM/DA) / <div class="note abstract"> (IT-PM ch6/8) / <section class="hero-card"> (DT) — tổng quan chương
     <section class="section-card" id="…"> nhiều section bài học + SVG diagram-polaroid + lab cards + quiz
     <nav class="chapter-footer-nav"> 2 nav-card có màu: .nav-card (prev) / .nav-card.right (next)
-    <p class="footer-note"> credit (hoặc footer class riêng của bộ: DW-DM `footer.footer-note`, DT `footer.site-footer`, RM `footer.page-footer`)
+    <p class="footer-note"> credit (hoặc footer class riêng của bộ: DW-DM & IT-PM `footer.footer-note`, DT `footer.site-footer`, RM `footer.page-footer`)
   </main>
-  <!-- (DW-DM có nút .to-top) -->
+  <!-- (DW-DM & IT-PM có nút .to-top) -->
   <!-- (DT/RM: footer nằm ngoài hoặc trong main tùy bộ — xem file thực tế; DA: p.footer-note trong main) -->
   <script> … JS: done toggle + scroll progress (+ TOC scroll-spy ở DW-DM/DT) + lab logic … </script>
 </body>
@@ -195,7 +220,7 @@ Cấu trúc code trong `<script>` cuối file:
 ```
 
 Vị trí TOC chính xác hiện tại:
-- **DW-DM, DT:** `<nav class="toc-bar">` nằm giữa ribbon/header và `<main>` (sticky dưới ribbon); `aria-label="Mục lục nhanh chương"`; mỗi link là `.toc-pill` với `href="#sec…"` của bộ.
+- **DW-DM, DT, IT-PM:** `<nav class="toc-bar">` nằm giữa ribbon/header và `<main>` (sticky dưới ribbon); `aria-label="Mục lục nhanh chương"`; mỗi link là `.toc-pill` với `href="#sec…"` của bộ.
 - **DA:** TOC là `.ribbon-links` nằm trong `.ribbon-inner` (ẩn trên mobile cùng `.ch-switcher`).
 - **RM:** TOC là `.toc-pills` nằm giữa `.ribbon-left` và `.ribbon-right` (ẩn ở `max-width: 720px`).
 
@@ -219,13 +244,14 @@ Các bộ khác:
 - **DT:** `const CHAPTER_ID = "chN"`; `#chapterDoneLabel` / `#chapterDoneCheck` / `#chapterDoneText`; class `.is-done`; scroll progress `#scrollProgressFill`; scroll-spy `.toc-pill` với `IntersectionObserver`.
 - **DA:** body `data-chapter-id`; `#chapterDoneLabel` / `#chapterDoneChk`; class `.checked`; span đầu tiên trong label đổi text; scroll progress `#progress-bar` + scroll-spy `.ribbon-links a`.
 - **Research-method:** body `data-chapter-id="chN"` + `const CHAPTER_ID = "chN"` trong IIFE đầu; `STORAGE_KEY = "scrapbook_research_method_5ch_progress_v1"`; `#chapterDoneLabel` / `#chapterDoneChk` / `#chapterDoneText`; class `.is-done`; text `"Đã đọc xong"` / `"Đánh dấu đã đọc"`; scroll progress `#progressFill`; scroll-spy `.toc-pills a[href^="#"]`.
+- **IT-PM:** body `data-chapter-id="chN"`; `STORAGE_KEY = "scrapbook_itpm_9ch_progress_v1"`; `#doneToggleLabel` / `#chapterDoneChk` / `#chapterDoneText`; class `.checked`; text `"Đã đọc xong"` / `"Đánh dấu đã đọc"`; scroll progress `#scrollProgressBar` + nút `.to-top#toTopBtn`; IIFE `initItpmChrome()` đặt `--ribbon-h` theo chiều cao `.ribbon` và scroll-spy `.toc-pill` (giống DW-DM).
 
 ---
 
 ## 5. Checklist khi sửa dự án
 
 - **Sửa link:** chapter cùng thư mục dùng tên file trực tiếp (không `./`); về hub luôn `../index.html`; từ index dùng `./TÊN_THƯ_MỤC/tên-file.html`.
-- **Không đổi** 4 `STORAGE_KEY` và id `chN` của chương đang có.
+- **Không đổi** 5 `STORAGE_KEY` và id `chN` của chương đang có.
 - **Không sửa nội dung bài học/SVG/lab** khi đang làm task về format/link/UI chrome.
 - **CSS:** chỉ thêm block/class mới hoặc sửa đúng selector cần thiết, không phá class cũ; giữ marker `/* Responsive */` ở DA và `/* Responsive tweaks */` ở RM.
 - **Title** phải theo đúng pattern mục 2 (số 2 chữ số `0N`) với đúng hậu tố môn.
@@ -234,12 +260,12 @@ Các bộ khác:
 - **Đồng bộ index ↔ chapter:** link, số chương, mô tả, lab tag, màu không bắt buộc khớp CSS chapter.
 - **Kiểm tra sau khi sửa:**
   1. Mọi `href` nội bộ (trừ `#…`, `http…`, `mailto:`, placeholder `${…}`) phải trỏ tới file tồn tại (tính theo thư mục chứa file).
-  2. Không còn `href="./index.html"` hoặc `href="index.html"` thiếu `../` trong **4 thư mục con**.
-  3. Không còn link chapter cùng thư mục dạng `href="./chapter-*.html"` trong **4 thư mục con** (chỉ dùng `chapter-*.html`).
-  4. Mọi chapter có `<main ... id="top">`; 25 file dùng `<!DOCTYPE html>` viết hoa; 24 chapter có `<head>` chuẩn (meta/link thụt 2 space, `/>`, không dòng thừa sau `<style>`, block `:root` cuối đồng nhất).
+  2. Không còn `href="./index.html"` hoặc `href="index.html"` thiếu `../` trong **5 thư mục con**.
+  3. Không còn link chapter cùng thư mục dạng `href="./chapter-*.html"` trong **5 thư mục con** (chỉ dùng `chapter-*.html`).
+  4. Mọi chapter có `<main ... id="top">`; 34 file dùng `<!DOCTYPE html>` viết hoa; 33 chapter có `<head>` chuẩn (meta/link thụt 2 space, `/>`, không dòng thừa sau `<style>`, block `:root` cuối đồng nhất).
   5. Không còn `.nav-card.center`; mỗi chapter có đúng 2 `nav-card` trong `<nav class="chapter-footer-nav">`.
   6. Tất cả `<script>` parse được bằng `new vm.Script(...)` (Node).
-  7. `index.html`: `chapters.length === 24`, đúng **7/5/7/5** theo subject (`dwdm`/`dt`/`da`/`rm`), `href` không trùng, `id` không trùng trong cùng subject.
+  7. `index.html`: `chapters.length === 33`, đúng **7/5/7/5/9** theo subject (`dwdm`/`dt`/`da`/`rm`/`itpm`), `href` không trùng, `id` không trùng trong cùng subject.
 - Có thể tạo script Node tạm (ngoài repo, ví dụ trong `%TEMP%`) để kiểm tra các mục trên.
 
 ## 6. Ghi chú nhỏ đã biết
@@ -250,6 +276,7 @@ Các bộ khác:
 - `Research-method` giữ `<h1>` dạng "Chương N: …" (tiếng Việt) trong khi `<title>` dùng "Chapter 0N: … — Research Method Scrapbook". Section id là id mô tả: ch1 `#big-picture, #foundations, #types, #process, #quality, #synthesis`; ch2 `#big-picture, #urgency, #topic, #variables, #proposal, #synthesis`; ch3 `#big-picture, #intext, #reflist, #apa, #synthesis`; ch4 `#big-picture, #types, #workflow, #writing, #synthesis`; ch5 `#big-picture, #scale-dev, #scale-types, #questionnaire, #synthesis`. **Giữ nguyên id khi sửa.**
 - `Research-method` dùng `.lab-card` / `.lab-badge` / `.lab-title` cho lab & checklist (một số checklist lưu tiến độ riêng bằng `rmd3001_chk_<data-store-key>`, không liên quan key tiến độ chương).
 - `DW-DM` có thêm nút nổi `.to-top#toTopBtn` (hiện khi cuộn > 360px) và ribbon brand có `.dot-badge` màu chương.
-- `index.html` có CSS `.sp-item[data-subject="rm"] .sp-fill { background: #b07cc6; }` và `.subject-progress` dùng 4 cột.
-- Mỗi chapter là file tự chứa hoàn chỉnh (~1.240–1.670 dòng; DA ch7 ngoại lệ ~2.780 dòng); khi sửa nên dùng tìm chuỗi chính xác (edit theo pattern) thay vì viết lại toàn file.
-- Các thay đổi đã hoàn tất gần đây (đừng làm ngược lại): bỏ `./` ở link chapter nội bộ; thêm `id="top"` cho `<main>` mọi chapter; chuẩn hóa `<head>` cả 24 chapter + doctype hoa; đồng bộ footer 4 bộ thành 2 card màu (bỏ card giữa); DW-DM chuyển TOC sang sticky pill bar `.toc-pill` giống DT kèm scroll-spy; DW-DM thêm `#chapterDoneText` và `footer.footer-note`.
+- `index.html` có CSS `.sp-item[data-subject="rm"] .sp-fill { background: #b07cc6; }`, `.sp-item[data-subject="itpm"] .sp-fill { background: #d9825c; }` và `.subject-progress` dùng 5 cột.
+- `IT-PM`: 9 file giữ tên gốc (không đổi tên để tránh hỏng link); đã đồng nhất chrome (ribbon + toc-bar + done toggle + scroll progress + `.to-top` + footer 2 card + `footer.footer-note`); Tiêu đề chương 1–2 vẫn tiếng Việt trong `<title>` (`Chapter 01: Tổng quan về Quản trị dự án — IT-PM Study Scrapbook`). Ch3/4 có `.sources-box` là `<div>` trong `<main>` (không phải `<footer>`). CSS cũ không dùng (`.toc-ribbon`, `.progress-track`, `#progress-bar-wrap`) vẫn còn — vô hại.
+- Mỗi chapter là file tự chứa hoàn chỉnh (~1.240–1.670 dòng; DA ch7 ~2.780 dòng; IT-PM các chương ~560–2.800 dòng); khi sửa nên dùng tìm chuỗi chính xác (edit theo pattern) thay vì viết lại toàn file.
+- Các thay đổi đã hoàn tất gần đây (đừng làm ngược lại): bỏ `./` ở link chapter nội bộ; thêm `id="top"` cho `<main>` mọi chapter; chuẩn hóa `<head>` cả 33 chapter + doctype hoa; đồng bộ footer 5 bộ thành 2 card màu (bỏ card giữa); DW-DM chuyển TOC sang sticky pill bar `.toc-pill` giống DT kèm scroll-spy; DW-DM thêm `#chapterDoneText` và `footer.footer-note`; thêm bộ IT-PM (9 chương) vào hub, index và chuẩn hóa chrome đồng nhất; IT-PM dùng `scrapbook_itpm_9ch_progress_v1`.

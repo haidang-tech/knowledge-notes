@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Study Scrapbook — 4 Môn học • 24 Chapters</title>
+    <title>Study Scrapbook — 5 Môn học • 33 Chapters</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -213,7 +213,7 @@
 
       .subject-progress {
         display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
+        grid-template-columns: repeat(5, minmax(0, 1fr));
         gap: 0.85rem;
         max-width: 980px;
         margin: 0 auto 1.4rem;
@@ -268,6 +268,9 @@
       }
       .sp-item[data-subject="rm"] .sp-fill {
         background: #b07cc6;
+      }
+      .sp-item[data-subject="itpm"] .sp-fill {
+        background: #d9825c;
       }
 
       .controls {
@@ -629,15 +632,15 @@
       <div class="ribbon-inner">
         <div class="ribbon-brand">
           <span class="dot-badge" aria-hidden="true"></span>
-          <span>Study Scrapbook • 4 Môn</span>
+          <span>Study Scrapbook • 5 Môn</span>
         </div>
         <div class="progress-wrap">
-          <span id="progressText">Đã xem 0 / 24 chapters</span>
+          <span id="progressText">Đã xem 0 / 33 chapters</span>
           <div
             class="progress-track"
             role="progressbar"
             aria-valuemin="0"
-            aria-valuemax="24"
+            aria-valuemax="33"
             aria-valuenow="0"
             id="progressBar"
           >
@@ -649,7 +652,7 @@
 
     <main class="container">
       <header class="hero">
-        <span class="hero-tag">Sổ tay học tập • 4 môn học • 24 Chapters</span>
+        <span class="hero-tag">Sổ tay học tập • 5 môn học • 33 Chapters</span>
         <h1>Study Scrapbook</h1>
 
         <div class="subject-progress" aria-label="Tiến độ theo môn">
@@ -683,6 +686,13 @@
             </div>
             <div class="sp-bar"><div class="sp-fill" id="spFill-rm"></div></div>
           </div>
+          <div class="sp-item" data-subject="itpm">
+            <div class="sp-top">
+              <span class="sp-name">IT-PM • Project Management</span
+              ><span id="spCount-itpm">0 / 9</span>
+            </div>
+            <div class="sp-bar"><div class="sp-fill" id="spFill-itpm"></div></div>
+          </div>
         </div>
 
         <div class="controls">
@@ -711,7 +721,7 @@
 
           <div class="filter-row" role="group" aria-label="Lọc chapters">
             <button class="filter-btn active" data-filter="all" type="button">
-              Tất cả (24)
+              Tất cả (33)
             </button>
             <button class="filter-btn" data-filter="dwdm" type="button">
               DW &amp; DM (7)
@@ -725,6 +735,9 @@
             <button class="filter-btn" data-filter="rm" type="button">
               Research Method (5)
             </button>
+            <button class="filter-btn" data-filter="itpm" type="button">
+              IT-PM (9)
+            </button>
             <button class="filter-btn" data-filter="todo" type="button">
               Chưa đọc
             </button>
@@ -735,12 +748,12 @@
         </div>
       </header>
 
-      <div class="divider">Danh sách 24 chương học</div>
+      <div class="divider">Danh sách 33 chương học</div>
 
       <section
         id="chapterGrid"
         class="grid"
-        aria-label="Danh sách 24 chapters"
+        aria-label="Danh sách 33 chapters"
       ></section>
       <div id="emptyState" class="empty-state">
         Không tìm thấy chapter nào khớp với bộ lọc hiện tại.
@@ -758,7 +771,7 @@
     <footer>
       Study Scrapbook • MIS3009 — Kho và Khai phá Dữ liệu (DUE) • Chuyển đổi số
       • Phân tích dữ liệu bằng Python • Phương pháp nghiên cứu khoa học (RMD3001)
-      • GitHub Pages
+      • IT-PM — Quản trị dự án CNTT • GitHub Pages
     </footer>
 
     <script>
@@ -767,6 +780,7 @@
         dt: "scrapbook_digital_transformation_5ch_progress_v1",
         da: "scrapbook_da_python_7ch_progress_v1",
         rm: "scrapbook_research_method_5ch_progress_v1",
+        itpm: "scrapbook_itpm_9ch_progress_v1",
       };
 
       const SUBJECTS = {
@@ -774,6 +788,7 @@
         dt: { label: "Chuyển đổi số", total: 5 },
         da: { label: "Python for Data Analysis", total: 7 },
         rm: { label: "RMD3001 • Research Method", total: 5 },
+        itpm: { label: "IT-PM • Project Management", total: 9 },
       };
 
       const chapters = [
@@ -1144,6 +1159,142 @@
           tilt: "1deg",
           tapeTilt: "2.6deg",
         },
+        // ---------- IT-PM: Project Management for IT ----------
+        {
+          id: "ch1",
+          subject: "itpm",
+          number: "Chapter 01",
+          partLabel: "IT-PM • Ch 1",
+          title: "Tổng quan về Quản trị dự án",
+          description:
+            "Phân biệt project với routine operations, mục tiêu SMART & Triple Constraint; 10 Knowledge Areas (PMBOK), vai trò Project Manager (PMI Talent Triangle, 6 phong cách lãnh đạo), 5 Process Groups theo vòng đời và so sánh chứng chỉ PMP vs. PSM.",
+          lab: "Lab: Triple Constraint Simulator • Process Group Tabs",
+          href: "./IT-PM/chapter_1_overview_of_project_management_scrapbook.html",
+          color: "#d8f3dc",
+          tapeColor: "#fef0b3",
+          tilt: "-1deg",
+          tapeTilt: "-2.8deg",
+        },
+        {
+          id: "ch2",
+          subject: "itpm",
+          number: "Chapter 02",
+          partLabel: "IT-PM • Ch 2",
+          title: "Các phương pháp phát triển phần mềm",
+          description:
+            "Structured Design (Waterfall/SDLC), Rapid Application Development (RAD), Agile (XP & Scrum) — ưu nhược điểm, khi nào nên dùng và công cụ gợi ý methodology theo tiêu chí dự án CampusCare.",
+          lab: "Lab: Methodology Selector",
+          href: "./IT-PM/chapter_2_software_development_methodologies_scrapbook.html",
+          color: "#d9ecff",
+          tapeColor: "#fef0b3",
+          tilt: "1deg",
+          tapeTilt: "2.4deg",
+        },
+        {
+          id: "ch3",
+          subject: "itpm",
+          number: "Chapter 03",
+          partLabel: "IT-PM • Ch 3",
+          title: "The Scrum Framework (2017 Guide)",
+          description:
+            "Scrum Guide 11/2017: 3 pillars, 5 values, 3 roles, 5 events, 3 artifacts & Definition of Done, 8 thay đổi từ 2016 → 2017 và kịch bản CampusCare qua các Sprint 2 tuần.",
+          lab: "Lab: Sprint Time-Box, Team Size & Capacity • Quiz",
+          href: "./IT-PM/chapter_3-scrum-framework-2017-scrapbook.html",
+          color: "#ffe3c8",
+          tapeColor: "#cdeedd",
+          tilt: "-0.9deg",
+          tapeTilt: "-2.6deg",
+        },
+        {
+          id: "ch4",
+          subject: "itpm",
+          number: "Chapter 04",
+          partLabel: "IT-PM • Ch 4",
+          title: "Project Scope Management",
+          description:
+            "Scope fundamentals, 6 quy trình PMBOK (Plan → Validate Scope → Control Scope), quản lý scope trong Agile, công cụ phần mềm và case study LMS đại học.",
+          lab: "Lab: Scope & Cost Labs • Quiz",
+          href: "./IT-PM/chapter_4-project-scope-management-scrapbook.html",
+          color: "#ebe0ff",
+          tapeColor: "#fef0b3",
+          tilt: "1.1deg",
+          tapeTilt: "2.9deg",
+        },
+        {
+          id: "ch5",
+          subject: "itpm",
+          number: "Chapter 05",
+          partLabel: "IT-PM • Ch 5",
+          title: "Project Time Management",
+          description:
+            "7 quy trình quản lý tiến độ, Gantt, CPM, Crashing, Critical Chain, kiểm soát tiến độ & công cụ phần mềm và quản lý thời gian trong Agile/Kanban.",
+          lab: "Lab: PERT • EVM • Scrum • Kanban",
+          href: "./IT-PM/chapter_5_project_time_management.html",
+          color: "#cdeedd",
+          tapeColor: "#ffe3c8",
+          tilt: "-1.1deg",
+          tapeTilt: "-2.2deg",
+        },
+        {
+          id: "ch6",
+          subject: "itpm",
+          number: "Chapter 06",
+          partLabel: "IT-PM • Ch 6",
+          title: "Project Cost Management",
+          description:
+            "Khái niệm tài chính (NPV, ROI, life-cycle cost, contingency vs. management reserve), 4 quy trình chi phí, COCOMO, EVM và bối cảnh Agile/FinOps.",
+          lab: "Lab: NPV • PERT • COCOMO • EVM • Agile",
+          href: "./IT-PM/chapter_6_project_cost_management.html",
+          color: "#fff0a8",
+          tapeColor: "#cdeedd",
+          tilt: "1deg",
+          tapeTilt: "2.5deg",
+        },
+        {
+          id: "ch7",
+          subject: "itpm",
+          number: "Chapter 07",
+          partLabel: "IT-PM • Ch 7",
+          title: "Project Quality Management",
+          description:
+            "Chất lượng phần mềm & ISO 25010, Quality Gurus + PDCA/ISO 9001, 3 quy trình chất lượng, Cost of Quality, 7 công cụ chất lượng và chất lượng trong Agile/DevOps & AI.",
+          lab: "Lab: CoQ Breakdown • Sample Size • DPMO/Sigma",
+          href: "./IT-PM/chapter_7_project_quality_management.html",
+          color: "#ffd6d6",
+          tapeColor: "#d9ecff",
+          tilt: "-0.9deg",
+          tapeTilt: "-2.7deg",
+        },
+        {
+          id: "ch8",
+          subject: "itpm",
+          number: "Chapter 08",
+          partLabel: "IT-PM • Ch 8",
+          title: "Project Risk Management",
+          description:
+            "Risk fundamentals & nguồn rủi ro IT hiện đại, 7 quy trình quản lý rủi ro (Plan → Identify → Qualitative/Quantitative → Responses → Monitor), Agile và công cụ.",
+          lab: "Lab: Probability-Impact Matrix • EMV • Reserve • Monte Carlo",
+          href: "./IT-PM/chapter_8_project_risk_management.html",
+          color: "#d6ecff",
+          tapeColor: "#ffe3c8",
+          tilt: "1deg",
+          tapeTilt: "2.3deg",
+        },
+        {
+          id: "ch9",
+          subject: "itpm",
+          number: "Chapter 09",
+          partLabel: "IT-PM • Ch 9",
+          title: "Project Configuration Management",
+          description:
+            "Khái niệm cấu hình & baselines, quy trình SCM và Configuration Management Plan, 5 thực hành SCM hằng ngày, auditing, drift, GitOps, DORA & AI.",
+          lab: "Lab: SemVer & Conventional Commit Builder",
+          href: "./IT-PM/chapter_9_project_configuration_management_scrapbook.html",
+          color: "#e3d7f7",
+          tapeColor: "#cdeedd",
+          tilt: "-1deg",
+          tapeTilt: "-2.5deg",
+        },
       ];
 
       const grid = document.getElementById("chapterGrid");
@@ -1160,6 +1311,7 @@
         dt: loadProgress("dt"),
         da: loadProgress("da"),
         rm: loadProgress("rm"),
+        itpm: loadProgress("itpm"),
       };
 
       function loadProgress(subject) {
@@ -1214,6 +1366,7 @@
           if (currentFilter === "dt" && ch.subject !== "dt") return false;
           if (currentFilter === "da" && ch.subject !== "da") return false;
           if (currentFilter === "rm" && ch.subject !== "rm") return false;
+          if (currentFilter === "itpm" && ch.subject !== "itpm") return false;
           if (!keyword) return true;
           return (
             ch.number.toLowerCase().includes(keyword) ||

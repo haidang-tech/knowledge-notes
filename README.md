@@ -1,6 +1,6 @@
-# 📚 Study Scrapbook — 4 Môn học · 24 Chapters
+# 📚 Study Scrapbook — 5 Môn học · 33 Chapters
 
-Sổ tay học tập dạng **scrapbook** cho **bốn môn học**, được viết hoàn toàn bằng **HTML/CSS/JavaScript thuần**. Mỗi chương là một trang HTML tự chứa, trình bày bài giảng tiếng Việt, sơ đồ SVG nội tuyến, ví dụ code (Python cho môn DA), quiz tự chấm và các **Interactive Lab** chạy ngay trên trình duyệt — không cần build, không cần cài đặt, không phụ thuộc framework.
+Sổ tay học tập dạng **scrapbook** cho **năm môn học**, được viết hoàn toàn bằng **HTML/CSS/JavaScript thuần**. Mỗi chương là một trang HTML tự chứa, trình bày bài giảng tiếng Việt, sơ đồ SVG nội tuyến, ví dụ code (Python cho môn DA), quiz tự chấm và các **Interactive Lab** chạy ngay trên trình duyệt — không cần build, không cần cài đặt, không phụ thuộc framework.
 
 > Mở `index.html` là bắt đầu học. Tiến độ được lưu tự động trong `localStorage` của trình duyệt.
 
@@ -8,10 +8,10 @@ Sổ tay học tập dạng **scrapbook** cho **bốn môn học**, được vi�
 
 ## ✨ Tính năng
 
-- **Hub 24 chương / 4 môn** với thẻ polaroid, washi tape và hiệu ứng nghiêng giấy thủ công.
+- **Hub 33 chương / 5 môn** với thẻ polaroid, washi tape và hiệu ứng nghiêng giấy thủ công.
 - **Tìm kiếm tức thời** theo tên chương, mô tả, lab hoặc tên file.
-- **7 bộ lọc**: Tất cả, DW & DM, Chuyển đổi số, Python DA, Research Method, Chưa đọc, Đã đọc.
-- **Theo dõi tiến độ** theo từng môn (4 thanh riêng) và tổng tiến độ 24 chương.
+- **8 bộ lọc**: Tất cả, DW & DM, Chuyển đổi số, Python DA, Research Method, IT-PM, Chưa đọc, Đã đọc.
+- **Theo dõi tiến độ** theo từng môn (5 thanh riêng) và tổng tiến độ 33 chương.
 - **Nội dung phong phú**: lý thuyết có cấu trúc, bảng so sánh, sơ đồ SVG, code Python / ví dụ thực tế, mẹo ghi nhớ.
 - **60+ Interactive Lab / checklist tương tác** và các quiz tự chấm giúp kiểm tra hiểu bài ngay tại chỗ.
 - **Responsive** cho desktop, tablet và mobile; có thanh tiến độ cuộn trang, điều hướng chương trước/sau.
@@ -47,7 +47,7 @@ Sau đó mở `http://localhost:8000`.
 
 ```text
 knowledge-notes/
-├── index.html                 # Hub duy nhất: 24 chương, tìm kiếm, lọc, tiến độ
+├── index.html                 # Hub duy nhất: 33 chương, tìm kiếm, lọc, tiến độ
 ├── README.md                  # File này
 ├── AGENTS.md                  # Quy ước chi tiết cho người/agent chỉnh sửa dự án
 ├── DW-DM/                     # MIS3009 — Kho & Khai phá dữ liệu (7 chương)
@@ -72,12 +72,22 @@ knowledge-notes/
 │   ├── chapter-5-tests-of-hypothesis.html
 │   ├── chapter-6-data-mining-regression.html
 │   └── chapter-7-time-series-forecasting.html
-└── Research-method/           # RMD3001 — Phương pháp nghiên cứu khoa học (5 chương)
-    ├── chapter-1-overview-of-scientific-research.html
-    ├── chapter-2-identifying-research-urgency-and-the-research-problem.html
-    ├── chapter-3-citation-methods.html
-    ├── chapter-4-literature-review.html
-    └── chapter-5-scale-development-and-questionnaire-design.html
+├── Research-method/           # RMD3001 — Phương pháp nghiên cứu khoa học (5 chương)
+│   ├── chapter-1-overview-of-scientific-research.html
+│   ├── chapter-2-identifying-research-urgency-and-the-research-problem.html
+│   ├── chapter-3-citation-methods.html
+│   ├── chapter-4-literature-review.html
+│   └── chapter-5-scale-development-and-questionnaire-design.html
+└── IT-PM/                     # IT-PM — Project Management for IT (9 chương)
+    ├── chapter_1_overview_of_project_management_scrapbook.html
+    ├── chapter_2_software_development_methodologies_scrapbook.html
+    ├── chapter_3-scrum-framework-2017-scrapbook.html
+    ├── chapter_4-project-scope-management-scrapbook.html
+    ├── chapter_5_project_time_management.html
+    ├── chapter_6_project_cost_management.html
+    ├── chapter_7_project_quality_management.html
+    ├── chapter_8_project_risk_management.html
+    └── chapter_9_project_configuration_management_scrapbook.html
 ```
 
 Không có `index.html` riêng trong từng thư mục môn: mọi nút "Trang chủ" đều quay về `../index.html`.
@@ -130,6 +140,20 @@ Không có `index.html` riêng trong từng thư mục môn: mọi nút "Trang c
 | 04 | [Tổng quan tài liệu nghiên cứu](Research-method/chapter-4-literature-review.html) | Narrative vs. systematic review, quy trình 5 bước, Google Scholar / Elicit, sơ đồ sàng lọc PRISMA, cấu trúc viết 3 phần | PRISMA Funnel, 4W Keyword Builder |
 | 05 | [Phát triển thang đo và thiết kế bảng hỏi](Research-method/chapter-5-scale-development-and-questionnaire-design.html) | Quy trình Churchill 8 bước, 4 cấp độ đo (nominal/ordinal/interval/ratio), Likert / Semantic Differential / Stapel, thiết kế bảng hỏi 8 bước, pilot test | Construct Explorer, Scale Sandbox, Double-Barreled Fixer, Pilot Checklist |
 
+### IT-PM — Project Management for IT (Quản trị dự án CNTT)
+
+| # | Chương | Nội dung chính | Lab |
+|---|---|---|---|
+| 01 | [Tổng quan về Quản trị dự án](IT-PM/chapter_1_overview_of_project_management_scrapbook.html) | Project vs. routine operations, SMART, Triple Constraint, 10 Knowledge Areas, vai trò PM, 5 Process Groups, PMP vs. PSM | Triple Constraint Simulator, Process Group Tabs |
+| 02 | [Các phương pháp phát triển phần mềm](IT-PM/chapter_2_software_development_methodologies_scrapbook.html) | Structured Design, RAD, Agile (XP & Scrum), tiêu chí chọn methodology | Methodology Selector |
+| 03 | [The Scrum Framework (2017 Guide)](IT-PM/chapter_3-scrum-framework-2017-scrapbook.html) | 3 pillars, 5 values, 3 roles, 5 events, 3 artifacts & DoD, thay đổi 2016 → 2017, CampusCare Sprint | Sprint Time-Box, Team Size & Capacity, Quiz |
+| 04 | [Project Scope Management](IT-PM/chapter_4-project-scope-management-scrapbook.html) | Scope fundamentals, 6 quy trình PMBOK, Agile scope, công cụ & case LMS | Scope & Cost Labs, Quiz |
+| 05 | [Project Time Management](IT-PM/chapter_5_project_time_management.html) | 7 quy trình tiến độ, Gantt, CPM, Crashing, Critical Chain, Agile/Kanban | PERT, EVM, Scrum, Kanban |
+| 06 | [Project Cost Management](IT-PM/chapter_6_project_cost_management.html) | Khái niệm tài chính, 4 quy trình chi phí, COCOMO, EVM, Agile/FinOps | NPV, PERT, COCOMO, EVM, Agile |
+| 07 | [Project Quality Management](IT-PM/chapter_7_project_quality_management.html) | ISO 25010, Quality Gurus, PDCA, 3 quy trình chất lượng, CoQ, 7 tools, Agile/DevOps & AI | CoQ Breakdown, Sample Size, DPMO/Sigma |
+| 08 | [Project Risk Management](IT-PM/chapter_8_project_risk_management.html) | Risk fundamentals, 7 quy trình quản lý rủi ro, Agile & công cụ | Probability-Impact Matrix, EMV, Reserve, Monte Carlo |
+| 09 | [Project Configuration Management](IT-PM/chapter_9_project_configuration_management_scrapbook.html) | Khái niệm cấu hình & baselines, SCM process & CMP, 5 thực hành SCM, auditing, GitOps, DORA & AI | SemVer & Conventional Commit Builder |
+
 ---
 
 ## 🧪 Interactive Lab hoạt động thế nào?
@@ -142,6 +166,7 @@ Mỗi lab là một khối HTML + CSS + JavaScript thuần, không gọi API, kh
 | Digital-Transformation | `.lab-box` + `.lab-ribbon` | `🧪 Interactive Lab N.x` | 4 Pillars Simulator, DBI Calculator |
 | DA-with-Python | `.lab-card` + `.lab-title` | `🧪 Interactive Lab N` | `.loc` vs `.iloc` Explorer, One-Way ANOVA |
 | Research-method | `.lab-card` + `.lab-badge` / `.lab-title` | `Interactive Lab`, `Mini-Lab`, `Self-Audit`… | APA Citation Builder, PRISMA Funnel, Scale Sandbox |
+| IT-PM | `.lab-card`, `.lab-panel`, `.lab` | `🧪 Interactive Lab…` | Triple Constraint Simulator, NPV/COCOMO/EVM, SemVer Builder |
 
 Ngoài ra DA-with-Python còn dùng `.quiz-box` với các nút `.quiz-opt`; đáp án đúng/sai và giải thích được xử lý bởi hàm `answerQuiz()` trong từng trang. Một số checklist trong Research-method tự lưu trạng thái riêng qua key `rmd3001_chk_<data-store-key>`.
 
@@ -149,7 +174,7 @@ Ngoài ra DA-with-Python còn dùng `.quiz-box` với các nút `.quiz-opt`; đ�
 
 ## 💾 Tiến độ học tập
 
-Mỗi môn lưu một object JSON dạng `{ "ch1": true, "ch2": false, ... }` dưới bốn key riêng:
+Mỗi môn lưu một object JSON dạng `{ "ch1": true, "ch2": false, ... }` dưới năm key riêng:
 
 | Môn | Key `localStorage` |
 |---|---|
@@ -157,13 +182,14 @@ Mỗi môn lưu một object JSON dạng `{ "ch1": true, "ch2": false, ... }` d�
 | Chuyển đổi số | `scrapbook_digital_transformation_5ch_progress_v1` |
 | Python DA | `scrapbook_da_python_7ch_progress_v1` |
 | Research Method | `scrapbook_research_method_5ch_progress_v1` |
+| IT-PM | `scrapbook_itpm_9ch_progress_v1` |
 
 - Trang chương ghi trạng thái khi tick "Đánh dấu đã đọc".
-- `index.html` đọc cả bốn key để vẽ thanh tiến độ tổng (24 chương) và từng môn.
-- **Không đổi tên bốn key này**, nếu không người học sẽ mất tiến độ đã tích.
+- `index.html` đọc cả năm key để vẽ thanh tiến độ tổng (33 chương) và từng môn.
+- **Không đổi tên năm key này**, nếu không người học sẽ mất tiến độ đã tích.
 - Chuyển đổi số có thêm key phụ cho checkbox mục tiêu: `STORAGE_KEY + "_goals_" + CHAPTER_ID + "_" + goal`.
 
-Muốn đặt lại tiến độ: mở DevTools → Application → Local Storage và xóa bốn key trên.
+Muốn đặt lại tiến độ: mở DevTools → Application → Local Storage và xóa năm key trên.
 
 ---
 
@@ -186,7 +212,7 @@ Muốn đặt lại tiến độ: mở DevTools → Application → Local Storag
 - Thẻ chương kiểu **polaroid** xoay nhẹ (`--tilt`), dán bằng **washi tape** (`--tape-tilt`, `--tape-color`).
 - Mỗi môn có bảng màu riêng (mint, butter, coral, sky, lavender, peach, sage).
 - Tiêu đề dùng font viết tay **Patrick Hand**; nội dung dùng **Be Vietnam Pro**; code dùng **JetBrains Mono** / **IBM Plex Mono**.
-- Bốn bộ có CSS/JS nội bộ khác nhau (tên class ribbon, footer, checkbox…) nhưng thống nhất ở các class dùng chung như `.nav-mini`, `.done-toggle`; DT/DA/RM dùng chung `.chapter-footer-nav` + `.nav-card`.
+- Năm bộ có CSS/JS nội bộ khác nhau (tên class ribbon, footer, checkbox…) nhưng thống nhất ở các class dùng chung như `.nav-mini`, `.done-toggle`; tất cả dùng chung `.chapter-footer-nav` + `.nav-card`.
 
 ---
 
@@ -198,6 +224,7 @@ Muốn đặt lại tiến độ: mở DevTools → Application → Local Storag
    - `Chapter 0N: <Tên chương> — Digital Transformation Scrapbook`
    - `Chapter 0N: <Tên chương> — Python for Data Analysis Scrapbook`
    - `Chapter 0N: <Tên chương> — Research Method Scrapbook`
+   - `Chapter 0N: <Tên chương> — IT-PM Study Scrapbook`
 3. **Khai báo chương** trong mảng `chapters` của `index.html` với đủ trường: `id`, `subject`, `number`, `partLabel`, `title`, `description`, `lab`, `href`, `color`, `tapeColor`, `tilt`, `tapeTilt`.
 4. **Đồng bộ số liệu** trong `index.html`:
    - Nhãn filter ("Tất cả (N)", số của từng môn).
@@ -214,9 +241,9 @@ Chi tiết đầy đủ về quy ước, cấu trúc từng bộ và checklist k
 ## ✅ Kiểm tra nhanh trước khi commit
 
 - Mọi `href` nội bộ trỏ tới file tồn tại.
-- Không còn `href="./index.html"` hoặc `href="index.html"` thiếu `../` trong bốn thư mục môn.
+- Không còn `href="./index.html"` hoặc `href="index.html"` thiếu `../` trong năm thư mục môn.
 - Mọi `<script>` parse được (có thể kiểm tra bằng `new vm.Script(...)` trong Node).
-- `index.html`: `chapters.length === 24`, đúng 7/5/7/5 theo môn, `id` không trùng trong cùng môn, `href` không trùng.
+- `index.html`: `chapters.length === 33`, đúng 7/5/7/5/9 theo môn, `id` không trùng trong cùng môn, `href` không trùng.
 - Mở thử một chương ở desktop và mobile: ribbon, tiến độ cuộn, checkbox "đã đọc", lab và quiz vẫn hoạt động.
 
 ---

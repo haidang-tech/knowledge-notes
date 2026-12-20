@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 09: Project Configuration Management — IT-PM Study Scrapbook</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Patrick+Hand&display=swap" rel="stylesheet" />
+  <style>
+
+:root {
+  --paper-bg: #fbf8f1;
+  --paper-card: #fffdf8;
+  --ink: #2b2b2b;
+  --ink-muted: #5a564c;
+  --grid-line: rgba(120, 110, 90, 0.14);
+  --yellow: #fff3b0;
+  --mint: #d8f3dc;
+  --coral: #ffd6d6;
+  --sky: #d6ecfa;
+  --lavender: #e9d8fd;
+  --tape-yellow: rgba(255, 224, 130, 0.72);
+  --tape-mint: rgba(168, 224, 185, 0.72);
+  --tape-coral: rgba(255, 179, 179, 0.72);
+  --tape-sky: rgba(160, 210, 245, 0.72);
+  --accent-red: #c0392b;
+  --accent-blue: #1d5b8c;
+  --accent-green: #2d6a4f;
+  --shadow: 0 4px 14px rgba(43, 43, 43, 0.08);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  padding: 0;
+  color: var(--ink);
+  font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+  line-height: 1.65;
+  background-color: var(--paper-bg);
+  background-image: radial-gradient(var(--grid-line) 1.2px, transparent 1.2px);
+  background-size: 22px 22px;
+}
+
+h1, h2, h3, .hand {
+  font-family: 'Patrick Hand', 'Be Vietnam Pro', cursive, sans-serif;
+  letter-spacing: 0.01em;
+}
+
+/* Sticky Ribbon Navigation */
+.toc-ribbon {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(251, 248, 241, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 2px dashed rgba(90, 86, 76, 0.35);
+  padding: 10px 16px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+.toc-ribbon a {
+  text-decoration: none;
+  color: var(--ink);
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--paper-card);
+  border: 1.5px solid rgba(43, 43, 43, 0.2);
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+.toc-ribbon a:hover {
+  background: var(--yellow);
+  transform: translateY(-1px);
+}
+
+.container {
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: 28px 18px 80px;
+}
+
+/* Hero Header */
+.hero {
+  position: relative;
+  background: var(--paper-card);
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  padding: 32px 28px;
+  box-shadow: 6px 6px 0 rgba(43, 43, 43, 0.12);
+  margin-bottom: 36px;
+  transform: rotate(-0.4deg);
+  transition: transform 0.2s ease;
+}
+.hero:hover { transform: rotate(0deg); }
+.hero h1 {
+  font-size: clamp(2rem, 4vw, 2.9rem);
+  margin: 0 0 8px;
+  line-height: 1.15;
+}
+.hero-tag {
+  display: inline-block;
+  background: var(--sky);
+  border: 1.5px solid var(--ink);
+  padding: 3px 12px;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+/* Washi Tape */
+.tape {
+  position: absolute;
+  width: 110px;
+  height: 24px;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-2.5deg);
+  background: var(--tape-yellow);
+  border-left: 2px dashed rgba(43,43,43,0.12);
+  border-right: 2px dashed rgba(43,43,43,0.12);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+  pointer-events: none;
+}
+.tape.mint { background: var(--tape-mint); transform: translateX(-50%) rotate(2deg); }
+.tape.coral { background: var(--tape-coral); transform: translateX(-50%) rotate(-1.5deg); }
+.tape.sky { background: var(--tape-sky); transform: translateX(-50%) rotate(1.8deg); }
+
+/* Scrapbook Section Card */
+.section-card {
+  position: relative;
+  background: var(--paper-card);
+  border: 1.8px solid rgba(43, 43, 43, 0.78);
+  border-radius: 10px;
+  padding: 26px 24px;
+  margin-bottom: 34px;
+  box-shadow: var(--shadow);
+}
+.section-card h2 {
+  font-size: 1.9rem;
+  margin: 0 0 14px;
+  padding-bottom: 6px;
+  border-bottom: 2px dashed rgba(43, 43, 43, 0.22);
+}
+.section-card h3 {
+  font-size: 1.4rem;
+  margin: 22px 0 8px;
+  color: var(--accent-blue);
+}
+
+/* Sticky Note Callouts */
+.sticky {
+  position: relative;
+  padding: 16px 18px;
+  border-radius: 4px 12px 4px 12px;
+  margin: 18px 0;
+  box-shadow: 3px 4px 10px rgba(0,0,0,0.08);
+  border-left: 5px solid rgba(43,43,43,0.3);
+  transform: rotate(-0.5deg);
+  transition: transform 0.18s ease;
+}
+.sticky:hover { transform: rotate(0deg); }
+.sticky.abstract { background: var(--sky); border-left-color: var(--accent-blue); }
+.sticky.warning { background: var(--coral); border-left-color: var(--accent-red); }
+.sticky.example { background: var(--mint); border-left-color: var(--accent-green); }
+.sticky.tip { background: var(--yellow); border-left-color: #b7791f; }
+.sticky.note { background: var(--lavender); border-left-color: #6b46c1; }
+.sticky-title {
+  font-family: 'Patrick Hand', cursive;
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+  display: block;
+}
+
+/* Tables */
+.table-wrap {
+  overflow-x: auto;
+  margin: 16px 0;
+  border: 1.5px solid var(--ink);
+  border-radius: 8px;
+  background: #fff;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+th, td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid rgba(43, 43, 43, 0.15);
+}
+th {
+  background: var(--yellow);
+  font-family: 'Patrick Hand', cursive;
+  font-size: 1.1rem;
+}
+tr:last-child td { border-bottom: none; }
+
+/* Grid cards */
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+  margin: 16px 0;
+}
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+  margin: 16px 0;
+}
+.mini-card {
+  background: #fff;
+  border: 1.5px dashed rgba(43, 43, 43, 0.45);
+  border-radius: 8px;
+  padding: 14px 16px;
+}
+
+/* Interactive Lab */
+.lab-card {
+  background: #fffdf4;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  padding: 18px 20px;
+  margin: 20px 0;
+  box-shadow: 4px 4px 0 rgba(43, 43, 43, 0.1);
+}
+.lab-card h4 {
+  margin: 0 0 12px;
+  font-family: 'Patrick Hand', cursive;
+  font-size: 1.35rem;
+  color: var(--accent-green);
+}
+.lab-inputs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.lab-field label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+  color: var(--ink-muted);
+}
+.lab-field input, .lab-field select {
+  width: 100%;
+  padding: 7px 10px;
+  border: 1.5px solid var(--ink);
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  background: #fff;
+}
+.lab-output {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 12px;
+  background: var(--mint);
+  border-radius: 8px;
+  border: 1.5px dashed var(--accent-green);
+}
+.metric-pill {
+  background: #fff;
+  border: 1px solid rgba(43, 43, 43, 0.25);
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+.metric-pill strong {
+  font-size: 1.05rem;
+  color: var(--accent-blue);
+}
+
+.code-inline {
+  background: #f0ece1;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-family: 'Courier New', monospace;
+  font-size: 0.88em;
+  border: 1px solid rgba(43,43,43,0.15);
+}
+
+.diagram-box {
+  background: #fff;
+  border: 1.8px solid rgba(43, 43, 43, 0.35);
+  border-radius: 8px;
+  padding: 14px;
+  overflow-x: auto;
+  margin: 16px 0;
+  text-align: center;
+}
+
+details {
+  background: #fff;
+  border: 1.5px solid rgba(43, 43, 43, 0.3);
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin: 12px 0;
+}
+summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-family: 'Patrick Hand', cursive;
+  font-size: 1.15rem;
+}
+
+footer {
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+  margin-top: 24px;
+}
+  
+
+/* ===== Unified chapter chrome (IT-PM) ===== */
+.ribbon {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(251, 248, 241, 0.95);
+  backdrop-filter: blur(8px);
+  border-bottom: 1.5px dashed #d5cab8;
+  padding: 0.5rem 1rem;
+}
+.ribbon-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+.ribbon-left { display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap; }
+.back-home {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1rem;
+  text-decoration: none;
+  color: var(--ink, #2b2b2b);
+  background: var(--butter, #fff3b0);
+  border: 1px solid #e2cc6f;
+  padding: 0.18rem 0.7rem;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.back-home:hover { transform: translateY(-1px); box-shadow: 0 3px 6px rgba(0, 0, 0, 0.08); }
+.ribbon-brand {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.15rem;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--ink, #2b2b2b);
+}
+.ribbon-brand .dot-badge {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent-dot, #3f9c6d);
+  display: inline-block;
+  box-shadow: inset -1.5px -1.5px 0 rgba(0, 0, 0, 0.18);
+}
+.ribbon-right { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+.nav-mini {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 0.95rem;
+  text-decoration: none;
+  color: var(--ink-muted, #5a554c);
+  background: var(--paper-card, #fffdf9);
+  border: 1px solid var(--line, #ddd5c4);
+  padding: 0.16rem 0.6rem;
+  border-radius: 999px;
+  transition: all 0.18s ease;
+  white-space: nowrap;
+}
+.nav-mini:hover { color: var(--ink, #2b2b2b); border-color: var(--ink, #2b2b2b); }
+.done-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink-muted, #5a554c);
+  cursor: pointer;
+  background: var(--paper-card, #fffdf9);
+  border: 1px solid var(--line, #ddd5c4);
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  user-select: none;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.done-toggle.checked {
+  background: var(--ch-color, #d8f3dc);
+  border-color: var(--ch-color-dark, #1f6b4a);
+  color: var(--ch-color-dark, #1f6b4a);
+}
+.done-toggle input { accent-color: var(--accent-dot, #3f9c6d); cursor: pointer; }
+.scroll-progress-wrap {
+  position: absolute;
+  left: 0;
+  bottom: -1.5px;
+  width: 100%;
+  height: 3px;
+  background: transparent;
+  pointer-events: none;
+}
+.scroll-progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #7ec8a0, #5b9bd5, #d9825c);
+  transition: width 0.08s linear;
+}
+
+.toc-bar {
+  position: sticky;
+  top: var(--ribbon-h, 52px);
+  z-index: 90;
+  background: rgba(255, 253, 249, 0.92);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid rgba(221, 213, 196, 0.75);
+}
+.toc-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0.42rem 1.2rem;
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  gap: 0.38rem;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  white-space: nowrap;
+}
+.toc-pill {
+  flex-shrink: 0;
+  text-decoration: none;
+  font-family: "Be Vietnam Pro", system-ui, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-muted, #5a554c);
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  transition: all 0.18s;
+  white-space: nowrap;
+}
+.toc-pill:hover { color: var(--ink, #2b2b2b); background: #f4efe6; }
+.toc-pill.active {
+  color: var(--ink, #2b2b2b);
+  background: var(--ch-color, #fef0b3);
+  border-color: rgba(43, 43, 43, 0.16);
+}
+.toc-inner .btn-print { margin-left: auto; flex-shrink: 0; }
+
+section[id] { scroll-margin-top: 120px; }
+
+/* Bottom chapter nav (2 colored cards) */
+.chapter-footer-nav {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-top: 2.2rem;
+  padding-top: 1.4rem;
+  border-top: 1.5px dashed var(--line, #ddd5c4);
+}
+.nav-card {
+  text-decoration: none;
+  color: var(--ink, #2b2b2b);
+  background: var(--butter, #fff3b0);
+  border: 1.5px solid #e2cc6f;
+  border-radius: 8px;
+  padding: 0.85rem 1.1rem;
+  box-shadow: 0 4px 12px rgba(43, 39, 32, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+.nav-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 22px rgba(43, 39, 32, 0.13);
+  border-color: rgba(43, 43, 43, 0.35);
+}
+.nav-card.right {
+  text-align: right;
+  background: var(--ch-color, #d8f3dc);
+  border-color: rgba(43, 43, 43, 0.18);
+  color: var(--ch-color-dark, #1f6b4a);
+}
+.nav-card .label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--ink-muted, #5a554c);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.nav-card strong {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.2rem;
+  font-weight: 400;
+  margin-top: 0.1rem;
+}
+
+footer.footer-note {
+  text-align: center;
+  padding: 1.4rem 1rem 2rem;
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.02rem;
+  color: var(--ink-muted, #5a554c);
+  border-top: 1.5px dashed var(--line, #ddd5c4);
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+.to-top {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1.5px solid #c7ba9f;
+  background: var(--butter, #fff3b0);
+  color: var(--ink, #2b2b2b);
+  font-size: 1.15rem;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(43, 39, 32, 0.08);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+  z-index: 95;
+}
+.to-top.show { opacity: 1; pointer-events: auto; }
+.to-top:hover { transform: translateY(-3px); }
+
+@media (max-width: 640px) {
+  .chapter-footer-nav { grid-template-columns: 1fr; }
+  .nav-card.right { text-align: left; }
+  .ribbon { padding: 0.45rem 0.7rem; }
+  .toc-inner { padding: 0.4rem 0.7rem; }
+}
+
+@media print {
+  .ribbon, .toc-bar, .to-top, .chapter-footer-nav { display: none !important; }
+}
+
+/* IT-PM chapter accent override */
+:root {
+  --ch-color: #e3d7f7;
+  --ch-color-dark: #4f319e;
+  --ch-tape: #cdeedd;
+  --accent-dot: #7c5cc4;
+}
+
+  </style>
+</head>
+<body data-chapter-id="ch9">
+
+    <nav class="ribbon" aria-label="Điều hướng chương học">
+    <div class="ribbon-inner">
+      <div class="ribbon-left">
+        <a class="back-home" href="../index.html">← Mục lục</a>
+        <div class="ribbon-brand">
+          <span class="dot-badge" aria-hidden="true"></span>
+          <span>Chapter 09 • Project Configuration Management</span>
+        </div>
+      </div>
+      <div class="ribbon-right">
+        <a class="nav-mini" href="chapter_8_project_risk_management.html">← Ch 08</a>
+        <label class="done-toggle" id="doneToggleLabel">
+          <input type="checkbox" id="chapterDoneChk" />
+          <span id="chapterDoneText">Đánh dấu đã đọc</span>
+        </label>
+      </div>
+    </div>
+    <div class="scroll-progress-wrap"><div class="scroll-progress-bar" id="scrollProgressBar"></div></div>
+  </nav>
+
+  <nav class="toc-bar" aria-label="Mục lục nhanh chương">
+    <div class="toc-inner">
+        <a class="toc-pill" href="#overview">Tổng quan</a>
+        <a class="toc-pill" href="#big-picture">1. Bức tranh lớn</a>
+        <a class="toc-pill" href="#concepts">2. Khái niệm & Baselines</a>
+        <a class="toc-pill" href="#process">3. Quy trình SCM & CMP</a>
+        <a class="toc-pill" href="#practices">4. 5 Thực hành SCM</a>
+        <a class="toc-pill" href="#auditing">5. Audits, GitOps & AI</a>
+    </div>
+  </nav>
+
+  <main class="container" id="top">
+
+    <!-- HERO -->
+    <header class="hero" id="overview">
+      <div class="tape"></div>
+      <span class="hero-tag">IT Project Management • Scrapbook Study Guide (Việt hóa)</span>
+      <h1>Chapter 9: Project Configuration Management</h1>
+      <p style="margin: 0; color: var(--ink-muted);">
+        Sổ tay tương tác về cách kiểm soát mọi artifact, version, requirement, bug, hạ tầng và thay đổi trong dự án IT để luôn biết <em>cái gì</em> đang chạy, <em>vì sao</em> nó thay đổi và <em>làm sao</em> tái lập hoặc rollback an toàn.
+      </p>
+
+      <div class="sticky abstract">
+        <span class="sticky-title">📌 Chapter Overview — Tổng quan chương</span>
+        <p style="margin: 4px 0;"><strong>Câu hỏi trung tâm:</strong> Làm sao theo dõi toàn bộ artifact, version, requirement, bug, file hạ tầng và thay đổi xuyên suốt một đội nhóm để luôn biết chính xác trạng thái hệ thống và cách khôi phục khi sự cố xảy ra?</p>
+        <p style="margin: 4px 0;"><strong>Kiến thức nền tảng:</strong> Cách tương tác giữa scope baselines, quality assurance, risk control và Agile/Scrum sprints (Chapters 4–8).</p>
+        <ul style="margin: 6px 0 0; padding-left: 20px;">
+          <li>Định nghĩa <strong>configuration</strong>, <strong>configuration item (CI)</strong>, <strong>baseline</strong>, <strong>version</strong>, <strong>variant</strong>, <strong>build</strong>, <strong>release</strong> và 5 mục tiêu cốt lõi của <strong>SCM (IEEE 828)</strong>.</li>
+          <li>Vẽ bản đồ quy trình <strong>SCM</strong>: planning, <strong>identification</strong>, <strong>change control</strong>, <strong>status accounting</strong> và <strong>configuration auditing</strong> (functional vs. physical).</li>
+          <li>Viết <strong>Configuration Management Plan (CMP)</strong> gọn nhẹ với naming conventions, repository layout, least-privilege access và branching policies.</li>
+          <li>Thực thi 5 hoạt động SCM hằng ngày: <strong>requirements traceability</strong>, <strong>defect lifecycle</strong>, <strong>Git workflows</strong>, <strong>SemVer</strong>, <strong>Conventional Commits</strong>, <strong>CI/CD</strong>, <strong>SBOM</strong> và <strong>CCB tiers</strong>.</li>
+          <li>Áp dụng thực hành hiện đại: <strong>Everything as Code</strong>, <strong>GitOps</strong>, kiểm soát <strong>configuration drift</strong>, <strong>DORA metrics</strong> và quản trị <strong>AI coding assistants</strong>.</li>
+        </ul>
+      </div>
+    </header>
+
+    <!-- SECTION 1 -->
+    <section class="section-card" id="big-picture">
+      <div class="tape mint"></div>
+      <h2>1. The Big Picture — Bức tranh lớn</h2>
+      <p>
+        Một nhóm sinh viên năm cuối xây dựng cổng đăng ký học phần. Ba tuần trước buổi nghiệm thu, trưởng nhóm gửi file nén source code qua Zalo. Mọi người tự sửa bản riêng đặt tên kiểu <span class="code-inline">final</span>, <span class="code-inline">final_v2</span>, <span class="code-inline">final_sua_lan_cuoi</span>. Đến ngày demo, chức năng xuất bảng điểm — tuần trước còn chạy — bỗng bị crash. Không ai biết <em>ai</em> đã sửa <em>cái gì</em>, khách hàng đã ký duyệt bản đặc tả nào, hay yêu cầu gửi qua email đã được code hay chưa.
+      </p>
+      <p>
+        Đây không phải lỗi lập trình; đây là lỗi <strong>Configuration Management (CM)</strong>. CM là "mạch máu" kết nối mọi lĩnh vực tri thức trong dự án IT:
+      </p>
+      <div class="grid-3">
+        <div class="mini-card"><strong>Scope</strong><br/><span style="font-size:0.88rem;">Requirements baselines và change control giúp chặn <em>scope creep</em>.</span></div>
+        <div class="mini-card"><strong>Schedule</strong><br/><span style="font-size:0.88rem;">Số lượng CR, bug đang mở và merge velocity giúp dự báo thực tế hơn.</span></div>
+        <div class="mini-card"><strong>Cost</strong><br/><span style="font-size:0.88rem;">Impact analysis định lượng công sức phát sinh và loại bỏ rework do nhầm version.</span></div>
+        <div class="mini-card"><strong>Quality</strong><br/><span style="font-size:0.88rem;">Audits, code reviews và CI tests tự động xác minh từng bản release.</span></div>
+        <div class="mini-card"><strong>Risk</strong><br/><span style="font-size:0.88rem;">Ngăn mất code, deploy nhầm bản, outage không thể phục hồi và lỗ hổng thư viện open-source.</span></div>
+      </div>
+    </section>
+
+    <!-- SECTION 2 -->
+    <section class="section-card" id="concepts">
+      <div class="tape coral"></div>
+      <h2>2. Core Concepts & Baselines</h2>
+      <p>Theo <strong>IEEE 828</strong>, <strong>Software Configuration Management (SCM)</strong> đứng vững trên 5 trụ cột: <strong>identification</strong>, <strong>control</strong>, <strong>traceability</strong>, <strong>reproducibility</strong> và <strong>transparency</strong>.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Term</th>
+              <th>Ý nghĩa (Meaning)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Configuration</strong></td><td>Các đặc tính chức năng và vật lý của hệ thống tại một thời điểm (chính xác các thành phần + phiên bản).</td></tr>
+            <tr><td><strong>Configuration Item (CI)</strong></td><td>Một đơn vị được quản lý có ID duy nhất, owner, lịch sử version và quy trình kiểm soát thay đổi.</td></tr>
+            <tr><td><strong>Baseline</strong></td><td>Cấu hình đã được rà soát và phê duyệt chính thức tại một milestone — như một <em>bản chụp đã ký tên</em>.</td></tr>
+            <tr><td><strong>Version vs. Variant</strong></td><td>Trạng thái nối tiếp của CI (<span class="code-inline">v1.2</span>, commit <span class="code-inline">a1b2c3d</span>) vs. các phiên bản song song cho đích khác nhau (Android vs. iOS).</td></tr>
+            <tr><td><strong>Build vs. Release</strong></td><td>Artifact thực thi được biên dịch từ một version cụ thể vs. bản build đã test, đánh số và bàn giao chính thức cho người dùng.</td></tr>
+            <tr><td><strong>Repository</strong></td><td>Kho lưu trữ có kiểm soát chứa CIs và toàn bộ lịch sử thay đổi (Git, docs store, artifact registry).</td></tr>
+            <tr><td><strong>Change Request (CR)</strong></td><td>Đề xuất chính thức nhằm sửa đổi một hoặc nhiều CI đã được baseline.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="diagram-box" aria-label="Four Classic Lifecycle Baselines">
+        <svg viewBox="0 0 760 95" width="760" height="95">
+          <defs>
+            <marker id="arrB" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+              <path d="M0,0 L0,6 L8,3 z" fill="#2b2b2b" />
+            </marker>
+          </defs>
+          <rect x="10" y="18" width="160" height="58" rx="8" fill="#d6ecfa" stroke="#2b2b2b" stroke-width="2"/>
+          <text x="90" y="42" text-anchor="middle" font-size="12.5" font-weight="700">1. Requirements</text>
+          <text x="90" y="60" text-anchor="middle" font-size="12">Baseline</text>
+          <line x1="170" y1="47" x2="198" y2="47" stroke="#2b2b2b" stroke-width="2" marker-end="url(#arrB)"/>
+
+          <rect x="202" y="18" width="160" height="58" rx="8" fill="#fff3b0" stroke="#2b2b2b" stroke-width="2"/>
+          <text x="282" y="42" text-anchor="middle" font-size="12.5" font-weight="700">2. Design</text>
+          <text x="282" y="60" text-anchor="middle" font-size="12">Baseline</text>
+          <line x1="362" y1="47" x2="390" y2="47" stroke="#2b2b2b" stroke-width="2" marker-end="url(#arrB)"/>
+
+          <rect x="394" y="18" width="160" height="58" rx="8" fill="#d8f3dc" stroke="#2b2b2b" stroke-width="2"/>
+          <text x="474" y="42" text-anchor="middle" font-size="12.5" font-weight="700">3. Development</text>
+          <text x="474" y="60" text-anchor="middle" font-size="12">Baseline</text>
+          <line x1="554" y1="47" x2="582" y2="47" stroke="#2b2b2b" stroke-width="2" marker-end="url(#arrB)"/>
+
+          <rect x="586" y="18" width="160" height="58" rx="8" fill="#e9d8fd" stroke="#2b2b2b" stroke-width="2"/>
+          <text x="666" y="42" text-anchor="middle" font-size="12.5" font-weight="700">4. Product</text>
+          <text x="666" y="60" text-anchor="middle" font-size="12">Baseline</text>
+        </svg>
+      </div>
+
+      <h3>Traditional SCM vs. Modern DevOps CM</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Tiêu chí</th><th>Traditional</th><th>Modern (DevOps)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Scope</strong></td><td>Chủ yếu tài liệu &amp; source code</td><td>Code, infra, config, pipelines, policies, AI data/models</td></tr>
+            <tr><td><strong>Change Control</strong></td><td>Họp CCB định kỳ, biểu mẫu giấy</td><td>Pull/merge requests + peer review + automated CI gates</td></tr>
+            <tr><td><strong>Release Cadence</strong></td><td>Vài tháng một lần</td><td>Hằng tuần, hằng ngày hoặc nhiều lần/ngày</td></tr>
+            <tr><td><strong>Status &amp; Audits</strong></td><td>Ghi log thủ công, audit trước release</td><td>Live dashboards, continuous drift detection</td></tr>
+            <tr><td><strong>Ownership</strong></td><td>Nhân viên CM chuyên trách</td><td>Trách nhiệm chung của team + platform engineers</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 3 -->
+    <section class="section-card" id="process">
+      <div class="tape sky"></div>
+      <h2>3. The SCM Process & Configuration Management Plan</h2>
+
+      <div class="diagram-box" aria-label="SCM Process Flow">
+        <svg viewBox="0 0 760 155" width="760" height="155">
+          <defs>
+            <marker id="arrS" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+              <path d="M0,0 L0,6 L8,3 z" fill="#2b2b2b" />
+            </marker>
+          </defs>
+          <rect x="240" y="8" width="280" height="36" rx="8" fill="#fff3b0" stroke="#2b2b2b" stroke-width="2"/>
+          <text x="380" y="31" text-anchor="middle" font-size="13" font-weight="700">Plan Configuration Management (CMP)</text>
+          <line x1="380" y1="44" x2="100" y2="68" stroke="#2b2b2b" stroke-width="1.8" marker-end="url(#arrS)"/>
+
+          <rect x="14" y="70" width="160" height="54" rx="8" fill="#d6ecfa" stroke="#2b2b2b" stroke-width="2"/>
+          <text x="94" y="93" text-anchor="middle" font-size="12" font-weight="700">1. Configuration</text>
+          <text x="94" y="111" text-anchor="middle" font-size="12">Identification</text>
+
+          <line x1="174" y1="97" x2="198" y2="97" stroke="#2b2b2b" stroke-width="2" marker-end="url(#arrS)"/>
+
+          <rect x="202" y="70" width="160" height="54" rx="8" fill="#ffd6d6" stroke="#2b2b2b" stroke-width="2"/>
+          <text x="282" y="93" text-anchor="middle" font-size="12" font-weight="700">2. Change</text>
+          <text x="282" y="111" text-anchor="middle" font-size="12">Control</text>
+
+          <line x1="362" y1="97" x2="386" y2="97" stroke="#2b2b2b" stroke-width="2" marker-end="url(#arrS)"/>
+
+          <rect x="390" y="70" width="160" height="54" rx="8" fill="#d8f3dc" stroke="#2b2b2b" stroke-width="2"/>
+          <text x="470" y="93" text-anchor="middle" font-size="12" font-weight="700">3. Status</text>
+          <text x="470" y="111" text-anchor="middle" font-size="12">Accounting</text>
+
+          <line x1="550" y1="97" x2="574" y2="97" stroke="#2b2b2b" stroke-width="2" marker-end="url(#arrS)"/>
+
+          <rect x="578" y="70" width="168" height="54" rx="8" fill="#e9d8fd" stroke="#2b2b2b" stroke-width="2"/>
+          <text x="662" y="93" text-anchor="middle" font-size="12" font-weight="700">4. Configuration</text>
+          <text x="662" y="111" text-anchor="middle" font-size="12">Auditing</text>
+
+          <path d="M 662 124 L 662 145 L 94 145 L 94 128" fill="none" stroke="#1d5b8c" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#arrS)"/>
+          <text x="380" y="141" text-anchor="middle" font-size="11" fill="#1d5b8c" font-weight="600">feedback &amp; continuous improvement</text>
+        </svg>
+      </div>
+
+      <ol>
+        <li><strong>Plan CM:</strong> Định nghĩa chính sách, phạm vi, vai trò, công cụ, quy ước và lịch trình trong <strong>Configuration Management Plan (CMP)</strong> (11 mục theo IEEE 828).</li>
+        <li><strong>Configuration Identification:</strong> Chọn CIs, áp dụng quy tắc đặt tên (vd: <span class="code-inline">&lt;Project&gt;_&lt;Type&gt;_&lt;Topic&gt;_v&lt;Major&gt;.&lt;Minor&gt;</span>, không dấu/khoảng trắng, không bao giờ dùng <span class="code-inline">final_v2</span>), ánh xạ phụ thuộc và tạo baselines.</li>
+        <li><strong>Change Control:</strong> Quản lý CRs qua phân tích tác động, các cấp duyệt, thực thi và kiểm chứng.</li>
+        <li><strong>Status Accounting:</strong> Ghi nhận và báo cáo version hiện tại của CI, nội dung baseline, trạng thái CR/bug và lịch sử deployment.</li>
+        <li><strong>Configuration Auditing:</strong> Xác nhận deliverables thực tế khớp với hồ sơ đã duyệt.</li>
+      </ol>
+
+      <div class="sticky tip">
+        <span class="sticky-title">💡 Standard Repository Layout & Access Control</span>
+        Tổ chức repo sạch sẽ: <span class="code-inline">docs/</span>, <span class="code-inline">src/</span>, <span class="code-inline">tests/</span>, <span class="code-inline">db/migrations/</span>, <span class="code-inline">infra/</span>, <span class="code-inline">.github/workflows/</span>, <span class="code-inline">CHANGELOG.md</span>, <span class="code-inline">README.md</span>. Áp dụng <strong>least privilege</strong> và bảo vệ nhánh <span class="code-inline">main</span>: chặn direct push, yêu cầu PR/MR + ≥ 1 peer review + CI xanh.
+      </div>
+    </section>
+
+    <!-- SECTION 4 -->
+    <section class="section-card" id="practices">
+      <div class="tape yellow"></div>
+      <h2>4. Daily SCM Execution (5 Core Practices)</h2>
+
+      <h3>4.1. Requirements Management & Traceability</h3>
+      <p>Coi mỗi yêu cầu là một CI có ID cố định, phân loại, nguồn, ưu tiên MoSCoW, trạng thái, version và acceptance criteria. Duy trì <strong>bidirectional traceability</strong> qua <strong>Requirements Traceability Matrix (RTM)</strong>: <em>Forward</em> (Requirement → design → code/branch → test → release) và <em>Backward</em> (Code/test → requirement gốc).</p>
+
+      <h3>4.2. Defect Management</h3>
+      <p>Vòng đời bug: <strong>New → Assigned → In Progress → Fixed → Retest → Closed</strong> (kèm nhánh <em>Rejected/Duplicate, Deferred, Reopened</em>). Lưu ý: <strong>Severity</strong> (tác động kỹ thuật, QA đặt) ≠ <strong>Priority</strong> (độ khẩn kinh doanh, PM/PO đặt) — ví dụ sai chính tả tên trường trên trang chủ trước ngày khai giảng là <em>low severity, high priority</em>.</p>
+
+      <h3>4.3. Version Control, Branching & SemVer Lab</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Branching Strategy</th><th>Độ phức tạp</th><th>Phù hợp nhất cho</th></tr></thead>
+          <tbody>
+            <tr><td><strong>GitFlow</strong> (<span class="code-inline">main, develop, feature/*, release/*, hotfix/*</span>)</td><td>Cao</td><td>Release theo lịch, app mobile/đóng gói nhiều phiên bản song song</td></tr>
+            <tr><td><strong>GitHub Flow</strong> (protected <span class="code-inline">main</span> + short feature branches + PRs)</td><td>Thấp</td><td>Web apps, nhóm nhỏ, đồ án sinh viên</td></tr>
+            <tr><td><strong>Trunk-Based Development</strong> (nhánh &lt; 1–2 ngày + <strong>feature flags</strong>)</td><td>Nhánh thấp / CI cao</td><td>Dịch vụ trực tuyến deploy nhiều lần mỗi ngày</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- INTERACTIVE LAB 1: SEMVER & CONVENTIONAL COMMITS -->
+      <div class="lab-card">
+        <h4>🧪 Interactive Lab: SemVer & Conventional Commit Builder</h4>
+        <div class="lab-inputs">
+          <div class="lab-field">
+            <label for="sv-cur">Current Version (MAJOR.MINOR.PATCH)</label>
+            <input type="text" id="sv-cur" value="1.4.2" oninput="buildSemVer()" />
+          </div>
+          <div class="lab-field">
+            <label for="sv-type">Loại thay đổi (Conventional Commit)</label>
+            <select id="sv-type" onchange="buildSemVer()">
+              <option value="feat">feat (MINOR - tính năng mới)</option>
+              <option value="fix">fix (PATCH - sửa lỗi)</option>
+              <option value="feat!">feat! (MAJOR - breaking change)</option>
+              <option value="docs">docs (không tăng version)</option>
+            </select>
+          </div>
+          <div class="lab-field">
+            <label for="sv-scope">Scope / Issue Key</label>
+            <input type="text" id="sv-scope" value="QLDT-15" oninput="buildSemVer()" />
+          </div>
+          <div class="lab-field">
+            <label for="sv-msg">Mô tả ngắn (Summary)</label>
+            <input type="text" id="sv-msg" value="them loc hoc ky" oninput="buildSemVer()" />
+          </div>
+        </div>
+        <div class="lab-output">
+          <div class="metric-pill">Next Version: <strong id="out-sv-next">1.5.0</strong></div>
+          <div class="metric-pill">Commit: <strong id="out-sv-commit" class="code-inline">feat(QLDT-15): them loc hoc ky</strong></div>
+        </div>
+      </div>
+
+      <h3>4.4. Release Management, CI/CD & Supply-Chain Security</h3>
+      <p><strong>70–90%</strong> ứng dụng hiện đại sử dụng gói mã nguồn mở (nhớ lại <strong>Log4Shell 2021</strong> và <strong>XZ Utils 2024</strong>). Hãy bảo vệ chuỗi cung ứng theo nguyên tắc <em>"build once, deploy many"</em> bằng: <strong>SBOM</strong> (SPDX / CycloneDX), lockfiles (<span class="code-inline">package-lock.json</span>, <span class="code-inline">poetry.lock</span>) + Dependabot/Renovate, quét SAST/SCA/secret, ký số (<strong>Sigstore</strong>) và build provenance (<strong>SLSA</strong>).</p>
+
+      <h3>4.5. Change Control & Approval Tiers</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Change Tier</th><th>Ví dụ</th><th>Thẩm quyền duyệt</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Minor</strong></td><td>Sửa bug nhỏ, refactor, lỗi chính tả doc</td><td>Tech lead qua PR/MR review</td></tr>
+            <tr><td><strong>Moderate</strong></td><td>Tinh chỉnh tính năng trong ngưỡng phạm vi/nỗ lực</td><td>Project Manager / Product Owner</td></tr>
+            <tr><td><strong>Major</strong></td><td>Đổi phạm vi, ngân sách, milestone hoặc kiến trúc</td><td><strong>CCB</strong> (có thể cần phụ lục hợp đồng)</td></tr>
+            <tr><td><strong>Emergency</strong></td><td>Sửa lỗi outage nghiêm trọng trên production</td><td>Khắc phục khẩn cấp ngay, hoàn thiện hồ sơ sau</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 5 -->
+    <section class="section-card" id="auditing">
+      <div class="tape mint"></div>
+      <h2>5. Auditing, Drift, GitOps, DORA & AI</h2>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Loại Audit</th><th>Câu hỏi cần trả lời</th><th>Bằng chứng</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Functional Configuration Audit (FCA)</strong></td><td>Sản phẩm có <em>chạy đúng</em> theo đặc tả yêu cầu không?</td><td>Test reports, RTM, biên bản nghiệm thu</td></tr>
+            <tr><td><strong>Physical Configuration Audit (PCA)</strong></td><td>Gói bàn giao có chứa <em>chính xác</em> thành phần &amp; version đã khai báo không?</td><td>Manifest, SBOM, hashes, build logs</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        <strong>Configuration drift</strong> xảy ra khi server thực tế âm thầm lệch khỏi cấu hình tài liệu do sửa tay (hotfix trực tiếp). Kiểm soát bằng <strong>CMDB (ITIL 4)</strong> hoặc <strong>IaC + GitOps (Argo CD / Flux)</strong> với Git là <em>single source of truth</em>.
+      </p>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <strong>📊 Google Cloud DORA Metrics</strong>
+          <ul style="margin: 6px 0 0; padding-left: 18px; font-size: 0.9rem;">
+            <li><strong>Speed:</strong> <em>Deployment Frequency, Lead Time for Changes</em></li>
+            <li><strong>Stability:</strong> <em>Change Failure Rate, Time to Restore Service, Rework Rate</em></li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <strong>🤖 AI Coding Assistants Governance</strong>
+          <ul style="margin: 6px 0 0; padding-left: 18px; font-size: 0.9rem;">
+            <li>Con người luôn chịu trách nhiệm (không để AI merge thẳng vào <span class="code-inline">main</span> / prod).</li>
+            <li>Ghi dấu vết tác giả AI trong commit, bảo vệ secrets/licenses.</li>
+            <li>Quản lý version của AI artifacts (models, datasets, prompts) như CIs.</li>
+          </ul>
+        </div>
+      </div>
+
+      <details>
+        <summary>📚 Nguồn tài liệu & phạm vi (Sources & Scope)</summary>
+        <p style="margin: 6px 0 0; font-size: 0.9rem;">
+          Nguồn chính: <code>11. Quản lý cấu hình dự án.pdf</code> (34 trang, tài liệu bài giảng IT Project Management dựa trên Phạm Ngọc Hùng &amp; Trần Hoàng Việt 2022, Schwalbe 2019, IEEE Std 828-2012, ISO/IEC/IEEE 12207:2017, PMBOK 6/7/8, ITIL 4, <em>Pro Git</em>, <em>Accelerate</em> / DORA, SemVer 2.0.0, Conventional Commits 1.0.0, OpenSSF SLSA và OpenGitOps).
+        </p>
+      </details>
+    </section>
+
+        <nav class="chapter-footer-nav" aria-label="Điều hướng chương">
+      <a class="nav-card" href="chapter_8_project_risk_management.html"><span class="label">← Chương trước</span><strong>Chapter 08: Project Risk Management</strong></a>
+      <a class="nav-card right" href="../index.html"><span class="label">Hoàn tất 9 chương 🎉</span><strong>Xem tiến độ tại trang chủ →</strong></a>
+    </nav>
+  </main>
+
+  <button class="to-top" id="toTopBtn" type="button" title="Lên đầu trang" aria-label="Lên đầu trang">↑</button>
+
+  <footer class="footer-note">
+    IT-PM — Project Management for IT • Scrapbook Study Guide (Việt hóa giữ thuật ngữ chuyên ngành)
+  </footer>
+
+  <script>
+    function buildSemVer() {
+      const cur = (document.getElementById('sv-cur').value || '1.0.0').trim().split('.').map(Number);
+      let [maj, min, pat] = [cur[0] || 0, cur[1] || 0, cur[2] || 0];
+      const type = document.getElementById('sv-type').value;
+      const scope = (document.getElementById('sv-scope').value || '').trim();
+      const msg = (document.getElementById('sv-msg').value || '').trim();
+
+      if (type === 'feat!') { maj += 1; min = 0; pat = 0; }
+      else if (type === 'feat') { min += 1; pat = 0; }
+      else if (type === 'fix') { pat += 1; }
+
+      document.getElementById('out-sv-next').textContent = `${maj}.${min}.${pat}`;
+      const prefix = type === 'feat!' ? 'feat' : type;
+      const bang = type === 'feat!' ? '!' : '';
+      const sc = scope ? `(${scope})` : '';
+      document.getElementById('out-sv-commit').textContent = `${prefix}${sc}${bang}: ${msg || 'update'}`;
+    }
+    buildSemVer();
+  
+    (function () {
+      const ITPM_STORAGE_KEY = "scrapbook_itpm_9ch_progress_v1";
+      function loadProgress() {
+        try { return JSON.parse(localStorage.getItem(ITPM_STORAGE_KEY) || "{}"); }
+        catch { return {}; }
+      }
+      function saveProgress(obj) {
+        try { localStorage.setItem(ITPM_STORAGE_KEY, JSON.stringify(obj)); }
+        catch {}
+      }
+      function initItpmChrome() {
+        const chk = document.getElementById("chapterDoneChk");
+        const lbl = document.getElementById("doneToggleLabel");
+        const chId = document.body.dataset.chapterId;
+        if (chk && chId) {
+          const syncUI = (val) => {
+            chk.checked = val;
+            if (lbl) lbl.classList.toggle("checked", val);
+            const txt = document.getElementById("chapterDoneText");
+            if (txt) txt.textContent = val ? "Đã đọc xong" : "Đánh dấu đã đọc";
+          };
+          syncUI(Boolean(loadProgress()[chId]));
+          chk.addEventListener("change", (e) => {
+            const s = loadProgress();
+            s[chId] = e.target.checked;
+            saveProgress(s);
+            syncUI(e.target.checked);
+          });
+        }
+        const bar = document.getElementById("scrollProgressBar");
+        const topBtn = document.getElementById("toTopBtn");
+        const onScroll = () => {
+          const doc = document.documentElement;
+          const max = doc.scrollHeight - doc.clientHeight;
+          const pct = max > 0 ? (window.scrollY / max) * 100 : 0;
+          if (bar) bar.style.width = Math.min(100, Math.max(0, pct)) + "%";
+          if (topBtn) topBtn.classList.toggle("show", window.scrollY > 360);
+        };
+        window.addEventListener("scroll", onScroll, { passive: true });
+        onScroll();
+        if (topBtn) topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+        const ribbon = document.querySelector(".ribbon");
+        if (ribbon) {
+          const setH = () => document.documentElement.style.setProperty("--ribbon-h", ribbon.offsetHeight + "px");
+          setH();
+          window.addEventListener("resize", setH);
+        }
+        const pills = Array.from(document.querySelectorAll(".toc-pill"));
+        const sections = pills.map((p) => document.querySelector(p.getAttribute("href"))).filter(Boolean);
+        if ("IntersectionObserver" in window && sections.length) {
+          const io = new IntersectionObserver((entries) => {
+            const visible = entries.filter((e) => e.isIntersecting)
+              .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+            if (!visible.length) return;
+            const id = "#" + visible[0].target.id;
+            pills.forEach((p) => p.classList.toggle("active", p.getAttribute("href") === id));
+          }, { rootMargin: "-130px 0px -65% 0px", threshold: 0.01 });
+          sections.forEach((s) => io.observe(s));
+        }
+      }
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initItpmChrome);
+      else initItpmChrome();
+    })();
+
+  </script>
+</body>
+</html>

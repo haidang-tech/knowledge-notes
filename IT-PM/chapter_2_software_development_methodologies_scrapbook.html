@@ -1,0 +1,2111 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 02: Các phương pháp phát triển phần mềm — IT-PM Study Scrapbook</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Patrick+Hand&display=swap" rel="stylesheet" />
+  <style>
+
+:root {
+  --bg-paper: #fbf8f1;
+  --grid-line: rgba(160, 148, 128, 0.16);
+  --ink: #2b2b2b;
+  --ink-soft: #524e48;
+  --card-bg: #fffdf9;
+  --butter: #fff3b0;
+  --butter-border: #e6d072;
+  --mint: #d8f3dc;
+  --mint-border: #95d5b2;
+  --coral: #ffd6d6;
+  --coral-border: #f09d9d;
+  --sky: #d9ecff;
+  --sky-border: #8ec5fc;
+  --lavender: #ebe0ff;
+  --lavender-border: #c2a8f5;
+  --peach: #ffe8d6;
+  --peach-border: #f3b58c;
+  --tape-mint: rgba(149, 213, 178, 0.55);
+  --tape-yellow: rgba(255, 224, 102, 0.55);
+  --tape-coral: rgba(244, 151, 142, 0.55);
+  --tape-sky: rgba(142, 197, 252, 0.55);
+  --tape-lavender: rgba(194, 168, 245, 0.55);
+  --shadow: 0 6px 18px rgba(43, 39, 32, 0.08);
+  --shadow-hover: 0 10px 24px rgba(43, 39, 32, 0.13);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+  color: var(--ink);
+  background-color: var(--bg-paper);
+  background-image:
+    radial-gradient(var(--grid-line) 1.25px, transparent 1.25px),
+    linear-gradient(to right, rgba(160, 148, 128, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(160, 148, 128, 0.05) 1px, transparent 1px);
+  background-size: 24px 24px, 24px 24px, 24px 24px;
+  line-height: 1.65;
+  padding-bottom: 64px;
+}
+
+h1, h2, h3, .hand {
+  font-family: 'Patrick Hand', 'Be Vietnam Pro', cursive, sans-serif;
+  letter-spacing: 0.01em;
+}
+
+/* Sticky Ribbon Navigation */
+.toc-ribbon {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255, 253, 249, 0.95);
+  backdrop-filter: blur(8px);
+  border-bottom: 2px dashed #d5cab8;
+  padding: 10px 16px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+}
+
+.toc-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  justify-content: space-between;
+}
+
+.toc-brand {
+  font-family: 'Patrick Hand', 'Be Vietnam Pro', cursive;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.toc-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.toc-links a {
+  text-decoration: none;
+  color: var(--ink);
+  font-size: 0.83rem;
+  font-weight: 600;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: #f2ebe0;
+  border: 1px solid #ded3c1;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.toc-links a:hover,
+.toc-links a.active-nav {
+  background: var(--butter);
+  border-color: var(--butter-border);
+  transform: translateY(-1px);
+}
+
+/* Reading progress bar */
+.progress-track {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: transparent;
+  z-index: 150;
+  pointer-events: none;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #e6b800, #2d9c5a, #3182ce, #805ad5);
+  transition: width 0.08s linear;
+}
+
+/* Main Container */
+.container {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 28px 18px 0;
+}
+
+/* Hero Scrapbook Header */
+.hero {
+  position: relative;
+  background: var(--card-bg);
+  border: 2px solid #d9cebc;
+  border-radius: 14px;
+  padding: 36px 32px 28px;
+  box-shadow: var(--shadow);
+  margin-bottom: 36px;
+  transform: rotate(-0.35deg);
+  transition: transform 0.2s ease;
+}
+
+.hero:hover {
+  transform: rotate(0deg);
+}
+
+.tape {
+  position: absolute;
+  width: 112px;
+  height: 25px;
+  border-radius: 2px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  opacity: 0.92;
+  pointer-events: none;
+}
+
+.tape-top-left {
+  top: -12px;
+  left: 28px;
+  background: var(--tape-yellow);
+  transform: rotate(-5.5deg);
+}
+
+.tape-top-right {
+  top: -12px;
+  right: 28px;
+  background: var(--tape-mint);
+  transform: rotate(4.5deg);
+}
+
+.tape-top-center {
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-1.5deg);
+  background: var(--tape-sky);
+  width: 132px;
+}
+
+.tape-coral { background: var(--tape-coral); }
+.tape-lavender { background: var(--tape-lavender); }
+
+.badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.badge {
+  font-size: 0.77rem;
+  font-weight: 700;
+  padding: 4px 11px;
+  border-radius: 999px;
+  border: 1.5px dashed rgba(43, 43, 43, 0.25);
+  display: inline-block;
+}
+
+.badge-yellow { background: var(--butter); }
+.badge-mint { background: var(--mint); }
+.badge-sky { background: var(--sky); }
+.badge-lavender { background: var(--lavender); }
+.badge-coral { background: var(--coral); }
+
+.hero h1 {
+  font-size: clamp(2rem, 4vw, 2.85rem);
+  line-height: 1.15;
+  margin-bottom: 10px;
+  color: var(--ink);
+}
+
+.hero-sub {
+  font-size: 0.99rem;
+  color: var(--ink-soft);
+  max-width: 820px;
+}
+
+/* Section Cards */
+.section-card {
+  position: relative;
+  background: var(--card-bg);
+  border: 1.5px solid #dfd5c5;
+  border-radius: 14px;
+  padding: 28px 26px;
+  margin-bottom: 34px;
+  box-shadow: var(--shadow);
+  scroll-margin-top: 72px;
+}
+
+.section-title {
+  font-size: clamp(1.58rem, 2.8vw, 2.08rem);
+  margin-bottom: 14px;
+  padding-bottom: 8px;
+  border-bottom: 2px dashed #d8cebe;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+}
+
+.section-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--butter);
+  border: 2px solid var(--butter-border);
+  font-size: 1.15rem;
+  flex-shrink: 0;
+}
+
+h3 {
+  font-size: 1.4rem;
+  margin: 26px 0 10px;
+  color: var(--ink);
+  display: inline-block;
+  padding-bottom: 2px;
+  border-bottom: 2px solid rgba(230, 208, 114, 0.7);
+}
+
+h3.sub-mint { border-bottom-color: var(--mint-border); }
+h3.sub-sky { border-bottom-color: var(--sky-border); }
+h3.sub-lavender { border-bottom-color: var(--lavender-border); }
+h3.sub-coral { border-bottom-color: var(--coral-border); }
+
+p {
+  margin-bottom: 12px;
+}
+
+ul, ol {
+  margin: 8px 0 14px 22px;
+}
+
+li {
+  margin-bottom: 6px;
+}
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.88em;
+  background: #f3ece0;
+  padding: 1px 6px;
+  border-radius: 4px;
+  color: #4a3f32;
+}
+
+/* Sticky Notes / Callouts */
+.sticky {
+  position: relative;
+  padding: 17px 20px;
+  border-radius: 10px;
+  margin: 18px 0;
+  box-shadow: 0 4px 12px rgba(43, 39, 32, 0.08);
+  border: 1.5px solid rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s ease;
+}
+
+.sticky:hover {
+  transform: rotate(0deg) translateY(-2px);
+}
+
+.sticky-abstract {
+  background: #fff9db;
+  border-left: 6px solid #e6b800;
+  transform: rotate(0.25deg);
+}
+
+.sticky-warning {
+  background: var(--coral);
+  border-left: 6px solid #d9534f;
+  transform: rotate(-0.4deg);
+}
+
+.sticky-tip {
+  background: var(--mint);
+  border-left: 6px solid #2d9c5a;
+  transform: rotate(0.35deg);
+}
+
+.sticky-note {
+  background: var(--sky);
+  border-left: 6px solid #2b7bc4;
+  transform: rotate(-0.25deg);
+}
+
+.sticky-title {
+  font-family: 'Patrick Hand', 'Be Vietnam Pro', cursive;
+  font-size: 1.24rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+/* Polaroid / Grid Cards */
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 18px;
+  margin: 14px 0 18px;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 15px;
+  margin: 14px 0 18px;
+}
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
+  gap: 14px;
+  margin: 14px 0 18px;
+}
+
+.polaroid {
+  background: #ffffff;
+  border: 1.5px solid #dfd5c5;
+  border-radius: 10px;
+  padding: 15px 17px;
+  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.06);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.polaroid:hover {
+  transform: rotate(0deg) translateY(-2px);
+  box-shadow: var(--shadow-hover);
+}
+
+.tilt-l { transform: rotate(-0.7deg); }
+.tilt-r { transform: rotate(0.7deg); }
+
+.polaroid h4 {
+  font-family: 'Patrick Hand', 'Be Vietnam Pro', cursive;
+  font-size: 1.2rem;
+  margin-bottom: 6px;
+  color: var(--ink);
+}
+
+.polaroid p:last-child,
+.polaroid ul:last-child {
+  margin-bottom: 0;
+}
+
+/* Agile Value Cards */
+.value-card {
+  background: #fff;
+  border: 1.5px solid #d9cebc;
+  border-left: 5px solid #7950f2;
+  border-radius: 10px;
+  padding: 14px 16px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.value-main {
+  font-weight: 700;
+  font-size: 0.98rem;
+  color: #3b267d;
+}
+
+.value-over {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  margin-top: 4px;
+}
+
+/* Highlight Marker */
+.hl {
+  background: linear-gradient(transparent 55%, rgba(255, 232, 102, 0.72) 55%);
+  padding: 0 3px;
+  border-radius: 2px;
+  font-weight: 600;
+}
+
+.hl-mint {
+  background: linear-gradient(transparent 55%, rgba(149, 213, 178, 0.6) 55%);
+  padding: 0 3px;
+  border-radius: 2px;
+  font-weight: 600;
+}
+
+.hl-sky {
+  background: linear-gradient(transparent 55%, rgba(142, 197, 252, 0.6) 55%);
+  padding: 0 3px;
+  border-radius: 2px;
+  font-weight: 600;
+}
+
+/* Subtle Transition Note */
+.bridge-note {
+  font-style: italic;
+  color: var(--ink-soft);
+  background: #f6f0e6;
+  border-left: 3px dashed #b9aa94;
+  padding: 10px 14px;
+  border-radius: 0 8px 8px 0;
+  margin: 16px 0;
+  font-size: 0.94rem;
+}
+
+/* Notebook Tables */
+.table-wrap {
+  overflow-x: auto;
+  margin: 16px 0;
+  border-radius: 10px;
+  border: 1.5px solid #d5c9b6;
+  background: #fff;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.91rem;
+}
+
+th, td {
+  padding: 11px 13px;
+  text-align: left;
+  border-bottom: 1px solid #ebe3d6;
+  vertical-align: top;
+}
+
+th {
+  background: #f4ece0;
+  font-family: 'Patrick Hand', 'Be Vietnam Pro', cursive;
+  font-size: 1.12rem;
+  color: var(--ink);
+  border-bottom: 2px dashed #c8bba6;
+}
+
+tr:nth-child(even) td {
+  background: #fcfaf6;
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+/* Family Tag Pill */
+.fam-tag {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.fam-structured { background: var(--butter); border: 1px solid var(--butter-border); }
+.fam-rad { background: var(--mint); border: 1px solid var(--mint-border); }
+.fam-agile { background: var(--lavender); border: 1px solid var(--lavender-border); }
+
+/* SVG Diagram Containers */
+.diagram-box {
+  background: #fffdf8;
+  border: 2px dashed #cbbca5;
+  border-radius: 12px;
+  padding: 18px 14px;
+  margin: 18px 0;
+  text-align: center;
+  overflow-x: auto;
+}
+
+.diagram-caption {
+  font-family: 'Patrick Hand', 'Be Vietnam Pro', cursive;
+  font-size: 1rem;
+  color: var(--ink-soft);
+  margin-top: 8px;
+}
+
+svg {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Phase List (Waterfall) */
+.step-list {
+  list-style: none;
+  margin: 14px 0;
+  padding: 0;
+}
+
+.step-item {
+  display: flex;
+  gap: 13px;
+  align-items: flex-start;
+  background: #fff;
+  border: 1.5px solid #e4dac9;
+  border-radius: 10px;
+  padding: 11px 14px;
+  margin-bottom: 9px;
+}
+
+.step-badge {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--sky);
+  border: 1.5px solid var(--sky-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.step-badge.mint {
+  background: var(--mint);
+  border-color: var(--mint-border);
+}
+
+/* Interactive Tabs (Scrum Events & Filter) */
+.pill-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.pill-btn {
+  font-family: 'Patrick Hand', 'Be Vietnam Pro', cursive;
+  font-size: 1.04rem;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1.5px solid #cbbca5;
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.pill-btn:hover,
+.pill-btn.active {
+  background: var(--butter);
+  border-color: var(--butter-border);
+  transform: translateY(-1px);
+}
+
+.pill-btn.mint.active {
+  background: var(--mint);
+  border-color: var(--mint-border);
+}
+
+.pill-btn.lav.active {
+  background: var(--lavender);
+  border-color: var(--lavender-border);
+}
+
+.tab-panel {
+  background: #fffef9;
+  border: 1.5px solid #dfd5c5;
+  border-radius: 10px;
+  padding: 15px 18px;
+  margin-bottom: 16px;
+}
+
+/* Interactive Methodology Selector Lab */
+.lab-card {
+  background: linear-gradient(135deg, #fffdf6 0%, #f5f0ff 100%);
+  border: 2px solid var(--lavender-border);
+  border-radius: 14px;
+  padding: 22px;
+  margin: 22px 0;
+  box-shadow: var(--shadow);
+}
+
+.preset-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0 16px;
+}
+
+.preset-btn {
+  font-family: 'Be Vietnam Pro', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 5px 11px;
+  border-radius: 6px;
+  border: 1px solid #c2a8f5;
+  background: #fff;
+  color: #44337a;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.preset-btn:hover {
+  background: #ebe0ff;
+}
+
+.selector-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.sel-group {
+  background: #fff;
+  border: 1.5px solid #dfd5c5;
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+
+.sel-group label {
+  display: block;
+  font-weight: 700;
+  font-size: 0.88rem;
+  margin-bottom: 7px;
+  color: var(--ink);
+}
+
+.sel-group select {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1.5px solid #cbbca5;
+  background: #fffdf9;
+  font-family: 'Be Vietnam Pro', sans-serif;
+  font-size: 0.88rem;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.lab-result {
+  background: #fff;
+  border: 2px dashed #9775fa;
+  border-radius: 12px;
+  padding: 16px 18px;
+}
+
+.rec-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-family: 'Patrick Hand', cursive;
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-right: 6px;
+  margin-bottom: 6px;
+}
+
+/* Pros & Cons compact cards */
+.pc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 14px;
+  margin: 14px 0;
+}
+
+.pc-box {
+  border-radius: 10px;
+  padding: 13px 16px;
+  border: 1.5px solid rgba(0,0,0,0.08);
+}
+
+.pc-pro {
+  background: #edf9f0;
+  border-left: 5px solid #2d9c5a;
+}
+
+.pc-con {
+  background: #fff0f0;
+  border-left: 5px solid #d9534f;
+}
+
+.pc-box strong.head {
+  display: block;
+  font-family: 'Patrick Hand', 'Be Vietnam Pro', cursive;
+  font-size: 1.14rem;
+  margin-bottom: 5px;
+}
+
+.pc-box p:last-child,
+.pc-box ul:last-child {
+  margin-bottom: 0;
+}
+
+/* Collapsible Details */
+details {
+  background: #f9f4eb;
+  border: 1.5px dashed #cfc2ae;
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin: 14px 0;
+}
+
+summary {
+  font-family: 'Patrick Hand', 'Be Vietnam Pro', cursive;
+  font-size: 1.14rem;
+  font-weight: 700;
+  cursor: pointer;
+  color: var(--ink);
+}
+
+details[open] summary {
+  margin-bottom: 8px;
+  border-bottom: 1px dashed #d5c8b4;
+  padding-bottom: 6px;
+}
+
+/* Compact Divider */
+.divider {
+  border: none;
+  border-top: 2px dashed #d6cab7;
+  margin: 26px 0;
+}
+
+.footer-note {
+  text-align: center;
+  font-size: 0.84rem;
+  color: var(--ink-soft);
+  margin-top: 28px;
+  padding: 16px;
+}
+
+@media (max-width: 640px) {
+  .hero { padding: 28px 20px 22px; }
+  .section-card { padding: 22px 16px; }
+  .toc-inner { justify-content: flex-start; }
+}
+  
+
+/* ===== Unified chapter chrome (IT-PM) ===== */
+.ribbon {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(251, 248, 241, 0.95);
+  backdrop-filter: blur(8px);
+  border-bottom: 1.5px dashed #d5cab8;
+  padding: 0.5rem 1rem;
+}
+.ribbon-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+.ribbon-left { display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap; }
+.back-home {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1rem;
+  text-decoration: none;
+  color: var(--ink, #2b2b2b);
+  background: var(--butter, #fff3b0);
+  border: 1px solid #e2cc6f;
+  padding: 0.18rem 0.7rem;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.back-home:hover { transform: translateY(-1px); box-shadow: 0 3px 6px rgba(0, 0, 0, 0.08); }
+.ribbon-brand {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.15rem;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--ink, #2b2b2b);
+}
+.ribbon-brand .dot-badge {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent-dot, #3f9c6d);
+  display: inline-block;
+  box-shadow: inset -1.5px -1.5px 0 rgba(0, 0, 0, 0.18);
+}
+.ribbon-right { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+.nav-mini {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 0.95rem;
+  text-decoration: none;
+  color: var(--ink-muted, #5a554c);
+  background: var(--paper-card, #fffdf9);
+  border: 1px solid var(--line, #ddd5c4);
+  padding: 0.16rem 0.6rem;
+  border-radius: 999px;
+  transition: all 0.18s ease;
+  white-space: nowrap;
+}
+.nav-mini:hover { color: var(--ink, #2b2b2b); border-color: var(--ink, #2b2b2b); }
+.done-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink-muted, #5a554c);
+  cursor: pointer;
+  background: var(--paper-card, #fffdf9);
+  border: 1px solid var(--line, #ddd5c4);
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  user-select: none;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.done-toggle.checked {
+  background: var(--ch-color, #d8f3dc);
+  border-color: var(--ch-color-dark, #1f6b4a);
+  color: var(--ch-color-dark, #1f6b4a);
+}
+.done-toggle input { accent-color: var(--accent-dot, #3f9c6d); cursor: pointer; }
+.scroll-progress-wrap {
+  position: absolute;
+  left: 0;
+  bottom: -1.5px;
+  width: 100%;
+  height: 3px;
+  background: transparent;
+  pointer-events: none;
+}
+.scroll-progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #7ec8a0, #5b9bd5, #d9825c);
+  transition: width 0.08s linear;
+}
+
+.toc-bar {
+  position: sticky;
+  top: var(--ribbon-h, 52px);
+  z-index: 90;
+  background: rgba(255, 253, 249, 0.92);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid rgba(221, 213, 196, 0.75);
+}
+.toc-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0.42rem 1.2rem;
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  gap: 0.38rem;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  white-space: nowrap;
+}
+.toc-pill {
+  flex-shrink: 0;
+  text-decoration: none;
+  font-family: "Be Vietnam Pro", system-ui, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-muted, #5a554c);
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  transition: all 0.18s;
+  white-space: nowrap;
+}
+.toc-pill:hover { color: var(--ink, #2b2b2b); background: #f4efe6; }
+.toc-pill.active {
+  color: var(--ink, #2b2b2b);
+  background: var(--ch-color, #fef0b3);
+  border-color: rgba(43, 43, 43, 0.16);
+}
+.toc-inner .btn-print { margin-left: auto; flex-shrink: 0; }
+
+section[id] { scroll-margin-top: 120px; }
+
+/* Bottom chapter nav (2 colored cards) */
+.chapter-footer-nav {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-top: 2.2rem;
+  padding-top: 1.4rem;
+  border-top: 1.5px dashed var(--line, #ddd5c4);
+}
+.nav-card {
+  text-decoration: none;
+  color: var(--ink, #2b2b2b);
+  background: var(--butter, #fff3b0);
+  border: 1.5px solid #e2cc6f;
+  border-radius: 8px;
+  padding: 0.85rem 1.1rem;
+  box-shadow: 0 4px 12px rgba(43, 39, 32, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+.nav-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 22px rgba(43, 39, 32, 0.13);
+  border-color: rgba(43, 43, 43, 0.35);
+}
+.nav-card.right {
+  text-align: right;
+  background: var(--ch-color, #d8f3dc);
+  border-color: rgba(43, 43, 43, 0.18);
+  color: var(--ch-color-dark, #1f6b4a);
+}
+.nav-card .label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--ink-muted, #5a554c);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.nav-card strong {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.2rem;
+  font-weight: 400;
+  margin-top: 0.1rem;
+}
+
+footer.footer-note {
+  text-align: center;
+  padding: 1.4rem 1rem 2rem;
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.02rem;
+  color: var(--ink-muted, #5a554c);
+  border-top: 1.5px dashed var(--line, #ddd5c4);
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+.to-top {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1.5px solid #c7ba9f;
+  background: var(--butter, #fff3b0);
+  color: var(--ink, #2b2b2b);
+  font-size: 1.15rem;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(43, 39, 32, 0.08);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+  z-index: 95;
+}
+.to-top.show { opacity: 1; pointer-events: auto; }
+.to-top:hover { transform: translateY(-3px); }
+
+@media (max-width: 640px) {
+  .chapter-footer-nav { grid-template-columns: 1fr; }
+  .nav-card.right { text-align: left; }
+  .ribbon { padding: 0.45rem 0.7rem; }
+  .toc-inner { padding: 0.4rem 0.7rem; }
+}
+
+@media print {
+  .ribbon, .toc-bar, .to-top, .chapter-footer-nav { display: none !important; }
+}
+
+/* IT-PM chapter accent override */
+:root {
+  --ch-color: #d9ecff;
+  --ch-color-dark: #1d5d96;
+  --ch-tape: #fef0b3;
+  --accent-dot: #3b82c4;
+}
+
+  </style>
+</head>
+<body data-chapter-id="ch2">
+
+  <!-- Sticky Navigation Ribbon -->
+    <nav class="ribbon" aria-label="Điều hướng chương học">
+    <div class="ribbon-inner">
+      <div class="ribbon-left">
+        <a class="back-home" href="../index.html">← Mục lục</a>
+        <div class="ribbon-brand">
+          <span class="dot-badge" aria-hidden="true"></span>
+          <span>Chapter 02 • Phương pháp phát triển phần mềm</span>
+        </div>
+      </div>
+      <div class="ribbon-right">
+        <a class="nav-mini" href="chapter_1_overview_of_project_management_scrapbook.html">← Ch 01</a><a class="nav-mini" href="chapter_3-scrum-framework-2017-scrapbook.html">Ch 03 →</a>
+        <label class="done-toggle" id="doneToggleLabel">
+          <input type="checkbox" id="chapterDoneChk" />
+          <span id="chapterDoneText">Đánh dấu đã đọc</span>
+        </label>
+      </div>
+    </div>
+    <div class="scroll-progress-wrap"><div class="scroll-progress-bar" id="scrollProgressBar"></div></div>
+  </nav>
+
+  <nav class="toc-bar" aria-label="Mục lục nhanh chương">
+    <div class="toc-inner">
+        <a class="toc-pill" href="#big-picture">1. Bức tranh lớn</a>
+        <a class="toc-pill" href="#structured">2. Structured Design</a>
+        <a class="toc-pill" href="#rad">3. RAD</a>
+        <a class="toc-pill" href="#agile">4. Agile (XP &amp; Scrum)</a>
+        <a class="toc-pill" href="#selector">5. Tổng hợp &amp; Chọn mô hình</a>
+    </div>
+  </nav>
+
+  <main class="container" id="top">
+
+    <!-- Hero Header -->
+    <header class="hero">
+      <div class="tape tape-top-left"></div>
+      <div class="tape tape-top-right"></div>
+      <div class="badge-row">
+        <span class="badge badge-yellow">IT Project Management</span>
+        <span class="badge badge-mint">Việt hóa giữ thuật ngữ gốc</span>
+        <span class="badge badge-sky">SDLC &amp; Methodologies</span>
+        <span class="badge badge-lavender">Nguồn: 02. Các phương pháp phát triển phần mềm.pdf</span>
+      </div>
+      <h1>Chương 2: Các phương pháp phát triển phần mềm</h1>
+      <p class="hero-sub">
+        Hướng dẫn học tập dạng sổ tay (scrapbook) về cách đội ngũ CNTT tổ chức <strong>Systems Development Life Cycle (SDLC)</strong> qua 3 họ phương pháp lớn: <strong>Structured Design</strong> (<em>Waterfall, Parallel</em>), <strong>RAD</strong> (<em>Phased, Prototyping, Throwaway Prototyping</em>), và <strong>Agile Development</strong> (<em>XP, Scrum</em>).
+      </p>
+
+      <div class="sticky sticky-abstract">
+        <div class="sticky-title">Chapter Overview (Tóm tắt mục tiêu)</div>
+        <p><strong>Câu hỏi trung tâm:</strong> Một đội ngũ CNTT nên tổ chức vòng đời phát triển phần mềm (<em>software development lifecycle</em>) như thế nào để bàn giao phần mềm chạy được đúng hạn mà không bị mắc kẹt bởi yêu cầu thay đổi hay các phát hiện muộn?</p>
+        <p><strong>Kiến thức nền cần có:</strong> Hiểu cơ bản về dự án (<em>project</em>), ràng buộc ba chiều (<em>triple constraint</em>: <em>scope, time, cost</em>), và sự khác nhau giữa quy trình phát triển phần mềm với quy trình quản trị dự án.</p>
+        <p><strong>Sau chương này, bạn có thể:</strong></p>
+        <ul>
+          <li>Giải thích <strong>methodology</strong> là gì và phân loại 3 họ phương pháp lớn: <strong>Structured Design</strong>, <strong>RAD</strong>, và <strong>Agile Development</strong>.</li>
+          <li>So sánh <strong>Waterfall</strong> và <strong>Parallel</strong>, nhận diện khi nào chia nhỏ công việc mang lại lợi ích và khi nào tích hợp (integration) gây đau đầu.</li>
+          <li>Phân biệt <strong>Phased Development</strong>, <strong>Prototyping</strong>, và <strong>Throwaway Prototyping</strong> dựa trên cách xử lý phản hồi người dùng và tái sử dụng mã nguồn.</li>
+          <li>Trình bày 4 giá trị cốt lõi của <strong>Agile</strong> và đối chiếu trọng tâm kỹ thuật của <strong>Extreme Programming (XP)</strong> với khung quản lý của <strong>Scrum</strong>.</li>
+          <li>Chọn phương pháp phát triển phù hợp dựa trên độ ổn định của yêu cầu (<em>requirement stability</em>), tốc độ bàn giao (<em>delivery speed</em>) và rủi ro kỹ thuật (<em>technical risk</em>).</li>
+        </ul>
+      </div>
+    </header>
+
+    <!-- SECTION 1: THE BIG PICTURE -->
+    <section id="big-picture" class="section-card">
+      <div class="tape tape-top-center"></div>
+      <h2 class="section-title"><span class="section-num">1</span> Bức tranh lớn (The Big Picture)</h2>
+
+      <p>
+        Ở Chương 1, ta đã thấy mọi dự án CNTT luôn vận hành 2 quy trình song song: <strong>project management process</strong> (do PM phụ trách) và <strong>software development process</strong> (do đội phát triển phụ trách). Chương này đi sâu vào quy trình thứ hai. Một <span class="hl">methodology</span> (phương pháp luận) là cách tiếp cận chính thức để thực thi và vận hành <strong>Systems Development Life Cycle (SDLC)</strong>.
+      </p>
+      <p>
+        Tiếp tục với ví dụ giả định <strong>CampusCare</strong> — ứng dụng di động giúp sinh viên đặt lịch khám tại phòng y tế trường, xem thời gian chờ và nhận nhắc lịch. Nếu đội phát triển chọn sai methodology, hai hậu quả xấu sẽ xảy ra: hoặc dành hàng tháng xây nhầm tính năng trước khi cho ai đó xem màn hình, hoặc đẩy code vội vàng lên production rồi chìm trong bug và làm lại (rework).
+      </p>
+
+      <div class="diagram-box">
+        <svg viewBox="0 0 920 190" width="900" height="186" role="img" aria-label="Sơ đồ tiến hóa 3 họ phương pháp phát triển phần mềm">
+          <defs>
+            <marker id="arr-dark" markerWidth="10" markerHeight="10" refX="8" refY="3.5" orient="auto">
+              <path d="M0,0 L0,7 L9,3.5 z" fill="#5e5245"/>
+            </marker>
+          </defs>
+
+          <!-- Box 1: Structured Design -->
+          <rect x="12" y="24" width="235" height="138" rx="14" fill="#fff3b0" stroke="#c9ae3e" stroke-width="2.2"/>
+          <text x="129" y="54" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="19" font-weight="700" fill="#2b2b2b">1. Structured Design</text>
+          <text x="129" y="75" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" font-style="italic" fill="#5c4b13">Lập kế hoạch kỹ, xây một lần</text>
+          <line x1="40" y1="88" x2="218" y2="88" stroke="#d8be52" stroke-dasharray="4,3"/>
+          <text x="129" y="114" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="12.5" font-weight="600" fill="#2b2b2b">• Waterfall</text>
+          <text x="129" y="138" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="12.5" font-weight="600" fill="#2b2b2b">• Parallel</text>
+
+          <!-- Arrow 1 -->
+          <line x1="247" y1="93" x2="338" y2="93" stroke="#5e5245" stroke-width="2.5" marker-end="url(#arr-dark)"/>
+          <rect x="253" y="45" width="80" height="40" rx="6" fill="#fffdf9" stroke="#d5c9b6" stroke-dasharray="3,2"/>
+          <text x="293" y="61" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="9.5" font-weight="700" fill="#b02a27">Hạn chế:</text>
+          <text x="293" y="75" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="9.5" fill="#524e48">Giao trễ &amp; cứng nhắc</text>
+
+          <!-- Box 2: RAD -->
+          <rect x="342" y="24" width="235" height="138" rx="14" fill="#d8f3dc" stroke="#6ab587" stroke-width="2.2"/>
+          <text x="459" y="54" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="19" font-weight="700" fill="#2b2b2b">2. RAD (Rapid App Dev)</text>
+          <text x="459" y="75" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" font-style="italic" fill="#1e5c37">Lấy phản hồi người dùng sớm</text>
+          <line x1="370" y1="88" x2="548" y2="88" stroke="#85cca0" stroke-dasharray="4,3"/>
+          <text x="459" y="110" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="12.5" font-weight="600" fill="#2b2b2b">• Phased Development</text>
+          <text x="459" y="130" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="12.5" font-weight="600" fill="#2b2b2b">• Prototyping</text>
+          <text x="459" y="150" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="12.5" font-weight="600" fill="#2b2b2b">• Throwaway Prototyping</text>
+
+          <!-- Arrow 2 -->
+          <line x1="577" y1="93" x2="668" y2="93" stroke="#5e5245" stroke-width="2.5" marker-end="url(#arr-dark)"/>
+          <rect x="583" y="45" width="80" height="40" rx="6" fill="#fffdf9" stroke="#d5c9b6" stroke-dasharray="3,2"/>
+          <text x="623" y="61" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="9.5" font-weight="700" fill="#b02a27">Hạn chế:</text>
+          <text x="623" y="75" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="9.5" fill="#524e48">Yêu cầu đổi liên tục</text>
+
+          <!-- Box 3: Agile -->
+          <rect x="672" y="24" width="235" height="138" rx="14" fill="#ebe0ff" stroke="#9e7de6" stroke-width="2.2"/>
+          <text x="789" y="54" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="19" font-weight="700" fill="#2b2b2b">3. Agile Development</text>
+          <text x="789" y="75" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" font-style="italic" fill="#44337a">Thích nghi liên tục với thay đổi</text>
+          <line x1="700" y1="88" x2="878" y2="88" stroke="#baa2ec" stroke-dasharray="4,3"/>
+          <text x="789" y="114" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="12.5" font-weight="600" fill="#2b2b2b">• Extreme Programming (XP)</text>
+          <text x="789" y="138" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="12.5" font-weight="600" fill="#2b2b2b">• Scrum</text>
+        </svg>
+        <div class="diagram-caption">Hình 1. Chuỗi tiến hóa "hạn chế → giải pháp" giữa 3 họ phương pháp phát triển phần mềm.</div>
+      </div>
+
+      <p>
+        Ta đi lần lượt theo chuỗi <em>hạn chế → giải pháp</em>: bắt đầu từ <strong>Structured Design</strong> (mang lại trật tự nhưng bắt khách hàng chờ đến cuối), sang <strong>RAD</strong> của thập niên 1990 (đưa phần chạy được tới tay người dùng sớm hơn), và cuối cùng là <strong>Agile Development</strong> (<strong>XP</strong> và <strong>Scrum</strong>) khi yêu cầu và thị trường liên tục biến động.
+      </p>
+    </section>
+
+    <!-- SECTION 2: STRUCTURED DESIGN -->
+    <section id="structured" class="section-card">
+      <div class="tape tape-top-left"></div>
+      <h2 class="section-title"><span class="section-num">2</span> Structured Design Methodologies: Lập kế hoạch trước, xây tuần tự</h2>
+
+      <p>
+        <strong>Structured Design</strong> thực thi SDLC theo các bước nối tiếp, có trật tự. Mục tiêu là <strong>tính dự đoán trước (predictability)</strong>: xác định xong toàn bộ những gì hệ thống phải làm trước khi bất kỳ ai viết dòng code production đầu tiên.
+      </p>
+
+      <h3>2.1. Waterfall Methodology (Mô hình Thác nước)</h3>
+      <p>
+        Hãy hình dung mô hình này giống như <strong>xây một cây cầu thật</strong>: bạn phải chốt bản vẽ kỹ thuật trước khi đổ bê tông, vì việc dời một trụ bê tông sau này tốn kém vô cùng. Trong <strong>Waterfall</strong>, SDLC chảy qua các giai đoạn nối tiếp như nước đổ qua từng bậc. Dù nhóm <em>có thể</em> quay ngược lại khi gặp sự cố (ví dụ từ thiết kế quay về phân tích nếu phát hiện thiếu sót), hướng mặc định vẫn là đi thẳng tới trước.
+      </p>
+
+      <div class="diagram-box">
+        <svg viewBox="0 0 820 330" width="800" height="322" role="img" aria-label="Sơ đồ mô hình Waterfall 6 giai đoạn">
+          <defs>
+            <marker id="wf-arr" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto">
+              <path d="M0,0 L0,7 L8,3.5 z" fill="#2b7bc4"/>
+            </marker>
+            <marker id="wf-back" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+              <path d="M0,0 L0,6 L7,3 z" fill="#b89a82"/>
+            </marker>
+          </defs>
+
+          <!-- Step 1 -->
+          <rect x="20" y="18" width="175" height="44" rx="8" fill="#d9ecff" stroke="#5fa3e6" stroke-width="2"/>
+          <text x="107" y="45" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="12" font-weight="700" fill="#184e82">1. Requirement Analysis</text>
+
+          <path d="M 195 40 L 218 40 L 218 70" fill="none" stroke="#2b7bc4" stroke-width="2.2" marker-end="url(#wf-arr)"/>
+
+          <!-- Step 2 -->
+          <rect x="140" y="72" width="175" height="44" rx="8" fill="#cfe6ff" stroke="#5fa3e6" stroke-width="2"/>
+          <text x="227" y="99" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="12" font-weight="700" fill="#184e82">2. System Design</text>
+
+          <path d="M 315 94 L 338 94 L 338 124" fill="none" stroke="#2b7bc4" stroke-width="2.2" marker-end="url(#wf-arr)"/>
+
+          <!-- Step 3 -->
+          <rect x="260" y="126" width="175" height="44" rx="8" fill="#d8f3dc" stroke="#56ab79" stroke-width="2"/>
+          <text x="347" y="153" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="12" font-weight="700" fill="#1e5c37">3. Implementation</text>
+
+          <path d="M 435 148 L 458 148 L 458 178" fill="none" stroke="#2b7bc4" stroke-width="2.2" marker-end="url(#wf-arr)"/>
+
+          <!-- Step 4 -->
+          <rect x="380" y="180" width="175" height="44" rx="8" fill="#fff3b0" stroke="#d4b43f" stroke-width="2"/>
+          <text x="467" y="207" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="12" font-weight="700" fill="#5c4b13">4. Integration &amp; Testing</text>
+
+          <path d="M 555 202 L 578 202 L 578 232" fill="none" stroke="#2b7bc4" stroke-width="2.2" marker-end="url(#wf-arr)"/>
+
+          <!-- Step 5 -->
+          <rect x="500" y="234" width="175" height="44" rx="8" fill="#ffe8d6" stroke="#e09464" stroke-width="2"/>
+          <text x="587" y="261" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="12" font-weight="700" fill="#6b3714">5. Deployment</text>
+
+          <path d="M 675 256 L 698 256 L 698 286" fill="none" stroke="#2b7bc4" stroke-width="2.2" marker-end="url(#wf-arr)"/>
+
+          <!-- Step 6 -->
+          <rect x="620" y="286" width="175" height="38" rx="8" fill="#ebe0ff" stroke="#9e7de6" stroke-width="2"/>
+          <text x="707" y="310" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="12" font-weight="700" fill="#44337a">6. Maintenance</text>
+
+          <!-- Optional reverse path note -->
+          <path d="M 140 94 L 90 94 L 90 65" fill="none" stroke="#b89a82" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#wf-back)"/>
+          <path d="M 260 148 L 210 148 L 210 119" fill="none" stroke="#b89a82" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#wf-back)"/>
+          <text x="50" y="205" font-family="Patrick Hand, sans-serif" font-size="14" fill="#6e5c4c">← Nét đứt: có thể lùi bước</text>
+          <text x="50" y="224" font-family="Patrick Hand, sans-serif" font-size="14" fill="#6e5c4c">khi phát hiện thiếu sót</text>
+          <text x="50" y="248" font-family="Be Vietnam Pro, sans-serif" font-size="11" fill="#827060">(Hướng mặc định vẫn là đi xuôi)</text>
+        </svg>
+        <div class="diagram-caption">Hình 2. Luồng tuần tự 6 giai đoạn trong mô hình Waterfall.</div>
+      </div>
+
+      <ul class="step-list">
+        <li class="step-item"><div class="step-badge">1</div><div><strong>Requirement Analysis:</strong> Xác định yêu cầu chức năng (<em>functional</em>) và phi chức năng (<em>non-functional</em>); đầu ra là tài liệu đặc tả yêu cầu (<em>requirements specification</em>) chuyển cho khâu thiết kế.</div></li>
+        <li class="step-item"><div class="step-badge">2</div><div><strong>System Design:</strong> Dựa trên tài liệu đặc tả để tạo thiết kế kiến trúc, chức năng và giao diện.</div></li>
+        <li class="step-item"><div class="step-badge">3</div><div><strong>Implementation:</strong> Viết mã nguồn phần mềm dựa trên tài liệu thiết kế.</div></li>
+        <li class="step-item"><div class="step-badge">4</div><div><strong>Integration &amp; Testing:</strong> Kết hợp các đơn vị phần mềm riêng lẻ lại và kiểm thử toàn hệ thống tích hợp.</div></li>
+        <li class="step-item"><div class="step-badge">5</div><div><strong>Deployment:</strong> Bàn giao sản phẩm hoàn chỉnh cho khách hàng.</div></li>
+        <li class="step-item"><div class="step-badge">6</div><div><strong>Maintenance:</strong> Sửa lỗi (bugs) và cập nhật phần mềm theo yêu cầu khách hàng sau khi ra mắt.</div></li>
+      </ul>
+
+      <div class="pc-grid">
+        <div class="pc-box pc-pro">
+          <strong class="head">Ưu điểm (Advantages)</strong>
+          <p>Yêu cầu hệ thống được xác định rất sớm — từ lâu trước khi bắt đầu lập trình — và các thay đổi được giảm thiểu tối đa trong suốt quá trình triển khai.</p>
+        </div>
+        <div class="pc-box pc-con">
+          <strong class="head">Nhược điểm (Disadvantages)</strong>
+          <p>Chỉ cần bỏ sót 1 yêu cầu quan trọng trong lúc thiết kế là phải làm lại nặng nề ở cả design lẫn code. Khoảng cách từ phân tích ban đầu đến lúc bàn giao rất dài: khách hàng chỉ thấy sản phẩm ở cuối dự án, dễ gây thất vọng, mất niềm tin — dẫn đến sự lệch pha kinh điển giữa <em>điều khách hàng mong muốn</em> và <em>điều khách hàng thực sự nhận được</em>.</p>
+        </div>
+      </div>
+
+      <div class="sticky sticky-warning">
+        <div class="sticky-title">Tình huống CampusCare (giả định)</div>
+        <p>Dùng Waterfall nghĩa là nhân viên phòng y tế ký đặc tả ở <strong>Tuần 1</strong> và phải đợi đến <strong>Tuần 10</strong> mới thấy màn hình đặt lịch bấm được. Nếu lúc đó mới nhận ra sinh viên cần nút <em>"hủy lịch hẹn"</em> trước mốc 2 giờ, đội dev buộc phải viết lại backend và kiểm thử lại toàn bộ ứng dụng.</p>
+      </div>
+
+      <div class="bridge-note">
+        Câu hỏi chuyển tiếp: Nếu viết code tuần tự mất quá nhiều thời gian, chuyện gì xảy ra nếu ta xây nhiều phần của hệ thống cùng lúc?
+      </div>
+
+      <h3 class="sub-sky">2.2. Parallel Development Methodology (Phát triển song song)</h3>
+      <p>
+        Để rút ngắn thời gian chờ dài của Waterfall mà vẫn giữ kế hoạch tổng thể ban đầu, <strong>Parallel</strong> tách dự án thành các nhánh độc lập. Nhóm thực hiện <strong>Planning</strong>, <strong>Analysis</strong> và thiết kế cấp cao (<strong>High-Level Design</strong>) một lần cho toàn hệ thống, sau đó chia thành nhiều <strong>subproject</strong> (dự án con). Mỗi subproject tự chạy Design và Implementation song song; xong xuôi mới tích hợp (<strong>Integration</strong>), kiểm thử và bàn giao.
+      </p>
+
+      <div class="diagram-box">
+        <svg viewBox="0 0 880 230" width="860" height="225" role="img" aria-label="Sơ đồ mô hình Parallel Development">
+          <defs>
+            <marker id="par-arr" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto">
+              <path d="M0,0 L0,7 L8,3.5 z" fill="#4f5f70"/>
+            </marker>
+          </defs>
+          <!-- Planning -->
+          <rect x="12" y="92" width="95" height="46" rx="8" fill="#fff3b0" stroke="#c9ae3e" stroke-width="2"/>
+          <text x="59" y="120" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="12" font-weight="700" fill="#2b2b2b">Planning</text>
+          <line x1="107" y1="115" x2="128" y2="115" stroke="#4f5f70" stroke-width="2" marker-end="url(#par-arr)"/>
+
+          <!-- Analysis -->
+          <rect x="131" y="92" width="95" height="46" rx="8" fill="#fff3b0" stroke="#c9ae3e" stroke-width="2"/>
+          <text x="178" y="120" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="12" font-weight="700" fill="#2b2b2b">Analysis</text>
+          <line x1="226" y1="115" x2="247" y2="115" stroke="#4f5f70" stroke-width="2" marker-end="url(#par-arr)"/>
+
+          <!-- High-Level Design -->
+          <rect x="250" y="88" width="122" height="54" rx="8" fill="#d9ecff" stroke="#5fa3e6" stroke-width="2"/>
+          <text x="311" y="111" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" font-weight="700" fill="#184e82">High-Level</text>
+          <text x="311" y="128" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" font-weight="700" fill="#184e82">Design</text>
+
+          <!-- Split lines -->
+          <path d="M 372 115 L 395 115 L 395 45 L 414 45" fill="none" stroke="#4f5f70" stroke-width="2" marker-end="url(#par-arr)"/>
+          <line x1="372" y1="115" x2="414" y2="115" stroke="#4f5f70" stroke-width="2" marker-end="url(#par-arr)"/>
+          <path d="M 372 115 L 395 115 L 395 185 L 414 185" fill="none" stroke="#4f5f70" stroke-width="2" marker-end="url(#par-arr)"/>
+
+          <!-- Subproject 1 -->
+          <rect x="418" y="18" width="190" height="54" rx="8" fill="#d8f3dc" stroke="#56ab79" stroke-width="2"/>
+          <text x="513" y="40" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="12" font-weight="700" fill="#1e5c37">Subproject 1</text>
+          <text x="513" y="58" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="10.5" fill="#2d5a3e">Design → Implementation</text>
+
+          <!-- Subproject 2 -->
+          <rect x="418" y="88" width="190" height="54" rx="8" fill="#d8f3dc" stroke="#56ab79" stroke-width="2"/>
+          <text x="513" y="110" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="12" font-weight="700" fill="#1e5c37">Subproject 2</text>
+          <text x="513" y="128" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="10.5" fill="#2d5a3e">Design → Implementation</text>
+
+          <!-- Subproject 3 -->
+          <rect x="418" y="158" width="190" height="54" rx="8" fill="#d8f3dc" stroke="#56ab79" stroke-width="2"/>
+          <text x="513" y="180" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="12" font-weight="700" fill="#1e5c37">Subproject 3</text>
+          <text x="513" y="198" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="10.5" fill="#2d5a3e">Design → Implementation</text>
+
+          <!-- Merge lines -->
+          <path d="M 608 45 L 628 45 L 628 115 L 647 115" fill="none" stroke="#4f5f70" stroke-width="2" marker-end="url(#par-arr)"/>
+          <line x1="608" y1="115" x2="647" y2="115" stroke="#4f5f70" stroke-width="2" marker-end="url(#par-arr)"/>
+          <path d="M 608 185 L 628 185 L 628 115 L 647 115" fill="none" stroke="#4f5f70" stroke-width="2" marker-end="url(#par-arr)"/>
+
+          <!-- Integration -->
+          <rect x="651" y="90" width="98" height="50" rx="8" fill="#ffe8d6" stroke="#e09464" stroke-width="2"/>
+          <text x="700" y="120" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="12" font-weight="700" fill="#6b3714">Integration</text>
+          <line x1="749" y1="115" x2="768" y2="115" stroke="#4f5f70" stroke-width="2" marker-end="url(#par-arr)"/>
+
+          <!-- Complete System -->
+          <rect x="772" y="88" width="96" height="54" rx="22" fill="#ebe0ff" stroke="#9e7de6" stroke-width="2.2"/>
+          <text x="820" y="111" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" font-weight="700" fill="#44337a">Complete</text>
+          <text x="820" y="128" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" font-weight="700" fill="#44337a">System</text>
+        </svg>
+        <div class="diagram-caption">Hình 3. Phân tách công việc thành các subproject chạy song song rồi tích hợp thành hệ thống hoàn chỉnh.</div>
+      </div>
+
+      <p>
+        Trong <strong>CampusCare</strong> <em>(giả định)</em>, sau khi chốt database schema dùng chung: <em>Subproject 1</em> làm mobile app cho sinh viên, <em>Subproject 2</em> làm dashboard cho y tá, và <em>Subproject 3</em> làm dịch vụ thông báo SMS song song.
+      </p>
+
+      <div class="sticky sticky-tip">
+        <div class="sticky-title">Lưu ý quan trọng (Watch out)</div>
+        <p>Ưu điểm lớn nhất của Parallel là <strong>rút ngắn tổng thời gian bàn giao</strong>. Tuy nhiên, các subproject hiếm khi độc lập 100%: đổi thiết kế ở nhánh này có thể làm vỡ nhánh kia, và khâu tích hợp đòi hỏi rất nhiều công sức. Hơn nữa, dù nhanh hơn Waterfall, khách hàng <em>vẫn chưa thể dùng hay đánh giá hệ thống</em> cho tới khi tích hợp xong.</p>
+      </div>
+    </section>
+
+    <!-- SECTION 3: RAD -->
+    <section id="rad" class="section-card">
+      <div class="tape tape-top-right"></div>
+      <h2 class="section-title"><span class="section-num">3</span> Rapid Application Development (RAD): Đưa sản phẩm sớm tới người dùng</h2>
+
+      <p>
+        <strong>Rapid Application Development (RAD)</strong> xuất hiện từ thập niên 1990 nhằm khắc phục điểm mù của Structured Design. Ý tưởng cốt lõi là điều chỉnh các giai đoạn SDLC để xây nhanh một số phần của hệ thống và giao sớm cho người dùng đánh giá. Nhờ tương tác với phiên bản sớm, người dùng hiểu rõ hơn và đề xuất chỉnh sửa sát nhu cầu thực tế.
+      </p>
+      <p>
+        Đa số phương pháp RAD khuyến nghị dùng các công cụ/kỹ thuật chuyên dụng để tăng tốc phân tích, thiết kế và lập trình như:
+        <span class="hl-mint">CASE</span> (<em>Computer-Aided Software Engineering</em>),
+        <span class="hl-mint">JAD</span> (<em>Joint Application Design</em>),
+        ngôn ngữ lập trình thế hệ 4 (<strong>4GL</strong>), hoặc ngôn ngữ lập trình trực quan (<em>visual programming languages</em>).
+      </p>
+
+      <h3 class="sub-mint">3.1. Phased Development (Phát triển theo giai đoạn / phiên bản)</h3>
+      <p>
+        Khi khách hàng cần giá trị kinh doanh thực tế <em>ngay lập tức</em> dù chưa đủ mọi tính năng, <strong>Phased Development</strong> chia hệ thống thành chuỗi phiên bản kế tiếp nhau. Các chức năng tối quan trọng đi vào <strong>Version 1</strong>; sau khi hoàn thành V1, nhóm làm <strong>Version 2</strong> bằng cách kết hợp yêu cầu đã lên kế hoạch trước với <em>yêu cầu mới</em> phát hiện khi người dùng trải nghiệm V1 — và cứ thế lặp lại cho Version 3+.
+      </p>
+
+      <div class="diagram-box">
+        <svg viewBox="0 0 880 185" width="860" height="181" role="img" aria-label="Sơ đồ Phased Development">
+          <defs>
+            <marker id="ph-arr" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto">
+              <path d="M0,0 L0,7 L8,3.5 z" fill="#2d7a4c"/>
+            </marker>
+          </defs>
+          <!-- Planning -->
+          <rect x="10" y="32" width="90" height="44" rx="8" fill="#fff3b0" stroke="#c9ae3e" stroke-width="2"/>
+          <text x="55" y="59" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" font-weight="700" fill="#2b2b2b">Planning</text>
+          <line x1="100" y1="54" x2="120" y2="54" stroke="#2d7a4c" stroke-width="2" marker-end="url(#ph-arr)"/>
+
+          <!-- Overall Analysis -->
+          <rect x="123" y="30" width="112" height="48" rx="8" fill="#fff3b0" stroke="#c9ae3e" stroke-width="2"/>
+          <text x="179" y="51" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" font-weight="700" fill="#2b2b2b">Overall</text>
+          <text x="179" y="67" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" font-weight="700" fill="#2b2b2b">Analysis</text>
+          <line x1="235" y1="54" x2="255" y2="54" stroke="#2d7a4c" stroke-width="2" marker-end="url(#ph-arr)"/>
+
+          <!-- Version 1 -->
+          <rect x="259" y="24" width="178" height="60" rx="10" fill="#d8f3dc" stroke="#56ab79" stroke-width="2"/>
+          <text x="348" y="47" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="12.5" font-weight="700" fill="#1e5c37">Version 1</text>
+          <text x="348" y="67" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="10.2" fill="#2d5a3e">Analysis → Design → Impl.</text>
+          <line x1="348" y1="84" x2="348" y2="115" stroke="#2d7a4c" stroke-width="2" marker-end="url(#ph-arr)"/>
+          <rect x="282" y="119" width="132" height="38" rx="19" fill="#d9ecff" stroke="#5fa3e6" stroke-width="2"/>
+          <text x="348" y="143" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" font-weight="700" fill="#184e82">System Version 1</text>
+
+          <line x1="437" y1="54" x2="462" y2="54" stroke="#2d7a4c" stroke-width="2" marker-end="url(#ph-arr)"/>
+
+          <!-- Version 2 -->
+          <rect x="466" y="24" width="178" height="60" rx="10" fill="#d8f3dc" stroke="#56ab79" stroke-width="2"/>
+          <text x="555" y="47" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="12.5" font-weight="700" fill="#1e5c37">Version 2</text>
+          <text x="555" y="67" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="10.2" fill="#2d5a3e">Analysis → Design → Impl.</text>
+          <line x1="555" y1="84" x2="555" y2="115" stroke="#2d7a4c" stroke-width="2" marker-end="url(#ph-arr)"/>
+          <rect x="489" y="119" width="132" height="38" rx="19" fill="#d9ecff" stroke="#5fa3e6" stroke-width="2"/>
+          <text x="555" y="143" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" font-weight="700" fill="#184e82">System Version 2</text>
+
+          <line x1="644" y1="54" x2="669" y2="54" stroke="#2d7a4c" stroke-width="2" marker-end="url(#ph-arr)"/>
+
+          <!-- Version 3 -->
+          <rect x="673" y="24" width="178" height="60" rx="10" fill="#d8f3dc" stroke="#56ab79" stroke-width="2"/>
+          <text x="762" y="47" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="12.5" font-weight="700" fill="#1e5c37">Version 3</text>
+          <text x="762" y="67" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="10.2" fill="#2d5a3e">Analysis → Design → Impl.</text>
+          <line x1="762" y1="84" x2="762" y2="115" stroke="#2d7a4c" stroke-width="2" marker-end="url(#ph-arr)"/>
+          <rect x="696" y="119" width="132" height="38" rx="19" fill="#d9ecff" stroke="#5fa3e6" stroke-width="2"/>
+          <text x="762" y="143" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" font-weight="700" fill="#184e82">System Version 3</text>
+        </svg>
+        <div class="diagram-caption">Hình 4. Phát hành tuần tự các phiên bản từ lõi cốt lõi (V1) đến mở rộng (V2, V3).</div>
+      </div>
+
+      <p>
+        Ví dụ <strong>CampusCare</strong>: <em>Version 1</em> ra mắt tính năng đặt lịch cơ bản để sinh viên hết cảnh xếp hàng ngay; <em>Version 2</em> bổ sung hiển thị thời gian chờ trực tiếp theo phản hồi của y tá; <em>Version 3</em> thêm nhắc lịch tự động.
+      </p>
+      <div class="pc-grid">
+        <div class="pc-box pc-pro">
+          <strong class="head">Ưu điểm</strong>
+          <p>Người dùng nhận được chức năng cốt lõi và giá trị kinh doanh sớm hơn nhiều; phản hồi thực tế giúp phát hiện thay đổi cần thiết sớm hơn hẳn Structured Design.</p>
+        </div>
+        <div class="pc-box pc-con">
+          <strong class="head">Đánh đổi</strong>
+          <p>Ban đầu người dùng phải làm việc với hệ thống <em>chưa hoàn chỉnh</em>. Các bên liên quan phải ưu tiên thật kỹ những chức năng thực sự quan trọng cho Version 1 để tránh thất vọng.</p>
+        </div>
+      </div>
+
+      <hr class="divider">
+
+      <h3 class="sub-mint">3.2. Prototyping (Tạo mẫu thử)</h3>
+      <p>
+        Đôi khi vấn đề không phải tốc độ bàn giao mà là người dùng <em>chưa thể mô tả rõ thứ mình muốn</em> cho tới khi tận mắt nhìn thấy. <strong>Prototyping</strong> xây nhanh một bản mẫu sớm (<strong>prototype</strong>) để khách hàng và các bên liên quan hình dung yêu cầu, tính năng và giao diện trước khi phát triển đầy đủ.
+      </p>
+      <div class="grid-3">
+        <div class="polaroid tilt-l" style="background:#fffdf0;">
+          <h4>UI Model</h4>
+          <p>Bản phác thảo giao diện (<em>mockup</em> hoặc <em>wireframe</em>).</p>
+        </div>
+        <div class="polaroid" style="background:#f2fbff;">
+          <h4>Working Trial Version</h4>
+          <p>Phiên bản dùng thử chạy được một vài chức năng cốt lõi.</p>
+        </div>
+        <div class="polaroid tilt-r" style="background:#f4fff5;">
+          <h4>Workflow Simulation</h4>
+          <p>Mô phỏng một quy trình nghiệp vụ thực tế.</p>
+        </div>
+      </div>
+
+      <p><strong>Chu trình 5 bước cơ bản:</strong> (1) Thu thập yêu cầu ban đầu mức tổng quan → (2) Dựng nhanh prototype → (3) Để người dùng đánh giá &amp; góp ý → (4) Chỉnh sửa yêu cầu &amp; prototype → (5) Lặp lại cho đến khi mọi bên thống nhất.</p>
+
+      <div class="diagram-box">
+        <svg viewBox="0 0 780 185" width="760" height="181" role="img" aria-label="Sơ đồ Prototyping có vòng lặp phản hồi">
+          <defs>
+            <marker id="pr-arr" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto">
+              <path d="M0,0 L0,7 L8,3.5 z" fill="#2d7a4c"/>
+            </marker>
+            <marker id="pr-loop" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto">
+              <path d="M0,0 L0,7 L8,3.5 z" fill="#d97706"/>
+            </marker>
+          </defs>
+          <rect x="16" y="45" width="102" height="48" rx="8" fill="#fff3b0" stroke="#c9ae3e" stroke-width="2"/>
+          <text x="67" y="74" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="12" font-weight="700" fill="#2b2b2b">Planning</text>
+          <line x1="118" y1="69" x2="148" y2="69" stroke="#2d7a4c" stroke-width="2" marker-end="url(#pr-arr)"/>
+
+          <rect x="152" y="28" width="142" height="82" rx="10" fill="#d8f3dc" stroke="#56ab79" stroke-width="2"/>
+          <text x="223" y="53" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="12" font-weight="700" fill="#1e5c37">Analysis</text>
+          <text x="223" y="73" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="12" font-weight="700" fill="#1e5c37">Design</text>
+          <text x="223" y="93" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="12" font-weight="700" fill="#1e5c37">Implementation</text>
+          <line x1="294" y1="69" x2="326" y2="69" stroke="#2d7a4c" stroke-width="2" marker-end="url(#pr-arr)"/>
+
+          <rect x="330" y="42" width="140" height="54" rx="27" fill="#ffe8d6" stroke="#e09464" stroke-width="2.2"/>
+          <text x="400" y="65" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" font-weight="700" fill="#6b3714">System</text>
+          <text x="400" y="82" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" font-weight="700" fill="#6b3714">Prototype</text>
+
+          <!-- Feedback loop -->
+          <path d="M 400 96 L 400 148 L 223 148 L 223 114" fill="none" stroke="#d97706" stroke-width="2.2" stroke-dasharray="6,4" marker-end="url(#pr-loop)"/>
+          <rect x="242" y="135" width="142" height="24" rx="5" fill="#fff9db" stroke="#e6c34d"/>
+          <text x="313" y="151" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="10.2" font-weight="600" fill="#7a4c06">Phản hồi &amp; tinh chỉnh</text>
+
+          <line x1="470" y1="69" x2="504" y2="69" stroke="#2d7a4c" stroke-width="2" marker-end="url(#pr-arr)"/>
+
+          <rect x="508" y="45" width="122" height="48" rx="8" fill="#d9ecff" stroke="#5fa3e6" stroke-width="2"/>
+          <text x="569" y="74" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" font-weight="700" fill="#184e82">Implementation</text>
+          <line x1="630" y1="69" x2="658" y2="69" stroke="#2d7a4c" stroke-width="2" marker-end="url(#pr-arr)"/>
+
+          <rect x="662" y="43" width="106" height="52" rx="26" fill="#ebe0ff" stroke="#9e7de6" stroke-width="2.2"/>
+          <text x="715" y="74" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" font-weight="700" fill="#44337a">Final System</text>
+        </svg>
+        <div class="diagram-caption">Hình 5. Vòng lặp tinh chỉnh mẫu thử trước khi hoàn thiện Final System.</div>
+      </div>
+
+      <div class="pc-grid">
+        <div class="pc-box pc-pro">
+          <strong class="head">Khi nào rất hiệu quả?</strong>
+          <p>Làm rõ yêu cầu chưa đủ hoặc hay đổi, giảm rủi ro hiểu nhầm người dùng, tăng sự gắn kết của khách hàng và phát hiện sớm lỗi trải nghiệm (<em>usability</em>). Rất hợp với web app, mobile app và hệ thống thông tin tương tác cao.</p>
+        </div>
+        <div class="pc-box pc-con">
+          <strong class="head">Cẩn thận rủi ro</strong>
+          <p>Người dùng dễ nhầm bản mẫu bóng bẩy là sản phẩm hoàn chỉnh. Dễ kéo theo <strong>scope creep</strong> (phình yêu cầu liên tục), và không hợp với hệ thống đòi hỏi độ chính xác kỹ thuật cao ngay từ đầu.</p>
+        </div>
+      </div>
+
+      <hr class="divider">
+
+      <h3 class="sub-mint">3.3. Throwaway Prototyping (Tạo mẫu bỏ đi)</h3>
+      <p>
+        Prototyping thông thường có một cái bẫy kỹ thuật tinh vi: nếu đội dev vội vàng dựng mẫu thử rồi đắp code thẳng lên nó, phần mềm đưa lên production sẽ lộn xộn và mong manh. <strong>Throwaway Prototyping</strong> chặn đứng rủi ro này bằng cách dùng mẫu thử <em>chỉ để làm rõ yêu cầu</em> — rồi <strong>vứt bỏ hoàn toàn</strong>, không tái sử dụng dòng code mẫu nào trong hệ thống chính thức.
+      </p>
+
+      <div class="diagram-box">
+        <svg viewBox="0 0 880 215" width="860" height="211" role="img" aria-label="Sơ đồ Throwaway Prototyping">
+          <defs>
+            <marker id="th-arr" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto">
+              <path d="M0,0 L0,7 L8,3.5 z" fill="#4f5f70"/>
+            </marker>
+            <marker id="th-loop" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto">
+              <path d="M0,0 L0,7 L8,3.5 z" fill="#d9534f"/>
+            </marker>
+          </defs>
+          <!-- Planning -->
+          <rect x="10" y="55" width="84" height="44" rx="8" fill="#fff3b0" stroke="#c9ae3e" stroke-width="2"/>
+          <text x="52" y="82" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11.2" font-weight="700" fill="#2b2b2b">Planning</text>
+          <line x1="94" y1="77" x2="114" y2="77" stroke="#4f5f70" stroke-width="2" marker-end="url(#th-arr)"/>
+
+          <!-- Analysis -->
+          <rect x="118" y="55" width="84" height="44" rx="8" fill="#fff3b0" stroke="#c9ae3e" stroke-width="2"/>
+          <text x="160" y="82" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11.2" font-weight="700" fill="#2b2b2b">Analysis</text>
+          <line x1="202" y1="77" x2="222" y2="77" stroke="#4f5f70" stroke-width="2" marker-end="url(#th-arr)"/>
+
+          <!-- Quick Trial -->
+          <rect x="226" y="38" width="142" height="78" rx="10" fill="#ffe8d6" stroke="#e09464" stroke-width="2"/>
+          <text x="297" y="61" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11" font-weight="700" fill="#6b3714">Analysis → Design</text>
+          <text x="297" y="79" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11" font-weight="700" fill="#6b3714">→ Implementation</text>
+          <text x="297" y="100" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="10" font-style="italic" fill="#82461f">(Thử nghiệm nhanh)</text>
+
+          <line x1="297" y1="116" x2="297" y2="144" stroke="#4f5f70" stroke-width="2" marker-end="url(#th-arr)"/>
+          <rect x="210" y="148" width="174" height="48" rx="24" fill="#ffd6d6" stroke="#d9534f" stroke-width="2" stroke-dasharray="5,3"/>
+          <text x="297" y="169" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11" font-weight="700" fill="#8c1f1c">Design Prototype</text>
+          <text x="297" y="185" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="9.5" fill="#8c1f1c">(Bỏ đi sau khi chốt yêu cầu)</text>
+
+          <!-- Refinement return -->
+          <path d="M 384 172 L 408 172 L 408 98 L 372 98" fill="none" stroke="#d9534f" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#th-loop)"/>
+
+          <!-- Proceed to standard engineering -->
+          <line x1="368" y1="77" x2="438" y2="77" stroke="#4f5f70" stroke-width="2" marker-end="url(#th-arr)"/>
+          <rect x="380" y="42" width="52" height="22" rx="4" fill="#fffdf9" stroke="#d5c9b6"/>
+          <text x="406" y="57" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="9" font-weight="700" fill="#1e5c37">0% reuse</text>
+
+          <!-- Standard Design -->
+          <rect x="442" y="52" width="124" height="50" rx="8" fill="#d9ecff" stroke="#5fa3e6" stroke-width="2"/>
+          <text x="504" y="74" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" font-weight="700" fill="#184e82">Standard</text>
+          <text x="504" y="91" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" font-weight="700" fill="#184e82">Design</text>
+          <line x1="566" y1="77" x2="588" y2="77" stroke="#4f5f70" stroke-width="2" marker-end="url(#th-arr)"/>
+
+          <!-- Standard Implementation -->
+          <rect x="592" y="52" width="140" height="50" rx="8" fill="#d8f3dc" stroke="#56ab79" stroke-width="2"/>
+          <text x="662" y="74" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" font-weight="700" fill="#1e5c37">Standard</text>
+          <text x="662" y="91" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" font-weight="700" fill="#1e5c37">Implementation</text>
+          <line x1="732" y1="77" x2="754" y2="77" stroke="#4f5f70" stroke-width="2" marker-end="url(#th-arr)"/>
+
+          <!-- Final System -->
+          <rect x="758" y="51" width="110" height="52" rx="26" fill="#ebe0ff" stroke="#9e7de6" stroke-width="2.2"/>
+          <text x="813" y="82" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" font-weight="700" fill="#44337a">Final System</text>
+        </svg>
+        <div class="diagram-caption">Hình 6. Design Prototype được tạo nhanh để chốt luồng nghiệp vụ rồi loại bỏ hoàn toàn trước khi xây hệ thống chuẩn.</div>
+      </div>
+
+      <p>
+        Ví dụ <strong>CampusCare</strong>: nhóm phác thảo nhanh một màn hình wizard phân loại ca khám bấm được trong 1 ngày để y tá xác nhận cách gắn nhãn khẩn cấp — sau đó <em>xóa bỏ code demo</em> và xây API production chuẩn bảo mật, đánh index database bài bản.
+      </p>
+      <div class="pc-grid">
+        <div class="pc-box pc-pro">
+          <strong class="head">Ưu điểm</strong>
+          <p>Tránh tích tụ <strong>technical debt</strong> (nợ kỹ thuật), tạo hệ thống cuối có kiến trúc tốt hơn và ngăn code thử nghiệm lọt vào production.</p>
+        </div>
+        <div class="pc-box pc-con">
+          <strong class="head">Đánh đổi</strong>
+          <p>Tốn thêm thời gian tạo ra sản phẩm dùng một lần; PM phải quản lý kỳ vọng rõ ràng để khách hàng không thấy "lãng phí thời gian" khi mẫu bị bỏ đi.</p>
+        </div>
+      </div>
+
+      <div class="bridge-note">
+        Câu hỏi chuyển tiếp: RAD giải quyết được chuyện "thấy sớm", nhưng vẫn giả định nhóm sẽ đóng băng phạm vi sau khi chốt mẫu/phiên bản. Chuyện gì xảy ra khi nghiệp vụ, công nghệ và nhu cầu người dùng đổi <strong>mỗi tuần</strong>?
+      </div>
+    </section>
+
+    <!-- SECTION 4: AGILE DEVELOPMENT -->
+    <section id="agile" class="section-card">
+      <div class="tape tape-top-center tape-lavender"></div>
+      <h2 class="section-title"><span class="section-num">4</span> Agile Development: Thích nghi liên tục với thay đổi</h2>
+
+      <p>
+        <strong>Agile Development</strong> là họ phương pháp được xây trên 4 tư duy nền tảng: <span class="hl-sky">flexibility</span> (linh hoạt), <span class="hl-sky">incremental</span> (tăng dần), <span class="hl-sky">iterative</span> (lặp lại) và <span class="hl-sky">customer-centricity</span> (lấy khách hàng làm trung tâm). Agile ra đời để vượt qua sự cứng nhắc của các mô hình truyền thống như Waterfall khi yêu cầu đổi nhanh, công nghệ mới và môi trường kinh doanh biến động.
+      </p>
+
+      <div class="diagram-box">
+        <svg viewBox="0 0 740 165" width="720" height="161" role="img" aria-label="Vòng lặp Agile Development">
+          <defs>
+            <marker id="ag-arr" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto">
+              <path d="M0,0 L0,7 L8,3.5 z" fill="#6b4ce6"/>
+            </marker>
+          </defs>
+          <!-- Lightweight planning -->
+          <rect x="20" y="34" width="150" height="58" rx="10" fill="#fff3b0" stroke="#c9ae3e" stroke-width="2" stroke-dasharray="5,3"/>
+          <text x="95" y="59" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="12" font-weight="700" fill="#5c4b13">Planning</text>
+          <text x="95" y="77" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="10.2" font-style="italic" fill="#705d1e">(gọn nhẹ, liên tục)</text>
+          <line x1="170" y1="63" x2="220" y2="63" stroke="#6b4ce6" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#ag-arr)"/>
+
+          <!-- Core cycle -->
+          <rect x="224" y="32" width="236" height="62" rx="12" fill="#ebe0ff" stroke="#8963e0" stroke-width="2.2"/>
+          <text x="342" y="68" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="12.5" font-weight="700" fill="#3b267d">Analysis → Design → Implementation</text>
+          <line x1="460" y1="63" x2="508" y2="63" stroke="#6b4ce6" stroke-width="2.2" marker-end="url(#ag-arr)"/>
+
+          <!-- Increment -->
+          <rect x="512" y="32" width="206" height="62" rx="31" fill="#d8f3dc" stroke="#56ab79" stroke-width="2.2"/>
+          <text x="615" y="59" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="12" font-weight="700" fill="#1e5c37">Working System</text>
+          <text x="615" y="76" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="12" font-weight="700" fill="#1e5c37">Increment</text>
+
+          <!-- Feedback loop -->
+          <path d="M 615 94 L 615 138 L 342 138 L 342 98" fill="none" stroke="#6b4ce6" stroke-width="2.2" marker-end="url(#ag-arr)"/>
+          <rect x="415" y="126" width="128" height="24" rx="5" fill="#f5f0ff" stroke="#b9a4e8"/>
+          <text x="479" y="142" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="10.2" font-weight="600" fill="#44337a">Feedback loop (lặp)</text>
+        </svg>
+        <div class="diagram-caption">Hình 7. Chu kỳ ngắn liên tục tạo phần mềm chạy được và cải tiến qua phản hồi.</div>
+      </div>
+
+      <p>Thay vì bỏ hẳn lập kế hoạch hay tài liệu, Agile ưu tiên bàn giao giá trị sớm và liên tục dựa trên <strong>4 giá trị cốt lõi</strong>:</p>
+      <div class="grid-4">
+        <div class="value-card">
+          <span class="value-main">1. Individuals and interactions</span>
+          <span class="value-over"><em>hơn</em> processes and tools</span>
+        </div>
+        <div class="value-card">
+          <span class="value-main">2. Working software</span>
+          <span class="value-over"><em>hơn</em> comprehensive documentation</span>
+        </div>
+        <div class="value-card">
+          <span class="value-main">3. Customer collaboration</span>
+          <span class="value-over"><em>hơn</em> contract negotiation</span>
+        </div>
+        <div class="value-card">
+          <span class="value-main">4. Responding to change</span>
+          <span class="value-over"><em>hơn</em> following a plan</span>
+        </div>
+      </div>
+
+      <h3 class="sub-lavender">4.1. Extreme Programming (XP) — Trọng tâm kỹ thuật</h3>
+      <p>
+        Nếu đội ngũ phát hành phần mềm vài tuần một lần và đón nhận thay đổi liên tục, chất lượng code kém sẽ sớm làm tê liệt dự án. <strong>Extreme Programming (XP)</strong> tập trung mạnh vào <strong>chất lượng kỹ thuật</strong> và <strong>phản hồi nhanh</strong> qua chu kỳ ngắn, tích hợp liên tục và 5 thực hành kỹ thuật đặc trưng:
+      </p>
+      <div class="grid-3">
+        <div class="polaroid tilt-l" style="background:#f9f6ff; border-top: 4px solid #7950f2;">
+          <h4>Pair Programming</h4>
+          <p>Hai lập trình viên làm việc cùng nhau trên một máy trạm để phát hiện lỗi và chia sẻ kiến thức theo thời gian thực.</p>
+        </div>
+        <div class="polaroid" style="background:#f9f6ff; border-top: 4px solid #7950f2;">
+          <h4>Test-Driven Development (TDD)</h4>
+          <p>Viết kiểm thử tự động (<em>automated tests</em>) <strong>trước</strong> khi viết mã nguồn tính năng thực tế.</p>
+        </div>
+        <div class="polaroid tilt-r" style="background:#f9f6ff; border-top: 4px solid #7950f2;">
+          <h4>Continuous Integration</h4>
+          <p>Hợp nhất (merge) và kiểm chứng thay đổi mã nguồn thường xuyên để bắt lỗi tích hợp từ sớm.</p>
+        </div>
+        <div class="polaroid tilt-l" style="background:#f9f6ff; border-top: 4px solid #7950f2;">
+          <h4>Continuous Refactoring</h4>
+          <p>Thường xuyên dọn dẹp và tái cấu trúc mã nguồn mà không làm thay đổi hành vi của hệ thống.</p>
+        </div>
+        <div class="polaroid tilt-r" style="background:#f9f6ff; border-top: 4px solid #7950f2;">
+          <h4>Simple Design</h4>
+          <p>Luôn triển khai thiết kế đơn giản nhất đủ đáp ứng nhu cầu hiện tại.</p>
+        </div>
+      </div>
+      <div class="pc-grid">
+        <div class="pc-box pc-pro">
+          <strong class="head">Phù hợp với</strong>
+          <p>Dự án CNTT quy mô nhỏ đến vừa có yêu cầu thay đổi nhanh, đòi hỏi chất lượng code cao, phát hiện bug sớm và phản ứng linh hoạt.</p>
+        </div>
+        <div class="pc-box pc-con">
+          <strong class="head">Giới hạn</strong>
+          <p>Phụ thuộc lớn vào kỷ luật đội ngũ, đòi hỏi khách hàng tham gia thường xuyên, và khó mở rộng cho đội ngũ lớn hoặc phân tán (<em>distributed teams</em>).</p>
+        </div>
+      </div>
+
+      <hr class="divider">
+
+      <h3 class="sub-lavender">4.2. Scrum — Khung quản lý và nhịp làm việc</h3>
+      <p>
+        Trong khi XP chỉ dẫn lập trình viên <em>cách viết code tốt hơn</em>, <strong>Scrum</strong> — phương pháp Agile phổ biến nhất hiện nay — thiên về <strong>quản lý dự án</strong> hơn là kỹ thuật lập trình. Hãy xem Scrum như một <strong>nhịp tim lặp lại</strong>: công việc diễn ra trong các chu kỳ cố định 2–4 tuần gọi là <strong>Sprint</strong>, mỗi Sprint tạo ra một phần sản phẩm dùng được.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 24%;">Thành phần Scrum</th>
+              <th>Yếu tố &amp; Trách nhiệm</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>3 Roles</strong> (Vai trò)</td>
+              <td><strong>Product Owner</strong> (đại diện khách hàng và quản lý Product Backlog), <strong>Scrum Master</strong> (hỗ trợ nhóm và gỡ bỏ rào cản/blocker), <strong>Development Team</strong> (đội liên chức năng trực tiếp xây sản phẩm).</td>
+            </tr>
+            <tr>
+              <td><strong>5 Events</strong> (Sự kiện)</td>
+              <td><strong>Sprint</strong> (chu kỳ 2–4 tuần), <strong>Sprint Planning</strong>, <strong>Daily Scrum</strong>, <strong>Sprint Review</strong>, <strong>Sprint Retrospective</strong>.</td>
+            </tr>
+            <tr>
+              <td><strong>3 Artifacts</strong> (Sản phẩm tạo tác)</td>
+              <td><strong>Product Backlog</strong> (danh sách công việc đã xếp ưu tiên), <strong>Sprint Backlog</strong> (công việc cam kết trong Sprint hiện tại), <strong>Increment</strong> (chức năng hoàn thành, sử dụng được).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p><strong>Khám phá nhanh 5 Scrum Events qua ví dụ CampusCare:</strong></p>
+      <div class="pill-tabs" role="tablist">
+        <button class="pill-btn lav active" data-scrum="sprint">Sprint</button>
+        <button class="pill-btn lav" data-scrum="planning">Sprint Planning</button>
+        <button class="pill-btn lav" data-scrum="daily">Daily Scrum</button>
+        <button class="pill-btn lav" data-scrum="review">Sprint Review</button>
+        <button class="pill-btn lav" data-scrum="retro">Sprint Retrospective</button>
+      </div>
+      <div id="scrum-panel" class="tab-panel"></div>
+
+      <div class="pc-grid">
+        <div class="pc-box pc-pro">
+          <strong class="head">Điểm mạnh &amp; Bối cảnh áp dụng</strong>
+          <p>Tạo tiến độ minh bạch, tăng khả năng thích nghi và bàn giao giá trị sớm — lý do Scrum phổ biến ở dự án phần mềm, startup và sản phẩm số.</p>
+        </div>
+        <div class="pc-box pc-con">
+          <strong class="head">Giới hạn tổ chức</strong>
+          <p>Đòi hỏi văn hóa Agile, cần một Product Owner có năng lực, và không phù hợp khi yêu cầu bị khóa cứng, hiếm khi thay đổi.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: PUTTING IT ALL TOGETHER & INTERACTIVE SELECTOR -->
+    <section id="selector" class="section-card">
+      <div class="tape tape-top-left tape-coral"></div>
+      <h2 class="section-title"><span class="section-num">5</span> Tổng hợp &amp; Chọn phương pháp phù hợp</h2>
+
+      <p>Lọc nhanh theo họ phương pháp để đối chiếu cả <strong>7 methodologies</strong> đặt cạnh nhau:</p>
+      <div class="pill-tabs" role="group" aria-label="Lọc bảng theo họ phương pháp">
+        <button class="pill-btn active" data-filter="all">Tất cả (7)</button>
+        <button class="pill-btn" data-filter="structured">Structured Design (2)</button>
+        <button class="pill-btn mint" data-filter="rad">RAD (3)</button>
+        <button class="pill-btn lav" data-filter="agile">Agile (2)</button>
+      </div>
+
+      <div class="table-wrap">
+        <table id="compare-table">
+          <thead>
+            <tr>
+              <th>Họ (Family)</th>
+              <th>Methodology</th>
+              <th>Cơ chế cốt lõi</th>
+              <th>Phù hợp nhất (Best Fit)</th>
+              <th>Rủi ro / Hạn chế chính</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-fam="structured">
+              <td><span class="fam-tag fam-structured">Structured</span></td>
+              <td><strong>Waterfall</strong></td>
+              <td>Các giai đoạn nối tiếp từ Analysis đến Maintenance</td>
+              <td>Yêu cầu cố định, đã hiểu rõ từ đầu</td>
+              <td>Thấy sản phẩm muộn; làm lại tốn kém nếu thiết kế bỏ sót yêu cầu</td>
+            </tr>
+            <tr data-fam="structured">
+              <td><span class="fam-tag fam-structured">Structured</span></td>
+              <td><strong>Parallel</strong></td>
+              <td>Thiết kế cấp cao rồi tách subprojects chạy song song, tích hợp ở cuối</td>
+              <td>Hệ thống lớn có module tách biệt được và deadline gấp</td>
+              <td>Subproject thường ảnh hưởng lẫn nhau; tốn công tích hợp</td>
+            </tr>
+            <tr data-fam="rad">
+              <td><span class="fam-tag fam-rad">RAD</span></td>
+              <td><strong>Phased Development</strong></td>
+              <td>Tính năng lõi ở Version 1; mở rộng dần ở Version 2, 3+</td>
+              <td>Dự án cần giá trị kinh doanh sớm trên các chức năng cốt lõi</td>
+              <td>Ban đầu người dùng phải dùng hệ thống chưa đầy đủ</td>
+            </tr>
+            <tr data-fam="rad">
+              <td><span class="fam-tag fam-rad">RAD</span></td>
+              <td><strong>Prototyping</strong></td>
+              <td>Xây nhanh mẫu thử và lặp lại tinh chỉnh cùng người dùng</td>
+              <td>Web/mobile app thiên về UI tương tác khi yêu cầu chưa rõ</td>
+              <td>Dễ nhầm bản mẫu với sản phẩm cuối; dễ bị <em>scope creep</em></td>
+            </tr>
+            <tr data-fam="rad">
+              <td><span class="fam-tag fam-rad">RAD</span></td>
+              <td><strong>Throwaway Prototyping</strong></td>
+              <td>Dựng mẫu nhanh để chốt yêu cầu rồi bỏ hẳn (0% code reuse)</td>
+              <td>Yêu cầu chưa rõ nhưng chất lượng/kiến trúc kỹ thuật rất quan trọng</td>
+              <td>Tốn thêm thời gian đầu kỳ; phải quản lý kỳ vọng khách hàng</td>
+            </tr>
+            <tr data-fam="agile">
+              <td><span class="fam-tag fam-agile">Agile</span></td>
+              <td><strong>XP</strong></td>
+              <td>Vòng lặp ngắn kèm TDD, Pair Programming, CI, Refactoring</td>
+              <td>Đội nhỏ–vừa có yêu cầu biến động cần chất lượng code cao</td>
+              <td>Đòi hỏi kỷ luật cao; khó áp dụng cho đội lớn/phân tán</td>
+            </tr>
+            <tr data-fam="agile">
+              <td><span class="fam-tag fam-agile">Agile</span></td>
+              <td><strong>Scrum</strong></td>
+              <td>Sprint 2–4 tuần với 3 roles, 5 events và 3 artifacts</td>
+              <td>Startup, sản phẩm số và hệ thống CNTT phát triển liên tục</td>
+              <td>Cần văn hóa Agile &amp; Product Owner giỏi; kém hợp với đặc tả khóa cứng</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- INTERACTIVE LAB: METHODOLOGY SELECTOR -->
+      <div class="lab-card">
+        <div class="sticky-title">Interactive Lab: Công cụ gợi ý Methodology theo tiêu chí dự án</div>
+        <p style="font-size:0.9rem; margin-bottom:6px;">Chọn nhanh kịch bản mẫu hoặc tự điều chỉnh 3 tiêu chí để xem phương pháp nào phù hợp nhất dựa trên logic trong chương.</p>
+        <div class="preset-row">
+          <button class="preset-btn" data-preset="fixed">Hợp đồng cố định (CampusCare chốt sẵn)</button>
+          <button class="preset-btn" data-preset="ui">Thử giao diện y tá trước khi code API</button>
+          <button class="preset-btn" data-preset="startup">Phát triển liên tục mỗi học kỳ</button>
+          <button class="preset-btn" data-preset="large">Hệ thống lớn cần chia nhánh gấp</button>
+        </div>
+        <div class="selector-grid">
+          <div class="sel-group">
+            <label for="sel-stability">1. Độ ổn định yêu cầu (Requirement Stability)</label>
+            <select id="sel-stability">
+              <option value="fixed">Cố định &amp; đã hiểu rõ từ đầu</option>
+              <option value="unclear">Chưa rõ / khó mô tả bằng lời</option>
+              <option value="changing" selected>Thay đổi liên tục theo thị trường</option>
+            </select>
+          </div>
+          <div class="sel-group">
+            <label for="sel-speed">2. Tốc độ bàn giao &amp; phản hồi (Delivery Speed)</label>
+            <select id="sel-speed">
+              <option value="end">Có thể bàn giao ở cuối dự án</option>
+              <option value="parallel">Gấp nhưng cần chia module lớn làm song song</option>
+              <option value="core">Cần tính năng cốt lõi chạy thật ngay (V1)</option>
+              <option value="early_ui">Cần bản mẫu UI sớm để chốt yêu cầu</option>
+              <option value="sprint" selected>Giao từng Increment mỗi 2–4 tuần</option>
+            </select>
+          </div>
+          <div class="sel-group">
+            <label for="sel-risk">3. Rủi ro kỹ thuật &amp; quy mô đội (Technical Risk)</label>
+            <select id="sel-risk">
+              <option value="low">Rủi ro kỹ thuật thấp / hệ thống chuẩn mực</option>
+              <option value="ui_debt">Ưu tiên tránh technical debt / kiến trúc sạch</option>
+              <option value="code_xp">Đội nhỏ–vừa, cần chất lượng code cao (TDD/CI)</option>
+              <option value="org_scrum" selected>Cần minh bạch quản lý &amp; PO dẫn dắt backlog</option>
+            </select>
+          </div>
+        </div>
+        <div id="lab-result" class="lab-result"></div>
+      </div>
+
+      <div class="sticky sticky-tip">
+        <div class="sticky-title">Gợi ý chọn nhanh cho CampusCare (giả định)</div>
+        <ul>
+          <li>Nếu trường ký hợp đồng cố định đặc tả sẵn mọi màn hình từ đầu → <strong>Waterfall</strong>.</li>
+          <li>Nếu đội muốn thử nhanh giao diện đặt lịch với y tá trước khi viết API production → <strong>Throwaway Prototyping</strong> (tránh technical debt).</li>
+          <li>Nếu phòng y tế muốn liên tục nâng cấp app qua từng học kỳ theo phản hồi sinh viên → <strong>Scrum</strong> (có thể kết hợp thực hành code của <strong>XP</strong> như <em>TDD</em> và <em>Continuous Integration</em>).</li>
+        </ul>
+      </div>
+
+      <details>
+        <summary>Tự kiểm tra nhanh sau khi đọc Chương 2 (3 câu hỏi ôn tập)</summary>
+        <ol>
+          <li>Vì sao <strong>Throwaway Prototyping</strong> tránh được <em>technical debt</em> tốt hơn <strong>Prototyping</strong> thông thường? <em>(Gợi ý: nhờ không tái sử dụng code mẫu thử mà thiết kế và lập trình lại chuẩn từ đầu.)</em></li>
+          <li>Trong <strong>Parallel Development</strong>, dù thời gian code rút ngắn hơn Waterfall, điểm yếu lớn nào vẫn còn tồn tại? <em>(Gợi ý: các nhánh dễ ảnh hưởng chéo, tích hợp nặng và khách hàng vẫn chưa thấy sản phẩm trước khi tích hợp xong.)</em></li>
+          <li>Khác biệt cốt lõi về trọng tâm giữa <strong>XP</strong> và <strong>Scrum</strong> là gì? <em>(Gợi ý: XP tập trung vào kỹ thuật lập trình/chất lượng code; Scrum tập trung vào khung quản lý, nhịp Sprint, vai trò và sự kiện.)</em></li>
+        </ol>
+      </details>
+
+      <div class="sticky sticky-note">
+        <div class="sticky-title">Nguồn &amp; Phạm vi tài liệu</div>
+        <p style="margin-bottom:4px;"><strong>Nguồn chính:</strong> <code>02. Các phương pháp phát triển phần mềm.pdf</code> (10 trang bài giảng tiếng Việt: Structured Design [Waterfall, Parallel], RAD [Phased, Prototyping, Throwaway Prototyping], và Agile Development [XP, Scrum]).</p>
+        <p style="margin-bottom:4px;"><strong>Nguồn bổ sung:</strong> Không có (không tra cứu web ngoài).</p>
+        <p style="margin-bottom:0;"><strong>Giới hạn:</strong> Ví dụ ứng dụng <em>CampusCare</em> là kịch bản giả định xuyên suốt để kết nối mạch nội dung với Chương 1. Hình minh họa ở mục Waterfall trang 2 (<em>"Khách mong muốn / Khách nhận được"</em>) không chứa nhãn chữ bên trong ảnh gốc trích xuất từ PDF nên ý niệm được diễn giải bằng lời văn.</p>
+      </div>
+    </section>
+
+        <nav class="chapter-footer-nav" aria-label="Điều hướng chương">
+      <a class="nav-card" href="chapter_1_overview_of_project_management_scrapbook.html"><span class="label">← Chương trước</span><strong>Chapter 01: Tổng quan về Quản trị dự án</strong></a>
+      <a class="nav-card right" href="chapter_3-scrum-framework-2017-scrapbook.html"><span class="label">Chương tiếp theo →</span><strong>Chapter 03: The Scrum Framework (2017 Guide)</strong></a>
+    </nav>
+  </main>
+
+  <button class="to-top" id="toTopBtn" type="button" title="Lên đầu trang" aria-label="Lên đầu trang">↑</button>
+
+  <footer class="footer-note">
+    IT-PM — Project Management for IT • Scrapbook Study Guide (Việt hóa giữ thuật ngữ chuyên ngành)
+  </footer>
+
+  <script>
+
+    // Interactive Scrum Event Explorer
+    const scrumData = {
+      sprint: {
+        title: 'Sprint (Chu kỳ 2–4 tuần)',
+        detail: 'Trong CampusCare, đội chạy các Sprint cố định kéo dài 2 tuần. Mục tiêu của mỗi Sprint là tạo ra một <strong>Increment</strong> (phần chức năng hoàn thành và sử dụng được).'
+      },
+      planning: {
+        title: 'Sprint Planning (Lập kế hoạch Sprint)',
+        detail: '<strong>Product Owner</strong> (giám đốc phòng y tế) sắp xếp ưu tiên giữa <em>"QR check-in"</em> hay <em>"hủy lịch hẹn"</em> ở đầu <strong>Product Backlog</strong>; đội cam kết hạng mục đưa vào <strong>Sprint Backlog</strong>.'
+      },
+      daily: {
+        title: 'Daily Scrum (Họp đồng bộ hằng ngày)',
+        detail: 'Cuộc họp ngắn hằng ngày để đội cập nhật tiến độ và sớm lộ ra trở ngại. <strong>Scrum Master</strong> tập trung gỡ bỏ rào cản (ví dụ: chờ cấp quyền truy cập server của trường).'
+      },
+      review: {
+        title: 'Sprint Review (Trình diễn sản phẩm)',
+        detail: 'Cuối mỗi Sprint, đội demo phần <strong>Increment</strong> chạy thực tế cho phòng y tế và stakeholders đánh giá, thu thập phản hồi để điều chỉnh Backlog.'
+      },
+      retro: {
+        title: 'Sprint Retrospective (Cải tiến cách làm việc)',
+        detail: 'Đội cùng nhìn lại quy trình làm việc nhóm trong Sprint vừa qua để rút kinh nghiệm và cải thiện sự phối hợp ở Sprint kế tiếp.'
+      }
+    };
+
+    const scrumBtns = document.querySelectorAll('[data-scrum]');
+    const scrumPanel = document.getElementById('scrum-panel');
+
+    function renderScrum(key) {
+      const item = scrumData[key];
+      scrumPanel.innerHTML = `<h4 class="hand" style="font-size:1.25rem; margin-bottom:5px; color:#3b267d;">${item.title}</h4><p style="margin-bottom:0;">${item.detail}</p>`;
+    }
+
+    scrumBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        scrumBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderScrum(btn.dataset.scrum);
+      });
+    });
+    renderScrum('sprint');
+
+    // Filterable Comparison Table
+    const filterBtns = document.querySelectorAll('[data-filter]');
+    const tableRows = document.querySelectorAll('#compare-table tbody tr');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const fam = btn.dataset.filter;
+        tableRows.forEach(row => {
+          row.style.display = (fam === 'all' || row.dataset.fam === fam) ? '' : 'none';
+        });
+      });
+    });
+
+    // Interactive Methodology Selector
+    const selStability = document.getElementById('sel-stability');
+    const selSpeed = document.getElementById('sel-speed');
+    const selRisk = document.getElementById('sel-risk');
+    const labResult = document.getElementById('lab-result');
+
+    function recommend() {
+      const st = selStability.value;
+      const sp = selSpeed.value;
+      const rk = selRisk.value;
+
+      let primary = '';
+      let famClass = 'fam-agile';
+      let reason = '';
+      let watch = '';
+
+      if (st === 'fixed' && sp === 'parallel') {
+        primary = 'Parallel Development';
+        famClass = 'fam-structured';
+        reason = 'Yêu cầu đã rõ và có thể chốt High-Level Design trước, nhưng cần rút ngắn thời gian bằng cách chia các subproject chạy song song rồi tích hợp.';
+        watch = 'Coi chừng thay đổi thiết kế lan truyền giữa các subproject và công sức tích hợp ở cuối; khách hàng vẫn phải chờ đến cuối mới thấy hệ thống.';
+      } else if (st === 'fixed' && sp === 'end') {
+        primary = 'Waterfall';
+        famClass = 'fam-structured';
+        reason = 'Yêu cầu cố định, hiểu rõ từ đầu và không bị ép bàn giao sớm — mô hình tuần tự đem lại tính dự đoán cao và ít xáo trộn.';
+        watch = 'Tránh bỏ sót yêu cầu ở giai đoạn Analysis/Design vì quay lại sửa code sẽ rất tốn kém và dễ lệch kỳ vọng khách hàng.';
+      } else if (st === 'unclear' && rk === 'ui_debt') {
+        primary = 'Throwaway Prototyping';
+        famClass = 'fam-rad';
+        reason = 'Cần bản mẫu nhanh để người dùng nhìn thấy và làm rõ yêu cầu, đồng thời muốn vứt bỏ code nháp để giữ kiến trúc sạch và tránh technical debt.';
+        watch = 'Tốn thêm thời gian đầu kỳ làm bản mẫu bỏ đi — hãy trao đổi rõ kỳ vọng để stakeholders không nghĩ thời gian bị lãng phí.';
+      } else if (st === 'unclear' && (sp === 'early_ui' || rk === 'low')) {
+        primary = 'Prototyping';
+        famClass = 'fam-rad';
+        reason = 'Phù hợp nhất khi người dùng khó diễn tả mong muốn bằng lời; dựng bản mẫu lặp lại giúp chốt giao diện/luồng tương tác nhanh chóng.';
+        watch = 'Cảnh giác <em>scope creep</em> và nhớ giải thích rõ bản mẫu chưa phải là sản phẩm hoàn chỉnh.';
+      } else if (sp === 'core') {
+        primary = 'Phased Development';
+        famClass = 'fam-rad';
+        reason = 'Giúp đưa ngay các chức năng cốt lõi (Version 1) vào sử dụng sớm để tạo giá trị kinh doanh, rồi tiếp tục mở rộng V2, V3 từ phản hồi thực tế.';
+        watch = 'Ưu tiên thật chặt chức năng nào bắt buộc có ở Version 1 vì ban đầu người dùng sẽ làm việc với hệ thống chưa đầy đủ.';
+      } else if (st === 'changing' && rk === 'code_xp') {
+        primary = 'Extreme Programming (XP)';
+        famClass = 'fam-agile';
+        reason = 'Yêu cầu biến động mạnh với đội nhỏ–vừa cần chất lượng code cao: các thực hành Pair Programming, TDD, CI, Continuous Refactoring và Simple Design giữ code bền vững.';
+        watch = 'Đòi hỏi kỷ luật cao, khách hàng tham gia thường xuyên và khó mở rộng cho đội lớn hoặc phân tán.';
+      } else if (st === 'changing' || sp === 'sprint' || rk === 'org_scrum') {
+        primary = 'Scrum (+ có thể kết hợp XP)';
+        famClass = 'fam-agile';
+        reason = 'Cấu trúc Sprint 2–4 tuần với 3 roles, 5 events và 3 artifacts tạo tính minh bạch cao, thích nghi liên tục và bàn giao Increment đều đặn. Có thể ghép thêm TDD & CI từ XP để bảo đảm chất lượng kỹ thuật.';
+        watch = 'Cần văn hóa Agile và một Product Owner có năng lực dẫn dắt Product Backlog.';
+      } else {
+        primary = 'Waterfall (hoặc Phased Development)';
+        famClass = 'fam-structured';
+        reason = 'Với yêu cầu ổn định nhưng muốn giao giá trị từng phần, có thể chọn Phased Development; nếu ưu tiên sự đơn giản và chốt một lần thì Waterfall là lựa chọn trực diện.';
+        watch = 'Kiểm soát chặt khâu phân tích yêu cầu và thống nhất ưu tiên phiên bản với khách hàng.';
+      }
+
+      const bgColor = famClass === 'fam-structured' ? '#fff3b0' : famClass === 'fam-rad' ? '#d8f3dc' : '#ebe0ff';
+      const bdColor = famClass === 'fam-structured' ? '#c9ae3e' : famClass === 'fam-rad' ? '#6ab587' : '#9e7de6';
+
+      labResult.innerHTML = `
+        <div style="margin-bottom:8px;">
+          <span style="font-weight:600; font-size:0.88rem; color:#524e48;">Gợi ý phù hợp nhất: </span>
+          <span class="rec-badge" style="background:${bgColor}; border:1.5px solid ${bdColor};">${primary}</span>
+        </div>
+        <p style="margin-bottom:6px; font-size:0.92rem;"><strong>Lý do:</strong> ${reason}</p>
+        <p style="margin-bottom:0; font-size:0.9rem; color:#5c3a39;"><strong>Lưu ý khi áp dụng:</strong> ${watch}</p>
+      `;
+    }
+
+    selStability.addEventListener('change', recommend);
+    selSpeed.addEventListener('change', recommend);
+    selRisk.addEventListener('change', recommend);
+
+    document.querySelectorAll('.preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const p = btn.dataset.preset;
+        if (p === 'fixed') {
+          selStability.value = 'fixed';
+          selSpeed.value = 'end';
+          selRisk.value = 'low';
+        } else if (p === 'ui') {
+          selStability.value = 'unclear';
+          selSpeed.value = 'early_ui';
+          selRisk.value = 'ui_debt';
+        } else if (p === 'startup') {
+          selStability.value = 'changing';
+          selSpeed.value = 'sprint';
+          selRisk.value = 'org_scrum';
+        } else if (p === 'large') {
+          selStability.value = 'fixed';
+          selSpeed.value = 'parallel';
+          selRisk.value = 'low';
+        }
+        recommend();
+      });
+    });
+
+    recommend();
+  
+    (function () {
+      const ITPM_STORAGE_KEY = "scrapbook_itpm_9ch_progress_v1";
+      function loadProgress() {
+        try { return JSON.parse(localStorage.getItem(ITPM_STORAGE_KEY) || "{}"); }
+        catch { return {}; }
+      }
+      function saveProgress(obj) {
+        try { localStorage.setItem(ITPM_STORAGE_KEY, JSON.stringify(obj)); }
+        catch {}
+      }
+      function initItpmChrome() {
+        const chk = document.getElementById("chapterDoneChk");
+        const lbl = document.getElementById("doneToggleLabel");
+        const chId = document.body.dataset.chapterId;
+        if (chk && chId) {
+          const syncUI = (val) => {
+            chk.checked = val;
+            if (lbl) lbl.classList.toggle("checked", val);
+            const txt = document.getElementById("chapterDoneText");
+            if (txt) txt.textContent = val ? "Đã đọc xong" : "Đánh dấu đã đọc";
+          };
+          syncUI(Boolean(loadProgress()[chId]));
+          chk.addEventListener("change", (e) => {
+            const s = loadProgress();
+            s[chId] = e.target.checked;
+            saveProgress(s);
+            syncUI(e.target.checked);
+          });
+        }
+        const bar = document.getElementById("scrollProgressBar");
+        const topBtn = document.getElementById("toTopBtn");
+        const onScroll = () => {
+          const doc = document.documentElement;
+          const max = doc.scrollHeight - doc.clientHeight;
+          const pct = max > 0 ? (window.scrollY / max) * 100 : 0;
+          if (bar) bar.style.width = Math.min(100, Math.max(0, pct)) + "%";
+          if (topBtn) topBtn.classList.toggle("show", window.scrollY > 360);
+        };
+        window.addEventListener("scroll", onScroll, { passive: true });
+        onScroll();
+        if (topBtn) topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+        const ribbon = document.querySelector(".ribbon");
+        if (ribbon) {
+          const setH = () => document.documentElement.style.setProperty("--ribbon-h", ribbon.offsetHeight + "px");
+          setH();
+          window.addEventListener("resize", setH);
+        }
+        const pills = Array.from(document.querySelectorAll(".toc-pill"));
+        const sections = pills.map((p) => document.querySelector(p.getAttribute("href"))).filter(Boolean);
+        if ("IntersectionObserver" in window && sections.length) {
+          const io = new IntersectionObserver((entries) => {
+            const visible = entries.filter((e) => e.isIntersecting)
+              .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+            if (!visible.length) return;
+            const id = "#" + visible[0].target.id;
+            pills.forEach((p) => p.classList.toggle("active", p.getAttribute("href") === id));
+          }, { rootMargin: "-130px 0px -65% 0px", threshold: 0.01 });
+          sections.forEach((s) => io.observe(s));
+        }
+      }
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initItpmChrome);
+      else initItpmChrome();
+    })();
+
+  </script>
+</body>
+</html>

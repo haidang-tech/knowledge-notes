@@ -1,0 +1,2775 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 03: The Scrum Framework (2017 Guide) — IT-PM Study Scrapbook</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;600&family=Mali:wght@500;600;700&family=Patrick+Hand&display=swap" rel="stylesheet" />
+  <style>
+
+:root {
+  --paper-bg: #fbf8f1;
+  --paper-warm: #f4efe6;
+  --paper-dot: #d6cbb8;
+  --card-bg: #fffdf8;
+  --ink: #272420;
+  --ink-muted: #5a534a;
+  --ink-soft: #7b7368;
+  --border-ink: #cfc5b4;
+  --border-dark: #3f3a34;
+
+  --butter: #fef3b6;
+  --butter-deep: #f5d86a;
+  --mint: #d7f5e8;
+  --mint-deep: #68b896;
+  --sky: #dceeff;
+  --sky-deep: #6298cc;
+  --coral: #ffe4e6;
+  --coral-deep: #d67682;
+  --lavender: #ede7fe;
+  --lavender-deep: #8b74c9;
+  --kraft: #f0e4ce;
+  --kraft-deep: #b8986b;
+
+  --shadow-paper: 0 8px 20px rgba(45, 35, 22, 0.08), 0 2px 5px rgba(45, 35, 22, 0.05);
+  --shadow-polaroid: 0 12px 26px rgba(45, 35, 22, 0.11), 0 3px 6px rgba(45, 35, 22, 0.06);
+  --shadow-sticky: 3px 6px 14px rgba(55, 42, 20, 0.11);
+
+  --font-body: 'Be Vietnam Pro', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-hand: 'Mali', 'Patrick Hand', 'Segoe Print', 'Comic Sans MS', cursive;
+  --font-hand-alt: 'Patrick Hand', 'Mali', 'Segoe Print', cursive;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 15.5px;
+  line-height: 1.68;
+  background-color: var(--paper-bg);
+  background-image:
+    radial-gradient(var(--paper-dot) 1.05px, transparent 1.05px),
+    linear-gradient(to right, rgba(214, 203, 184, 0.10) 1px, transparent 1px);
+  background-size: 24px 24px, 120px 120px;
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Reading Progress Bar */
+#progress-bar-wrap {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 5px;
+  background: rgba(207, 197, 180, 0.35);
+  z-index: 1000;
+}
+
+#progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--sky-deep), var(--mint-deep), var(--butter-deep), var(--coral-deep));
+  transition: width 0.12s linear;
+}
+
+/* Sticky Compact TOC Ribbon */
+.toc-ribbon {
+  position: sticky;
+  top: 5px;
+  z-index: 900;
+  margin: 0 auto;
+  padding: 10px 16px;
+  background: rgba(251, 248, 241, 0.94);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1.5px dashed var(--border-ink);
+  box-shadow: 0 4px 12px rgba(45, 35, 22, 0.05);
+}
+
+.toc-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: nowrap;
+}
+
+.toc-links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 2px 0;
+}
+
+.toc-links::-webkit-scrollbar {
+  display: none;
+}
+
+.toc-link {
+  flex: 0 0 auto;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  text-decoration: none;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  transition: all 0.18s ease;
+  white-space: nowrap;
+}
+
+.toc-link:hover {
+  background: var(--paper-warm);
+  color: var(--ink);
+  border-color: var(--border-ink);
+}
+
+.toc-link.active {
+  background: var(--butter);
+  color: var(--ink);
+  border-color: #d9be52;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.07);
+}
+
+.btn-print {
+  flex: 0 0 auto;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border-ink);
+  background: var(--card-bg);
+  color: var(--ink);
+  cursor: pointer;
+  transition: all 0.18s ease;
+  white-space: nowrap;
+}
+
+.btn-print:hover {
+  background: var(--kraft);
+  border-color: var(--border-dark);
+}
+
+/* Main Container */
+.page-shell {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 28px 20px 80px;
+}
+
+section {
+  scroll-margin-top: 78px;
+  margin-bottom: 54px;
+}
+
+/* Typography helpers */
+h1, h2, h3, h4 {
+  margin-top: 0;
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.section-header {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 22px;
+  padding-bottom: 10px;
+  border-bottom: 2px dashed var(--border-ink);
+  flex-wrap: wrap;
+}
+
+.section-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-hand);
+  font-weight: 700;
+  font-size: 17px;
+  min-width: 38px;
+  height: 34px;
+  padding: 0 10px;
+  background: var(--ink);
+  color: var(--paper-bg);
+  border-radius: 8px 14px 10px 12px;
+  transform: rotate(-2deg);
+}
+
+.section-title {
+  font-family: var(--font-hand);
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  font-weight: 700;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.section-kicker {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.en-term {
+  font-weight: 700;
+  color: #1f2937;
+  background: linear-gradient(transparent 68%, rgba(254, 243, 182, 0.9) 68%);
+  padding: 0 2px;
+  border-radius: 2px;
+}
+
+.en-term.mint { background: linear-gradient(transparent 68%, rgba(215, 245, 232, 0.95) 68%); }
+.en-term.sky { background: linear-gradient(transparent 68%, rgba(220, 238, 255, 0.95) 68%); }
+.en-term.coral { background: linear-gradient(transparent 68%, rgba(255, 228, 230, 0.95) 68%); }
+.en-term.lavender { background: linear-gradient(transparent 68%, rgba(237, 231, 254, 0.95) 68%); }
+
+/* Washi Tape Accents */
+.washi-wrap {
+  position: relative;
+}
+
+.washi {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  width: 112px;
+  height: 24px;
+  transform: translateX(-50%) rotate(-2.5deg);
+  opacity: 0.82;
+  pointer-events: none;
+  border-radius: 2px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+  clip-path: polygon(2% 0%, 98% 2%, 100% 50%, 97% 100%, 3% 98%, 0% 48%);
+  z-index: 3;
+}
+
+.washi.left { left: 28px; transform: rotate(-6deg); width: 96px; }
+.washi.right { left: auto; right: 28px; transform: rotate(5deg); width: 96px; }
+.washi.yellow {
+  background: repeating-linear-gradient(45deg, rgba(253, 230, 138, 0.88), rgba(253, 230, 138, 0.88) 7px, rgba(254, 243, 182, 0.92) 7px, rgba(254, 243, 182, 0.92) 14px);
+}
+.washi.mint {
+  background: repeating-linear-gradient(-45deg, rgba(167, 243, 208, 0.84), rgba(167, 243, 208, 0.84) 6px, rgba(215, 245, 232, 0.92) 6px, rgba(215, 245, 232, 0.92) 12px);
+}
+.washi.sky {
+  background: repeating-linear-gradient(45deg, rgba(186, 230, 253, 0.85), rgba(186, 230, 253, 0.85) 6px, rgba(220, 238, 255, 0.94) 6px, rgba(220, 238, 255, 0.94) 12px);
+}
+.washi.coral {
+  background: repeating-linear-gradient(-45deg, rgba(254, 205, 211, 0.86), rgba(254, 205, 211, 0.86) 6px, rgba(255, 228, 230, 0.94) 6px, rgba(255, 228, 230, 0.94) 12px);
+}
+.washi.lavender {
+  background: repeating-linear-gradient(45deg, rgba(221, 214, 254, 0.88), rgba(221, 214, 254, 0.88) 6px, rgba(237, 231, 254, 0.94) 6px, rgba(237, 231, 254, 0.94) 12px);
+}
+.washi.kraft {
+  background: repeating-linear-gradient(90deg, rgba(222, 201, 168, 0.78), rgba(222, 201, 168, 0.78) 4px, rgba(240, 228, 206, 0.88) 4px, rgba(240, 228, 206, 0.88) 9px);
+}
+
+/* CSS Pushpin */
+.pushpin {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ff8a96, #c94655 72%, #8e2935);
+  box-shadow: 0 3px 6px rgba(0,0,0,0.28), inset 0 1px 2px rgba(255,255,255,0.5);
+  z-index: 4;
+}
+.pushpin.blue { background: radial-gradient(circle at 35% 30%, #93c5fd, #3b82f6 72%, #1d4ed8); }
+.pushpin.green { background: radial-gradient(circle at 35% 30%, #86efac, #22c55e 72%, #15803d); }
+.pushpin.gold { background: radial-gradient(circle at 35% 30%, #fde68a, #eab308 72%, #a16207); }
+
+/* Cards */
+.paper-card {
+  background: var(--card-bg);
+  border: 1.5px solid var(--border-ink);
+  border-radius: var(--radius-md);
+  padding: 24px 26px;
+  box-shadow: var(--shadow-paper);
+  position: relative;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.paper-card.tilt-l { transform: rotate(-0.55deg); }
+.paper-card.tilt-r { transform: rotate(0.55deg); }
+.paper-card.tilt-l:hover,
+.paper-card.tilt-r:hover {
+  transform: rotate(0deg) translateY(-2px);
+  box-shadow: var(--shadow-polaroid);
+}
+
+.polaroid {
+  background: #ffffff;
+  border: 1px solid #dfd7c8;
+  padding: 16px 16px 26px;
+  box-shadow: var(--shadow-polaroid);
+  border-radius: 4px;
+  transition: transform 0.22s ease;
+}
+.polaroid:hover { transform: rotate(0deg) translateY(-2px) !important; }
+.polaroid-caption {
+  font-family: var(--font-hand);
+  font-size: 14px;
+  color: var(--ink-muted);
+  text-align: center;
+  margin-top: 10px;
+}
+
+.sticky-note {
+  background: var(--butter);
+  border: 1px solid #e7d176;
+  border-radius: 4px 12px 10px 6px;
+  padding: 20px 22px;
+  box-shadow: var(--shadow-sticky);
+  position: relative;
+  transition: transform 0.2s ease;
+}
+.sticky-note.mint { background: var(--mint); border-color: #9dd4ba; }
+.sticky-note.sky { background: var(--sky); border-color: #9ac3e8; }
+.sticky-note.coral { background: var(--coral); border-color: #ebb2ba; }
+.sticky-note.lavender { background: var(--lavender); border-color: #c5b4f0; }
+.sticky-note.kraft { background: var(--kraft); border-color: #d6c09d; }
+
+.sticky-note.ruled {
+  background-image: linear-gradient(to bottom, transparent 27px, rgba(90, 83, 74, 0.11) 28px);
+  background-size: 100% 28px;
+  line-height: 28px;
+}
+
+.badge-stamp {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 4px;
+  border: 1.5px solid currentColor;
+  margin-right: 6px;
+  margin-bottom: 6px;
+}
+
+.badge-stamp.dark { color: var(--ink); background: rgba(39, 36, 32, 0.05); }
+.badge-stamp.blue { color: #1d4ed8; background: rgba(219, 234, 254, 0.7); }
+.badge-stamp.green { color: #047857; background: rgba(209, 250, 229, 0.7); }
+.badge-stamp.red { color: #be123c; background: rgba(255, 228, 230, 0.75); }
+.badge-stamp.purple { color: #6d28d9; background: rgba(237, 233, 254, 0.8); }
+.badge-stamp.amber { color: #92400e; background: rgba(254, 243, 199, 0.85); }
+
+/* Hero Cover */
+.hero-sheet {
+  background: var(--card-bg);
+  border: 2px solid var(--border-dark);
+  border-radius: 10px 22px 14px 20px;
+  padding: 38px 34px 32px;
+  box-shadow: 0 14px 34px rgba(45, 35, 22, 0.11), 6px 6px 0 var(--kraft);
+  position: relative;
+  margin-bottom: 34px;
+}
+
+.hero-title {
+  font-family: var(--font-hand);
+  font-size: clamp(2rem, 4.2vw, 3.1rem);
+  font-weight: 700;
+  margin: 12px 0 8px;
+  line-height: 1.15;
+}
+
+.hero-subtitle {
+  font-size: 1.05rem;
+  color: var(--ink-muted);
+  margin: 0 0 18px;
+  max-width: 720px;
+}
+
+.meta-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 1.5px dashed var(--border-ink);
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.meta-pill {
+  background: var(--paper-warm);
+  border: 1px solid var(--border-ink);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-weight: 500;
+}
+
+/* Overview Checklist */
+.objectives-list {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0;
+  display: grid;
+  gap: 8px;
+}
+
+.objectives-list label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+  padding: 7px 10px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px dashed rgba(130, 108, 34, 0.35);
+  transition: background 0.15s;
+}
+
+.objectives-list label:hover {
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.objectives-list input[type="checkbox"] {
+  margin-top: 4px;
+  width: 17px;
+  height: 17px;
+  accent-color: #2f855a;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.objectives-list input:checked + span {
+  text-decoration: line-through;
+  opacity: 0.72;
+}
+
+/* Grid utilities */
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.grid-5 {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.split-60-40 {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 22px;
+  align-items: start;
+}
+
+/* Notebook Tables */
+.table-wrap {
+  overflow-x: auto;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border-ink);
+  background: var(--card-bg);
+  box-shadow: var(--shadow-paper);
+  margin: 18px 0;
+}
+
+table.notebook-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  min-width: 580px;
+}
+
+table.notebook-table thead th {
+  background: var(--kraft);
+  color: var(--ink);
+  font-family: var(--font-hand);
+  font-size: 15.5px;
+  font-weight: 700;
+  text-align: left;
+  padding: 12px 14px;
+  border-bottom: 2px solid var(--border-dark);
+}
+
+table.notebook-table tbody td {
+  padding: 12px 14px;
+  border-bottom: 1px dashed #d8cebd;
+  vertical-align: top;
+}
+
+table.notebook-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+table.notebook-table tbody tr:nth-child(even) {
+  background: rgba(244, 239, 230, 0.45);
+}
+
+/* SVG Diagram Frames */
+.diagram-box {
+  background: #fffefb;
+  border: 1.5px solid var(--border-ink);
+  border-radius: var(--radius-md);
+  padding: 16px 14px 12px;
+  box-shadow: var(--shadow-paper);
+  margin: 20px 0;
+  overflow-x: auto;
+}
+
+.diagram-box svg {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+
+.svg-node {
+  cursor: pointer;
+  transition: transform 0.16s ease, filter 0.16s ease;
+}
+.svg-node:hover {
+  filter: brightness(0.97) drop-shadow(0 3px 5px rgba(0,0,0,0.12));
+}
+
+.diagram-caption-note {
+  margin-top: 10px;
+  padding: 10px 14px;
+  background: var(--paper-warm);
+  border-left: 4px solid var(--sky-deep);
+  border-radius: 4px 8px 8px 4px;
+  font-size: 13.5px;
+  color: var(--ink);
+}
+
+/* Lists */
+.clean-list {
+  margin: 8px 0 0;
+  padding-left: 20px;
+}
+
+.clean-list li {
+  margin-bottom: 6px;
+}
+
+.mini-numbered-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.mini-num-card {
+  background: var(--paper-warm);
+  border: 1px solid var(--border-ink);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 13.5px;
+  position: relative;
+}
+
+.mini-num-badge {
+  display: inline-flex;
+  width: 24px;
+  height: 24px;
+  align-items: center;
+  justify-content: center;
+  background: var(--ink);
+  color: var(--paper-bg);
+  font-family: var(--font-hand);
+  font-weight: 700;
+  font-size: 13px;
+  border-radius: 50%;
+  margin-bottom: 6px;
+}
+
+/* Size Gauge (3-9 members) */
+.team-dots {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 10px 0 6px;
+}
+.team-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  border: 1.5px solid var(--border-ink);
+  background: var(--paper-warm);
+  color: var(--ink-soft);
+}
+.team-dot.optimal {
+  background: var(--mint);
+  border-color: var(--mint-deep);
+  color: #065f46;
+}
+.team-dot.warn {
+  background: var(--coral);
+  border-color: var(--coral-deep);
+  color: #9f1239;
+}
+
+/* Tabs */
+.tab-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0 12px;
+}
+
+.tab-btn {
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 8px 8px 2px 2px;
+  border: 1.5px solid var(--border-ink);
+  background: var(--paper-warm);
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.tab-btn:hover {
+  background: #fff;
+  color: var(--ink);
+}
+
+.tab-btn.active {
+  background: var(--lavender);
+  border-color: var(--lavender-deep);
+  color: #3b1d8c;
+  transform: translateY(-2px);
+  box-shadow: 0 3px 8px rgba(99, 73, 180, 0.14);
+}
+
+.tab-panel {
+  display: none;
+  background: #fff;
+  border: 1.5px solid var(--lavender-deep);
+  border-radius: 4px 12px 12px 12px;
+  padding: 16px 20px;
+}
+
+.tab-panel.active {
+  display: block;
+  animation: fadeIn 0.2s ease;
+}
+
+.sm-all-mode .tab-panel {
+  display: block;
+  margin-bottom: 12px;
+}
+
+/* Skip event inspector */
+.skip-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+.skip-btn {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1.5px solid var(--coral-deep);
+  background: #fff;
+  color: #9f1239;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.skip-btn.active, .skip-btn:hover {
+  background: var(--coral);
+}
+
+/* Diff Change Cards (2016 -> 2017) */
+.diff-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.diff-card {
+  background: var(--card-bg);
+  border: 1.5px solid var(--border-ink);
+  border-radius: 10px;
+  padding: 15px 16px;
+  box-shadow: var(--shadow-paper);
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.diff-card.mastered {
+  background: #f2fbf6;
+  border-color: var(--mint-deep);
+}
+
+.diff-check {
+  margin-top: 3px;
+  width: 18px;
+  height: 18px;
+  accent-color: #16a34a;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.diff-idx {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  background: var(--butter);
+  border: 1px solid #d9be52;
+  color: var(--ink);
+  padding: 1px 7px;
+  border-radius: 4px;
+  margin-right: 6px;
+}
+
+/* Timeline (CampusCare Sprint) */
+.timeline {
+  position: relative;
+  padding-left: 34px;
+  display: grid;
+  gap: 18px;
+}
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 12px;
+  top: 10px;
+  bottom: 10px;
+  width: 3px;
+  background: repeating-linear-gradient(to bottom, var(--ink-soft) 0 8px, transparent 8px 14px);
+}
+.timeline-step {
+  position: relative;
+  background: var(--card-bg);
+  border: 1.5px solid var(--border-ink);
+  border-radius: 12px;
+  padding: 16px 20px;
+  box-shadow: var(--shadow-paper);
+}
+.timeline-dot {
+  position: absolute;
+  left: -31px;
+  top: 18px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--butter);
+  border: 2px solid var(--border-dark);
+  font-family: var(--font-hand);
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Interactive Calculator Lab */
+.lab-panel {
+  background: var(--card-bg);
+  border: 2px solid var(--border-dark);
+  border-radius: 14px;
+  padding: 26px;
+  box-shadow: 0 12px 26px rgba(45, 35, 22, 0.09), 5px 5px 0 var(--sky);
+  position: relative;
+}
+
+.controls-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 20px;
+}
+
+.control-box {
+  background: var(--paper-warm);
+  border: 1px solid var(--border-ink);
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+
+.control-box label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 700;
+  font-size: 13.5px;
+  margin-bottom: 10px;
+}
+
+.control-val {
+  font-family: var(--font-mono);
+  background: #fff;
+  border: 1px solid var(--border-ink);
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 13px;
+  color: #1d4ed8;
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: #2563eb;
+  cursor: pointer;
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.metric-tile {
+  background: #fff;
+  border: 1.5px solid var(--border-ink);
+  border-radius: 10px;
+  padding: 12px 14px;
+  text-align: center;
+}
+.metric-tile .m-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  margin-bottom: 4px;
+}
+.metric-tile .m-value {
+  font-family: var(--font-hand);
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+.metric-tile .m-sub {
+  font-size: 11.5px;
+  color: var(--ink-soft);
+}
+
+.cap-bar-wrap {
+  height: 22px;
+  width: 100%;
+  border-radius: 999px;
+  overflow: hidden;
+  display: flex;
+  border: 1.5px solid var(--border-dark);
+  background: var(--paper-warm);
+  margin-top: 8px;
+}
+.cap-seg {
+  height: 100%;
+  transition: width 0.25s ease;
+}
+.cap-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 12.5px;
+  margin-top: 8px;
+  color: var(--ink-muted);
+}
+.cap-swatch {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+  border: 1px solid rgba(0,0,0,0.2);
+  margin-right: 5px;
+  vertical-align: middle;
+}
+
+/* Status pill */
+.status-banner {
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  font-weight: 600;
+  margin-top: 10px;
+  border: 1.5px solid transparent;
+}
+.status-banner.ok {
+  background: var(--mint);
+  border-color: var(--mint-deep);
+  color: #065f46;
+}
+.status-banner.warn {
+  background: var(--coral);
+  border-color: var(--coral-deep);
+  color: #9f1239;
+}
+
+/* Quiz */
+.quiz-card {
+  background: #fff;
+  border: 1.5px solid var(--border-ink);
+  border-radius: 12px;
+  padding: 18px 20px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow-paper);
+}
+.quiz-q {
+  font-weight: 700;
+  margin: 0 0 12px;
+}
+.quiz-options {
+  display: grid;
+  gap: 8px;
+}
+.quiz-opt {
+  text-align: left;
+  font-family: var(--font-body);
+  font-size: 14px;
+  padding: 9px 13px;
+  border-radius: 8px;
+  border: 1.5px solid var(--border-ink);
+  background: var(--paper-bg);
+  color: var(--ink);
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+.quiz-opt:hover:not(:disabled) {
+  background: var(--butter);
+  border-color: #d9be52;
+}
+.quiz-opt.correct {
+  background: var(--mint);
+  border-color: var(--mint-deep);
+  color: #065f46;
+  font-weight: 600;
+}
+.quiz-opt.wrong {
+  background: var(--coral);
+  border-color: var(--coral-deep);
+  color: #9f1239;
+}
+.quiz-feedback {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--paper-warm);
+  border-left: 4px solid var(--mint-deep);
+  font-size: 13.5px;
+  display: none;
+}
+.quiz-feedback.wrong-fb {
+  border-left-color: var(--coral-deep);
+}
+.quiz-feedback.show {
+  display: block;
+}
+
+/* Callout quote & warning */
+.final-warning {
+  background: #fff4f5;
+  border: 2px solid var(--coral-deep);
+  border-radius: 10px;
+  padding: 20px 24px;
+  box-shadow: 4px 6px 0 rgba(214, 118, 130, 0.28);
+  position: relative;
+  margin-top: 26px;
+}
+
+.sources-box {
+  background: var(--paper-warm);
+  border: 1.5px dashed var(--border-ink);
+  border-radius: 10px;
+  padding: 18px 22px;
+  font-size: 13.5px;
+  color: var(--ink-muted);
+}
+
+.small-muted {
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+.btn-ghost {
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 5px 11px;
+  border-radius: 6px;
+  border: 1px solid var(--border-ink);
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+}
+.btn-ghost:hover {
+  background: var(--paper-warm);
+}
+
+.section-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.progress-pill {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--butter);
+  border: 1px solid #d9be52;
+  padding: 3px 10px;
+  border-radius: 999px;
+  color: var(--ink);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(3px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .grid-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-3, .controls-grid { grid-template-columns: 1fr; }
+  .metrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .split-60-40, .grid-2, .diff-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 600px) {
+  .hero-sheet { padding: 26px 20px 22px; }
+  .paper-card { padding: 18px 18px; }
+  .grid-5 { grid-template-columns: 1fr; }
+  .section-kicker { margin-left: 0; width: 100%; }
+  .btn-print { display: none; }
+}
+
+/* Print Styles */
+@media print {
+  body { background: #fff; font-size: 12px; }
+  #progress-bar-wrap, .toc-ribbon, .btn-print, #quiz-reset-btn { display: none !important; }
+  .tab-panel { display: block !important; margin-bottom: 10px; }
+  .paper-card, .sticky-note, .polaroid, .lab-panel, .diff-card, .timeline-step, .quiz-card {
+    box-shadow: none !important;
+    transform: none !important;
+    break-inside: avoid;
+  }
+  section { margin-bottom: 24px; }
+}
+  
+
+/* ===== Unified chapter chrome (IT-PM) ===== */
+.ribbon {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(251, 248, 241, 0.95);
+  backdrop-filter: blur(8px);
+  border-bottom: 1.5px dashed #d5cab8;
+  padding: 0.5rem 1rem;
+}
+.ribbon-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+.ribbon-left { display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap; }
+.back-home {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1rem;
+  text-decoration: none;
+  color: var(--ink, #2b2b2b);
+  background: var(--butter, #fff3b0);
+  border: 1px solid #e2cc6f;
+  padding: 0.18rem 0.7rem;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.back-home:hover { transform: translateY(-1px); box-shadow: 0 3px 6px rgba(0, 0, 0, 0.08); }
+.ribbon-brand {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.15rem;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--ink, #2b2b2b);
+}
+.ribbon-brand .dot-badge {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent-dot, #3f9c6d);
+  display: inline-block;
+  box-shadow: inset -1.5px -1.5px 0 rgba(0, 0, 0, 0.18);
+}
+.ribbon-right { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+.nav-mini {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 0.95rem;
+  text-decoration: none;
+  color: var(--ink-muted, #5a554c);
+  background: var(--paper-card, #fffdf9);
+  border: 1px solid var(--line, #ddd5c4);
+  padding: 0.16rem 0.6rem;
+  border-radius: 999px;
+  transition: all 0.18s ease;
+  white-space: nowrap;
+}
+.nav-mini:hover { color: var(--ink, #2b2b2b); border-color: var(--ink, #2b2b2b); }
+.done-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink-muted, #5a554c);
+  cursor: pointer;
+  background: var(--paper-card, #fffdf9);
+  border: 1px solid var(--line, #ddd5c4);
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  user-select: none;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.done-toggle.checked {
+  background: var(--ch-color, #d8f3dc);
+  border-color: var(--ch-color-dark, #1f6b4a);
+  color: var(--ch-color-dark, #1f6b4a);
+}
+.done-toggle input { accent-color: var(--accent-dot, #3f9c6d); cursor: pointer; }
+.scroll-progress-wrap {
+  position: absolute;
+  left: 0;
+  bottom: -1.5px;
+  width: 100%;
+  height: 3px;
+  background: transparent;
+  pointer-events: none;
+}
+.scroll-progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #7ec8a0, #5b9bd5, #d9825c);
+  transition: width 0.08s linear;
+}
+
+.toc-bar {
+  position: sticky;
+  top: var(--ribbon-h, 52px);
+  z-index: 90;
+  background: rgba(255, 253, 249, 0.92);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid rgba(221, 213, 196, 0.75);
+}
+.toc-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0.42rem 1.2rem;
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  gap: 0.38rem;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  white-space: nowrap;
+}
+.toc-pill {
+  flex-shrink: 0;
+  text-decoration: none;
+  font-family: "Be Vietnam Pro", system-ui, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-muted, #5a554c);
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  transition: all 0.18s;
+  white-space: nowrap;
+}
+.toc-pill:hover { color: var(--ink, #2b2b2b); background: #f4efe6; }
+.toc-pill.active {
+  color: var(--ink, #2b2b2b);
+  background: var(--ch-color, #fef0b3);
+  border-color: rgba(43, 43, 43, 0.16);
+}
+.toc-inner .btn-print { margin-left: auto; flex-shrink: 0; }
+
+section[id] { scroll-margin-top: 120px; }
+
+/* Bottom chapter nav (2 colored cards) */
+.chapter-footer-nav {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-top: 2.2rem;
+  padding-top: 1.4rem;
+  border-top: 1.5px dashed var(--line, #ddd5c4);
+}
+.nav-card {
+  text-decoration: none;
+  color: var(--ink, #2b2b2b);
+  background: var(--butter, #fff3b0);
+  border: 1.5px solid #e2cc6f;
+  border-radius: 8px;
+  padding: 0.85rem 1.1rem;
+  box-shadow: 0 4px 12px rgba(43, 39, 32, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+.nav-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 22px rgba(43, 39, 32, 0.13);
+  border-color: rgba(43, 43, 43, 0.35);
+}
+.nav-card.right {
+  text-align: right;
+  background: var(--ch-color, #d8f3dc);
+  border-color: rgba(43, 43, 43, 0.18);
+  color: var(--ch-color-dark, #1f6b4a);
+}
+.nav-card .label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--ink-muted, #5a554c);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.nav-card strong {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.2rem;
+  font-weight: 400;
+  margin-top: 0.1rem;
+}
+
+footer.footer-note {
+  text-align: center;
+  padding: 1.4rem 1rem 2rem;
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.02rem;
+  color: var(--ink-muted, #5a554c);
+  border-top: 1.5px dashed var(--line, #ddd5c4);
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+.to-top {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1.5px solid #c7ba9f;
+  background: var(--butter, #fff3b0);
+  color: var(--ink, #2b2b2b);
+  font-size: 1.15rem;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(43, 39, 32, 0.08);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+  z-index: 95;
+}
+.to-top.show { opacity: 1; pointer-events: auto; }
+.to-top:hover { transform: translateY(-3px); }
+
+@media (max-width: 640px) {
+  .chapter-footer-nav { grid-template-columns: 1fr; }
+  .nav-card.right { text-align: left; }
+  .ribbon { padding: 0.45rem 0.7rem; }
+  .toc-inner { padding: 0.4rem 0.7rem; }
+}
+
+@media print {
+  .ribbon, .toc-bar, .to-top, .chapter-footer-nav { display: none !important; }
+}
+
+/* IT-PM chapter accent override */
+:root {
+  --ch-color: #ffe3c8;
+  --ch-color-dark: #9a4b14;
+  --ch-tape: #cdeedd;
+  --accent-dot: #d9825c;
+}
+
+  </style>
+</head>
+<body data-chapter-id="ch3">
+
+    <nav class="ribbon" aria-label="Điều hướng chương học">
+    <div class="ribbon-inner">
+      <div class="ribbon-left">
+        <a class="back-home" href="../index.html">← Mục lục</a>
+        <div class="ribbon-brand">
+          <span class="dot-badge" aria-hidden="true"></span>
+          <span>Chapter 03 • The Scrum Framework (2017)</span>
+        </div>
+      </div>
+      <div class="ribbon-right">
+        <a class="nav-mini" href="chapter_2_software_development_methodologies_scrapbook.html">← Ch 02</a><a class="nav-mini" href="chapter_4-project-scope-management-scrapbook.html">Ch 04 →</a>
+        <label class="done-toggle" id="doneToggleLabel">
+          <input type="checkbox" id="chapterDoneChk" />
+          <span id="chapterDoneText">Đánh dấu đã đọc</span>
+        </label>
+      </div>
+    </div>
+    <div class="scroll-progress-wrap"><div class="scroll-progress-bar" id="scrollProgressBar"></div></div>
+  </nav>
+
+  <nav class="toc-bar" aria-label="Mục lục nhanh chương">
+    <div class="toc-inner">
+        <a class="toc-pill" href="#overview">Tổng quan</a>
+        <a class="toc-pill" href="#sec-1">1. Big Picture</a>
+        <a class="toc-pill" href="#sec-2">2. Empiricism &amp; Values</a>
+        <a class="toc-pill" href="#sec-3">3. Roles (3)</a>
+        <a class="toc-pill" href="#sec-4">4. Events (5)</a>
+        <a class="toc-pill" href="#sec-5">5. Artifacts &amp; DoD</a>
+        <a class="toc-pill" href="#sec-6">6. 2016 → 2017</a>
+        <a class="toc-pill" href="#sec-7">7. CampusCare</a>
+        <a class="toc-pill" href="#sec-labs">Labs tương tác</a>
+        <a class="toc-pill" href="#sec-quiz">Quiz ôn tập</a>
+        <button class="btn-print" onclick="window.print()">In / Lưu PDF</button>
+    </div>
+  </nav>
+
+  <main class="page-shell" id="top">
+
+    <!-- HERO COVER & CHAPTER OVERVIEW -->
+    <section id="overview">
+      <header class="hero-sheet">
+        <div class="washi left yellow"></div>
+        <div class="washi right mint"></div>
+        <div>
+          <span class="badge-stamp dark">Chapter 3 Study Guide</span>
+          <span class="badge-stamp blue">Scrum Guide • Nov 2017</span>
+          <span class="badge-stamp green">Việt hóa • Giữ từ chuyên ngành</span>
+        </div>
+        <h1 class="hero-title">The Scrum Framework</h1>
+        <p class="hero-subtitle">
+          Bản ghi chú tương tác kiểu scrapbook bám sát bộ quy tắc chính thức của <strong>Scrum Guide (November 2017)</strong> bởi Ken Schwaber và Jeff Sutherland — kết nối trực tiếp với dự án giả định <strong>CampusCare</strong>.
+        </p>
+        <div class="meta-strip">
+          <span class="meta-pill">Nguồn: Scrum Guide 11/2017 (v1.0.3 tiếng Việt)</span>
+          <span class="meta-pill">Cốt lõi: 3 Pillars • 5 Values • 3 Roles • 5 Events • 3 Artifacts</span>
+          <span class="meta-pill">Bản sửa đổi: 8 thay đổi 2016 → 2017</span>
+        </div>
+      </header>
+
+      <div class="sticky-note" style="transform: rotate(-0.35deg);">
+        <div class="pushpin"></div>
+        <div class="section-toolbar">
+          <span class="badge-stamp amber" style="margin:0;">Chapter Overview • Abstract</span>
+          <span class="progress-pill" id="obj-counter">0/5 mục tiêu đã nắm</span>
+        </div>
+        <p style="margin: 8px 0 6px;">
+          <strong>Central question (Câu hỏi trung tâm):</strong> Làm thế nào một nhóm nhỏ có thể xây dựng và liên tục bàn giao những sản phẩm phức tạp, giá trị cao trong một môi trường khó đoán — nơi yêu cầu thay đổi nhanh hơn mọi kế hoạch truyền thống?
+        </p>
+        <p style="margin: 0 0 10px; font-size: 14px; color: var(--ink-muted);">
+          <strong>Kiến thức nền (You should already know):</strong> Hiểu cơ bản sự khác nhau giữa kế hoạch dự đoán (<em>predictive plans</em>, như Waterfall) và hướng tiếp cận thích ứng (<em>adaptive Agile</em>), cùng bức tranh tổng quan về roles, events và artifacts của Scrum từ Chapter 2.
+        </p>
+        <strong style="font-family: var(--font-hand); font-size: 15.5px;">Sau chương này, bạn có thể (tick để đánh dấu tiến độ):</strong>
+        <ul class="objectives-list" id="objectives-list">
+          <li>
+            <label><input type="checkbox" data-obj="1"><span>Giải thích <span class="en-term">empirical process control</span> (kiểm soát quy trình thực nghiệm) cùng 3 trụ cột (<strong>Transparency</strong>, <strong>Inspection</strong>, <strong>Adaptation</strong>) và 5 <strong>Scrum Values</strong>.</span></label>
+          </li>
+          <li>
+            <label><input type="checkbox" data-obj="2"><span>Xác định trách nhiệm (accountabilities) và ranh giới (boundaries) của <strong>Product Owner</strong>, <strong>Development Team</strong> (gồm quy mô tối ưu) và <strong>Scrum Master</strong>.</span></label>
+          </li>
+          <li>
+            <label><input type="checkbox" data-obj="3"><span>Lần theo toàn bộ 5 <strong>Scrum Events</strong> có giới hạn thời gian (time-boxed) từ <em>Sprint Planning</em> đến <em>Sprint Retrospective</em> và giải thích vì sao bỏ sót bất kỳ sự kiện nào cũng làm gãy tính thực nghiệm (empiricism).</span></label>
+          </li>
+          <li>
+            <label><input type="checkbox" data-obj="4"><span>Phân biệt 3 <strong>Scrum Artifacts</strong> (<strong>Product Backlog</strong>, <strong>Sprint Backlog</strong>, <strong>Increment</strong>), giải thích <strong>Artifact Transparency</strong> và định nghĩa <strong>"Done"</strong>.</span></label>
+          </li>
+          <li>
+            <label><input type="checkbox" data-obj="5"><span>Nhận diện các tinh chỉnh chính được bổ sung giữa <strong>Scrum Guide 2016 và 2017</strong>.</span></label>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SECTION 1: THE BIG PICTURE -->
+    <section id="sec-1">
+      <div class="section-header">
+        <span class="section-num">1</span>
+        <h2 class="section-title">The Big Picture — Bức tranh tổng thể</h2>
+        <span class="section-kicker">Scrum Guide Nov 2017</span>
+      </div>
+
+      <div class="split-60-40">
+        <div class="paper-card tilt-l">
+          <div class="washi sky"></div>
+          <p style="margin-top: 4px;">
+            Ở Chapter 2, chúng ta đã gặp Scrum ở mức tổng quan như một hướng tiếp cận Agile tập trung vào <strong>quản lý dự án (project management)</strong> thay vì các kỹ thuật lập trình cụ thể. Giờ đây, chúng ta mở bộ quy tắc chính thức — <strong>Scrum Guide (November 2017)</strong> — do hai cha đẻ của Scrum là <strong>Ken Schwaber</strong> và <strong>Jeff Sutherland</strong> viết và duy trì.
+          </p>
+          <p>
+            Scrum giải quyết bài toán sản phẩm phức tạp bằng cách cung cấp một <span class="en-term sky">lightweight framework</span> (khung làm việc tinh gọn) — <strong>không phải</strong> một quy trình cứng nhắc hay kỹ thuật code cụ thể. Bên trong khung này, các nhóm có thể lồng ghép nhiều thực hành kỹ thuật khác nhau như <em>TDD (Test-Driven Development)</em> hay <em>CI (Continuous Integration)</em>.
+          </p>
+          <p style="margin-bottom: 0;">
+            <strong>Lộ trình chương:</strong> Đầu tiên là nền tảng <em>empiricism</em> và 5 <em>Scrum Values</em> (vì sao Scrum hiệu quả). Tiếp đến là <em>Scrum Team</em> với 3 vai trò riêng biệt. Sau đó là nhịp đập của Scrum gồm 5 <em>events</em>, 3 <em>artifacts</em> giúp tiến độ minh bạch, cách <em>Definition of "Done"</em> bảo vệ chất lượng, và tổng kết các cập nhật <strong>2016 → 2017</strong>.
+          </p>
+        </div>
+
+        <aside class="polaroid" style="transform: rotate(1.1deg);">
+          <div class="washi left yellow"></div>
+          <div style="background: linear-gradient(135deg, #e0f2fe 0%, #fef3c7 100%); padding: 16px; border: 1px dashed #93c5fd; border-radius: 4px;">
+            <span class="badge-stamp blue">Running Example • Giả định</span>
+            <h3 style="font-family: var(--font-hand); font-size: 1.35rem; margin: 6px 0 8px;">CampusCare Mobile App</h3>
+            <p style="font-size: 13.5px; margin: 0 0 8px;">
+              Ứng dụng di động trường đại học giúp <strong>đặt lịch phòng khám</strong>, xem <strong>thời gian chờ trực tiếp (live wait times)</strong> và nhận nhắc lịch.
+            </p>
+            <p style="font-size: 13px; margin: 0; color: var(--ink-muted);">
+              <strong>Vì sao không thể lập kế hoạch cứng ngay từ đầu?</strong> Chính sách phòng khám thay đổi, sinh viên tương tác với màn hình theo cách bất ngờ, và bản cập nhật OS di động mới có thể phá vỡ các giả định ban đầu. Kế hoạch cứng nhắc chỉ phát hiện sai lệch khi đã quá muộn.
+            </p>
+          </div>
+          <div class="polaroid-caption">Tình huống xuyên suốt từ Chapter 1 → Chapter 3 (hypothetical)</div>
+        </aside>
+      </div>
+
+      <div class="diagram-box">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:6px;">
+          <strong style="font-family: var(--font-hand); font-size: 15px;">Sơ đồ 1: Cách các thành phần cốt lõi của Scrum khóa chặt vào nhau (nhấn vào từng ô để xem ghi chú)</strong>
+          <span class="small-muted">Inline SVG • Hoạt động offline</span>
+        </div>
+        <svg viewBox="0 0 920 215" role="img" aria-label="Scrum Core Elements Flowchart">
+          <defs>
+            <marker id="arrow-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#3f3a34"/>
+            </marker>
+          </defs>
+          <!-- Arrows forward -->
+          <line x1="205" y1="80" x2="245" y2="80" stroke="#3f3a34" stroke-width="2.2" marker-end="url(#arrow-dark)"/>
+          <line x1="425" y1="80" x2="465" y2="80" stroke="#3f3a34" stroke-width="2.2" marker-end="url(#arrow-dark)"/>
+          <line x1="665" y1="80" x2="705" y2="80" stroke="#3f3a34" stroke-width="2.2" marker-end="url(#arrow-dark)"/>
+          <!-- Feedback loop -->
+          <path d="M 800 128 L 800 176 L 112 176 L 112 131" fill="none" stroke="#3f3a34" stroke-width="2.1" stroke-dasharray="7 5" marker-end="url(#arrow-dark)"/>
+          <rect x="315" y="160" width="290" height="30" rx="15" fill="#fffdf8" stroke="#3f3a34" stroke-width="1.3"/>
+          <text x="460" y="180" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="12.5" font-weight="600" fill="#272420">Definition of "Done" &amp; Transparency</text>
+
+          <!-- Node 1: Foundation -->
+          <g class="svg-node" data-diag-info="Foundation (Nền tảng): Scrum vận hành dựa trên Empirical Process Control (Transparency, Inspection, Adaptation) và 5 Scrum Values tạo dựng niềm tin.">
+            <rect x="20" y="34" width="184" height="92" rx="12" fill="#fef3b6" stroke="#3f3a34" stroke-width="2"/>
+            <text x="112" y="68" text-anchor="middle" font-family="Mali, sans-serif" font-size="16" font-weight="700" fill="#272420">Foundation</text>
+            <text x="112" y="92" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="12.5" fill="#5a534a">Empiricism &amp; 5 Values</text>
+            <text x="112" y="112" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#7b7368">[Mục 2]</text>
+          </g>
+
+          <!-- Node 2: 3 Roles -->
+          <g class="svg-node" data-diag-info="3 Roles (3 Vai trò): Product Owner tối đa hóa giá trị, Development Team (3–9 người) tạo Increment, Scrum Master dẫn dắt theo kiểu servant-leader.">
+            <rect x="248" y="34" width="176" height="92" rx="12" fill="#dceeff" stroke="#3f3a34" stroke-width="2"/>
+            <text x="336" y="68" text-anchor="middle" font-family="Mali, sans-serif" font-size="16" font-weight="700" fill="#272420">3 Roles</text>
+            <text x="336" y="92" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="12.5" fill="#5a534a">PO • Dev Team • SM</text>
+            <text x="336" y="112" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#7b7368">[Mục 3]</text>
+          </g>
+
+          <!-- Node 3: 5 Events -->
+          <g class="svg-node" data-diag-info="5 Time-Boxed Events: Sprint chứa Sprint Planning, Daily Scrum, Sprint Review và Sprint Retrospective — tạo nhịp thanh tra & thích ứng đều đặn.">
+            <rect x="468" y="34" width="196" height="92" rx="12" fill="#d7f5e8" stroke="#3f3a34" stroke-width="2"/>
+            <text x="566" y="68" text-anchor="middle" font-family="Mali, sans-serif" font-size="16" font-weight="700" fill="#272420">5 Time-Boxed Events</text>
+            <text x="566" y="92" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="12.5" fill="#5a534a">Sprint Cycle</text>
+            <text x="566" y="112" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#7b7368">[Mục 4]</text>
+          </g>
+
+          <!-- Node 4: 3 Artifacts -->
+          <g class="svg-node" data-diag-info="3 Artifacts (3 Tạo tác): Product Backlog (nguồn yêu cầu duy nhất), Sprint Backlog (kế hoạch của Sprint) và Increment (bản sản phẩm 'Done').">
+            <rect x="708" y="34" width="192" height="92" rx="12" fill="#ede7fe" stroke="#3f3a34" stroke-width="2"/>
+            <text x="804" y="68" text-anchor="middle" font-family="Mali, sans-serif" font-size="16" font-weight="700" fill="#272420">3 Artifacts</text>
+            <text x="804" y="92" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="12.5" fill="#5a534a">PB • SB • Increment</text>
+            <text x="804" y="112" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#7b7368">[Mục 5]</text>
+          </g>
+        </svg>
+        <div class="diagram-caption-note" id="diag1-info">
+          Chạm hoặc nhấp vào từng khối trong sơ đồ trên để xem giải thích nhanh về vai trò của thành phần đó trong khung Scrum.
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: THEORY, EMPIRICISM & VALUES -->
+    <section id="sec-2">
+      <div class="section-header">
+        <span class="section-num">2</span>
+        <h2 class="section-title">Theory, Empiricism &amp; the Five Scrum Values</h2>
+        <span class="section-kicker">Lý thuyết &amp; Giá trị cốt lõi</span>
+      </div>
+
+      <div class="paper-card" style="margin-bottom: 22px;">
+        <div class="washi left kraft"></div>
+        <h3 style="font-family: var(--font-hand); font-size: 1.35rem; margin-bottom: 8px;">2.1. Scrum là gì — và được ứng dụng ở đâu?</h3>
+        <p style="margin-top: 0;">
+          <strong>Scrum</strong> là một framework trong đó con người giải quyết các bài toán thích ứng phức tạp (<em>complex adaptive problems</em>), đồng thời tạo ra và chuyển giao sản phẩm có <strong>giá trị cao nhất có thể</strong> một cách năng suất và sáng tạo. Hai tác giả mô tả Scrum bằng 3 tính từ kinh điển:
+        </p>
+        <div style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom: 14px;">
+          <span class="meta-pill" style="background:var(--mint); border-color:var(--mint-deep); font-weight:700;">1. Lightweight (Tinh gọn)</span>
+          <span class="meta-pill" style="background:var(--sky); border-color:var(--sky-deep); font-weight:700;">2. Simple to understand (Dễ hiểu)</span>
+          <span class="meta-pill" style="background:var(--coral); border-color:var(--coral-deep); font-weight:700;">3. Difficult to master (Khó thành thạo)</span>
+        </div>
+        <div class="sticky-note kraft" style="padding: 13px 18px; margin-bottom: 16px;">
+          <strong>Điểm cần khắc sâu:</strong> Scrum là một <strong>framework</strong>, <em>không phải</em> một process (quy trình), technique (kỹ thuật) hay definitive method (phương pháp tuyệt đối). Bạn có thể lồng nhiều quy trình và kỹ thuật vào trong Scrum. Nó phơi bày hiệu quả tương đối của cách quản trị sản phẩm và cách làm việc để bạn liên tục cải thiện sản phẩm, đội ngũ và môi trường làm việc.
+        </div>
+        <p style="font-size: 14.5px; margin-bottom: 8px;">
+          Từ đầu thập niên <strong>1990</strong> (lần đầu trình bày chính thức tại hội nghị <strong>OOPSLA năm 1995</strong>), Scrum được sử dụng toàn cầu cho <strong>5 mục đích</strong>:
+        </p>
+        <div class="mini-numbered-grid">
+          <div class="mini-num-card"><div class="mini-num-badge">1</div><div>Nghiên cứu và nhận diện thị trường, công nghệ và năng lực sản phẩm khả thi.</div></div>
+          <div class="mini-num-card"><div class="mini-num-badge">2</div><div>Phát triển sản phẩm mới và các bản nâng cấp (<em>enhancements</em>).</div></div>
+          <div class="mini-num-card"><div class="mini-num-badge">3</div><div>Phát hành (<em>release</em>) sản phẩm &amp; bản nâng cấp, có thể nhiều lần mỗi ngày.</div></div>
+          <div class="mini-num-card"><div class="mini-num-badge">4</div><div>Phát triển và duy trì Cloud (trực tuyến, bảo mật, theo yêu cầu) cùng môi trường vận hành.</div></div>
+          <div class="mini-num-card"><div class="mini-num-badge">5</div><div>Duy trì và làm mới sản phẩm (<em>sustain and renew products</em>).</div></div>
+        </div>
+        <p class="small-muted" style="margin: 12px 0 0;">
+          <strong>Phạm vi ngành nghề:</strong> Phần mềm, phần cứng, hệ thống nhúng (embedded systems), xe tự hành (autonomous vehicles), trường học, chính phủ, marketing và vận hành tổ chức.
+        </p>
+      </div>
+
+      <!-- 2.2 Three Pillars -->
+      <h3 style="font-family: var(--font-hand); font-size: 1.4rem; margin: 26px 0 10px;">2.2. Empirical Process Control (Ba trụ cột thực nghiệm)</h3>
+      <p style="margin-top: 0;">
+        Khi công việc phức tạp và khó đoán, không thể dự báo hết mọi chi tiết từ trước. Scrum dựa trên <span class="en-term">empirical process control theory</span> (thuyết kiểm soát quy trình thực nghiệm — <strong>empiricism</strong>): tri thức đến từ <em>kinh nghiệm thực tế</em> và việc ra quyết định dựa trên <em>những gì đã biết</em>. Scrum áp dụng cách tiếp cận <strong>iterative, incremental</strong> (lặp và tăng trưởng) để tối ưu khả năng dự đoán và kiểm soát rủi ro.
+      </p>
+
+      <!-- Hand-drawn style SVG Temple -->
+      <div class="diagram-box" style="padding: 18px 16px;">
+        <svg viewBox="0 0 820 265" role="img" aria-label="Empirical Process Control Temple with 3 Pillars and 5 Values">
+          <!-- Roof -->
+          <polygon points="410,16 70,78 750,78" fill="#f0e4ce" stroke="#3f3a34" stroke-width="2.2"/>
+          <text x="410" y="57" text-anchor="middle" font-family="Mali, sans-serif" font-size="18" font-weight="700" fill="#272420">Empirical Process Control (Empiricism)</text>
+          <text x="410" y="72" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#5a534a">Tối ưu dự đoán &amp; kiểm soát rủi ro bằng cách tiếp cận iterative &amp; incremental</text>
+
+          <!-- Pillar 1: Transparency -->
+          <rect x="115" y="84" width="165" height="114" rx="6" fill="#dceeff" stroke="#3f3a34" stroke-width="2"/>
+          <text x="197" y="114" text-anchor="middle" font-family="Mali, sans-serif" font-size="16" font-weight="700" fill="#1e3a8a">Transparency</text>
+          <text x="197" y="135" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#272420">(Tính minh bạch)</text>
+          <text x="197" y="159" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11" fill="#475569">Chung ngôn ngữ &amp;</text>
+          <text x="197" y="175" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11" fill="#475569">chung chuẩn "Done"</text>
+
+          <!-- Pillar 2: Inspection -->
+          <rect x="327" y="84" width="166" height="114" rx="6" fill="#d7f5e8" stroke="#3f3a34" stroke-width="2"/>
+          <text x="410" y="114" text-anchor="middle" font-family="Mali, sans-serif" font-size="16" font-weight="700" fill="#065f46">Inspection</text>
+          <text x="410" y="135" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#272420">(Tính thanh tra)</text>
+          <text x="410" y="159" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11" fill="#475569">Kiểm tra artifacts &amp;</text>
+          <text x="410" y="175" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11" fill="#475569">tiến độ Sprint Goal</text>
+
+          <!-- Pillar 3: Adaptation -->
+          <rect x="540" y="84" width="165" height="114" rx="6" fill="#ede7fe" stroke="#3f3a34" stroke-width="2"/>
+          <text x="622" y="114" text-anchor="middle" font-family="Mali, sans-serif" font-size="16" font-weight="700" fill="#4c1d95">Adaptation</text>
+          <text x="622" y="135" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#272420">(Tính thích ứng)</text>
+          <text x="622" y="159" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11" fill="#475569">Điều chỉnh ngay khi</text>
+          <text x="622" y="175" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11" fill="#475569">lệch ngưỡng chấp nhận</text>
+
+          <!-- Foundation Base: 5 Values -->
+          <rect x="65" y="206" width="690" height="44" rx="8" fill="#fef3b6" stroke="#3f3a34" stroke-width="2.2"/>
+          <text x="410" y="233" text-anchor="middle" font-family="Mali, sans-serif" font-size="14.5" font-weight="700" fill="#272420">Nền móng niềm tin — 5 Scrum Values: Commitment • Courage • Focus • Openness • Respect</text>
+        </svg>
+      </div>
+
+      <div class="grid-3" style="margin-bottom: 16px;">
+        <div class="sticky-note sky" style="transform: rotate(-0.6deg);">
+          <h4 style="font-family:var(--font-hand); font-size:1.15rem; margin-bottom:6px;">Transparency</h4>
+          <p style="font-size:13.8px; margin:0;">Mọi khía cạnh trọng yếu của quy trình phải nhìn thấy rõ với người chịu trách nhiệm về kết quả. Người quan sát phải chia sẻ một <strong>common standard</strong> — ví dụ: cùng ngôn ngữ mô tả tiến độ và một định nghĩa <strong>"Done"</strong> duy nhất.</p>
+        </div>
+        <div class="sticky-note mint" style="transform: rotate(0.4deg);">
+          <h4 style="font-family:var(--font-hand); font-size:1.15rem; margin-bottom:6px;">Inspection</h4>
+          <p style="font-size:13.8px; margin:0;">Thường xuyên kiểm tra các Scrum artifacts và tiến độ hướng tới <strong>Sprint Goal</strong> để phát hiện sai lệch không mong muốn. Không kiểm tra dày đặc đến mức cản trở công việc; hiệu quả nhất khi được thực hiện kỹ lưỡng bởi người có kỹ năng ngay tại nơi làm việc.</p>
+        </div>
+        <div class="sticky-note lavender" style="transform: rotate(-0.5deg);">
+          <h4 style="font-family:var(--font-hand); font-size:1.15rem; margin-bottom:6px;">Adaptation</h4>
+          <p style="font-size:13.8px; margin:0;">Nếu phát hiện một hay nhiều khía cạnh vượt ngoài giới hạn chấp nhận (dẫn đến sản phẩm không đạt), cần điều chỉnh quy trình hoặc đầu vào <strong>càng sớm càng tốt</strong> để giảm thiểu sai lệch tiếp diễn.</p>
+        </div>
+      </div>
+
+      <div class="paper-card" style="padding: 13px 18px; background: var(--paper-warm); border-style: dashed; margin-bottom: 24px;">
+        <strong>4 sự kiện chính thức (formal events) phục vụ Inspection &amp; Adaptation:</strong>
+        <span class="badge-stamp blue" style="margin-left:6px;">Sprint Planning</span>
+        <span class="badge-stamp green">Daily Scrum</span>
+        <span class="badge-stamp purple">Sprint Review</span>
+        <span class="badge-stamp amber">Sprint Retrospective</span>
+      </div>
+
+      <!-- 2.3 Five Scrum Values -->
+      <h3 style="font-family: var(--font-hand); font-size: 1.4rem; margin: 0 0 12px;">2.3. Five Scrum Values (Năm giá trị Scrum)</h3>
+      <p style="margin-top:0; font-size:14.5px;">
+        Quy trình và 3 trụ cột sẽ sụp đổ nếu mọi người giấu vấn đề hoặc phớt lờ mục tiêu. Khi 5 giá trị dưới đây được <em>Scrum Team</em> thực hành sống động, tính minh bạch, thanh tra và thích ứng mới thực sự vận hành và xây dựng được niềm tin (trust):
+      </p>
+      <div class="grid-5">
+        <div class="sticky-note" style="transform: rotate(-1.2deg); padding:15px 14px;">
+          <strong style="font-family:var(--font-hand); font-size:1.1rem; display:block; margin-bottom:4px;">Commitment</strong>
+          <span class="small-muted" style="color:var(--ink);">Cam kết cá nhân để đạt các mục tiêu của <em>Scrum Team</em>.</span>
+        </div>
+        <div class="sticky-note coral" style="transform: rotate(0.9deg); padding:15px 14px;">
+          <strong style="font-family:var(--font-hand); font-size:1.1rem; display:block; margin-bottom:4px;">Courage</strong>
+          <span class="small-muted" style="color:var(--ink);">Dũng cảm làm điều đúng đắn và xử lý các bài toán khó.</span>
+        </div>
+        <div class="sticky-note sky" style="transform: rotate(-0.8deg); padding:15px 14px;">
+          <strong style="font-family:var(--font-hand); font-size:1.1rem; display:block; margin-bottom:4px;">Focus</strong>
+          <span class="small-muted" style="color:var(--ink);">Tập trung vào công việc của <em>Sprint</em> và mục tiêu chung của nhóm.</span>
+        </div>
+        <div class="sticky-note mint" style="transform: rotate(1.1deg); padding:15px 14px;">
+          <strong style="font-family:var(--font-hand); font-size:1.1rem; display:block; margin-bottom:4px;">Openness</strong>
+          <span class="small-muted" style="color:var(--ink);">Cởi mở với <em>stakeholders</em> về toàn bộ công việc và thách thức gặp phải.</span>
+        </div>
+        <div class="sticky-note lavender" style="transform: rotate(-0.9deg); padding:15px 14px;">
+          <strong style="font-family:var(--font-hand); font-size:1.1rem; display:block; margin-bottom:4px;">Respect</strong>
+          <span class="small-muted" style="color:var(--ink);">Tôn trọng nhau như những cá nhân độc lập và có năng lực.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: THE SCRUM TEAM -->
+    <section id="sec-3">
+      <div class="section-header">
+        <span class="section-num">3</span>
+        <h2 class="section-title">The Scrum Team: Three Roles, Zero Sub-Teams</h2>
+        <span class="section-kicker">Cấu trúc đội ngũ</span>
+      </div>
+
+      <p style="margin-top:0;">
+        <strong>Scrum Team</strong> gồm <strong>Product Owner</strong>, <strong>Development Team</strong> và <strong>Scrum Master</strong>. Đội ngũ này mang 2 đặc tính cốt lõi:
+        <span class="en-term mint">self-organizing</span> (tự tổ chức — tự chọn cách tốt nhất để hoàn thành việc thay vì chờ chỉ đạo từ bên ngoài) và
+        <span class="en-term sky">cross-functional</span> (liên chức năng — hội đủ mọi năng lực cần thiết mà không phụ thuộc bên ngoài). Họ chuyển giao sản phẩm theo cách <em>iteratively and incrementally</em> để tối đa hóa cơ hội phản hồi và luôn có phiên bản sản phẩm dùng được.
+      </p>
+
+      <div class="table-wrap">
+        <table class="notebook-table">
+          <thead>
+            <tr>
+              <th style="width: 22%;">Role (Vai trò)</th>
+              <th style="width: 39%;">Primary Accountability (Trách nhiệm chính)</th>
+              <th style="width: 39%;">Key Boundary / Constraint (Ranh giới cốt lõi)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Product Owner (PO)</strong></td>
+              <td>Tối đa hóa giá trị sản phẩm tạo ra từ công việc của <em>Development Team</em>.</td>
+              <td>Là <strong>một người duy nhất</strong>, không phải một ủy ban (committee); người duy nhất chịu trách nhiệm quản lý <em>Product Backlog</em>.</td>
+            </tr>
+            <tr>
+              <td><strong>Development Team</strong></td>
+              <td>Các chuyên gia chuyển giao một <em>Increment</em> <strong>"Done"</strong> có thể phát hành (potentially releasable) mỗi Sprint.</td>
+              <td><em>Self-organizing</em>; <strong>3–9 thành viên</strong>; không chức danh (<em>no titles</em>), không nhóm con (<em>no sub-teams</em>); chịu trách nhiệm tập thể.</td>
+            </tr>
+            <tr>
+              <td><strong>Scrum Master (SM)</strong></td>
+              <td>Thúc đẩy và hỗ trợ Scrum đúng theo định nghĩa trong <em>Scrum Guide</em>.</td>
+              <td>Đóng vai trò <strong>servant-leader</strong> (lãnh đạo phục vụ); không chỉ bảo <em>Development Team</em> <em>cách</em> làm việc kỹ thuật.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid-2" style="margin-bottom: 20px;">
+        <!-- 3.1 Product Owner -->
+        <div class="paper-card tilt-l">
+          <div class="washi sky"></div>
+          <span class="badge-stamp blue">3.1 • 1 Người Duy Nhất</span>
+          <h3 style="font-family:var(--font-hand); font-size:1.35rem; margin: 4px 0 8px;">Product Owner (PO)</h3>
+          <p style="font-size:14px; margin-top:0;">Người duy nhất chịu trách nhiệm quản lý <strong>Product Backlog</strong>, bao gồm:</p>
+          <ul class="clean-list" style="font-size:14px;">
+            <li>Diễn đạt rõ ràng các mục trong <em>Product Backlog</em>.</li>
+            <li>Sắp xếp thứ tự ưu tiên để đạt mục tiêu và sứ mệnh tốt nhất.</li>
+            <li>Tối ưu hóa giá trị công việc do <em>Development Team</em> thực hiện.</li>
+            <li>Đảm bảo <em>Product Backlog</em> hiển thị rõ ràng, minh bạch cho tất cả mọi người thấy nhóm sẽ làm gì tiếp theo.</li>
+            <li>Đảm bảo <em>Development Team</em> hiểu các mục backlog ở mức độ cần thiết.</li>
+          </ul>
+          <div class="sticky-note sky" style="margin-top:14px; padding:12px 14px; font-size:13.5px;">
+            <strong>Ủy quyền &amp; Quyền hạn tối thượng:</strong> PO có thể tự làm hoặc ủy quyền cho <em>Development Team</em> làm thay, nhưng <strong>PO vẫn chịu trách nhiệm cuối cùng</strong>. Dù có đại diện cho mong muốn của một ủy ban, chỉ PO mới quyết định thứ tự ưu tiên — và <strong>không ai được phép ép Development Team làm theo một bộ yêu cầu khác.</strong>
+          </div>
+        </div>
+
+        <!-- 3.2 Development Team -->
+        <div class="paper-card tilt-r">
+          <div class="washi mint"></div>
+          <span class="badge-stamp green">3.2 • 3–9 Thành Viên</span>
+          <h3 style="font-family:var(--font-hand); font-size:1.35rem; margin: 4px 0 8px;">Development Team</h3>
+          <p style="font-size:14px; margin-top:0;">Chỉ các thành viên <em>Development Team</em> mới tạo ra <em>Increment</em>:</p>
+          <ul class="clean-list" style="font-size:14px;">
+            <li><strong>Self-organizing:</strong> Không ai (kể cả SM) chỉ bảo họ cách biến PBIs thành <em>Increments</em>.</li>
+            <li><strong>Cross-functional:</strong> Cả đội có đủ mọi kỹ năng cần để tạo ra <em>Increment</em>.</li>
+            <li><strong>No titles:</strong> Scrum không công nhận chức danh riêng bất kể bạn làm gì.</li>
+            <li><strong>No sub-teams:</strong> Dù có kiểm thử, kiến trúc, vận hành hay BA — đều không chia nhóm con.</li>
+            <li><strong>Shared accountability:</strong> Từng cá nhân có chuyên môn riêng, nhưng trách nhiệm thuộc về <strong>cả đội</strong>.</li>
+          </ul>
+          <div style="margin-top:12px; padding:12px 14px; background:var(--paper-warm); border:1px dashed var(--mint-deep); border-radius:8px; font-size:13px;">
+            <strong>Optimal Size (3–9 thành viên):</strong>
+            <div class="team-dots" aria-label="Thang đo quy mô tối ưu 3 đến 9 người">
+              <span class="team-dot warn" title="Quá nhỏ">1</span>
+              <span class="team-dot warn" title="Quá nhỏ">2</span>
+              <span class="team-dot optimal">3</span>
+              <span class="team-dot optimal">4</span>
+              <span class="team-dot optimal">5</span>
+              <span class="team-dot optimal">6</span>
+              <span class="team-dot optimal">7</span>
+              <span class="team-dot optimal">8</span>
+              <span class="team-dot optimal">9</span>
+              <span class="team-dot warn" title="Quá lớn">10</span>
+              <span class="team-dot warn" title="Quá lớn">11+</span>
+            </div>
+            <strong>&lt; 3 người:</strong> giảm tương tác, năng suất thấp hơn / hụt kỹ năng. <strong>&gt; 9 người:</strong> tốn quá nhiều công điều phối, tạo độ phức tạp khiến empiricism mất tác dụng. <em>PO và SM không tính vào con số này</em> trừ khi họ trực tiếp làm việc từ <em>Sprint Backlog</em>.
+          </div>
+        </div>
+      </div>
+
+      <!-- 3.3 Scrum Master with Interactive Tabs -->
+      <div class="paper-card" id="sm-section">
+        <div class="washi lavender"></div>
+        <div class="section-toolbar" style="margin-bottom:4px;">
+          <div>
+            <span class="badge-stamp purple">3.3 • Servant-Leader</span>
+            <h3 style="font-family:var(--font-hand); font-size:1.35rem; display:inline; margin-left:4px;">Scrum Master (SM)</h3>
+          </div>
+          <button class="btn-ghost" id="sm-toggle-all" type="button">Hiện cả 3 nhóm cùng lúc</button>
+        </div>
+        <p style="font-size:14px; margin:6px 0 10px;">
+          Một <strong>servant-leader</strong> cho <em>Scrum Team</em>: giúp mọi người cả trong lẫn ngoài nhóm hiểu lý thuyết, thực hành, quy tắc và giá trị Scrum, đồng thời thay đổi những tương tác kém hiệu quả để tối đa hóa giá trị.
+        </p>
+
+        <div class="tab-bar" role="tablist">
+          <button class="tab-btn active" type="button" data-tab="sm-po">Phục vụ Product Owner (7)</button>
+          <button class="tab-btn" type="button" data-tab="sm-dev">Phục vụ Development Team (5)</button>
+          <button class="tab-btn" type="button" data-tab="sm-org">Phục vụ Organization (5)</button>
+        </div>
+
+        <div id="sm-panels">
+          <div class="tab-panel active" id="sm-po">
+            <strong style="color:#4c1d95;">Serving the Product Owner:</strong>
+            <ul class="clean-list" style="font-size:14px;">
+              <li>Đảm bảo mục tiêu, phạm vi (scope) và lĩnh vực sản phẩm (product domain) được <strong>mọi người hiểu rõ nhất có thể</strong>.</li>
+              <li>Tìm kỹ thuật quản lý <em>Product Backlog</em> hiệu quả.</li>
+              <li>Giúp nhóm hiểu sự cần thiết của các mục backlog rõ ràng, súc tích.</li>
+              <li>Hiểu cách lập kế hoạch sản phẩm trong môi trường thực nghiệm (<em>empirical environment</em>).</li>
+              <li>Đảm bảo PO biết cách sắp xếp <em>Product Backlog</em> để tối đa hóa giá trị.</li>
+              <li>Hiểu và thực hành tính linh hoạt (<em>agility</em>).</li>
+              <li>Điều phối (<em>facilitate</em>) các <em>Scrum events</em> khi được yêu cầu hoặc cần thiết.</li>
+            </ul>
+          </div>
+          <div class="tab-panel" id="sm-dev">
+            <strong style="color:#4c1d95;">Serving the Development Team:</strong>
+            <ul class="clean-list" style="font-size:14px;">
+              <li>Huấn luyện (<em>coach</em>) nhóm về tính <em>self-organizing</em> và <em>cross-functional</em>.</li>
+              <li>Giúp <em>Development Team</em> tạo ra sản phẩm giá trị cao.</li>
+              <li>Loại bỏ các trở ngại (<em>impediments</em>) cản đường tiến độ.</li>
+              <li>Điều phối các <em>Scrum events</em> khi được yêu cầu hoặc cần thiết.</li>
+              <li>Huấn luyện nhóm trong môi trường tổ chức chưa áp dụng và hiểu đầy đủ về Scrum.</li>
+            </ul>
+          </div>
+          <div class="tab-panel" id="sm-org">
+            <strong style="color:#4c1d95;">Serving the Organization:</strong>
+            <ul class="clean-list" style="font-size:14px;">
+              <li>Dẫn dắt và huấn luyện tổ chức trong việc áp dụng Scrum.</li>
+              <li>Lập kế hoạch triển khai Scrum trong tổ chức.</li>
+              <li>Giúp nhân viên và <em>stakeholders</em> hiểu và thực thi Scrum cùng phát triển sản phẩm thực nghiệm.</li>
+              <li>Tạo ra những thay đổi giúp tăng năng suất của <em>Scrum Team</em>.</li>
+              <li>Làm việc với các <em>Scrum Masters</em> khác để nâng cao hiệu quả áp dụng Scrum.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: THE FIVE SCRUM EVENTS -->
+    <section id="sec-4">
+      <div class="section-header">
+        <span class="section-num">4</span>
+        <h2 class="section-title">The Five Scrum Events (Time-Boxed Cadence)</h2>
+        <span class="section-kicker">Nhịp lặp cố định</span>
+      </div>
+
+      <p style="margin-top:0;">
+        Các sự kiện được quy định tạo ra nhịp điệu đều đặn và giảm tối đa các cuộc họp phát sinh ngoài Scrum. <strong>Tất cả events đều có <span class="en-term">time-box</span></strong> (thời lượng tối đa). Khi một <strong>Sprint</strong> bắt đầu, độ dài của nó được cố định (không rút ngắn hay kéo dài). Các events còn lại có thể kết thúc sớm ngay khi đã đạt mục đích — vừa đủ thời gian, không lãng phí.
+      </p>
+
+      <div class="diagram-box">
+        <strong style="font-family:var(--font-hand); font-size:15px; display:block; margin-bottom:6px;">Sơ đồ 2: Chu kỳ 5 sự kiện có giới hạn thời gian (tham chiếu cho Sprint 1 tháng)</strong>
+        <svg viewBox="0 0 920 195" role="img" aria-label="Five Scrum Events Cycle">
+          <defs>
+            <marker id="arrow-ev" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#3f3a34"/>
+            </marker>
+          </defs>
+          <!-- Outer Sprint Container border -->
+          <rect x="10" y="10" width="900" height="175" rx="16" fill="#fbf8f1" stroke="#b8986b" stroke-width="1.8" stroke-dasharray="9 6"/>
+          <text x="28" y="30" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="#92400e">SPRINT (CONTAINER • MAX 1 MONTH • FIXED LENGTH)</text>
+
+          <!-- Arrows -->
+          <line x1="176" y1="90" x2="202" y2="90" stroke="#3f3a34" stroke-width="2" marker-end="url(#arrow-ev)"/>
+          <line x1="354" y1="90" x2="380" y2="90" stroke="#3f3a34" stroke-width="2" marker-end="url(#arrow-ev)"/>
+          <line x1="532" y1="90" x2="558" y2="90" stroke="#3f3a34" stroke-width="2" marker-end="url(#arrow-ev)"/>
+          <line x1="710" y1="90" x2="736" y2="90" stroke="#3f3a34" stroke-width="2" marker-end="url(#arrow-ev)"/>
+
+          <!-- Return loop -->
+          <path d="M 816 128 L 816 158 L 102 158 L 102 131" fill="none" stroke="#3f3a34" stroke-width="2" marker-end="url(#arrow-ev)"/>
+          <rect x="332" y="146" width="256" height="24" rx="12" fill="#fef3b6" stroke="#3f3a34" stroke-width="1.2"/>
+          <text x="460" y="162" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" font-weight="600" fill="#272420">Sprint tiếp theo bắt đầu ngay lập tức</text>
+
+          <!-- Box 1: Planning -->
+          <rect x="28" y="52" width="146" height="76" rx="10" fill="#dceeff" stroke="#3f3a34" stroke-width="1.8"/>
+          <text x="101" y="81" text-anchor="middle" font-family="Mali, sans-serif" font-size="13.5" font-weight="700" fill="#272420">Sprint Planning</text>
+          <text x="101" y="103" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#1d4ed8">Max 8 hrs / 1-mo</text>
+
+          <!-- Box 2: Daily -->
+          <rect x="206" y="52" width="146" height="76" rx="10" fill="#d7f5e8" stroke="#3f3a34" stroke-width="1.8"/>
+          <text x="279" y="81" text-anchor="middle" font-family="Mali, sans-serif" font-size="13.5" font-weight="700" fill="#272420">Daily Scrum</text>
+          <text x="279" y="103" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#047857">Max 15 min / day</text>
+
+          <!-- Box 3: Work -->
+          <rect x="384" y="52" width="146" height="76" rx="10" fill="#f0e4ce" stroke="#3f3a34" stroke-width="1.8" stroke-dasharray="4 3"/>
+          <text x="457" y="81" text-anchor="middle" font-family="Mali, sans-serif" font-size="13" font-weight="700" fill="#272420">Dev Work</text>
+          <text x="457" y="103" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11" fill="#5a534a">Trong lòng Sprint</text>
+
+          <!-- Box 4: Review -->
+          <rect x="562" y="52" width="146" height="76" rx="10" fill="#ede7fe" stroke="#3f3a34" stroke-width="1.8"/>
+          <text x="635" y="81" text-anchor="middle" font-family="Mali, sans-serif" font-size="13.5" font-weight="700" fill="#272420">Sprint Review</text>
+          <text x="635" y="103" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#6d28d9">Max 4 hrs / 1-mo</text>
+
+          <!-- Box 5: Retro -->
+          <rect x="740" y="52" width="152" height="76" rx="10" fill="#ffe4e6" stroke="#3f3a34" stroke-width="1.8"/>
+          <text x="816" y="79" text-anchor="middle" font-family="Mali, sans-serif" font-size="12.5" font-weight="700" fill="#272420">Sprint Retrospective</text>
+          <text x="816" y="103" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#be123c">Max 3 hrs / 1-mo</text>
+        </svg>
+      </div>
+
+      <div class="table-wrap">
+        <table class="notebook-table">
+          <thead>
+            <tr>
+              <th>Event</th>
+              <th>Time-Box (Sprint 1 tháng)</th>
+              <th>Người tham gia chính</th>
+              <th>Mục đích (Inspect &amp; Adapt)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Sprint</strong></td>
+              <td>Tối đa <strong>1 tháng</strong> (cố định)</td>
+              <td>Toàn bộ <em>Scrum Team</em></td>
+              <td>Khung chứa mọi sự kiện khác; tạo <em>Increment</em> <strong>"Done"</strong>, dùng được, có thể phát hành.</td>
+            </tr>
+            <tr>
+              <td><strong>Sprint Planning</strong></td>
+              <td>Tối đa <strong>8 giờ</strong></td>
+              <td>Toàn bộ <em>Scrum Team</em></td>
+              <td>Xác định <strong>Sprint Goal</strong> và lập kế hoạch (<strong>Sprint Backlog</strong>).</td>
+            </tr>
+            <tr>
+              <td><strong>Daily Scrum</strong></td>
+              <td><strong>15 phút</strong> (hàng ngày)</td>
+              <td><em>Development Team</em></td>
+              <td>Thanh tra tiến độ hướng tới <em>Sprint Goal</em> và lên kế hoạch cho <strong>24 giờ</strong> kế tiếp.</td>
+            </tr>
+            <tr>
+              <td><strong>Sprint Review</strong></td>
+              <td>Tối đa <strong>4 giờ</strong></td>
+              <td><em>Scrum Team</em> + Key <em>Stakeholders</em></td>
+              <td>Thanh tra <strong>Increment</strong> và điều chỉnh (adapt) <strong>Product Backlog</strong>.</td>
+            </tr>
+            <tr>
+              <td><strong>Sprint Retrospective</strong></td>
+              <td>Tối đa <strong>3 giờ</strong></td>
+              <td>Toàn bộ <em>Scrum Team</em></td>
+              <td>Thanh tra con người, mối quan hệ, quy trình và công cụ; lên kế hoạch cải tiến cho Sprint tới.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 4.1 The Sprint -->
+      <div class="paper-card" style="margin-bottom: 18px;">
+        <div class="washi left yellow"></div>
+        <span class="badge-stamp amber">4.1 • Container</span>
+        <h3 style="font-family:var(--font-hand); font-size:1.35rem; margin: 4px 0 8px;">The Sprint</h3>
+        <p style="font-size:14.2px; margin-top:0;">
+          Là trái tim của Scrum — một <em>time-box</em> dài <strong>1 tháng trở xuống</strong> để tạo ra một <em>Increment</em> "Done", dùng được và có thể phát hành. Các Sprint giữ <strong>độ dài nhất quán</strong> suốt quá trình phát triển; Sprint mới <strong>bắt đầu ngay lập tức</strong> sau khi Sprint trước kết thúc.
+        </p>
+        <div class="grid-2" style="gap:14px;">
+          <div style="background:var(--paper-warm); border:1px solid var(--border-ink); border-radius:8px; padding:12px 15px; font-size:13.8px;">
+            <strong>3 quy tắc bất biến trong suốt Sprint:</strong>
+            <ul class="clean-list">
+              <li><strong>Không thực hiện thay đổi</strong> làm ảnh hưởng đến <em>Sprint Goal</em>.</li>
+              <li><strong>Mục tiêu chất lượng (quality goals) không giảm.</strong></li>
+              <li><strong>Phạm vi (scope) có thể được làm rõ và thương lượng lại</strong> giữa PO và <em>Development Team</em> khi hiểu thêm vấn đề.</li>
+            </ul>
+          </div>
+          <div class="sticky-note coral" style="padding:12px 15px; font-size:13.5px;">
+            <strong>Cancelling a Sprint (Hủy Sprint):</strong> Chỉ duy nhất <strong>Product Owner</strong> có quyền hủy Sprint (dưới tác động từ <em>stakeholders</em>, Dev Team hoặc SM) khi <strong>Sprint Goal trở nên lỗi thời (obsolete)</strong> — ví dụ công ty đổi hướng hoặc thị trường/công nghệ biến động. Vì Sprint ngắn nên việc hủy hiếm khi hợp lý, rất gây chấn động và lãng phí: hạng mục đã "Done" được xem xét (thường được nhận nếu phát hành được); hạng mục chưa xong được ước lượng lại và trả về <em>Product Backlog</em>.
+          </div>
+        </div>
+      </div>
+
+      <!-- 4.2 Sprint Planning -->
+      <div class="paper-card" style="margin-bottom: 18px;">
+        <span class="badge-stamp blue">4.2 • Max 8 giờ (1 tháng)</span>
+        <h3 style="font-family:var(--font-hand); font-size:1.35rem; margin: 4px 0 8px;">Sprint Planning</h3>
+        <p style="font-size:14px; margin-top:0;">Cả <em>Scrum Team</em> cùng cộng tác để trả lời <strong>2 câu hỏi</strong>:</p>
+        <div class="grid-2" style="gap:14px;">
+          <div class="sticky-note sky" style="padding:14px 16px; font-size:13.8px;">
+            <strong>Topic One — What can be delivered?</strong>
+            <p style="margin:6px 0 0;">Dựa trên <em>Product Backlog</em>, <em>Increment</em> mới nhất, năng lực dự kiến (projected capacity) và hiệu suất quá khứ, <strong>chỉ mình Development Team</strong> quyết định số lượng mục sẽ nhận. Cả nhóm cùng xây dựng <span class="en-term sky">Sprint Goal</span> — mục tiêu giải thích <em>vì sao</em> xây <em>Increment</em> này và khuyến khích làm việc chung thay vì tách rời.</p>
+          </div>
+          <div class="sticky-note mint" style="padding:14px 16px; font-size:13.8px;">
+            <strong>Topic Two — How will the work be achieved?</strong>
+            <p style="margin:6px 0 0;"><em>Development Team</em> lên kế hoạch biến các mục đã chọn thành <em>Increment</em> "Done", bẻ nhỏ công việc của vài ngày đầu thành đơn vị <strong>≤ 1 ngày</strong>. Các mục đã chọn + kế hoạch thực thi = <span class="en-term mint">Sprint Backlog</span>. Có thể thương lượng lại với PO nếu thấy quá tải/ít việc, hoặc mời chuyên gia bên ngoài tư vấn kỹ thuật/nghiệp vụ.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4.3, 4.4, 4.5 -->
+      <div class="grid-3" style="margin-bottom: 18px;">
+        <div class="paper-card tilt-l">
+          <div class="washi mint"></div>
+          <span class="badge-stamp green">4.3 • 15 phút/ngày</span>
+          <h3 style="font-family:var(--font-hand); font-size:1.25rem; margin:4px 0 8px;">Daily Scrum</h3>
+          <p style="font-size:13.5px; margin-top:0;">Sự kiện nội bộ của <em>Development Team</em>, tổ chức <strong>cùng giờ, cùng địa điểm</strong> mỗi ngày để giảm phức tạp. Lên kế hoạch <strong>24 giờ tới</strong>, thanh tra tiến độ hướng tới <em>Sprint Goal</em> và kiểm tra xu hướng trên <em>Sprint Backlog</em>.</p>
+          <div style="background:var(--paper-bg); border:1px dashed var(--mint-deep); border-radius:6px; padding:10px 12px; font-size:12.8px; margin-bottom:8px;">
+            <strong>Cấu trúc do Dev Team tự chọn</strong> — 3 câu hỏi gợi ý (tùy chọn):
+            <ul class="clean-list" style="padding-left:16px; margin-top:4px;">
+              <li><em>Hôm qua tôi đã làm gì giúp nhóm đạt Sprint Goal?</em></li>
+              <li><em>Hôm nay tôi sẽ làm gì giúp nhóm đạt Sprint Goal?</em></li>
+              <li><em>Tôi thấy trở ngại nào cản trở bản thân hay cả nhóm đạt Sprint Goal?</em></li>
+            </ul>
+          </div>
+          <p class="small-muted" style="margin:0;">SM đảm bảo cuộc họp diễn ra gọn trong 15 phút và chặn người ngoài làm gián đoạn. Thảo luận chi tiết / lập lại kế hoạch thường diễn ra <strong>ngay sau đó</strong>.</p>
+        </div>
+
+        <div class="paper-card">
+          <div class="washi lavender"></div>
+          <span class="badge-stamp purple">4.4 • Max 4 giờ (1 tháng)</span>
+          <h3 style="font-family:var(--font-hand); font-size:1.25rem; margin:4px 0 8px;">Sprint Review</h3>
+          <p style="font-size:13.5px; margin-top:0;">Cuối mỗi Sprint — là <strong>cuộc họp không trang trọng (informal meeting)</strong>, <em>không phải</em> buổi báo cáo tiến độ (status meeting), nhằm thanh tra <em>Increment</em> và cập nhật <em>Product Backlog</em>.</p>
+          <ul class="clean-list" style="font-size:13.5px;">
+            <li>PO mời key <em>stakeholders</em>, nêu rõ mục nào "Done" và mục nào chưa.</li>
+            <li><em>Development Team</em> demo phần việc "Done", trả lời câu hỏi, chia sẻ điều làm tốt và vấn đề đã giải quyết.</li>
+            <li>Mọi người cùng bàn bước tiếp theo — xem xét thay đổi thị trường, timeline, ngân sách, năng lực — đưa thẳng <em>Product Backlog</em> đã cập nhật vào <em>Sprint Planning</em> kế tiếp.</li>
+          </ul>
+        </div>
+
+        <div class="paper-card tilt-r">
+          <div class="washi coral"></div>
+          <span class="badge-stamp red">4.5 • Max 3 giờ (1 tháng)</span>
+          <h3 style="font-family:var(--font-hand); font-size:1.25rem; margin:4px 0 8px;">Sprint Retrospective</h3>
+          <p style="font-size:13.5px; margin-top:0;">Diễn ra <strong>sau Sprint Review</strong> và <strong>trước Sprint Planning kế tiếp</strong>. Cơ hội chính thức để <em>Scrum Team</em> tự thanh tra bản thân về 4 khía cạnh:</p>
+          <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px;">
+            <span class="meta-pill" style="font-size:12px;">Con người (People)</span>
+            <span class="meta-pill" style="font-size:12px;">Mối quan hệ (Relationships)</span>
+            <span class="meta-pill" style="font-size:12px;">Quy trình (Process)</span>
+            <span class="meta-pill" style="font-size:12px;">Công cụ (Tools)</span>
+          </div>
+          <p style="font-size:13.5px; margin:0;">Xác định những điểm làm tốt nhất, xếp ưu tiên các cải tiến tiềm năng và lập kế hoạch áp dụng ở Sprint tới — có thể mở rộng cả <strong>Definition of "Done"</strong> miễn sao phù hợp chuẩn sản phẩm và tổ chức.</p>
+        </div>
+      </div>
+
+      <!-- Interactive: Why skipping breaks empiricism -->
+      <div class="sticky-note kraft">
+        <strong style="font-family:var(--font-hand); font-size:1.12rem;">Thử nghiệm nhanh: Bỏ sót một sự kiện thì empiricism gãy ở đâu?</strong>
+        <p class="small-muted" style="margin:3px 0 6px;">(Chọn sự kiện bên dưới để đối chiếu mục tiêu học tập #3)</p>
+        <div class="skip-btn-row">
+          <button class="skip-btn active" type="button" data-skip="sp">Nếu bỏ Sprint Planning</button>
+          <button class="skip-btn" type="button" data-skip="ds">Nếu bỏ Daily Scrum</button>
+          <button class="skip-btn" type="button" data-skip="sr">Nếu bỏ Sprint Review</button>
+          <button class="skip-btn" type="button" data-skip="ret">Nếu bỏ Sprint Retrospective</button>
+        </div>
+        <div id="skip-explain" style="background:#fff; border:1px solid var(--border-ink); border-radius:8px; padding:12px 14px; font-size:13.8px;">
+          <strong>Bỏ Sprint Planning → Mất định hướng &amp; Transparency đầu vào:</strong> Nhóm không có <em>Sprint Goal</em> chung hay <em>Sprint Backlog</em> được bẻ nhỏ ≤ 1 ngày, dẫn đến các luồng việc rời rạc và không có thước đo để <em>Inspection</em> suốt cả Sprint.
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: ARTIFACTS, TRANSPARENCY & DOD -->
+    <section id="sec-5">
+      <div class="section-header">
+        <span class="section-num">5</span>
+        <h2 class="section-title">Scrum Artifacts, Transparency &amp; Definition of "Done"</h2>
+        <span class="section-kicker">Tạo tác &amp; Chuẩn chất lượng</span>
+      </div>
+
+      <p style="margin-top:0;">
+        Các <strong>Scrum Artifacts</strong> đại diện cho công việc hoặc giá trị nhằm tối đa hóa <span class="en-term">transparency</span> của thông tin trọng yếu, giúp mọi người có chung một cách hiểu.
+      </p>
+
+      <!-- Artifact Flow SVG -->
+      <div class="diagram-box" style="padding:14px;">
+        <svg viewBox="0 0 900 130" role="img" aria-label="Flow of Scrum Artifacts">
+          <defs>
+            <marker id="arrow-art" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#3f3a34"/>
+            </marker>
+          </defs>
+          <rect x="18" y="24" width="236" height="80" rx="10" fill="#dceeff" stroke="#3f3a34" stroke-width="2"/>
+          <text x="136" y="55" text-anchor="middle" font-family="Mali, sans-serif" font-size="15.5" font-weight="700" fill="#1e3a8a">1. Product Backlog</text>
+          <text x="136" y="77" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#334155">PO sở hữu • Luôn tiến hóa</text>
+          <text x="136" y="94" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#64748b">Single source of requirements</text>
+
+          <line x1="256" y1="64" x2="314" y2="64" stroke="#3f3a34" stroke-width="2" marker-end="url(#arrow-art)"/>
+          <text x="285" y="54" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="10" font-weight="600" fill="#5a534a">Planning</text>
+
+          <rect x="318" y="24" width="260" height="80" rx="10" fill="#d7f5e8" stroke="#3f3a34" stroke-width="2"/>
+          <text x="448" y="55" text-anchor="middle" font-family="Mali, sans-serif" font-size="15.5" font-weight="700" fill="#065f46">2. Sprint Backlog</text>
+          <text x="448" y="77" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#334155">Chỉ Dev Team sở hữu &amp; sửa</text>
+          <text x="448" y="94" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#047857">+ ≥ 1 Retro improvement</text>
+
+          <line x1="580" y1="64" x2="638" y2="64" stroke="#3f3a34" stroke-width="2" marker-end="url(#arrow-art)"/>
+          <text x="609" y="54" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="10" font-weight="600" fill="#5a534a">DoD</text>
+
+          <rect x="642" y="24" width="240" height="80" rx="10" fill="#ede7fe" stroke="#3f3a34" stroke-width="2"/>
+          <text x="762" y="55" text-anchor="middle" font-family="Mali, sans-serif" font-size="15.5" font-weight="700" fill="#4c1d95">3. "Done" Increment</text>
+          <text x="762" y="77" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#334155">Tổng Sprint này + các Sprint cũ</text>
+          <text x="762" y="94" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#6d28d9">Usable &amp; Potentially releasable</text>
+        </svg>
+      </div>
+
+      <!-- 5.1 Product Backlog -->
+      <div class="paper-card" style="margin-bottom: 18px;">
+        <div class="washi left sky"></div>
+        <span class="badge-stamp blue">5.1 • Artifact 1</span>
+        <h3 style="font-family:var(--font-hand); font-size:1.35rem; margin: 4px 0 8px;">Product Backlog</h3>
+        <p style="font-size:14.2px; margin-top:0;">
+          Danh sách có thứ tự chứa mọi thứ được biết là cần cho sản phẩm — <strong>single source of requirements</strong> (nguồn yêu cầu duy nhất) cho mọi thay đổi. PO chịu trách nhiệm về <em>content, availability và ordering</em>. Danh sách này <strong>không bao giờ hoàn tất</strong> mà tiến hóa liên tục theo sản phẩm, nhu cầu kinh doanh, thị trường và công nghệ. Thuộc tính mỗi mục gồm: <strong>description, order, estimate, value</strong>, và thường kèm mô tả kiểm thử (test descriptions) để chứng minh tính hoàn thiện.
+        </p>
+        <div class="grid-3" style="gap:14px;">
+          <div style="background:var(--paper-warm); border:1px solid var(--border-ink); border-radius:8px; padding:12px 14px; font-size:13.3px;">
+            <strong>Product Backlog Refinement:</strong>
+            Hoạt động liên tục nhằm thêm chi tiết, ước lượng và sắp thứ tự. Thường chiếm <strong>không quá 10%</strong> năng lực (capacity) của <em>Development Team</em>. Các mục xếp cao rõ ràng, chi tiết hơn; mục đủ khả năng "Done" trong 1 Sprint được coi là <strong>"Ready"</strong> để đưa vào <em>Sprint Planning</em>.
+          </div>
+          <div style="background:var(--paper-warm); border:1px solid var(--border-ink); border-radius:8px; padding:12px 14px; font-size:13.3px;">
+            <strong>Estimates (Ước lượng):</strong>
+            <strong>Development Team chịu trách nhiệm cho mọi ước lượng kích cỡ (sizing).</strong> PO có thể tác động bằng cách giải thích sự đánh đổi (trade-offs), nhưng chính những người làm ra công việc mới đưa ra con số cuối cùng.
+          </div>
+          <div style="background:var(--paper-warm); border:1px solid var(--border-ink); border-radius:8px; padding:12px 14px; font-size:13.3px;">
+            <strong>Monitoring Progress:</strong>
+            Ít nhất mỗi kỳ <em>Sprint Review</em>, PO cộng tổng lượng việc còn lại và so sánh với các lần trước bằng biểu đồ: <strong>burn-down</strong>, <strong>burn-up</strong>, hoặc <strong>cumulative flow</strong> — nhưng lưu ý: <em>biểu đồ không thay thế được empiricism!</em>
+          </div>
+        </div>
+        <!-- Mini SVG sketches of 3 charts -->
+        <div style="display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-top:14px;">
+          <div style="background:#fff; border:1px dashed var(--border-ink); border-radius:6px; padding:8px; text-align:center;">
+            <svg viewBox="0 0 180 70" style="max-width:170px; height:auto;">
+              <line x1="18" y1="60" x2="165" y2="60" stroke="#3f3a34" stroke-width="1.5"/>
+              <line x1="18" y1="10" x2="18" y2="60" stroke="#3f3a34" stroke-width="1.5"/>
+              <line x1="20" y1="16" x2="158" y2="58" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4 3"/>
+              <polyline points="20,16 55,28 85,24 122,42 158,56" fill="none" stroke="#2563eb" stroke-width="2.2"/>
+            </svg>
+            <div style="font-size:11.5px; font-weight:600; color:var(--ink-muted);">Burn-down chart (việc còn lại giảm dần)</div>
+          </div>
+          <div style="background:#fff; border:1px dashed var(--border-ink); border-radius:6px; padding:8px; text-align:center;">
+            <svg viewBox="0 0 180 70" style="max-width:170px; height:auto;">
+              <line x1="18" y1="60" x2="165" y2="60" stroke="#3f3a34" stroke-width="1.5"/>
+              <line x1="18" y1="10" x2="18" y2="60" stroke="#3f3a34" stroke-width="1.5"/>
+              <polyline points="20,22 70,22 105,16 160,16" fill="none" stroke="#d97706" stroke-width="1.8" stroke-dasharray="4 2"/>
+              <polyline points="20,58 55,48 92,36 128,26 160,18" fill="none" stroke="#059669" stroke-width="2.2"/>
+            </svg>
+            <div style="font-size:11.5px; font-weight:600; color:var(--ink-muted);">Burn-up chart (phạm vi &amp; tiến độ xong)</div>
+          </div>
+          <div style="background:#fff; border:1px dashed var(--border-ink); border-radius:6px; padding:8px; text-align:center;">
+            <svg viewBox="0 0 180 70" style="max-width:170px; height:auto;">
+              <line x1="18" y1="60" x2="165" y2="60" stroke="#3f3a34" stroke-width="1.5"/>
+              <line x1="18" y1="10" x2="18" y2="60" stroke="#3f3a34" stroke-width="1.5"/>
+              <polygon points="18,60 65,45 115,30 162,15 162,60" fill="#d7f5e8"/>
+              <polygon points="18,60 65,36 115,21 162,10 162,15 115,30 65,45" fill="#dceeff"/>
+              <polygon points="18,60 65,24 115,15 162,7 162,10 115,21 65,36" fill="#fde68a"/>
+            </svg>
+            <div style="font-size:11.5px; font-weight:600; color:var(--ink-muted);">Cumulative flow diagram (luồng tích lũy)</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5.2 & 5.3 -->
+      <div class="grid-2" style="margin-bottom: 18px;">
+        <div class="paper-card tilt-l">
+          <div class="washi mint"></div>
+          <span class="badge-stamp green">5.2 • Artifact 2</span>
+          <h3 style="font-family:var(--font-hand); font-size:1.3rem; margin:4px 0 8px;">Sprint Backlog</h3>
+          <p style="font-size:14px; margin-top:0;">
+            Tập hợp các mục <em>Product Backlog</em> được chọn cho Sprint <strong>cộng với</strong> kế hoạch chuyển giao <em>Increment</em> và hiện thực hóa <em>Sprint Goal</em>. Để bảo đảm cải tiến liên tục, nó phải chứa <strong>ít nhất 1 cải tiến quy trình ưu tiên cao</strong> từ kỳ <em>Sprint Retrospective</em> trước.
+          </p>
+          <p style="font-size:13.8px; margin-bottom:0;">
+            Đây là bức tranh thời gian thực, hiển thị rõ ràng và <strong>thuộc quyền sở hữu duy nhất của Development Team</strong>. Chỉ <em>Development Team</em> mới được sửa nó trong Sprint (thêm việc mới phát sinh, cập nhật ước lượng còn lại, bỏ tác vụ thừa). Cả đội theo dõi phần việc còn lại ít nhất tại mỗi <strong>Daily Scrum</strong>.
+          </p>
+        </div>
+
+        <div class="paper-card tilt-r">
+          <div class="washi lavender"></div>
+          <span class="badge-stamp purple">5.3 • Artifact 3</span>
+          <h3 style="font-family:var(--font-hand); font-size:1.3rem; margin:4px 0 8px;">Increment</h3>
+          <p style="font-size:14px; margin-top:0;">
+            Tổng của tất cả các mục <em>Product Backlog</em> hoàn thành trong một Sprint <strong>cộng thêm</strong> giá trị các <em>increments</em> của mọi Sprint trước đó.
+          </p>
+          <p style="font-size:13.8px; margin-bottom:0;">
+            Khi kết thúc Sprint, <em>Increment</em> mới bắt buộc phải ở trạng thái <strong>"Done"</strong> — tức là dùng được (<em>usable condition</em>) và đáp ứng đúng <strong>Definition of "Done"</strong> của <em>Scrum Team</em> — bất kể PO có quyết định <em>release</em> hay không.
+          </p>
+        </div>
+      </div>
+
+      <!-- 5.4 Transparency & DoD -->
+      <div class="sticky-note" style="background:#fffef6; border:2px solid var(--border-dark);">
+        <div class="pushpin blue"></div>
+        <span class="badge-stamp dark">5.4 • Quality Shield</span>
+        <h3 style="font-family:var(--font-hand); font-size:1.32rem; margin:4px 0 8px;">Artifact Transparency &amp; Definition of "Done" (DoD)</h3>
+        <p style="font-size:14px; margin-top:0;">
+          Quyết định tối ưu giá trị và kiểm soát rủi ro phụ thuộc vào trạng thái nhận thức được của các artifacts. Nếu tính minh bạch không đầy đủ → <strong>quyết định sai lệch, giá trị suy giảm, rủi ro tăng lên</strong>. <em>Scrum Master</em> hợp tác với nhóm và tổ chức (thông qua học hỏi, thuyết phục và thay đổi) để gia tăng độ minh bạch.
+        </p>
+        <div class="grid-2" style="gap:10px; font-size:13.5px;">
+          <div style="background:var(--sky); border:1px solid #9ac3e8; border-radius:6px; padding:10px 12px;">
+            <strong>1. Tổ chức có chuẩn sẵn:</strong> Nếu "Done" thuộc quy ước, tiêu chuẩn hay hướng dẫn của tổ chức, <strong>tất cả các Scrum Teams phải tuân thủ ở mức tối thiểu.</strong>
+          </div>
+          <div style="background:var(--mint); border:1px solid #9dd4ba; border-radius:6px; padding:10px 12px;">
+            <strong>2. Tổ chức chưa có chuẩn:</strong> <strong>Development Team</strong> phải tự định nghĩa một <em>Definition of "Done"</em> phù hợp cho sản phẩm.
+          </div>
+          <div style="background:var(--lavender); border:1px solid #c5b4f0; border-radius:6px; padding:10px 12px;">
+            <strong>3. Nhiều Scrum Teams cùng sản phẩm:</strong> Các <em>Development Teams</em> phải <strong>cùng nhau định nghĩa</strong> một <em>Definition of "Done"</em> chung.
+          </div>
+          <div style="background:var(--butter); border:1px solid #e7d176; border-radius:6px; padding:10px 12px;">
+            <strong>4. Đội ngũ trưởng thành hơn:</strong> <em>Definition of "Done"</em> được kỳ vọng <strong>mở rộng</strong> thêm nhiều tiêu chí khắt khe hơn nhằm nâng cao chất lượng.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: 2016 -> 2017 CHANGES -->
+    <section id="sec-6">
+      <div class="section-header">
+        <span class="section-num">6</span>
+        <h2 class="section-title">Key Changes: 2016 → 2017 Scrum Guides</h2>
+        <span class="section-kicker">8 điểm tinh chỉnh chính</span>
+      </div>
+
+      <div class="section-toolbar">
+        <p style="margin:0; font-size:14.2px; color:var(--ink-muted);">Ấn bản November 2017 làm rõ độ chuẩn xác trên <strong>8 khu vực đáng chú ý</strong>. Đánh dấu những điểm bạn đã thuộc:</p>
+        <span class="progress-pill" id="diff-counter">0/8 thay đổi đã thuộc</span>
+      </div>
+
+      <div class="diff-grid" id="diff-grid">
+        <label class="diff-card" style="cursor:pointer;">
+          <input type="checkbox" class="diff-check" data-diff="1">
+          <div style="font-size:13.6px;">
+            <div><span class="diff-idx">#1</span><strong>Expanded Uses of Scrum</strong></div>
+            <div class="small-muted" style="color:var(--ink-muted); margin-top:3px;">Bổ sung rõ danh sách <strong>5 lĩnh vực ứng dụng</strong> (nghiên cứu, phát triển, phát hành liên tục, cloud/vận hành, duy trì/làm mới) và làm rõ từ "development" chỉ công việc phức tạp đa ngành, không chỉ phần mềm.</div>
+          </div>
+        </label>
+
+        <label class="diff-card" style="cursor:pointer;">
+          <input type="checkbox" class="diff-check" data-diff="2">
+          <div style="font-size:13.6px;">
+            <div><span class="diff-idx">#2</span><strong>Scrum Master Role Wording</strong></div>
+            <div class="small-muted" style="color:var(--ink-muted); margin-top:3px;">Làm rõ <em>Scrum Master</em> là <strong>servant-leader</strong> thúc đẩy/hỗ trợ Scrum và giúp người ngoài phân biệt tương tác hữu ích vs. không hữu ích.</div>
+          </div>
+        </label>
+
+        <label class="diff-card" style="cursor:pointer;">
+          <input type="checkbox" class="diff-check" data-diff="3">
+          <div style="font-size:13.6px;">
+            <div><span class="diff-idx">#3</span><strong>SM Serving the PO</strong></div>
+            <div class="small-muted" style="color:var(--ink-muted); margin-top:3px;">Bổ sung trách nhiệm đảm bảo mục tiêu, phạm vi và lĩnh vực sản phẩm được <strong>mọi người trong Scrum Team hiểu rõ nhất có thể</strong>.</div>
+          </div>
+        </label>
+
+        <label class="diff-card" style="cursor:pointer;">
+          <input type="checkbox" class="diff-check" data-diff="4">
+          <div style="font-size:13.6px;">
+            <div><span class="diff-idx">#4</span><strong>Daily Scrum Opening Paragraph</strong></div>
+            <div class="small-muted" style="color:var(--ink-muted); margin-top:3px;">Định khung lại <em>Daily Scrum</em> là buổi lập kế hoạch <strong>24 giờ kế tiếp</strong> để tối ưu hợp tác và hiệu suất bằng cách thanh tra công việc từ buổi trước &amp; dự báo phần việc sắp tới.</div>
+          </div>
+        </label>
+
+        <label class="diff-card" style="cursor:pointer;">
+          <input type="checkbox" class="diff-check" data-diff="5">
+          <div style="font-size:13.6px;">
+            <div><span class="diff-idx">#5</span><strong>Daily Scrum Goals Clarification</strong></div>
+            <div class="small-muted" style="color:var(--ink-muted); margin-top:3px;">Ghi rõ <em>Development Team</em> tự quyết cấu trúc họp; 3 câu hỏi chỉ là <strong>ví dụ tùy chọn</strong> xoay quanh tiến độ hướng tới <em>Sprint Goal</em>.</div>
+          </div>
+        </label>
+
+        <label class="diff-card" style="cursor:pointer;">
+          <input type="checkbox" class="diff-check" data-diff="6">
+          <div style="font-size:13.6px;">
+            <div><span class="diff-idx">#6</span><strong>Time-Boxes Clarification</strong></div>
+            <div class="small-muted" style="color:var(--ink-muted); margin-top:3px;">Bổ sung cụm từ <strong>"at most" ("tối đa")</strong> để nhấn mạnh các sự kiện không bắt buộc phải họp đủ toàn bộ thời lượng — đó chỉ là giới hạn trần.</div>
+          </div>
+        </label>
+
+        <label class="diff-card" style="cursor:pointer;">
+          <input type="checkbox" class="diff-check" data-diff="7">
+          <div style="font-size:13.6px;">
+            <div><span class="diff-idx">#7</span><strong>Sprint Backlog Update</strong></div>
+            <div class="small-muted" style="color:var(--ink-muted); margin-top:3px;">Bắt buộc bổ sung <strong>ít nhất 1 cải tiến quy trình ưu tiên cao</strong> rút ra từ kỳ <em>Sprint Retrospective</em> trước.</div>
+          </div>
+        </label>
+
+        <label class="diff-card" style="cursor:pointer;">
+          <input type="checkbox" class="diff-check" data-diff="8">
+          <div style="font-size:13.6px;">
+            <div><span class="diff-idx">#8</span><strong>Increment Clarification</strong></div>
+            <div class="small-muted" style="color:var(--ink-muted); margin-top:3px;">Nêu tường minh <em>Increment</em> là phần việc "Done" có thể thanh tra được (<em>inspectable</em>), hỗ trợ empiricism cuối mỗi Sprint và là một bước tiến tới tầm nhìn/mục tiêu.</div>
+          </div>
+        </label>
+      </div>
+    </section>
+
+    <!-- SECTION 7: PUTTING IT ALL TOGETHER (CAMPUSCARE) -->
+    <section id="sec-7">
+      <div class="section-header">
+        <span class="section-num">7</span>
+        <h2 class="section-title">Putting It All Together — CampusCare (2-Week Sprint)</h2>
+        <span class="section-kicker">Thực hành xuyên suốt</span>
+      </div>
+
+      <p style="margin-top:0;">Lần theo dự án giả định <strong>CampusCare</strong> đi trọn 1 <strong>Sprint 2 tuần</strong> theo đúng bộ quy tắc Scrum 2017:</p>
+
+      <div class="timeline">
+        <div class="timeline-step">
+          <div class="timeline-dot">1</div>
+          <strong style="font-family:var(--font-hand); font-size:1.12rem;">Foundation (Nền tảng)</strong>
+          <p style="margin:4px 0 0; font-size:14px;">Giám đốc phòng khám (<strong>Product Owner</strong>), <strong>5 sinh viên</strong> lập trình/kiểm thử (<strong>Development Team</strong> — không chức danh, không nhóm con) cùng một <strong>Scrum Master</strong> thực hành đủ <strong>5 Scrum Values</strong> và dựa trên <em>Transparency, Inspection, Adaptation</em>.</p>
+        </div>
+        <div class="timeline-step">
+          <div class="timeline-dot" style="background:var(--sky);">2</div>
+          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px;">
+            <strong style="font-family:var(--font-hand); font-size:1.12rem;">Sprint Planning</strong>
+            <span class="badge-stamp blue" style="margin:0;">Tối đa 4 giờ (Sprint 2 tuần)</span>
+          </div>
+          <p style="margin:6px 0 6px; font-size:14px;">Nhóm chọn 2 mục đầu bảng từ <em>Product Backlog</em> (<strong>QR check-in</strong> và <strong>2-hour cancellation</strong>) hướng tới một <em>Sprint Goal</em> rõ ràng:</p>
+          <blockquote style="margin:0 0 6px; padding:8px 12px; background:var(--sky); border-left:4px solid var(--sky-deep); border-radius:4px; font-size:13.8px; font-style:italic;">
+            “Allow students to check in and cancel appointments without calling the front desk.”
+            <span style="display:block; font-style:normal; color:var(--ink-muted); font-size:12.5px; margin-top:2px;">(Cho phép sinh viên check-in và hủy lịch hẹn mà không cần gọi lễ tân.)</span>
+          </blockquote>
+          <p style="margin:0; font-size:13.8px;">Nhóm bẻ nhỏ các tác vụ đầu thành đơn vị <strong>≤ 1 ngày</strong> và đưa 1 hạng mục cải tiến từ Retrospective trước (<strong>automate API lint checks</strong>) vào <em>Sprint Backlog</em>.</p>
+        </div>
+        <div class="timeline-step">
+          <div class="timeline-dot" style="background:var(--mint);">3</div>
+          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px;">
+            <strong style="font-family:var(--font-hand); font-size:1.12rem;">Daily Scrum &amp; Execution</strong>
+            <span class="badge-stamp green" style="margin:0;">15 phút / ngày • 9:00 sáng</span>
+          </div>
+          <p style="margin:4px 0 0; font-size:14px;">Mỗi sáng 9:00 AM, <em>Development Team</em> kiểm tra tiến độ hướng tới <em>Sprint Goal</em> và lập kế hoạch 24 giờ tới. <em>Scrum Master</em> gỡ các rào cản (ví dụ: luật tường lửa server bị phê duyệt chậm — <em>delayed server firewall rules</em>).</p>
+        </div>
+        <div class="timeline-step">
+          <div class="timeline-dot" style="background:var(--lavender);">4</div>
+          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px;">
+            <strong style="font-family:var(--font-hand); font-size:1.12rem;">Sprint Review</strong>
+            <span class="badge-stamp purple" style="margin:0;">Tối đa 2 giờ</span>
+          </div>
+          <p style="margin:4px 0 0; font-size:14px;">Nhóm demo phần <em>Increment</em> chạy được, đạt đúng chuẩn <strong>Definition of "Done"</strong> chung (<em>code reviewed, unit tested, deployed to staging</em>). <em>Stakeholders</em> phản hồi trực tiếp và PO điều chỉnh lại <em>Product Backlog</em>.</p>
+        </div>
+        <div class="timeline-step">
+          <div class="timeline-dot" style="background:var(--coral);">5</div>
+          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px;">
+            <strong style="font-family:var(--font-hand); font-size:1.12rem;">Sprint Retrospective</strong>
+            <span class="badge-stamp red" style="margin:0;">Tối đa 1.5 giờ</span>
+          </div>
+          <p style="margin:4px 0 0; font-size:14px;">Cả đội tự thanh tra Sprint 1 theo góc nhìn con người, quy trình, công cụ và chọn cải tiến ưu tiên hàng đầu cho Sprint 2 — <strong>bắt đầu ngay lập tức!</strong></p>
+        </div>
+      </div>
+
+      <div class="final-warning">
+        <div class="pushpin"></div>
+        <span class="badge-stamp red">Final Rule of the Scrum Guide</span>
+        <p style="margin:6px 0 0; font-size:15px; font-weight:600;">
+          Scrum miễn phí và bất biến (<em>free and immutable</em>): áp dụng chỉ <em>một phần</em> của Scrum là điều có thể làm được, nhưng <strong>kết quả thu được KHÔNG phải là Scrum</strong>. Scrum chỉ tồn tại trong tính toàn vẹn (<em>entirety</em>) của nó.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 8: INTERACTIVE LABS -->
+    <section id="sec-labs">
+      <div class="section-header">
+        <span class="section-num">Lab</span>
+        <h2 class="section-title">Sprint Time-Box, Team Size &amp; Capacity Lab</h2>
+        <span class="section-kicker">Tính toán tương tác theo quy tắc 2017</span>
+      </div>
+
+      <div class="lab-panel">
+        <div class="washi right sky"></div>
+        <p style="margin-top:0; font-size:13.8px; color:var(--ink-muted);">
+          Kéo các thanh trượt bên dưới để kiểm tra giới hạn <strong>time-box</strong> theo tỷ lệ từ mốc 1 tháng (4 tuần) của <em>Scrum Guide 2017</em>, ranh giới quy mô tối ưu <strong>3–9 người</strong> và trần <strong>≤ 10% capacity</strong> dành cho <em>Product Backlog Refinement</em>. <em>(Giả định 5 ngày làm việc/tuần; số giờ/ngày có thể tùy chỉnh.)</em>
+        </p>
+
+        <div class="controls-grid">
+          <div class="control-box">
+            <label for="calc-weeks">Độ dài Sprint (tuần) <span class="control-val" id="val-weeks">2 tuần</span></label>
+            <input type="range" id="calc-weeks" min="1" max="4" step="1" value="2">
+            <div class="small-muted" style="margin-top:6px;">Scrum Guide: tối đa 1 tháng (4 tuần).</div>
+          </div>
+          <div class="control-box">
+            <label for="calc-size">Số thành viên Dev Team <span class="control-val" id="val-size">5 người</span></label>
+            <input type="range" id="calc-size" min="1" max="12" step="1" value="5">
+            <div class="small-muted" style="margin-top:6px;">Không tính PO/SM nếu không code task.</div>
+          </div>
+          <div class="control-box">
+            <label for="calc-hours">Giờ làm việc / ngày <span class="control-val" id="val-hours">8 giờ</span></label>
+            <input type="range" id="calc-hours" min="4" max="10" step="1" value="8">
+            <div class="small-muted" style="margin-top:6px;">Giả định tính tổng capacity (× 5 ngày/tuần).</div>
+          </div>
+        </div>
+
+        <div class="metrics-grid">
+          <div class="metric-tile" style="background:var(--sky);">
+            <div class="m-label">Sprint Planning (Max)</div>
+            <div class="m-value" id="out-sp">4.0 giờ</div>
+            <div class="m-sub">Mốc 1 tháng: max 8 giờ</div>
+          </div>
+          <div class="metric-tile" style="background:var(--mint);">
+            <div class="m-label">Daily Scrum (Tổng Max)</div>
+            <div class="m-value" id="out-ds">2.5 giờ</div>
+            <div class="m-sub" id="out-ds-sub">15 phút × 10 ngày</div>
+          </div>
+          <div class="metric-tile" style="background:var(--lavender);">
+            <div class="m-label">Sprint Review (Max)</div>
+            <div class="m-value" id="out-sr">2.0 giờ</div>
+            <div class="m-sub">Mốc 1 tháng: max 4 giờ</div>
+          </div>
+          <div class="metric-tile" style="background:var(--coral);">
+            <div class="m-label">Retrospective (Max)</div>
+            <div class="m-value" id="out-ret">1.5 giờ</div>
+            <div class="m-sub">Mốc 1 tháng: max 3 giờ</div>
+          </div>
+        </div>
+
+        <div id="team-size-banner" class="status-banner ok">
+          Quy mô Development Team (5 người): Nằm trong vùng tối ưu 3–9 thành viên theo Scrum Guide 2017.
+        </div>
+
+        <div style="margin-top:16px; background:var(--paper-warm); border:1px solid var(--border-ink); border-radius:10px; padding:14px 16px;">
+          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; font-size:13.8px;">
+            <strong>Phân bổ thời gian mỗi thành viên / cả đội (<span id="out-days">10 ngày làm việc</span>)</strong>
+            <span>Tổng capacity đội: <strong id="out-total-cap">400 giờ</strong> | Trần Refinement (≤10%): <strong id="out-refine">40 giờ cả đội (8.0 giờ/người)</strong></span>
+          </div>
+          <div class="cap-bar-wrap" aria-label="Biểu đồ thanh phân bổ capacity">
+            <div class="cap-seg" id="bar-events" style="background:var(--sky-deep); width:12.5%;" title="Max Scrum Events"></div>
+            <div class="cap-seg" id="bar-refine" style="background:var(--butter-deep); width:10%;" title="Max Refinement 10%"></div>
+            <div class="cap-seg" id="bar-build" style="background:var(--mint-deep); width:77.5%;" title="Execution & Build"></div>
+          </div>
+          <div class="cap-legend">
+            <span><span class="cap-swatch" style="background:var(--sky-deep);"></span>Max 4 Events: <strong id="leg-events">10.0 giờ/người (12.5%)</strong></span>
+            <span><span class="cap-swatch" style="background:var(--butter-deep);"></span>Max Refinement (≤10%): <strong id="leg-refine">8.0 giờ/người (10.0%)</strong></span>
+            <span><span class="cap-swatch" style="background:var(--mint-deep);"></span>Xây dựng Increment còn lại: <strong id="leg-build">62.0 giờ/người (77.5%)</strong></span>
+          </div>
+          <div class="small-muted" style="margin-top:6px;">
+            Lưu ý: Bản 2017 bổ sung từ <strong>"at most" ("tối đa")</strong> — nếu sự kiện đạt mục đích sớm hơn, phần thời gian còn lại quay về cho công việc xây dựng sản phẩm.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 9: MINI SELF-CHECK QUIZ -->
+    <section id="sec-quiz">
+      <div class="section-header">
+        <span class="section-num">Q</span>
+        <h2 class="section-title">Mini Self-Check Quiz (5 câu bám sát mục tiêu)</h2>
+        <span class="section-kicker" id="quiz-score-pill">Điểm: 0 / 5</span>
+      </div>
+
+      <div id="quiz-container">
+        <div class="quiz-card" data-q="0" data-answer="2">
+          <p class="quiz-q">Câu 1. Đâu là 3 trụ cột (pillars) của Empirical Process Control trong Scrum?</p>
+          <div class="quiz-options">
+            <button class="quiz-opt" data-idx="0">A. Commitment, Focus, Respect</button>
+            <button class="quiz-opt" data-idx="1">B. Planning, Execution, Delivery</button>
+            <button class="quiz-opt" data-idx="2">C. Transparency, Inspection, Adaptation</button>
+            <button class="quiz-opt" data-idx="3">D. Self-organization, Cross-functionality, Velocity</button>
+          </div>
+          <div class="quiz-feedback" id="fb-0"></div>
+        </div>
+
+        <div class="quiz-card" data-q="1" data-answer="1">
+          <p class="quiz-q">Câu 2. Một nhóm có 1 PO, 1 SM (không làm task trong Sprint Backlog) và 9 lập trình viên/kiểm thử viên. Quy mô Development Team có tối ưu theo Scrum Guide 2017 không?</p>
+          <div class="quiz-options">
+            <button class="quiz-opt" data-idx="0">A. Không, tổng là 11 người nên vượt ngưỡng 9.</button>
+            <button class="quiz-opt" data-idx="1">B. Có, vì PO và SM không tính vào quy mô 3–9 của Development Team nếu không trực tiếp thực thi Sprint Backlog.</button>
+            <button class="quiz-opt" data-idx="2">C. Không, nhóm phải tách thành 2 sub-team: Backend và QA.</button>
+            <button class="quiz-opt" data-idx="3">D. Có, nhưng Scrum Master phải giữ chức danh trưởng nhóm kỹ thuật.</button>
+          </div>
+          <div class="quiz-feedback" id="fb-1"></div>
+        </div>
+
+        <div class="quiz-card" data-q="2" data-answer="3">
+          <p class="quiz-q">Câu 3. Ai là người DUY NHẤT có thẩm quyền hủy một Sprint (Sprint Cancellation) và trong trường hợp nào?</p>
+          <div class="quiz-options">
+            <button class="quiz-opt" data-idx="0">A. Scrum Master, khi nhóm làm trễ deadline.</button>
+            <button class="quiz-opt" data-idx="1">B. Development Team, khi gặp trở ngại server.</button>
+            <button class="quiz-opt" data-idx="2">C. Stakeholders, khi muốn chèn thêm tính năng mới gấp.</button>
+            <button class="quiz-opt" data-idx="3">D. Product Owner, khi Sprint Goal trở nên lỗi thời (obsolete).</button>
+          </div>
+          <div class="quiz-feedback" id="fb-2"></div>
+        </div>
+
+        <div class="quiz-card" data-q="3" data-answer="0">
+          <p class="quiz-q">Câu 4. Ai có quyền thay đổi Sprint Backlog trong suốt thời gian diễn ra Sprint?</p>
+          <div class="quiz-options">
+            <button class="quiz-opt" data-idx="0">A. Chỉ duy nhất Development Team.</button>
+            <button class="quiz-opt" data-idx="1">B. Product Owner và Scrum Master đồng ký duyệt.</button>
+            <button class="quiz-opt" data-idx="2">C. Bất kỳ stakeholder nào dự Sprint Review trước.</button>
+            <button class="quiz-opt" data-idx="3">D. Không ai được sửa Sprint Backlog sau khi đã họp Sprint Planning.</button>
+          </div>
+          <div class="quiz-feedback" id="fb-3"></div>
+        </div>
+
+        <div class="quiz-card" data-q="4" data-answer="2">
+          <p class="quiz-q">Câu 5. Điểm mới nào sau đây thuộc bản cập nhật Scrum Guide 2016 → 2017?</p>
+          <div class="quiz-options">
+            <button class="quiz-opt" data-idx="0">A. Bỏ hoàn toàn khái niệm Sprint Goal.</button>
+            <button class="quiz-opt" data-idx="1">B. Bắt buộc mọi nhóm phải dùng đúng 3 câu hỏi truyền thống trong Daily Scrum.</button>
+            <button class="quiz-opt" data-idx="2">C. Sprint Backlog phải gồm ít nhất 1 cải tiến quy trình ưu tiên cao từ Sprint Retrospective trước.</button>
+            <button class="quiz-opt" data-idx="3">D. Bắt buộc chạy đủ toàn bộ 8 giờ Sprint Planning cho Sprint 1 tháng.</button>
+          </div>
+          <div class="quiz-feedback" id="fb-4"></div>
+        </div>
+      </div>
+      <div style="text-align:right;">
+        <button class="btn-ghost" id="quiz-reset-btn" type="button">Làm lại Quiz</button>
+      </div>
+    </section>
+
+    <!-- SOURCES & SCOPE -->
+    <div class="sources-box">
+      <strong style="color:var(--ink); font-family:var(--font-hand); font-size:1.1rem;">Sources and Scope (Nguồn tài liệu &amp; Phạm vi)</strong>
+      <ul class="clean-list" style="margin-top:6px;">
+        <li><strong>Primary source:</strong> <code>02. Scrum-Guide-Vietnamese.pdf</code> (22 trang, bản dịch tiếng Việt v1.0.3 của <strong>Scrum Guide, November 2017</strong> bởi Ken Schwaber và Jeff Sutherland, CC BY-SA 4.0).</li>
+        <li><strong>Additional sources:</strong> Không có (không thực hiện tra cứu web bên ngoài).</li>
+        <li><strong>Limitations:</strong> Tài liệu này bám theo ấn bản <strong>November 2017</strong> trong tệp nguồn (lưu ý rằng các ấn bản mới hơn của Scrum Guide có tồn tại bên ngoài tài liệu này). Ví dụ ứng dụng di động <em>CampusCare</em> là kịch bản <em>hypothetical</em> (giả định) xuyên suốt từ Chapters 1–2.</li>
+      </ul>
+    </div>
+
+    <nav class="chapter-footer-nav" aria-label="Điều hướng chương">
+      <a class="nav-card" href="chapter_2_software_development_methodologies_scrapbook.html"><span class="label">← Chương trước</span><strong>Chapter 02: Các phương pháp phát triển phần mềm</strong></a>
+      <a class="nav-card right" href="chapter_4-project-scope-management-scrapbook.html"><span class="label">Chương tiếp theo →</span><strong>Chapter 04: Project Scope Management</strong></a>
+    </nav>
+  </main>
+
+  <button class="to-top" id="toTopBtn" type="button" title="Lên đầu trang" aria-label="Lên đầu trang">↑</button>
+
+  <footer class="footer-note">
+    IT-PM — Project Management for IT • Scrapbook Study Guide (Việt hóa giữ thuật ngữ chuyên ngành)
+  </footer>
+
+  <script>
+    (function () {
+      // 2. Diagram 1 interactive click info
+      const diagInfo = document.getElementById('diag1-info');
+      document.querySelectorAll('.svg-node').forEach(node => {
+        node.addEventListener('click', () => {
+          diagInfo.textContent = node.getAttribute('data-diag-info');
+          diagInfo.style.borderLeftColor = '#059669';
+          diagInfo.style.background = '#f0fdf4';
+        });
+      });
+
+      // 3. Checklists persistence (Learning Objectives & 2016->2017 Changes)
+      const STORAGE_PREFIX = 'scrum_ch3_2017_';
+      function bindChecklist(selector, counterId, total, suffix, toggleCardClass) {
+        const boxes = Array.from(document.querySelectorAll(selector));
+        const counter = document.getElementById(counterId);
+
+        function refresh() {
+          let checked = 0;
+          boxes.forEach(cb => {
+            if (cb.checked) checked++;
+            if (toggleCardClass) {
+              const card = cb.closest('.diff-card');
+              if (card) card.classList.toggle('mastered', cb.checked);
+            }
+          });
+          if (counter) counter.textContent = checked + '/' + total + ' ' + suffix;
+        }
+
+        boxes.forEach(cb => {
+          const key = STORAGE_PREFIX + (cb.dataset.obj ? 'obj_' + cb.dataset.obj : 'diff_' + cb.dataset.diff);
+          try {
+            if (localStorage.getItem(key) === '1') cb.checked = true;
+          } catch (e) {}
+          cb.addEventListener('change', () => {
+            try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+            refresh();
+          });
+        });
+        refresh();
+      }
+
+      bindChecklist('#objectives-list input[type="checkbox"]', 'obj-counter', 5, 'mục tiêu đã nắm', false);
+      bindChecklist('#diff-grid input[type="checkbox"]', 'diff-counter', 8, 'thay đổi đã thuộc', true);
+
+      // 4. Scrum Master Tabs + Show All Toggle
+      const tabBtns = Array.from(document.querySelectorAll('.tab-btn'));
+      const tabPanels = Array.from(document.querySelectorAll('.tab-panel'));
+      const smPanelsWrap = document.getElementById('sm-panels');
+      const smToggleAll = document.getElementById('sm-toggle-all');
+      let showAllSM = false;
+
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (showAllSM) {
+            showAllSM = false;
+            smPanelsWrap.classList.remove('sm-all-mode');
+            smToggleAll.textContent = 'Hiện cả 3 nhóm cùng lúc';
+          }
+          const target = btn.getAttribute('data-tab');
+          tabBtns.forEach(b => b.classList.toggle('active', b === btn));
+          tabPanels.forEach(p => p.classList.toggle('active', p.id === target));
+        });
+      });
+
+      smToggleAll.addEventListener('click', () => {
+        showAllSM = !showAllSM;
+        smPanelsWrap.classList.toggle('sm-all-mode', showAllSM);
+        smToggleAll.textContent = showAllSM ? 'Thu gọn về dạng tab' : 'Hiện cả 3 nhóm cùng lúc';
+      });
+
+      // 5. Skip-an-event breakage inspector
+      const skipMessages = {
+        sp: '<strong>Bỏ Sprint Planning → Mất định hướng &amp; Transparency đầu vào:</strong> Nhóm không có <em>Sprint Goal</em> chung hay <em>Sprint Backlog</em> được bẻ nhỏ ≤ 1 ngày, dẫn đến các luồng việc rời rạc và không có thước đo để <em>Inspection</em> suốt cả Sprint.',
+        ds: '<strong>Bỏ Daily Scrum → Phản ứng chậm &amp; lệch Sprint Goal:</strong> Nhóm không thanh tra tiến độ hay trở ngại mỗi 24 giờ, khiến sai lệch âm thầm tích tụ đến cuối Sprint mới vỡ lở — phá vỡ vòng lặp <em>Inspection &amp; Adaptation</em> hàng ngày.',
+        sr: '<strong>Bỏ Sprint Review → Mất Adaptation cho sản phẩm:</strong> <em>Stakeholders</em> không được thanh tra <em>Increment</em> thực tế, PO thiếu dữ liệu thị trường và phản hồi để cập nhật <em>Product Backlog</em> — đội có nguy cơ xây đúng kỹ thuật nhưng sai giá trị.',
+        ret: '<strong>Bỏ Sprint Retrospective → Dừng cải tiến quy trình:</strong> Con người, mối quan hệ, quy trình và công cụ không bao giờ được tự kiểm tra; nhóm không có ít nhất 1 mục cải tiến ưu tiên cao cho <em>Sprint Backlog</em> tiếp theo và chất lượng <em>Definition of "Done"</em> bị đóng băng.'
+      };
+      const skipExplain = document.getElementById('skip-explain');
+      const skipBtns = Array.from(document.querySelectorAll('.skip-btn'));
+      skipBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          skipBtns.forEach(b => b.classList.toggle('active', b === btn));
+          skipExplain.innerHTML = skipMessages[btn.dataset.skip] || '';
+        });
+      });
+
+      // 6. Interactive Sprint Time-Box & Capacity Calculator
+      const wInput = document.getElementById('calc-weeks');
+      const sInput = document.getElementById('calc-size');
+      const hInput = document.getElementById('calc-hours');
+
+      function updateCalc() {
+        const weeks = parseInt(wInput.value, 10);
+        const size = parseInt(sInput.value, 10);
+        const hoursPerDay = parseInt(hInput.value, 10);
+        const workDays = weeks * 5;
+
+        // Scrum Guide 2017 proportional time-boxes based on 1-month (4-week) baseline
+        const ratio = weeks / 4;
+        const spHours = 8 * ratio;
+        const srHours = 4 * ratio;
+        const retHours = 3 * ratio;
+        const dsTotalHours = (15 * workDays) / 60; // Always 15 min/day
+
+        const totalEventsPerPerson = spHours + dsTotalHours + srHours + retHours;
+        const capPerPerson = workDays * hoursPerDay;
+        const totalTeamCap = capPerPerson * size;
+        const refinePerPerson = capPerPerson * 0.10;
+        const refineTeam = totalTeamCap * 0.10;
+        const buildPerPerson = Math.max(0, capPerPerson - totalEventsPerPerson - refinePerPerson);
+
+        const pctEvents = Math.min(100, (totalEventsPerPerson / capPerPerson) * 100);
+        const pctRefine = Math.min(100 - pctEvents, 10);
+        const pctBuild = Math.max(0, 100 - pctEvents - pctRefine);
+
+        document.getElementById('val-weeks').textContent = weeks + ' tuần';
+        document.getElementById('val-size').textContent = size + ' người';
+        document.getElementById('val-hours').textContent = hoursPerDay + ' giờ';
+
+        document.getElementById('out-sp').textContent = spHours.toFixed(1) + ' giờ';
+        document.getElementById('out-ds').textContent = dsTotalHours.toFixed(2).replace(/\.00$/, '.0') + ' giờ';
+        document.getElementById('out-ds-sub').textContent = '15 phút × ' + workDays + ' ngày';
+        document.getElementById('out-sr').textContent = srHours.toFixed(1) + ' giờ';
+        document.getElementById('out-ret').textContent = retHours.toFixed(1) + ' giờ';
+
+        document.getElementById('out-days').textContent = workDays + ' ngày làm việc';
+        document.getElementById('out-total-cap').textContent = totalTeamCap.toLocaleString('vi-VN') + ' giờ';
+        document.getElementById('out-refine').textContent = refineTeam.toFixed(1) + ' giờ cả đội (' + refinePerPerson.toFixed(1) + ' giờ/người)';
+
+        document.getElementById('bar-events').style.width = pctEvents.toFixed(1) + '%';
+        document.getElementById('bar-refine').style.width = pctRefine.toFixed(1) + '%';
+        document.getElementById('bar-build').style.width = pctBuild.toFixed(1) + '%';
+
+        document.getElementById('leg-events').textContent = totalEventsPerPerson.toFixed(1) + ' giờ/người (' + pctEvents.toFixed(1) + '%)';
+        document.getElementById('leg-refine').textContent = refinePerPerson.toFixed(1) + ' giờ/người (10.0%)';
+        document.getElementById('leg-build').textContent = buildPerPerson.toFixed(1) + ' giờ/người (' + pctBuild.toFixed(1) + '%)';
+
+        const banner = document.getElementById('team-size-banner');
+        if (size < 3) {
+          banner.className = 'status-banner warn';
+          banner.textContent = 'Quy mô Development Team (' + size + ' người): Nhỏ hơn 3 → giảm tương tác, dễ hụt kỹ năng và giảm năng suất (Scrum Guide 2017 khuyến nghị 3–9 người).';
+        } else if (size > 9) {
+          banner.className = 'status-banner warn';
+          banner.textContent = 'Quy mô Development Team (' + size + ' người): Lớn hơn 9 → phát sinh quá nhiều điều phối và độ phức tạp khiến kiểm soát thực nghiệm (empiricism) khó hữu hiệu.';
+        } else {
+          banner.className = 'status-banner ok';
+          banner.textContent = 'Quy mô Development Team (' + size + ' người): Nằm trong vùng tối ưu 3–9 thành viên theo Scrum Guide 2017.';
+        }
+      }
+
+      [wInput, sInput, hInput].forEach(el => el.addEventListener('input', updateCalc));
+      updateCalc();
+
+      // 7. Mini Self-Check Quiz
+      const explanations = [
+        'Chính xác! Empirical Process Control đứng trên 3 trụ cột: Transparency, Inspection và Adaptation. (Commitment, Focus, Respect thuộc nhóm 5 Scrum Values.)',
+        'Chuẩn! PO và SM không được tính vào giới hạn 3–9 thành viên của Development Team trừ khi họ trực tiếp thực thi công việc từ Sprint Backlog.',
+        'Đúng! Chỉ duy nhất Product Owner có thẩm quyền hủy Sprint (dưới tác động từ stakeholders, Dev Team hoặc SM) khi Sprint Goal trở nên obsolete.',
+        'Tuyệt vời! Sprint Backlog thuộc sở hữu duy nhất của Development Team; chỉ chính họ mới được thay đổi nó trong suốt Sprint.',
+        'Chính xác! Scrum Guide 2017 yêu cầu Sprint Backlog bao gồm ít nhất 1 cải tiến quy trình ưu tiên cao từ Sprint Retrospective trước.'
+      ];
+      const wrongHint = [
+        'Chưa đúng — 3 trụ cột của empiricism là Transparency, Inspection và Adaptation (Mục 2.2).',
+        'Chưa đúng — PO và SM không tính vào quy mô 3–9 nếu không làm task từ Sprint Backlog; và Scrum không có sub-team hay chức danh (Mục 3.2).',
+        'Chưa đúng — Chỉ duy nhất Product Owner có quyền hủy Sprint khi Sprint Goal lỗi thời (Mục 4.1).',
+        'Chưa đúng — Sprint Backlog là bức tranh thời gian thực thuộc về riêng Development Team, chỉ họ mới có quyền cập nhật trong Sprint (Mục 5.2).',
+        'Chưa đúng — Điểm mới ở 2017 là bắt buộc đưa ít nhất 1 cải tiến ưu tiên cao từ Retrospective trước vào Sprint Backlog (Mục 6, thay đổi #7).'
+      ];
+
+      const quizCards = Array.from(document.querySelectorAll('.quiz-card'));
+      const scorePill = document.getElementById('quiz-score-pill');
+      const answeredMap = {};
+
+      function updateScore() {
+        const correctCount = Object.values(answeredMap).filter(Boolean).length;
+        scorePill.textContent = 'Điểm: ' + correctCount + ' / ' + quizCards.length;
+      }
+
+      quizCards.forEach((card, qi) => {
+        const ans = parseInt(card.dataset.answer, 10);
+        const opts = Array.from(card.querySelectorAll('.quiz-opt'));
+        const fb = document.getElementById('fb-' + qi);
+
+        opts.forEach(btn => {
+          btn.addEventListener('click', () => {
+            const pick = parseInt(btn.dataset.idx, 10);
+            opts.forEach(o => {
+              o.disabled = true;
+              const oi = parseInt(o.dataset.idx, 10);
+              if (oi === ans) o.classList.add('correct');
+              else if (oi === pick) o.classList.add('wrong');
+            });
+            const ok = pick === ans;
+            answeredMap[qi] = ok;
+            fb.textContent = ok ? explanations[qi] : wrongHint[qi];
+            fb.className = 'quiz-feedback show' + (ok ? '' : ' wrong-fb');
+            updateScore();
+          });
+        });
+      });
+
+      document.getElementById('quiz-reset-btn').addEventListener('click', () => {
+        Object.keys(answeredMap).forEach(k => delete answeredMap[k]);
+        quizCards.forEach((card, qi) => {
+          card.querySelectorAll('.quiz-opt').forEach(o => {
+            o.disabled = false;
+            o.classList.remove('correct', 'wrong');
+          });
+          const fb = document.getElementById('fb-' + qi);
+          fb.textContent = '';
+          fb.className = 'quiz-feedback';
+        });
+        updateScore();
+      });
+    })();
+  
+    (function () {
+      const ITPM_STORAGE_KEY = "scrapbook_itpm_9ch_progress_v1";
+      function loadProgress() {
+        try { return JSON.parse(localStorage.getItem(ITPM_STORAGE_KEY) || "{}"); }
+        catch { return {}; }
+      }
+      function saveProgress(obj) {
+        try { localStorage.setItem(ITPM_STORAGE_KEY, JSON.stringify(obj)); }
+        catch {}
+      }
+      function initItpmChrome() {
+        const chk = document.getElementById("chapterDoneChk");
+        const lbl = document.getElementById("doneToggleLabel");
+        const chId = document.body.dataset.chapterId;
+        if (chk && chId) {
+          const syncUI = (val) => {
+            chk.checked = val;
+            if (lbl) lbl.classList.toggle("checked", val);
+            const txt = document.getElementById("chapterDoneText");
+            if (txt) txt.textContent = val ? "Đã đọc xong" : "Đánh dấu đã đọc";
+          };
+          syncUI(Boolean(loadProgress()[chId]));
+          chk.addEventListener("change", (e) => {
+            const s = loadProgress();
+            s[chId] = e.target.checked;
+            saveProgress(s);
+            syncUI(e.target.checked);
+          });
+        }
+        const bar = document.getElementById("scrollProgressBar");
+        const topBtn = document.getElementById("toTopBtn");
+        const onScroll = () => {
+          const doc = document.documentElement;
+          const max = doc.scrollHeight - doc.clientHeight;
+          const pct = max > 0 ? (window.scrollY / max) * 100 : 0;
+          if (bar) bar.style.width = Math.min(100, Math.max(0, pct)) + "%";
+          if (topBtn) topBtn.classList.toggle("show", window.scrollY > 360);
+        };
+        window.addEventListener("scroll", onScroll, { passive: true });
+        onScroll();
+        if (topBtn) topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+        const ribbon = document.querySelector(".ribbon");
+        if (ribbon) {
+          const setH = () => document.documentElement.style.setProperty("--ribbon-h", ribbon.offsetHeight + "px");
+          setH();
+          window.addEventListener("resize", setH);
+        }
+        const pills = Array.from(document.querySelectorAll(".toc-pill"));
+        const sections = pills.map((p) => document.querySelector(p.getAttribute("href"))).filter(Boolean);
+        if ("IntersectionObserver" in window && sections.length) {
+          const io = new IntersectionObserver((entries) => {
+            const visible = entries.filter((e) => e.isIntersecting)
+              .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+            if (!visible.length) return;
+            const id = "#" + visible[0].target.id;
+            pills.forEach((p) => p.classList.toggle("active", p.getAttribute("href") === id));
+          }, { rootMargin: "-130px 0px -65% 0px", threshold: 0.01 });
+          sections.forEach((s) => io.observe(s));
+        }
+      }
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initItpmChrome);
+      else initItpmChrome();
+    })();
+
+  </script>
+</body>
+</html>
