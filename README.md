@@ -91,12 +91,12 @@ knowledge-notes/
 └── Statistic/                 # Thống kê — Statistics (8 chương)
     ├── Chapter1-kienthucnentang.html
     ├── Chapter2-Thongkemota.html
-    ├── Chapter3-xacsuatvaphanphoixacsuat.html
-    ├── Chapter4-Thongkesuydien.html
+    ├── chapter-3-probability-distributions-scrapbook.html
+    ├── chapter-4-inferential-statistics-scrapbook.html
     ├── Chapter5-cacphepkiemdinh.html
-    ├── Chapter6-Phantichtuongquan.html
-    ├── Chapter7-thongkenangcao.html
-    └── Chapter8-Thuvienvacongcu.html
+    ├── chapter-6-correlation-and-regression-scrapbook.html
+    ├── chapter-7-advanced-statistics-scrapbook.html
+    └── chapter-8-practical-tools-and-libraries-da-python-scrapbook.html
 ```
 
 Không có `index.html` riêng trong từng thư mục môn: mọi nút "Trang chủ" đều quay về `../index.html`.
@@ -169,12 +169,12 @@ Không có `index.html` riêng trong từng thư mục môn: mọi nút "Trang c
 |---|---|---|---|
 | 01 | [Kiến Thức Nền Tảng Về Thống Kê](Statistic/Chapter1-kienthucnentang.html) | Population vs. Sample, Parameter vs. Statistic, sampling methods, bias & error, variable types, 4 thang đo Stevens, research designs | Systematic Sampling, Standard Error, 2×2 Design Explorer |
 | 02 | [Thống Kê Mô Tả](Statistic/Chapter2-Thongkemota.html) | Central tendency, dispersion, position, distribution shape, outliers, cross-tabulation, visualization | Descriptive Stats & Outlier Calculator (1.5 × IQR) |
-| 03 | [Xác Suất & Phân Phối Xác Suất](Statistic/Chapter3-xacsuatvaphanphoixacsuat.html) | Probability basics, conditional probability & Bayes, random variables, PMF/PDF/CDF/PPF, expectation/variance/covariance, discrete & continuous distributions, LLN, CLT | Bayes Base-rate Calculator |
-| 04 | [Thống Kê Suy Diễn](Statistic/Chapter4-Thongkesuydien.html) | Point & interval estimation, confidence level & margin of error, sample size, hypothesis testing framework, Type I/II errors & power, effect size, one/two-tailed tests, assumptions | Cochran Sample Size + FPC + Dự phòng |
+| 03 | [Xác Suất & Phân Phối Xác Suất](Statistic/chapter-3-probability-distributions-scrapbook.html) | Probability basics, conditional probability & Bayes, random variables, PMF/PDF/CDF/PPF, expectation/variance/covariance, discrete & continuous distributions, LLN, CLT | — |
+| 04 | [Thống Kê Suy Diễn](Statistic/chapter-4-inferential-statistics-scrapbook.html) | Point & interval estimation, confidence level & margin of error, sample size, hypothesis testing framework, Type I/II errors & power, effect size, one/two-tailed tests, assumptions | — |
 | 05 | [Hệ Thống Các Phép Kiểm Định Giả Thuyết](Statistic/Chapter5-cacphepkiemdinh.html) | One-sample tests, independent & paired groups, ANOVA & non-parametric, categorical tests, proportions, A/B testing, cheat sheet | A/B Testing Sample Size (MDE) |
-| 06 | [Phân Tích Tương Quan & Hồi Quy](Statistic/Chapter6-Phantichtuongquan.html) | Covariance, correlation coefficients, partial correlation, correlation vs. causation, linear regression, OLS & assumptions, logistic regression, confusion matrix | Confusion Matrix Metrics |
-| 07 | [Thống Kê Nâng Cao cho NCKH & Phân Tích Chuyên Sâu](Statistic/Chapter7-thongkenangcao.html) | Cronbach's Alpha, EFA & CFA, PCA, time series, resampling, Bayesian statistics, causal inference (DiD) | Difference-in-Differences Calculator |
-| 08 | [Công Cụ & Thư Viện Thực Hành (DA with Python)](Statistic/Chapter8-Thuvienvacongcu.html) | NumPy, Pandas, SciPy, Statsmodels, Pingouin, Matplotlib & Seaborn, Scikit-learn, bảng chọn nhanh thư viện | Library Filter & Search |
+| 06 | [Phân Tích Tương Quan & Hồi Quy](Statistic/chapter-6-correlation-and-regression-scrapbook.html) | Covariance, correlation coefficients, partial correlation, correlation vs. causation, linear regression, OLS & assumptions, logistic regression, confusion matrix | — |
+| 07 | [Thống Kê Nâng Cao Cho NCKH & Phân Tích Chuyên Sâu](Statistic/chapter-7-advanced-statistics-scrapbook.html) | Cronbach's Alpha, EFA & CFA, PCA, time series, resampling, Bayesian statistics, causal inference (DiD) | Bộ lọc nhanh phương pháp |
+| 08 | [Công Cụ & Thư Viện Thực Hành Phân Tích Dữ Liệu với Python](Statistic/chapter-8-practical-tools-and-libraries-da-python-scrapbook.html) | NumPy & Pandas, Matplotlib & Seaborn, SciPy & Pingouin, Statsmodels vs. Scikit-learn, bảng chọn nhanh thư viện | Bộ lọc & tìm kiếm thư viện |
 
 ---
 
@@ -189,7 +189,7 @@ Mỗi lab là một khối HTML + CSS + JavaScript thuần, không gọi API, kh
 | DA-with-Python | `.lab-card` + `.lab-title` | `🧪 Interactive Lab N` | `.loc` vs `.iloc` Explorer, One-Way ANOVA |
 | Research-method | `.lab-card` + `.lab-badge` / `.lab-title` | `Interactive Lab`, `Mini-Lab`, `Self-Audit`… | APA Citation Builder, PRISMA Funnel, Scale Sandbox |
 | IT-PM | `.lab-card`, `.lab-panel`, `.lab` | `🧪 Interactive Lab…` | Triple Constraint Simulator, NPV/COCOMO/EVM, SemVer Builder |
-| Statistics | `.lab-card` | `Interactive Lab` / `Interactive Explorer` | Systematic Sampling, Standard Error, Bayes Calculator |
+| Statistics | `.lab-card` (ch1, ch2, ch5), bảng lọc nhanh (ch7, ch8) | `Interactive Lab` / `Interactive Explorer` | Systematic Sampling, Standard Error, A/B Testing, Method & Library Filter |
 
 Ngoài ra DA-with-Python còn dùng `.quiz-box` với các nút `.quiz-opt`; đáp án đúng/sai và giải thích được xử lý bởi hàm `answerQuiz()` trong từng trang. Một số checklist trong Research-method tự lưu trạng thái riêng qua key `rmd3001_chk_<data-store-key>`.
 

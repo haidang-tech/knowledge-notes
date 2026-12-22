@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 07: Thống Kê Nâng Cao Cho NCKH &amp; Phân Tích Chuyên Sâu — Statistics Study Scrapbook</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Fira+Code:wght@400;500&family=Patrick+Hand&display=swap" rel="stylesheet" />
+  <style>
+
+:root {
+    --bg-paper: #fbf8f1;
+    --dot-color: #dfd8c8;
+    --ink: #2b2b2b;
+    --ink-soft: #524e47;
+    --card-bg: #fffdf8;
+    --mint: #d8f3dc;
+    --mint-border: #74c69d;
+    --butter: #fff3b0;
+    --butter-border: #e9c46a;
+    --coral: #ffddd2;
+    --coral-border: #e29578;
+    --sky: #d6ecfa;
+    --sky-border: #72b4e0;
+    --lavender: #e9e0f5;
+    --lavender-border: #a68fd6;
+    --shadow: 0 6px 18px rgba(43, 43, 43, 0.08);
+    --shadow-hover: 0 12px 26px rgba(43, 43, 43, 0.13);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bg-paper);
+    background-image: radial-gradient(var(--dot-color) 1.25px, transparent 1.25px);
+    background-size: 24px 24px;
+    color: var(--ink);
+    line-height: 1.65;
+    padding-bottom: 80px;
+}
+
+h1, h2, h3, .handwritten {
+    font-family: 'Patrick Hand', cursive;
+    letter-spacing: 0.3px;
+}
+
+/* Sticky TOC Ribbon */
+.toc-ribbon {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(251, 248, 241, 0.94);
+    backdrop-filter: blur(8px);
+    border-bottom: 2px dashed #c8beaa;
+    padding: 10px 16px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+}
+
+.toc-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+    justify-content: center;
+}
+
+.toc-chip {
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--ink);
+    background: #fff;
+    border: 1.5px solid #d5ccb8;
+    border-radius: 999px;
+    padding: 4px 11px;
+    transition: all 0.2s ease;
+}
+
+.toc-chip:hover {
+    background: var(--butter);
+    border-color: var(--butter-border);
+    transform: translateY(-2px);
+}
+
+/* Container */
+.container {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 32px 20px 0;
+}
+
+/* Hero Header */
+.hero {
+    position: relative;
+    background: var(--card-bg);
+    border: 2px solid #e0d8c5;
+    border-radius: 12px;
+    padding: 40px 32px 34px;
+    margin-bottom: 36px;
+    box-shadow: var(--shadow);
+    text-align: center;
+    transform: rotate(-0.5deg);
+    transition: transform 0.3s ease;
+}
+
+.hero:hover {
+    transform: rotate(0deg);
+}
+
+.washi-tape {
+    position: absolute;
+    height: 28px;
+    width: 115px;
+    opacity: 0.85;
+    z-index: 2;
+    border-left: 2px dashed rgba(255,255,255,0.6);
+    border-right: 2px dashed rgba(255,255,255,0.6);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+}
+
+.tape-top-left {
+    top: -13px;
+    left: 28px;
+    background: rgba(255, 221, 210, 0.88);
+    transform: rotate(-6deg);
+}
+
+.tape-top-right {
+    top: -12px;
+    right: 28px;
+    background: rgba(214, 236, 250, 0.88);
+    transform: rotate(5deg);
+}
+
+.tape-center {
+    top: -14px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-1.5deg);
+    background: rgba(255, 243, 176, 0.9);
+    width: 140px;
+}
+
+.badge {
+    display: inline-block;
+    background: var(--lavender);
+    border: 1.5px solid var(--lavender-border);
+    color: #3d2c63;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+}
+
+.hero h1 {
+    font-size: clamp(1.95rem, 4.1vw, 2.85rem);
+    color: var(--ink);
+    line-height: 1.18;
+    margin-bottom: 14px;
+}
+
+.hero p {
+    max-width: 820px;
+    margin: 0 auto;
+    font-size: 1.02rem;
+    color: var(--ink-soft);
+}
+
+/* Section Cards */
+.section-card {
+    position: relative;
+    background: var(--card-bg);
+    border: 1.5px solid #dfd6c3;
+    border-radius: 14px;
+    padding: 32px 28px;
+    margin-bottom: 36px;
+    box-shadow: var(--shadow);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.section-card:hover {
+    box-shadow: var(--shadow-hover);
+    transform: rotate(0deg);
+}
+
+.tilt-l { transform: rotate(-0.35deg); }
+.tilt-r { transform: rotate(0.35deg); }
+
+.section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+    padding-bottom: 10px;
+    border-bottom: 2px dashed #e2dac9;
+    flex-wrap: wrap;
+}
+
+.sec-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    font-family: 'Patrick Hand', cursive;
+    font-size: 1.5rem;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+.bg-mint { background: var(--mint); border: 2px solid var(--mint-border); }
+.bg-butter { background: var(--butter); border: 2px solid var(--butter-border); }
+.bg-coral { background: var(--coral); border: 2px solid var(--coral-border); }
+.bg-sky { background: var(--sky); border: 2px solid var(--sky-border); }
+.bg-lavender { background: var(--lavender); border: 2px solid var(--lavender-border); }
+
+.section-header h2 {
+    font-size: 1.85rem;
+    line-height: 1.2;
+}
+
+.sub-title {
+    font-family: 'Patrick Hand', cursive;
+    font-size: 1.45rem;
+    margin: 22px 0 8px;
+    color: #2b2b2b;
+    border-left: 4px solid var(--sky-border);
+    padding-left: 10px;
+}
+
+/* Formula Box */
+.formula-box {
+    background: #f7f3ea;
+    border: 2px dashed #cbbba0;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 16px 0;
+    text-align: center;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.96rem;
+    color: #2b2b2b;
+    overflow-x: auto;
+}
+
+.formula-box strong {
+    color: #8c2d19;
+}
+
+/* Sticky Notes */
+.sticky-note {
+    position: relative;
+    padding: 16px 20px;
+    border-radius: 6px;
+    margin: 18px 0;
+    box-shadow: 3px 4px 10px rgba(0,0,0,0.06);
+    font-size: 0.94rem;
+}
+
+.sticky-yellow { background: #fff8c4; border-left: 5px solid var(--butter-border); }
+.sticky-mint { background: #e6f7ea; border-left: 5px solid var(--mint-border); }
+.sticky-coral { background: #ffe8e0; border-left: 5px solid var(--coral-border); }
+.sticky-sky { background: #e4f2fc; border-left: 5px solid var(--sky-border); }
+.sticky-lavender { background: #f2ecfa; border-left: 5px solid var(--lavender-border); }
+
+.sticky-title {
+    font-family: 'Patrick Hand', cursive;
+    font-size: 1.28rem;
+    font-weight: 700;
+    display: block;
+    margin-bottom: 4px;
+    color: var(--ink);
+}
+
+/* Grid Cards */
+.mini-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+    margin: 16px 0;
+}
+
+.mini-card {
+    background: #fffdf9;
+    border: 1.5px solid #dfd6c3;
+    border-radius: 10px;
+    padding: 14px 16px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.04);
+}
+
+.mini-card h4 {
+    font-family: 'Patrick Hand', cursive;
+    font-size: 1.22rem;
+    margin-bottom: 4px;
+    color: #1f2937;
+}
+
+/* Flowchart Map */
+.flow-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+    gap: 12px;
+    margin: 18px 0;
+}
+
+.flow-box {
+    border-radius: 10px;
+    padding: 14px;
+    font-size: 0.88rem;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.05);
+    text-align: center;
+}
+
+.flow-box strong {
+    display: block;
+    font-size: 0.94rem;
+    margin-bottom: 4px;
+}
+
+/* Tables */
+.table-wrap {
+    overflow-x: auto;
+    margin: 16px 0;
+    border-radius: 10px;
+    border: 1.5px solid #d9d0bd;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fffdf9;
+    font-size: 0.9rem;
+}
+
+th {
+    background: #f2ead8;
+    color: var(--ink);
+    font-weight: 700;
+    text-align: left;
+    padding: 11px 12px;
+    border-bottom: 2px solid #d5c9b0;
+}
+
+td {
+    padding: 10px 12px;
+    border-bottom: 1px dashed #e2dac9;
+    vertical-align: top;
+}
+
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: #fcf8ee; }
+
+/* Steps */
+ol.step-list {
+    margin-left: 20px;
+    margin-top: 10px;
+}
+
+ol.step-list li {
+    margin-bottom: 9px;
+}
+
+ul.clean-list {
+    margin-left: 20px;
+    margin-top: 8px;
+}
+
+ul.clean-list li {
+    margin-bottom: 7px;
+}
+
+code.inline {
+    font-family: 'Fira Code', monospace;
+    font-size: 0.85rem;
+    background: #f2ece0;
+    color: #8c2d19;
+    padding: 1px 6px;
+    border-radius: 4px;
+}
+
+/* Interactive Method Finder */
+.finder-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+    align-items: center;
+}
+
+.finder-input {
+    flex: 1;
+    min-width: 220px;
+    padding: 9px 14px;
+    border: 2px solid #d5ccb8;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 0.93rem;
+    background: #fff;
+    outline: none;
+}
+
+.finder-input:focus { border-color: var(--mint-border); }
+
+.filter-tag {
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 5px 11px;
+    border-radius: 999px;
+    border: 1.5px solid #d5ccb8;
+    background: #fff;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.filter-tag.active, .filter-tag:hover {
+    background: var(--mint);
+    border-color: var(--mint-border);
+}
+
+.pill-badge {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 0.81rem;
+    font-weight: 700;
+    background: var(--sky);
+    border: 1px solid var(--sky-border);
+    color: #1d4e78;
+}
+
+.footer-note {
+    text-align: center;
+    font-family: 'Patrick Hand', cursive;
+    font-size: 1.25rem;
+    color: var(--ink-soft);
+    margin-top: 40px;
+}
+
+@media (max-width: 640px) {
+    .section-card { padding: 22px 18px; }
+    .hero { padding: 30px 18px; }
+    .toc-chip { font-size: 0.74rem; padding: 4px 8px; }
+}
+
+/* ===== Unified chapter chrome (Statistics) ===== */
+.ribbon {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(251, 248, 241, 0.95);
+  backdrop-filter: blur(8px);
+  border-bottom: 1.5px dashed #d5cab8;
+  padding: 0.5rem 1rem;
+}
+.ribbon-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+.ribbon-left { display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap; }
+.back-home {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1rem;
+  text-decoration: none;
+  color: var(--ink, #2b2b2b);
+  background: var(--butter, #fff3b0);
+  border: 1px solid #e2cc6f;
+  padding: 0.18rem 0.7rem;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.back-home:hover { transform: translateY(-1px); box-shadow: 0 3px 6px rgba(0, 0, 0, 0.08); }
+.ribbon-brand {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.15rem;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--ink, #2b2b2b);
+}
+.ribbon-brand .dot-badge {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent-dot, #3f9c6d);
+  display: inline-block;
+  box-shadow: inset -1.5px -1.5px 0 rgba(0, 0, 0, 0.18);
+}
+.ribbon-right { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+.nav-mini {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 0.95rem;
+  text-decoration: none;
+  color: var(--ink-soft, #5a554c);
+  background: var(--card-bg, #fffdf9);
+  border: 1px solid #ddd5c4;
+  padding: 0.16rem 0.6rem;
+  border-radius: 999px;
+  transition: all 0.18s ease;
+  white-space: nowrap;
+}
+.nav-mini:hover { color: var(--ink, #2b2b2b); border-color: var(--ink, #2b2b2b); }
+.done-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink-soft, #5a554c);
+  cursor: pointer;
+  background: var(--card-bg, #fffdf9);
+  border: 1px solid #ddd5c4;
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  user-select: none;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.done-toggle.checked {
+  background: var(--ch-color, #d8f3dc);
+  border-color: var(--ch-color-dark, #1f6b4a);
+  color: var(--ch-color-dark, #1f6b4a);
+}
+.done-toggle input { accent-color: var(--accent-dot, #3f9c6d); cursor: pointer; }
+.scroll-progress-wrap {
+  position: absolute;
+  left: 0;
+  bottom: -1.5px;
+  width: 100%;
+  height: 3px;
+  background: transparent;
+  pointer-events: none;
+}
+.scroll-progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #7ec8a0, #5b9bd5, #d9825c);
+  transition: width 0.08s linear;
+}
+
+.toc-bar {
+  position: sticky;
+  top: var(--ribbon-h, 52px);
+  z-index: 90;
+  background: rgba(255, 253, 249, 0.92);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid rgba(221, 213, 196, 0.75);
+}
+.toc-bar .toc-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0.42rem 1.2rem;
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  gap: 0.38rem;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  white-space: nowrap;
+}
+.toc-pill {
+  flex-shrink: 0;
+  text-decoration: none;
+  font-family: "Be Vietnam Pro", system-ui, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-soft, #5a554c);
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  transition: all 0.18s;
+  white-space: nowrap;
+}
+.toc-pill:hover { color: var(--ink, #2b2b2b); background: #f4efe6; }
+.toc-pill.active {
+  color: var(--ink, #2b2b2b);
+  background: var(--ch-color, #fef0b3);
+  border-color: rgba(43, 43, 43, 0.16);
+}
+
+section[id], header[id] { scroll-margin-top: 120px; }
+
+/* Bottom chapter nav (2 colored cards) */
+.chapter-footer-nav {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-top: 2.2rem;
+  padding-top: 1.4rem;
+  border-top: 1.5px dashed #ddd5c4;
+}
+.nav-card {
+  text-decoration: none;
+  color: var(--ink, #2b2b2b);
+  background: var(--butter, #fff3b0);
+  border: 1.5px solid #e2cc6f;
+  border-radius: 8px;
+  padding: 0.85rem 1.1rem;
+  box-shadow: 0 4px 12px rgba(43, 39, 32, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+.nav-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 22px rgba(43, 39, 32, 0.13);
+  border-color: rgba(43, 43, 43, 0.35);
+}
+.nav-card.right {
+  text-align: right;
+  background: var(--ch-color, #d8f3dc);
+  border-color: rgba(43, 43, 43, 0.18);
+  color: var(--ch-color-dark, #1f6b4a);
+}
+.nav-card .label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--ink-soft, #5a554c);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.nav-card strong {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.2rem;
+  font-weight: 400;
+  margin-top: 0.1rem;
+}
+
+footer.footer-note {
+  text-align: center;
+  padding: 1.4rem 1rem 2rem;
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.02rem;
+  color: var(--ink-soft, #5a554c);
+  border-top: 1.5px dashed #ddd5c4;
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+.to-top {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1.5px solid #c7ba9f;
+  background: var(--butter, #fff3b0);
+  color: var(--ink, #2b2b2b);
+  font-size: 1.15rem;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(43, 39, 32, 0.08);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+  z-index: 95;
+}
+.to-top.show { opacity: 1; pointer-events: auto; }
+.to-top:hover { transform: translateY(-3px); }
+
+@media (max-width: 640px) {
+  .chapter-footer-nav { grid-template-columns: 1fr; }
+  .nav-card.right { text-align: left; }
+  .ribbon { padding: 0.45rem 0.7rem; }
+  .toc-bar .toc-inner { padding: 0.4rem 0.7rem; }
+}
+
+@media print {
+  .ribbon, .toc-bar, .to-top, .chapter-footer-nav { display: none !important; }
+}
+
+/* Statistics chapter accent override */
+:root {
+  --ch-color: #fde2e4;
+  --ch-color-dark: #8a2f45;
+  --ch-tape: #fef0b3;
+  --accent-dot: #d95d7a;
+}
+
+  </style>
+</head>
+<body data-chapter-id="ch7">
+
+    <nav class="ribbon" aria-label="Điều hướng chương học">
+        <div class="ribbon-inner">
+            <div class="ribbon-left">
+                <a class="back-home" href="../index.html">← Mục lục</a>
+                <div class="ribbon-brand">
+                    <span class="dot-badge" aria-hidden="true"></span>
+                    <span>Chapter 07 • Thống Kê Nâng Cao Cho NCKH &amp; Phân Tích Chuyên Sâu</span>
+                </div>
+            </div>
+            <div class="ribbon-right">
+                <a class="nav-mini" href="chapter-6-correlation-and-regression-scrapbook.html">← Ch 06</a>
+                <a class="nav-mini" href="chapter-8-practical-tools-and-libraries-da-python-scrapbook.html">Ch 08 →</a>
+                <label class="done-toggle" id="doneToggleLabel">
+                    <input type="checkbox" id="chapterDoneChk" />
+                    <span id="chapterDoneText">Đánh dấu đã đọc</span>
+                </label>
+            </div>
+        </div>
+        <div class="scroll-progress-wrap"><div class="scroll-progress-bar" id="scrollProgressBar"></div></div>
+    </nav>
+
+    <nav class="toc-bar" aria-label="Mục lục nhanh chương">
+        <div class="toc-inner">
+            <a class="toc-pill" href="#overview">Tổng quan</a>
+            <a class="toc-pill" href="#sec1">1. Bức tranh toàn cảnh</a>
+            <a class="toc-pill" href="#sec2">2. Alpha, EFA & CFA</a>
+            <a class="toc-pill" href="#sec3">3. PCA vs. EFA</a>
+            <a class="toc-pill" href="#sec4">4. Chuỗi thời gian</a>
+            <a class="toc-pill" href="#sec5">5. Resampling</a>
+            <a class="toc-pill" href="#sec6">6. Bayesian</a>
+            <a class="toc-pill" href="#sec7">7. Nhân quả (DiD & PSM)</a>
+            <a class="toc-pill" href="#sec8">8. Tổng hợp</a>
+        </div>
+    </nav>
+
+    <main class="container" id="top">
+
+        <!-- HERO -->
+        <header class="hero" id="overview">
+            <div class="washi-tape tape-top-left"></div>
+            <div class="washi-tape tape-top-right"></div>
+            <span class="badge">Scrapbook Study Guide • Chapter 7</span>
+            <h1>Thống Kê Nâng Cao cho Nghiên Cứu Khoa Học & Phân Tích Chuyên Sâu</h1>
+            <p>Vượt ra khỏi các kiểm định giả thuyết cơ bản để đo lường khái niệm trừu tượng, nén dữ liệu đa chiều, dự báo chuỗi thời gian, thoát khỏi giả định phân phối cứng nhắc và suy luận nhân quả khi không thể chạy A/B test.</p>
+        </header>
+
+        <!-- OVERVIEW STICKY -->
+        <div class="sticky-note sticky-lavender" style="margin-bottom:32px;">
+            <span class="sticky-title">Tổng quan chương học (Chapter Overview)</span>
+            <ul class="clean-list">
+                <li><strong>Câu hỏi trọng tâm:</strong> Làm thế nào để đo lường các khái niệm trừu tượng, giảm chiều dữ liệu, dự báo theo thời gian, tránh giả định phân phối mỏng manh và suy luận nhân quả (<em>causal inference</em>) mà không cần thử nghiệm ngẫu nhiên A/B?</li>
+                <li><strong>Kiến thức nền cần có:</strong> Thống kê mô tả và suy diễn cơ bản (variance, correlation, p-values, confidence intervals, linear & logistic regression).</li>
+                <li><strong>Sau chương này bạn có thể:</strong> Đánh giá độ tin cậy và cấu trúc tiềm ẩn của thang đo bằng <strong>Cronbach's Alpha, EFA, CFA</strong>; nén biến tương quan với <strong>PCA</strong>; phân rã chuỗi thời gian, kiểm định dừng <strong>ADF</strong> & chọn tham số <strong>ARIMA</strong>; áp dụng <strong>Bootstrapping, Permutation Tests, k-fold CV</strong>; phân biệt <strong>Frequentist vs. Bayesian</strong> & đọc <strong>Bayes Factor (BF₁₀)</strong>; và cô lập tác động nhân quả bằng <strong>DiD & PSM</strong>.</li>
+            </ul>
+        </div>
+
+        <!-- SECTION 1 -->
+        <section id="sec1" class="section-card tilt-l">
+            <div class="washi-tape tape-center"></div>
+            <div class="section-header">
+                <span class="sec-num bg-mint">1</span>
+                <h2>Bức tranh toàn cảnh (The Big Picture)</h2>
+            </div>
+            <p>Thống kê nhập môn giả định 4 điều kiện lý tưởng: biến quan sát trực tiếp, các dòng độc lập, phân phối chuẩn và thí nghiệm ngẫu nhiên. Nghiên cứu khoa học và phân tích doanh nghiệp thực tế thường phá vỡ cả bốn. Xuyên suốt chương, ta dùng chung một <strong>ví dụ giả định</strong>: nền tảng ngân hàng số đánh giá tính năng <strong>Personal Financial Coach</strong>.</p>
+
+            <div class="flow-grid">
+                <div class="flow-box bg-mint">
+                    <strong>Khái niệm khảo sát trừu tượng</strong>
+                    Độ tin cậy: Cronbach's Alpha<br>→ Cấu trúc tiềm ẩn: EFA & CFA
+                </div>
+                <div class="flow-box bg-sky">
+                    <strong>Quá nhiều cột tương quan</strong>
+                    Giảm chiều dữ liệu:<br><strong>PCA</strong>
+                </div>
+                <div class="flow-box bg-butter">
+                    <strong>Dữ liệu phụ thuộc theo thời gian</strong>
+                    Chuỗi thời gian:<br>Decomposition, ADF, ARIMA
+                </div>
+                <div class="flow-box bg-coral">
+                    <strong>Dữ liệu lệch / Mẫu nhỏ</strong>
+                    Tái lấy mẫu (Resampling):<br>Bootstrap, Permutation, CV
+                </div>
+                <div class="flow-box bg-lavender">
+                    <strong>Cập nhật niềm tin & Không A/B test</strong>
+                    Bayesian (BF₁₀) &<br>Nhân quả: DiD & PSM
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2 -->
+        <section id="sec2" class="section-card tilt-r">
+            <div class="section-header">
+                <span class="sec-num bg-sky">2</span>
+                <h2>Đo lường khái niệm trừu tượng: Độ tin cậy & Phân tích nhân tố</h2>
+            </div>
+
+            <h3 class="sub-title">2.1. Cronbach's Alpha: Kiểm tra nhất quán nội tại (Internal Consistency)</h3>
+            <p>Dùng cho thang đo <strong>Likert</strong> đo các khái niệm trừu tượng như <em>Customer Satisfaction</em> hay <em>Brand Loyalty</em>. Cronbach's Alpha (α) so sánh tổng phương sai từng câu hỏi (biến quan sát) với phương sai của tổng điểm thang đo:</p>
+            <div class="formula-box">
+                <strong>α = [ k / (k − 1) ] × ( 1 − Σ σ²_Yi / σ²_X )</strong>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr><th>Chỉ số (Metric)</th><th>Ngưỡng chuẩn (Hair et al.; Nunnally & Bernstein)</th><th>Ý nghĩa & Hành động</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Overall Cronbach's Alpha</strong></td>
+                            <td>≥ 0.70 <em>(khám phá có thể chấp nhận ≥ 0.60)</em></td>
+                            <td>&lt; 0.60: Không chấp nhận.<br>0.70 – 0.80: Tốt • 0.80 – 0.90: Rất tốt.<br><strong>&gt; 0.95:</strong> Cảnh báo trùng lặp câu hỏi (<em>item redundancy</em>).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Corrected Item-Total Correlation</strong></td>
+                            <td>≥ 0.30</td>
+                            <td>Nếu biến nào <strong>&lt; 0.30</strong> → <strong>loại bỏ</strong> vì không đóng góp vào khái niệm chung.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Cronbach's Alpha if Item Deleted</strong></td>
+                            <td>Thấp hơn Alpha tổng</td>
+                            <td>Chỉ loại biến khi <em>Item-Total &lt; 0.30</em> <strong>và</strong> việc loại bỏ làm Alpha tổng tăng rõ rệt.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="sticky-note sticky-coral">
+                <span class="sticky-title">Alpha không chứng minh tính đơn hướng (Unidimensionality)</span>
+                Cronbach's Alpha nhạy cảm với số lượng câu hỏi <em>k</em>: thêm câu hỏi sẽ tự động đẩy α lên dù chúng đo hai khái niệm khác nhau. Vì vậy, sau Alpha bắt buộc phải chạy <strong>EFA</strong> hoặc <strong>CFA</strong>.
+            </div>
+
+            <h3 class="sub-title">2.2. EFA (Exploratory Factor Analysis): Khám phá nhân tố tiềm ẩn</h3>
+            <p>Dùng khi bạn <strong>chưa biết</strong> có bao nhiêu <strong>nhân tố tiềm ẩn (latent factors)</strong> ẩn sau các biến quan sát. Các ngưỡng chẩn đoán cần kiểm tra:</p>
+            <div class="mini-grid">
+                <div class="mini-card"><h4>KMO & Bartlett</h4><p><strong>0.50 ≤ KMO ≤ 1.00</strong> (lý tưởng ≥ 0.80).<br>Bartlett's Test: <strong>p &lt; 0.05</strong>.</p></div>
+                <div class="mini-card"><h4>Eigenvalue & Phương sai</h4><p>Giữ nhân tố có <strong>Eigenvalue ≥ 1.0</strong>.<br>Total Variance Explained <strong>≥ 50%</strong>.</p></div>
+                <div class="mini-card"><h4>Factor Loading</h4><p>An toàn: <strong>≥ 0.50</strong> (n ≈ 150–350). Tránh <em>cross-loading</em> (chênh lệch &lt; 0.20–0.30).</p></div>
+                <div class="mini-card"><h4>Phương pháp trích & xoay</h4><p>Ưu tiên <strong>Principal Axis Factoring (PAF)</strong> + phép xoay xiên <strong>Promax</strong> trong nghiên cứu xã hội/quản trị.</p></div>
+            </div>
+
+            <h3 class="sub-title">2.3. CFA (Confirmatory Factor Analysis): Khẳng định cấu trúc lý thuyết</h3>
+            <p>Kiểm định xem dữ liệu thực tế có khớp với <strong>cấu trúc nhân tố đã xác định trước</strong> hay không (thường là bước đệm sang <strong>SEM</strong>):</p>
+            <ul class="clean-list">
+                <li><strong>Model Fit Indices:</strong> <code class="inline">χ²/df ≤ 3.0</code> (rất tốt ≤ 2.0) • <code class="inline">CFI, TLI ≥ 0.90</code> (rất tốt ≥ 0.95) • <code class="inline">RMSEA ≤ 0.08</code> (tốt ≤ 0.05) • <code class="inline">SRMR ≤ 0.08</code>.</li>
+                <li><strong>Độ tin cậy tổng hợp & Giá trị hội tụ:</strong> <strong>CR ≥ 0.70</strong> và <strong>AVE ≥ 0.50</strong> (<em>convergent validity</em>).</li>
+                <li><strong>Giá trị phân biệt (Fornell-Larcker):</strong> <strong>√AVE</strong> của mỗi nhân tố phải lớn hơn hệ số tương quan của nó với mọi nhân tố khác (<em>discriminant validity</em>).</li>
+            </ul>
+        </section>
+
+        <!-- SECTION 3 -->
+        <section id="sec3" class="section-card tilt-l">
+            <div class="section-header">
+                <span class="sec-num bg-butter">3</span>
+                <h2>Nén dữ liệu đa chiều: PCA vs. EFA</h2>
+            </div>
+            <p><strong>Principal Component Analysis (PCA)</strong> biến đổi tuyến tính <em>p</em> biến tương quan thành <em>k</em> (k ≪ p) <strong>thành phần chính không tương quan (PCs)</strong> bằng phân rã trị riêng (<em>Eigendecomposition</em>) nhằm giữ lại tối đa <strong>phương sai (thông tin)</strong>.</p>
+
+            <div class="sticky-note sticky-yellow">
+                <span class="sticky-title">Luôn chuẩn hóa (Standardize) trước khi chạy PCA</span>
+                Chuẩn hóa Z-score (mean = 0, std = 1) nếu các biến khác đơn vị đo. Nếu không, biến có thang đo lớn (ví dụ: số dư tài khoản tính bằng triệu) sẽ lấn át hoàn toàn PC1.
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr><th>Tiêu chí so sánh</th><th>PCA (Principal Component Analysis)</th><th>EFA (Exploratory Factor Analysis)</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>Mục tiêu chính</strong></td><td><strong>Giảm chiều dữ liệu</strong> (nén biến) cho ML hoặc trực quan hóa</td><td><strong>Khám phá cấu trúc tiềm ẩn</strong> giải thích tương quan giữa các câu khảo sát</td></tr>
+                        <tr><td><strong>Phương sai phân tích</strong></td><td><strong>Tổng phương sai</strong> (chung + riêng/sai số)</td><td>Chỉ phân tích <strong>phương sai chung</strong> (shared variance)</td></tr>
+                        <tr><td><strong>Chiều nhân quả</strong></td><td>Biến quan sát tạo ra thành phần (<strong>X → PC</strong>)</td><td>Nhân tố tiềm ẩn chi phối câu trả lời (<strong>F → X</strong>)</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- SECTION 4 -->
+        <section id="sec4" class="section-card tilt-r">
+            <div class="section-header">
+                <span class="sec-num bg-coral">4</span>
+                <h2>Dự báo dữ liệu tuần tự: Chuỗi thời gian (Time Series)</h2>
+            </div>
+            <p>Dữ liệu theo thời gian vi phạm giả định độc lập vì giá trị hôm nay phụ thuộc vào quá khứ.</p>
+
+            <h3 class="sub-title">4.1. Phân rã chuỗi (Decomposition)</h3>
+            <p>Tách chuỗi <em>Yₜ</em> theo mô hình <strong>cộng</strong> (<code class="inline">Yₜ = Tₜ + Sₜ + Rₜ</code>) hoặc <strong>nhân</strong> (<code class="inline">Yₜ = Tₜ × Sₜ × Rₜ</code> khi biên độ mùa vụ tăng theo mức độ chuỗi): <strong>Trend (Tₜ)</strong> (xu hướng dài hạn), <strong>Seasonality (Sₜ)</strong> (mùa vụ chu kỳ cố định) và <strong>Residual/Noise (Rₜ)</strong> (nhiễu ngẫu nhiên).</p>
+
+            <h3 class="sub-title">4.2. Tính dừng (Stationarity) & Kiểm định ADF</h3>
+            <p>Mô hình cổ điển như ARIMA yêu cầu chuỗi <strong>dừng</strong> (mean μ, variance σ², và autocovariance không đổi theo thời gian). Dùng kiểm định <strong>Augmented Dickey-Fuller (ADF)</strong>: muốn <strong>p &lt; 0.05</strong> để bác bỏ H₀ (có nghiệm đơn vị / không dừng). Nếu chưa dừng, lấy <strong>sai phân (differencing)</strong> <code class="inline">Δyₜ = yₜ − yₜ₋₁</code> (thường kèm <code class="inline">log(yₜ)</code> nếu phương sai thay đổi).</p>
+
+            <h3 class="sub-title">4.3. ACF, PACF & ARIMA(p, d, q)</h3>
+            <div class="mini-grid">
+                <div class="mini-card"><h4>AR(p) — AutoRegressive</h4><p>Dự báo từ <em>p</em> giá trị quá khứ. Xác định bậc <strong>p</strong> dựa vào biểu đồ <strong>PACF</strong> (tương quan riêng phần).</p></div>
+                <div class="mini-card"><h4>I(d) — Integrated</h4><p>Số lần lấy <strong>sai phân</strong> để chuỗi đạt tính dừng (thường <em>d = 0, 1, 2</em>).</p></div>
+                <div class="mini-card"><h4>MA(q) — Moving Average</h4><p>Dự báo từ <em>q</em> sai số dự báo quá khứ. Xác định bậc <strong>q</strong> dựa vào biểu đồ <strong>ACF</strong> (tự tương quan).</p></div>
+                <div class="mini-card"><h4>SARIMA</h4><p>Mở rộng cho mùa vụ mạnh: <code class="inline">(p,d,q)(P,D,Q)ₘ</code> (ví dụ <em>m = 12</em> với dữ liệu tháng).</p></div>
+            </div>
+        </section>
+
+        <!-- SECTION 5 -->
+        <section id="sec5" class="section-card tilt-l">
+            <div class="section-header">
+                <span class="sec-num bg-lavender">5</span>
+                <h2>Tính toán phi phân phối: Phương pháp tái lấy mẫu (Resampling)</h2>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr><th>Phương pháp</th><th>Cách hoạt động</th><th>Mục đích chính</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Bootstrapping</strong></td>
+                            <td>Lấy mẫu <strong>có hoàn lại</strong> cùng cỡ <em>n</em> từ mẫu gốc, lặp lại <em>B = 1.000–10.000</em> lần để dựng phân phối thực nghiệm.</td>
+                            <td>Ước lượng <strong>SE</strong> và <strong>CI</strong> cho mọi thống kê (median, Cohen's d, R²) <strong>không cần giả định chuẩn</strong>.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Permutation Test</strong></td>
+                            <td>Giả sử H₀ đúng, <strong>xáo trộn ngẫu nhiên nhãn nhóm</strong> hàng nghìn lần để xem khoảng cách quan sát hiếm đến mức nào.</td>
+                            <td>Tính <strong>p-value chính xác</strong> không cần giả định chuẩn hay đồng nhất phương sai.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>k-fold Cross-Validation</strong></td>
+                            <td>Chia dữ liệu thành <strong>k phần bằng nhau</strong> (5 hoặc 10). Lặp <em>k</em> lần: giữ 1 phần kiểm tra, huấn luyện trên <em>k−1</em> phần còn lại.</td>
+                            <td>Đo <strong>khả năng tổng quát hóa</strong>, phát hiện <em>overfitting</em> và tinh chỉnh siêu tham số.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- SECTION 6 -->
+        <section id="sec6" class="section-card tilt-r">
+            <div class="section-header">
+                <span class="sec-num bg-mint">6</span>
+                <h2>Cập nhật niềm tin: Giới thiệu Thống kê Bayesian</h2>
+            </div>
+            <p><strong>Frequentist</strong> xem tham số θ là hằng số cố định chưa biết và tính <em>P(D | θ)</em>. Ngược lại, <strong>Bayesian</strong> xem <strong>θ là biến ngẫu nhiên</strong> và liên tục cập nhật niềm tin khi có dữ liệu mới theo định lý Bayes:</p>
+            <div class="formula-box">
+                <strong>P(θ | D) = [ P(D | θ) · P(θ) ] / P(D) ∝ Likelihood × Prior</strong>
+            </div>
+            <ul class="clean-list">
+                <li><strong>Prior (P(θ)):</strong> Niềm tin ban đầu trước khi thấy dữ liệu mới.</li>
+                <li><strong>Likelihood (P(D | θ)):</strong> Mức độ dữ liệu quan sát ủng hộ từng giá trị θ.</li>
+                <li><strong>Posterior (P(θ | D)):</strong> Niềm tin sau khi cập nhật dữ liệu mới.</li>
+                <li><strong>Evidence (P(D)):</strong> Hằng số chuẩn hóa để Posterior có tổng xác suất bằng 1.</li>
+            </ul>
+
+            <h3 class="sub-title">Đánh giá giả thuyết bằng Bayes Factor (BF₁₀)</h3>
+            <p><code class="inline">BF₁₀ = P(D | H₁) / P(D | H₀)</code> so sánh trực tiếp mức độ ủng hộ dữ liệu giữa H₁ và H₀:</p>
+            <div class="mini-grid">
+                <div class="mini-card"><h4>BF₁₀ = 1</h4><p>Không có bằng chứng nghiêng về bên nào.</p></div>
+                <div class="mini-card"><h4>BF₁₀ = 3 – 10</h4><p>Bằng chứng trung bình ủng hộ <strong>H₁</strong>.</p></div>
+                <div class="mini-card"><h4>BF₁₀ &gt; 10</h4><p>Bằng chứng mạnh ủng hộ <strong>H₁</strong>.</p></div>
+                <div class="mini-card"><h4>BF₁₀ &lt; 1/3 (vd: 0.1)</h4><p>Bằng chứng chủ động ủng hộ <strong>H₀</strong> (gấp 10 lần H₁).</p></div>
+            </div>
+        </section>
+
+        <!-- SECTION 7 -->
+        <section id="sec7" class="section-card tilt-l">
+            <div class="section-header">
+                <span class="sec-num bg-sky">7</span>
+                <h2>Từ tương quan đến nhân quả: Causal Inference</h2>
+            </div>
+            <p>Khi không thể chạy A/B test vì đạo đức hoặc chi phí, dữ liệu quan sát dễ bị <strong>thiên lệch lựa chọn (selection bias)</strong>. Hai thiết kế bán thực nghiệm kinh điển giúp cô lập tác động nhân quả thật:</p>
+
+            <h3 class="sub-title">7.1. Difference-in-Differences (DiD)</h3>
+            <p>Dùng khi có một sự kiện/chính sách tác động lên <strong>nhóm Treatment</strong> tại một mốc thời gian, còn <strong>nhóm Control</strong> không bị ảnh hưởng:</p>
+            <div class="formula-box">
+                <strong>DiD = (Ȳ_Treat,After − Ȳ_Treat,Before) − (Ȳ_Control,After − Ȳ_Control,Before)</strong>
+            </div>
+            <p>Trong hồi quy: <code class="inline">Y_it = β₀ + β₁·Treat_i + β₂·Post_t + β₃·(Treat_i × Post_t) + ε_it</code> — hệ số tương tác <strong>β₃</strong> chính là tác động nhân quả.</p>
+
+            <div class="sticky-note sticky-coral">
+                <span class="sticky-title">Giả định xu hướng song song (Parallel Trends Assumption)</span>
+                DiD chỉ hợp lệ nếu <strong>trước</strong> khi can thiệp, hai nhóm Treatment và Control có xu hướng biến động song song. Nếu chúng đã phân kỳ từ trước, ước lượng DiD sẽ bị chệch.
+            </div>
+
+            <h3 class="sub-title">7.2. Propensity Score Matching (PSM)</h3>
+            <p>Mô phỏng thí nghiệm ngẫu nhiên qua 4 bước khi đặc trưng nền hai nhóm quá khác biệt:</p>
+            <ol class="step-list">
+                <li><strong>Ước lượng điểm xu hướng e(X):</strong> Chạy <strong>Logistic Regression</strong> dự báo xác suất rơi vào nhóm Treatment từ các biến kiểm soát <em>X</em>: <code class="inline">e(X) = P(Treatment = 1 | X)</code>.</li>
+                <li><strong>Ghép cặp (Match Units):</strong> Với mỗi người thuộc nhóm Treatment, tìm 1 (hoặc k) người nhóm Control có điểm <em>e(X)</em> gần nhất (<em>Nearest Neighbor Matching</em> trong ngưỡng <em>caliper</em>).</li>
+                <li><strong>Kiểm tra cân bằng (Check Balance):</strong> Đảm bảo khác biệt nền đã giảm rõ rệt — chuẩn phổ biến: <strong>SMD &lt; 0.1</strong> (<em>Standardized Mean Difference</em>).</li>
+                <li><strong>Ước lượng ATT (Average Treatment Effect on the Treated):</strong> So sánh trực tiếp kết quả trung bình <em>Y</em> giữa hai nhóm đã ghép cặp.</li>
+            </ol>
+        </section>
+
+        <!-- SECTION 8 -->
+        <section id="sec8" class="section-card tilt-r">
+            <div class="section-header">
+                <span class="sec-num bg-coral">8</span>
+                <h2>Tổng hợp quy trình & Bộ lọc nhanh phương pháp</h2>
+            </div>
+
+            <div class="finder-bar">
+                <input type="text" id="methodSearch" class="finder-input" placeholder="Tìm nhanh phương pháp (vd: Likert, ARIMA, Bootstrap, DiD, PSM...)" oninput="filterTable()">
+                <button class="filter-tag active" onclick="setTag(this, '')">Tất cả</button>
+                <button class="filter-tag" onclick="setTag(this, 'Thang đo')">Thang đo / Giảm chiều</button>
+                <button class="filter-tag" onclick="setTag(this, 'Dự báo')">Chuỗi thời gian / Resampling</button>
+                <button class="filter-tag" onclick="setTag(this, 'Nhân quả')">Bayesian & Nhân quả</button>
+            </div>
+
+            <div class="table-wrap">
+                <table id="methodTable">
+                    <thead>
+                        <tr><th>Bài toán trong nghiên cứu (Personal Financial Coach)</th><th>Phương pháp cốt lõi</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr data-tag="Thang đo"><td>Kiểm định độ tin cậy và cấu trúc thang đo khảo sát Likert</td><td><span class="pill-badge">Cronbach's Alpha → EFA → CFA</span></td></tr>
+                        <tr data-tag="Thang đo"><td>Chuẩn hóa 30 chỉ số hành vi và nén thành các thành phần không tương quan</td><td><span class="pill-badge">Standardize + PCA</span></td></tr>
+                        <tr data-tag="Dự báo"><td>Phân rã giao dịch theo tháng, kiểm tra tính dừng và dự báo chu kỳ</td><td><span class="pill-badge">Decomposition, ADF, ACF/PACF, ARIMA/SARIMA</span></td></tr>
+                        <tr data-tag="Dự báo"><td>Tính CI cho trung vị lệch, p-value chính xác & đánh giá độ tổng quát</td><td><span class="pill-badge">Bootstrap, Permutation, k-fold CV</span></td></tr>
+                        <tr data-tag="Nhân quả"><td>Cập nhật niềm tin về tỷ lệ sử dụng & đo sức mạnh bằng chứng H₁ vs. H₀</td><td><span class="pill-badge">Bayesian Inference & Bayes Factor (BF₁₀)</span></td></tr>
+                        <tr data-tag="Nhân quả"><td>Cô lập tác động nhân quả thật khi không thể chạy A/B test</td><td><span class="pill-badge">DiD (Parallel Trends) & PSM (SMD &lt; 0.1)</span></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <nav class="chapter-footer-nav" aria-label="Điều hướng chương">
+            <a class="nav-card" href="chapter-6-correlation-and-regression-scrapbook.html"><span class="label">← Chương trước</span><strong>Chapter 06: Phân Tích Tương Quan &amp; Hồi Quy (Correlation &amp; Regression)</strong></a>
+            <a class="nav-card right" href="chapter-8-practical-tools-and-libraries-da-python-scrapbook.html"><span class="label">Chương tiếp theo →</span><strong>Chapter 08: Công Cụ &amp; Thư Viện Thực Hành Phân Tích Dữ Liệu với Python</strong></a>
+        </nav>
+    </main>
+
+    <button class="to-top" id="toTopBtn" type="button" title="Lên đầu trang" aria-label="Lên đầu trang">↑</button>
+
+    <footer class="footer-note">
+        Statistics — Scrapbook Study Guide • Việt hóa giữ thuật ngữ chuyên ngành
+    </footer>
+
+    <script>
+        let currentTag = '';
+        function setTag(btn, tag) {
+            document.querySelectorAll('.filter-tag').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            currentTag = tag;
+            filterTable();
+        }
+
+        function filterTable() {
+            const q = document.getElementById('methodSearch').value.toLowerCase();
+            const rows = document.querySelectorAll('#methodTable tbody tr');
+            rows.forEach(row => {
+                const text = row.innerText.toLowerCase();
+                const tag = row.getAttribute('data-tag') || '';
+                const matchText = text.includes(q);
+                const matchTag = !currentTag || tag === currentTag;
+                row.style.display = (matchText && matchTag) ? '' : 'none';
+            });
+        }
+
+        (function () {
+            const STAT_STORAGE_KEY = "scrapbook_statistics_8ch_progress_v1";
+            function loadProgress() {
+                try { return JSON.parse(localStorage.getItem(STAT_STORAGE_KEY) || "{}"); }
+                catch { return {}; }
+            }
+            function saveProgress(obj) {
+                try { localStorage.setItem(STAT_STORAGE_KEY, JSON.stringify(obj)); }
+                catch {}
+            }
+            function initStatChrome() {
+                const chk = document.getElementById("chapterDoneChk");
+                const lbl = document.getElementById("doneToggleLabel");
+                const chId = document.body.dataset.chapterId;
+                if (chk && chId) {
+                    const syncUI = (val) => {
+                        chk.checked = val;
+                        if (lbl) lbl.classList.toggle("checked", val);
+                        const txt = document.getElementById("chapterDoneText");
+                        if (txt) txt.textContent = val ? "Đã đọc xong" : "Đánh dấu đã đọc";
+                    };
+                    syncUI(Boolean(loadProgress()[chId]));
+                    chk.addEventListener("change", (e) => {
+                        const s = loadProgress();
+                        s[chId] = e.target.checked;
+                        saveProgress(s);
+                        syncUI(e.target.checked);
+                    });
+                }
+                const bar = document.getElementById("scrollProgressBar");
+                const topBtn = document.getElementById("toTopBtn");
+                const onScroll = () => {
+                    const doc = document.documentElement;
+                    const max = doc.scrollHeight - doc.clientHeight;
+                    const pct = max > 0 ? (window.scrollY / max) * 100 : 0;
+                    if (bar) bar.style.width = Math.min(100, Math.max(0, pct)) + "%";
+                    if (topBtn) topBtn.classList.toggle("show", window.scrollY > 360);
+                };
+                window.addEventListener("scroll", onScroll, { passive: true });
+                onScroll();
+                if (topBtn) topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+                const ribbon = document.querySelector(".ribbon");
+                if (ribbon) {
+                    const setH = () => document.documentElement.style.setProperty("--ribbon-h", ribbon.offsetHeight + "px");
+                    setH();
+                    window.addEventListener("resize", setH);
+                }
+                const pills = Array.from(document.querySelectorAll(".toc-pill"));
+                const sections = pills.map((p) => document.querySelector(p.getAttribute("href"))).filter(Boolean);
+                if ("IntersectionObserver" in window && sections.length) {
+                    const io = new IntersectionObserver((entries) => {
+                        const visible = entries.filter((e) => e.isIntersecting)
+                            .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+                        if (!visible.length) return;
+                        const id = "#" + visible[0].target.id;
+                        pills.forEach((p) => p.classList.toggle("active", p.getAttribute("href") === id));
+                    }, { rootMargin: "-130px 0px -65% 0px", threshold: 0.01 });
+                    sections.forEach((s) => io.observe(s));
+                }
+            }
+            if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initStatChrome);
+            else initStatChrome();
+        })();
+
+    </script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Chapter 08: Công Cụ &amp; Thư Viện Thực Hành (DA with Python) — Statistics Study Scrapbook</title>
+  <title>Chapter 08: Công Cụ &amp; Thư Viện Thực Hành Phân Tích Dữ Liệu với Python — Statistics Study Scrapbook</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Fira+Code:wght@400;500&family=Patrick+Hand&display=swap" rel="stylesheet" />
@@ -169,16 +169,16 @@ h1, h2, h3, .handwritten {
 }
 
 .hero h1 {
-    font-size: clamp(2.0rem, 4.3vw, 3.0rem);
+    font-size: clamp(1.95rem, 4.1vw, 2.9rem);
     color: var(--ink);
-    line-height: 1.15;
+    line-height: 1.18;
     margin-bottom: 14px;
 }
 
 .hero p {
-    max-width: 780px;
+    max-width: 820px;
     margin: 0 auto;
-    font-size: 1.03rem;
+    font-size: 1.02rem;
     color: var(--ink-soft);
 }
 
@@ -247,6 +247,15 @@ h1, h2, h3, .handwritten {
     color: #4a4035;
 }
 
+.sub-title {
+    font-family: 'Patrick Hand', cursive;
+    font-size: 1.48rem;
+    margin: 22px 0 8px;
+    color: #2b2b2b;
+    border-left: 4px solid var(--sky-border);
+    padding-left: 10px;
+}
+
 /* Sticky Notes & Callouts */
 .sticky-note {
     position: relative;
@@ -254,7 +263,7 @@ h1, h2, h3, .handwritten {
     border-radius: 6px;
     margin: 18px 0;
     box-shadow: 3px 4px 10px rgba(0,0,0,0.06);
-    font-size: 0.95rem;
+    font-size: 0.94rem;
 }
 
 .sticky-yellow {
@@ -284,11 +293,50 @@ h1, h2, h3, .handwritten {
 
 .sticky-title {
     font-family: 'Patrick Hand', cursive;
-    font-size: 1.25rem;
+    font-size: 1.28rem;
     font-weight: 700;
     display: block;
     margin-bottom: 4px;
     color: var(--ink);
+}
+
+/* Flowchart Diagram */
+.flow-wrap {
+    background: #fffdf7;
+    border: 2px dashed #d5ccb8;
+    border-radius: 12px;
+    padding: 20px 16px;
+    margin: 20px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.flow-node {
+    padding: 10px 18px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-align: center;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.06);
+    max-width: 440px;
+    width: 100%;
+}
+
+.flow-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 12px;
+    width: 100%;
+    max-width: 880px;
+}
+
+.flow-arrow {
+    font-size: 1.2rem;
+    color: #8b7e66;
+    font-weight: bold;
+    line-height: 1;
 }
 
 /* Code Blocks */
@@ -333,14 +381,14 @@ pre {
     padding: 16px;
     overflow-x: auto;
     font-family: 'Fira Code', monospace;
-    font-size: 0.85rem;
+    font-size: 0.84rem;
     line-height: 1.6;
     margin: 0;
 }
 
 code.inline {
     font-family: 'Fira Code', monospace;
-    font-size: 0.86rem;
+    font-size: 0.85rem;
     background: #f2ece0;
     color: #8c2d19;
     padding: 1px 6px;
@@ -350,7 +398,7 @@ code.inline {
 /* Tables styled as ruled notebook */
 .table-wrap {
     overflow-x: auto;
-    margin: 18px 0;
+    margin: 16px 0;
     border-radius: 10px;
     border: 1.5px solid #d9d0bd;
 }
@@ -359,7 +407,7 @@ table {
     width: 100%;
     border-collapse: collapse;
     background: #fffdf9;
-    font-size: 0.91rem;
+    font-size: 0.9rem;
 }
 
 th {
@@ -607,7 +655,7 @@ ul.clean-list li {
   border-color: rgba(43, 43, 43, 0.16);
 }
 
-section[id] { scroll-margin-top: 120px; }
+section[id], header[id] { scroll-margin-top: 120px; }
 
 /* Bottom chapter nav (2 colored cards) */
 .chapter-footer-nav {
@@ -717,11 +765,11 @@ footer.footer-note {
                 <a class="back-home" href="../index.html">← Mục lục</a>
                 <div class="ribbon-brand">
                     <span class="dot-badge" aria-hidden="true"></span>
-                    <span>Chapter 08 • Công Cụ &amp; Thư Viện Thực Hành (DA with Python)</span>
+                    <span>Chapter 08 • Công Cụ &amp; Thư Viện Thực Hành Phân Tích Dữ Liệu với Python</span>
                 </div>
             </div>
             <div class="ribbon-right">
-                <a class="nav-mini" href="Chapter7-thongkenangcao.html">← Ch 07</a>
+                <a class="nav-mini" href="chapter-7-advanced-statistics-scrapbook.html">← Ch 07</a>
                 <label class="done-toggle" id="doneToggleLabel">
                     <input type="checkbox" id="chapterDoneChk" />
                     <span id="chapterDoneText">Đánh dấu đã đọc</span>
@@ -733,101 +781,169 @@ footer.footer-note {
 
     <nav class="toc-bar" aria-label="Mục lục nhanh chương">
         <div class="toc-inner">
-            <a class="toc-pill" href="#sec1">1. NumPy</a>
-            <a class="toc-pill" href="#sec2">2. Pandas</a>
-            <a class="toc-pill" href="#sec3">3. SciPy</a>
-            <a class="toc-pill" href="#sec4">4. Statsmodels</a>
-            <a class="toc-pill" href="#sec5">5. Pingouin</a>
-            <a class="toc-pill" href="#sec6">6. Matplotlib & Seaborn</a>
-            <a class="toc-pill" href="#sec7">7. Scikit-learn</a>
-            <a class="toc-pill" href="#sec8">8. Chọn nhanh thư viện</a>
+            <a class="toc-pill" href="#overview">Tổng quan</a>
+            <a class="toc-pill" href="#sec1">1. Bức tranh toàn cảnh</a>
+            <a class="toc-pill" href="#sec2">2. NumPy & Pandas</a>
+            <a class="toc-pill" href="#sec3">3. Matplotlib & Seaborn</a>
+            <a class="toc-pill" href="#sec4">4. SciPy & Pingouin</a>
+            <a class="toc-pill" href="#sec5">5. Statsmodels vs. Scikit-learn</a>
+            <a class="toc-pill" href="#sec6">6. Chọn nhanh thư viện</a>
         </div>
     </nav>
 
     <main class="container" id="top">
 
         <!-- HERO -->
-        <header class="hero">
+        <header class="hero" id="overview">
             <div class="washi-tape tape-top-left"></div>
             <div class="washi-tape tape-top-right"></div>
-            <span class="badge">Scrapbook Study Guide • DA with Python</span>
-            <h1>8. Công Cụ & Thư Viện Thực Hành (DA with Python)</h1>
-            <p>Bộ công cụ thực chiến giúp bạn triển khai toàn bộ quy trình phân tích dữ liệu (<strong>DA</strong>) và nghiên cứu khoa học (<strong>NCKH</strong>) bằng ngôn ngữ <strong>Python</strong>.</p>
+            <span class="badge">Scrapbook Study Guide • Chapter 8</span>
+            <h1>Công Cụ & Thư Viện Thực Hành Phân Tích Dữ Liệu với Python</h1>
+            <p>Cách biến lý thuyết thống kê thành một quy trình phân tích dữ liệu (<em>end-to-end data analysis workflow</em>) có thể tái lập bằng hệ sinh thái thư viện khoa học cốt lõi của <strong>Python</strong>.</p>
         </header>
 
-        <!-- SECTION 1: NUMPY -->
+        <!-- OVERVIEW STICKY -->
+        <div class="sticky-note sticky-lavender" style="margin-bottom:32px;">
+            <span class="sticky-title">Tổng quan chương học (Chapter Overview)</span>
+            <ul class="clean-list">
+                <li><strong>Câu hỏi trọng tâm:</strong> Làm thế nào để chuyển hóa lý thuyết thống kê thuần túy thành quy trình phân tích dữ liệu có thể tái lập bằng các thư viện khoa học cốt lõi của Python?</li>
+                <li><strong>Kiến thức nền cần có:</strong> Cú pháp Python cơ bản (biến, danh sách, hàm) và thống kê nền tảng (mean, standard deviation, p-values, confidence intervals, linear regression).</li>
+                <li><strong>Mục tiêu đầu ra:</strong> Chọn đúng thư viện cho từng tác vụ; tính đúng thống kê mẫu và xử lý dữ liệu thiếu (<em>missing data</em>); chạy kiểm định giả thuyết cổ điển và xuất đầy đủ chẩn đoán hồi quy học thuật (R², p-values, CI, VIF, Durbin-Watson); xây dựng và kiểm chứng chéo (<em>cross-validate</em>) pipeline Machine Learning cơ bản mà không nhầm lẫn giữa <em>explanatory statistics</em> và <em>predictive generalization</em>.</li>
+            </ul>
+        </div>
+
+        <!-- SECTION 1: BIG PICTURE -->
         <section id="sec1" class="section-card tilt-l">
             <div class="washi-tape tape-center"></div>
             <div class="section-header">
                 <span class="sec-num bg-mint">1</span>
-                <h2>NumPy</h2>
-                <span class="import-pill">import numpy as np</span>
+                <h2>Bức tranh toàn cảnh (The Big Picture)</h2>
             </div>
-            <p>Nền tảng tính toán số học tốc độ cao với cấu trúc mảng nhiều chiều (<code class="inline">ndarray</code>). Hầu hết các thư viện khác (Pandas, SciPy, Scikit-learn) đều xây dựng trên NumPy.</p>
-            <ul class="clean-list">
-                <li><strong>Đo lường xu hướng trung tâm & phân tán:</strong> <code class="inline">np.mean()</code>, <code class="inline">np.median()</code>, <code class="inline">np.var(..., ddof=1)</code>, <code class="inline">np.std(..., ddof=1)</code>.</li>
-                <li><strong>Vị trí phân vị:</strong> <code class="inline">np.percentile(a, [25, 50, 75])</code>, <code class="inline">np.quantile(a, 0.95)</code>.</li>
-                <li><strong>Sinh mẫu ngẫu nhiên (mô phỏng, Bootstrapping):</strong> dùng <code class="inline">np.random.default_rng(seed=42)</code> (chuẩn mới).</li>
-            </ul>
-            <div class="sticky-note sticky-yellow">
-                <span class="sticky-title">Mẹo quan trọng với ddof=1</span>
-                Tham số <code class="inline">ddof=1</code> bắt buộc dùng khi tính phương sai / độ lệch chuẩn <strong>mẫu</strong>, vì mặc định NumPy dùng <code class="inline">ddof=0</code> (tổng thể).
+            <p>Hiểu công thức thống kê trên giấy không tự động tạo ra kết luận đáng tin cậy từ bộ dữ liệu thực tế. Khi dữ liệu vượt quá vài dòng, việc tính tay dễ sai sót, giá trị thiếu làm lệch kết quả, và việc nhảy qua lại giữa các công thức rất rủi ro. Python giải quyết điều này bằng một <strong>hệ sinh thái phân lớp</strong> — mỗi thư viện được thiết kế để khắc phục giới hạn của lớp trước đó.</p>
+
+            <p style="margin-top:10px;">Xuyên suốt chương này, ta dùng chung một <strong>ví dụ giả định</strong> là bộ dữ liệu bán hàng thương mại điện tử (<code class="inline">sales_data.csv</code>) gồm: doanh thu đơn hàng (<code class="inline">sales</code>), chi phí quảng cáo (<code class="inline">ads</code>), giá sản phẩm (<code class="inline">price</code>), khu vực khách hàng (<code class="inline">region</code>), phân khúc (<code class="inline">segment</code>), và trạng thái rời bỏ (<code class="inline">churn</code>), cùng một mảng điểm đánh giá và bảng khảo sát 4 câu hỏi (<code class="inline">Q1</code>–<code class="inline">Q4</code>).</p>
+
+            <div class="flow-wrap">
+                <div class="flow-node bg-mint">NumPy: Mảng số học tốc độ cao (ndarray) & lấy mẫu ngẫu nhiên</div>
+                <div class="flow-arrow">↓</div>
+                <div class="flow-node bg-sky">Pandas: Làm sạch bảng, gom nhóm (groupby) & bảng chéo (crosstab)</div>
+                <div class="flow-arrow">↓</div>
+                <div class="flow-row">
+                    <div class="flow-node bg-butter">Matplotlib & Seaborn:<br>Trực quan hóa phân phối & kiểm tra giả định</div>
+                    <div class="flow-node bg-coral">SciPy (scipy.stats):<br>Phân phối xác suất & kiểm định nhanh<br><small style="font-weight:400;">↓ Nâng cấp bởi <strong>Pingouin</strong> (effect size, power)</small></div>
+                    <div class="flow-node bg-lavender">Statsmodels:<br>Mô hình giải thích (OLS, Logit, VIF, ARIMA)</div>
+                    <div class="flow-node bg-mint">Scikit-learn:<br>Mô hình dự đoán (Train/Test, CV, PCA)</div>
+                </div>
             </div>
+        </section>
+
+        <!-- SECTION 2: NUMPY & PANDAS -->
+        <section id="sec2" class="section-card tilt-r">
+            <div class="section-header">
+                <span class="sec-num bg-sky">2</span>
+                <h2>Nền tảng số học & Chuẩn bị dữ liệu bảng</h2>
+                <span class="import-pill">numpy • pandas</span>
+            </div>
+
+            <h3 class="sub-title">2.1. NumPy: Mảng nhanh & Thống kê mẫu</h3>
+            <p><strong>NumPy</strong> (<code class="inline">import numpy as np</code>) giới thiệu cấu trúc <code class="inline">ndarray</code> (mảng nhiều chiều lưu trữ liên tiếp cùng kiểu dữ liệu), hỗ trợ tính toán vector hóa tốc độ cao. Để mô phỏng hoặc <em>bootstrapping</em> có thể tái lập, chuẩn hiện đại là dùng <code class="inline">np.random.default_rng(seed=42)</code>.</p>
+
             <div class="code-wrap">
                 <div class="code-bar"><span>python • numpy</span><button class="copy-btn" onclick="copyCode(this)">Copy code</button></div>
                 <pre>import numpy as np
 
-data = np.array([6.5, 7.0, 8.2, 7.5, 9.0, 5.5, 8.0])
-print("Mean:", np.mean(data))
-print("Sample Std:", np.std(data, ddof=1))
-print("Q1, Median, Q3:", np.percentile(data, [25, 50, 75]))
+# Điểm đánh giá khách hàng giả định
+scores = np.array([6.5, 7.0, 8.2, 7.5, 9.0, 5.5, 8.0])
+print("Mean:", np.mean(scores))
+print("Sample Std:", np.std(scores, ddof=1))
+print("Q1, Median, Q3:", np.percentile(scores, [25, 50, 75]))
 
-# Mô phỏng lấy mẫu từ phân phối chuẩn N(0, 1)
+# Mô phỏng 100 quan sát từ phân phối chuẩn N(0, 1)
 rng = np.random.default_rng(42)
 sample = rng.normal(loc=0, scale=1, size=100)</pre>
             </div>
-        </section>
 
-        <!-- SECTION 2: PANDAS -->
-        <section id="sec2" class="section-card tilt-r">
-            <div class="section-header">
-                <span class="sec-num bg-sky">2</span>
-                <h2>Pandas</h2>
-                <span class="import-pill">import pandas as pd</span>
+            <div class="sticky-note sticky-coral">
+                <span class="sticky-title">Cạm bẫy ddof=1 (The ddof=1 Trap)</span>
+                Mặc định NumPy tính phương sai và độ lệch chuẩn <strong>tổng thể</strong> (<code class="inline">ddof=0</code>, chia cho <em>N</em>). Khi làm việc với <strong>mẫu</strong>, bắt buộc truyền <code class="inline">ddof=1</code> (Delta Degrees of Freedom) để chia cho <em>n − 1</em>; nếu quên sẽ làm đánh giá thấp độ phân tán ở mẫu nhỏ.
             </div>
-            <p>Thư viện trung tâm để xử lý dữ liệu dạng bảng (<code class="inline">DataFrame</code>) và chuỗi thời gian (<code class="inline">Series</code>).</p>
-            <ul class="clean-list">
-                <li><strong>Tổng quan dữ liệu:</strong> <code class="inline">df.info()</code>, <code class="inline">df.describe(include='all')</code>.</li>
-                <li><strong>Xử lý dữ liệu thiếu (Missing Values):</strong> kiểm tra <code class="inline">df.isna().sum()</code>, xóa <code class="inline">df.dropna(subset=['col'])</code>, điền khuyết <code class="inline">df['col'].fillna(df['col'].median())</code>.</li>
-                <li><strong>Nhóm dữ liệu & Tổng hợp:</strong> <code class="inline">df.groupby('group')['score'].agg(['count', 'mean', 'std', 'median'])</code>.</li>
-                <li><strong>Bảng chéo (Contingency Table):</strong> <code class="inline">pd.crosstab(df['gender'], df['purchased'], normalize='index')</code>.</li>
-                <li><strong>Ma trận tương quan:</strong> <code class="inline">df.corr(method='pearson', numeric_only=True)</code> (đổi sang <code class="inline">'spearman'</code> hoặc <code class="inline">'kendall'</code> khi dữ liệu không chuẩn).</li>
-            </ul>
+
+            <h3 class="sub-title">2.2. Pandas: Làm sạch, Gom nhóm & Bảng chéo</h3>
+            <p><strong>Pandas</strong> (<code class="inline">import pandas as pd</code>) cung cấp <code class="inline">Series</code> (cột 1 chiều có nhãn hoặc chuỗi thời gian) và <code class="inline">DataFrame</code> (bảng 2 chiều có nhãn). Quy trình EDA lặp lại gồm: kiểm tra cấu trúc (<code class="inline">df.info()</code>, <code class="inline">df.describe(include='all')</code>), đếm giá trị thiếu (<code class="inline">df.isna().sum()</code>), xử lý thiếu bằng cách xóa (<code class="inline">dropna</code>) hoặc điền trung vị (<code class="inline">fillna(median)</code>), tổng hợp theo nhóm (<code class="inline">groupby().agg()</code>), bảng chéo (<code class="inline">pd.crosstab()</code>) và ma trận tương quan (<code class="inline">df.corr(method='pearson', numeric_only=True)</code>).</p>
+
             <div class="code-wrap">
                 <div class="code-bar"><span>python • pandas</span><button class="copy-btn" onclick="copyCode(this)">Copy code</button></div>
                 <pre>import pandas as pd
 
-# Đọc dữ liệu và kiểm tra missing
-df = pd.read_csv("dataset.csv")
+# Đọc bộ dữ liệu giả định và điền khuyết cột ads bằng trung vị
+df = pd.read_csv("sales_data.csv")
 print(df.isna().sum())
-df["income"] = df["income"].fillna(df["income"].median())
+df["ads"] = df["ads"].fillna(df["ads"].median())
 
-# Thống kê mô tả theo nhóm
-summary = df.groupby("region")["revenue"].agg(["count", "mean", "std", "median"])
+# Thống kê mô tả nhóm theo khu vực (region)
+summary = df.groupby("region")["sales"].agg(["count", "mean", "std", "median"])
 
-# Bảng chéo giữa 2 biến phân loại
+# Bảng chéo giữa phân khúc khách hàng (segment) và trạng thái rời bỏ (churn)
 ct = pd.crosstab(df["segment"], df["churn"])</pre>
+            </div>
+            <p style="font-size:0.9rem; color:var(--ink-soft);"><em>Mẹo:</em> Truyền <code class="inline">normalize='index'</code> vào <code class="inline">pd.crosstab()</code> để đổi số đếm thô thành tỷ lệ % theo dòng, giúp so sánh tỷ lệ rời bỏ giữa các phân khúc không đều nhau.</p>
+        </section>
+
+        <!-- SECTION 3: MATPLOTLIB & SEABORN -->
+        <section id="sec3" class="section-card tilt-l">
+            <div class="section-header">
+                <span class="sec-num bg-butter">3</span>
+                <h2>Trực quan hóa dữ liệu trước khi kiểm định</h2>
+                <span class="import-pill">plt • sns</span>
+            </div>
+            <p>Các chỉ số tóm tắt như trung bình và độ lệch chuẩn có thể giống hệt nhau trên những phân phối hoàn toàn khác nhau. <strong>Matplotlib</strong> (<code class="inline">plt</code>) kiểm soát bố cục, subplot, tiêu đề, trục và xuất ảnh; còn <strong>Seaborn</strong> (<code class="inline">sns</code>) vẽ nhanh các biểu đồ thống kê đẹp trực tiếp từ <code class="inline">DataFrame</code>.</p>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr><th>Mục tiêu chẩn đoán</th><th>Hàm khuyến nghị</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Phân phối 1 biến số (Histogram + KDE)</td><td><code class="inline">sns.histplot(data=df, x="col", kde=True)</code></td></tr>
+                        <tr><td>So sánh phân phối & ngoại lai giữa các nhóm</td><td><code class="inline">sns.boxplot(...)</code> / <code class="inline">sns.violinplot(...)</code></td></tr>
+                        <tr><td>Kiểm tra phân phối chuẩn trực quan (Q-Q Plot)</td><td><code class="inline">stats.probplot(x, dist="norm", plot=plt)</code> hoặc <code class="inline">sm.qqplot(x, line="s")</code></td></tr>
+                        <tr><td>Mối liên hệ tuyến tính kèm đường hồi quy</td><td><code class="inline">sns.regplot(data=df, x="ads", y="sales")</code></td></tr>
+                        <tr><td>Ma trận tương quan giữa các biến số</td><td><code class="inline">sns.heatmap(corr_matrix, annot=True, cmap="coolwarm", fmt=".2f")</code></td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="code-wrap">
+                <div class="code-bar"><span>python • matplotlib & seaborn</span><button class="copy-btn" onclick="copyCode(this)">Copy code</button></div>
+                <pre>import matplotlib.pyplot as plt
+import seaborn as sns
+
+fig, axes = plt.subplots(1, 2, figsize=(12, 4))
+
+# Phân phối doanh thu (sales) theo khu vực (region)
+sns.histplot(data=df, x="sales", hue="region", kde=True, ax=axes[0])
+axes[0].set_title("Sales Distribution by Region")
+
+# Heatmap ma trận tương quan các cột số
+sns.heatmap(df.corr(numeric_only=True), annot=True, cmap="coolwarm", fmt=".2f", ax=axes[1])
+axes[1].set_title("Correlation Matrix")
+
+plt.tight_layout()
+plt.show()</pre>
             </div>
         </section>
 
-        <!-- SECTION 3: SCIPY -->
-        <section id="sec3" class="section-card tilt-l">
+        <!-- SECTION 4: SCIPY & PINGOUIN -->
+        <section id="sec4" class="section-card tilt-r">
             <div class="section-header">
-                <span class="sec-num bg-coral">3</span>
-                <h2>SciPy</h2>
-                <span class="import-pill">from scipy import stats</span>
+                <span class="sec-num bg-coral">4</span>
+                <h2>Kiểm định giả thuyết cổ điển & Chuẩn nghiên cứu</h2>
+                <span class="import-pill">scipy.stats • pingouin</span>
             </div>
-            <p>Thư viện chuyên sâu cho các hàm phân phối xác suất (<code class="inline">norm</code>, <code class="inline">t</code>, <code class="inline">chi2</code>, <code class="inline">binom</code>) với 4 hậu tố thống nhất: <code class="inline">.pdf()</code>/<code class="inline">.pmf()</code> (mật độ / khối xác suất), <code class="inline">.cdf()</code> (tích lũy / p-value), <code class="inline">.ppf()</code> (phân vị ngược / giá trị tới hạn), <code class="inline">.rvs()</code> (sinh mẫu ngẫu nhiên).</p>
+
+            <h3 class="sub-title">4.1. SciPy: Phân phối xác suất & Các kiểm định cốt lõi</h3>
+            <p>Mọi phân phối trong <code class="inline">scipy.stats</code> (<code class="inline">norm</code>, <code class="inline">t</code>, <code class="inline">chi2</code>, <code class="inline">binom</code>) đều dùng chung 4 hậu tố: <code class="inline">.pdf()</code>/<code class="inline">.pmf()</code> (mật độ / khối xác suất), <code class="inline">.cdf()</code> (tích lũy — tính p-value), <code class="inline">.ppf()</code> (hàm phân vị ngược — tìm giá trị tới hạn z_crit, t_crit), <code class="inline">.rvs(size=n)</code> (sinh mẫu ngẫu nhiên).</p>
+
             <div class="table-wrap">
                 <table>
                     <thead>
@@ -836,39 +952,72 @@ ct = pd.crosstab(df["segment"], df["churn"])</pre>
                     <tbody>
                         <tr><td>Kiểm tra tính chuẩn (Shapiro-Wilk)</td><td><code class="inline">stats.shapiro(x)</code></td></tr>
                         <tr><td>Kiểm tra đồng nhất phương sai (Levene)</td><td><code class="inline">stats.levene(g1, g2, center='median')</code></td></tr>
-                        <tr><td>Independent / Welch's t-test</td><td><code class="inline">stats.ttest_ind(g1, g2, equal_var=True/False)</code></td></tr>
+                        <tr><td>Independent hoặc Welch's t-test</td><td><code class="inline">stats.ttest_ind(g1, g2, equal_var=True/False)</code></td></tr>
                         <tr><td>Paired t-test</td><td><code class="inline">stats.ttest_rel(before, after)</code></td></tr>
                         <tr><td>One-way ANOVA</td><td><code class="inline">stats.f_oneway(g1, g2, g3)</code></td></tr>
-                        <tr><td>Mann-Whitney U (phi tham số 2 nhóm)</td><td><code class="inline">stats.mannwhitneyu(g1, g2)</code></td></tr>
+                        <tr><td>Mann-Whitney U (phi tham số, 2 nhóm)</td><td><code class="inline">stats.mannwhitneyu(g1, g2)</code></td></tr>
                         <tr><td>Chi-square độc lập (bảng chéo)</td><td><code class="inline">stats.chi2_contingency(ct)</code></td></tr>
                         <tr><td>Tương quan Pearson / Spearman</td><td><code class="inline">stats.pearsonr(x, y)</code> / <code class="inline">stats.spearmanr(x, y)</code></td></tr>
                     </tbody>
                 </table>
             </div>
+
             <div class="code-wrap">
                 <div class="code-bar"><span>python • scipy.stats</span><button class="copy-btn" onclick="copyCode(this)">Copy code</button></div>
                 <pre>from scipy import stats
 
-# Tìm giá trị tới hạn z cho CI 95% (2 đuôi)
+# Giá trị tới hạn z cho khoảng tin cậy 95% (2 đuôi)
 z_crit = stats.norm.ppf(0.975)  # ~ 1.96
 
-# Kiểm tra chuẩn và chạy Welch's t-test
+# Kiểm tra tính chuẩn và chạy Welch's t-test giữa 2 khu vực giả định
+group_a = df.loc[df["region"] == "North", "sales"]
+group_b = df.loc[df["region"] == "South", "sales"]
+
 stat_s, p_s = stats.shapiro(group_a)
 t_stat, p_val = stats.ttest_ind(group_a, group_b, equal_var=False)
 
-# Chi-square test of independence
+# Kiểm định Chi-square trên bảng chéo tạo bởi Pandas
 chi2, p_chi, dof, expected = stats.chi2_contingency(ct)</pre>
+            </div>
+
+            <h3 class="sub-title">4.2. Pingouin: Báo cáo đầy đủ chuẩn học thuật</h3>
+            <p><strong>Pingouin</strong> (<code class="inline">pip install pingouin</code>) trả về bảng <code class="inline">DataFrame</code> sạch gồm sẵn <strong>effect sizes</strong> (Cohen's d, η_p²), <strong>95% CI</strong>, <strong>statistical power</strong>, độ tin cậy thang đo <strong>Cronbach's Alpha</strong>, kiểm định hậu kiểm (<em>post-hoc</em>) và tính cỡ mẫu <em>a priori</em>.</p>
+
+            <div class="code-wrap">
+                <div class="code-bar"><span>python • pingouin</span><button class="copy-btn" onclick="copyCode(this)">Copy code</button></div>
+                <pre>import pingouin as pg
+
+# Độ tin cậy của thang đo khảo sát 4 câu hỏi giả định
+alpha, ci = pg.cronbach_alpha(data=df[["Q1", "Q2", "Q3", "Q4"]])
+
+# Welch's t-test trả về t, p, CI95%, Cohen's d, và statistical power
+res_t = pg.ttest(group_a, group_b, correction=True)
+
+# Post-hoc Tukey HSD sau ANOVA một nhân tố theo khu vực
+posthoc = pg.pairwise_tukey(data=df, dv="sales", between="region")
+
+# Tính cỡ mẫu mỗi nhóm cần thiết (d = 0.5, power = 0.80, alpha = 0.05)
+n_needed = pg.power_ttest(d=0.5, power=0.80, alpha=0.05)</pre>
+            </div>
+
+            <div class="sticky-note sticky-mint">
+                <span class="sticky-title">Khi nào ở lại SciPy vs. chuyển sang Pingouin?</span>
+                Dùng <strong>SciPy</strong> khi bạn chỉ cần một giá trị <em>p</em> nhanh gọn trong script mà không muốn cài thêm thư viện. Chuyển sang <strong>Pingouin</strong> khi viết báo cáo nghiên cứu hoặc khóa luận đòi hỏi đầy đủ effect size, confidence intervals và statistical power.
             </div>
         </section>
 
-        <!-- SECTION 4: STATSMODELS -->
-        <section id="sec4" class="section-card tilt-r">
+        <!-- SECTION 5: STATSMODELS VS SCIKIT-LEARN -->
+        <section id="sec5" class="section-card tilt-l">
             <div class="section-header">
-                <span class="sec-num bg-butter">4</span>
-                <h2>Statsmodels</h2>
-                <span class="import-pill">import statsmodels.api as sm</span>
+                <span class="sec-num bg-lavender">5</span>
+                <h2>Mô hình giải thích (Explanatory) vs. Dự đoán (Predictive)</h2>
+                <span class="import-pill">statsmodels • sklearn</span>
             </div>
-            <p>Sinh ra dành cho <strong>Thống kê học thuật & NCKH</strong>. Điểm mạnh nhất là <code class="inline">.summary()</code> xuất bảng báo cáo đầy đủ: R², Adjusted R², F-test, t-test từng hệ số, p-value, CI 95% và chỉ số <strong>Durbin-Watson</strong>.</p>
+            <p>Người mới thường nhầm lẫn giữa <strong>Statsmodels</strong> và <strong>Scikit-learn</strong> vì cả hai đều chạy được hồi quy tuyến tính và logistic. Sự khác biệt nằm ở mục tiêu: Statsmodels sinh ra cho <strong>suy diễn thống kê (statistical inference)</strong>, còn Scikit-learn tối ưu cho <strong>dự đoán (prediction)</strong> trên dữ liệu chưa thấy.</p>
+
+            <h3 class="sub-title">5.1. Statsmodels: Suy diễn, Giả định & Chuỗi thời gian</h3>
+            <p><code class="inline">.summary()</code> xuất ra báo cáo kiểu R gồm R², Adjusted R², kiểm định F, kiểm định t & p-value từng hệ số, 95% CI và chỉ số <strong>Durbin-Watson</strong>. Khi dùng API mảng (không phải công thức), nhớ gọi <code class="inline">sm.add_constant()</code> để thêm hệ số chặn.</p>
+
             <div class="code-wrap">
                 <div class="code-bar"><span>python • statsmodels</span><button class="copy-btn" onclick="copyCode(this)">Copy code</button></div>
                 <pre>import statsmodels.api as sm
@@ -876,101 +1025,28 @@ import statsmodels.formula.api as smf
 from statsmodels.stats.outliers_influence import variance_inflation_factor
 from statsmodels.tsa.stattools import adfuller
 
-# 1. Hồi quy tuyến tính OLS (tự động thêm hệ số chặn khi dùng formula)
+# 1. Hồi quy OLS (tự động thêm hệ số chặn và mã hóa C(region) với formula API)
 model = smf.ols("sales ~ ads + price + C(region)", data=df).fit()
-print(model.summary())  # Gồm R2, Adj R2, p-value, CI, Durbin-Watson
+print(model.summary())
 
-# 2. Xuất bảng ANOVA
+# 2. Bảng ANOVA cho mô hình vừa khớp
 anova_table = sm.stats.anova_lm(model, typ=2)
 
-# 3. Tính VIF kiểm tra đa cộng tuyến
+# 3. Kiểm tra đa cộng tuyến bằng VIF (Variance Inflation Factor)
 X = sm.add_constant(df[["ads", "price"]])
 vifs = [variance_inflation_factor(X.values, i) for i in range(X.shape[1])]
 
-# 4. Hồi quy Logistic
-logit_model = smf.logit("churn ~ tenure + monthly_charges", data=df).fit()
+# 4. Hồi quy Logistic dự báo rời bỏ (churn)
+logit_model = smf.logit("churn ~ ads + price", data=df).fit()
 print(logit_model.summary())
 
 # 5. Kiểm định tính dừng ADF cho chuỗi thời gian
 adf_stat, p_adf, *_ = adfuller(df["sales"])</pre>
             </div>
-        </section>
 
-        <!-- SECTION 5: PINGOUIN -->
-        <section id="sec5" class="section-card tilt-l">
-            <div class="section-header">
-                <span class="sec-num bg-lavender">5</span>
-                <h2>Pingouin (Tùy chọn mạnh cho NCKH)</h2>
-                <span class="import-pill">import pingouin as pg</span>
-            </div>
-            <p>Trả về cả bảng <code class="inline">DataFrame</code> sạch sẽ chứa sẵn <strong>Effect size (Cohen's d, η_p²), Khoảng tin cậy (CI 95%), Power</strong> và hỗ trợ các phép đo NCKH vốn thiếu trong SciPy (cài đặt: <code class="inline">pip install pingouin</code>).</p>
-            <div class="code-wrap">
-                <div class="code-bar"><span>python • pingouin</span><button class="copy-btn" onclick="copyCode(this)">Copy code</button></div>
-                <pre>import pingouin as pg
+            <h3 class="sub-title">5.2. Scikit-learn: Tổng quát hóa, Đánh giá & PCA</h3>
+            <p>Chuẩn hóa quy trình Machine Learning: <strong>chia train/test → khớp trên train → đánh giá trên test → cross-validate</strong>.</p>
 
-# Tính Cronbach's Alpha cho thang đo khảo sát
-alpha, ci = pg.cronbach_alpha(data=df[["Q1", "Q2", "Q3", "Q4"]])
-
-# Independent t-test trả về đủ t, p, CI95%, Cohen's d, Power
-res_t = pg.ttest(group_a, group_b, correction=True)
-
-# Post-hoc Tukey HSD sau ANOVA
-posthoc = pg.pairwise_tukey(data=df, dv="score", between="method")
-
-# Tính cỡ mẫu cần thiết cho mỗi nhóm (A priori)
-n_needed = pg.power_ttest(d=0.5, power=0.80, alpha=0.05)</pre>
-            </div>
-        </section>
-
-        <!-- SECTION 6: MATPLOTLIB & SEABORN -->
-        <section id="sec6" class="section-card tilt-r">
-            <div class="section-header">
-                <span class="sec-num bg-mint">6</span>
-                <h2>Matplotlib & Seaborn</h2>
-                <span class="import-pill">plt, sns</span>
-            </div>
-            <div class="table-wrap">
-                <table>
-                    <thead>
-                        <tr><th>Nhu cầu trực quan hóa</th><th>Hàm khuyến nghị</th></tr>
-                    </thead>
-                    <tbody>
-                        <tr><td>Phân phối 1 biến (Histogram + KDE)</td><td><code class="inline">sns.histplot(data=df, x="col", kde=True)</code></td></tr>
-                        <tr><td>So sánh phân phối & ngoại lai giữa các nhóm</td><td><code class="inline">sns.boxplot(...)</code> / <code class="inline">sns.violinplot(...)</code></td></tr>
-                        <tr><td>Kiểm tra phân phối chuẩn (Q-Q Plot)</td><td><code class="inline">stats.probplot(x, dist="norm", plot=plt)</code> hoặc <code class="inline">sm.qqplot(x, line="s")</code></td></tr>
-                        <tr><td>Mối liên hệ tuyến tính + đường hồi quy</td><td><code class="inline">sns.regplot(data=df, x="ads", y="sales")</code></td></tr>
-                        <tr><td>Ma trận tương quan (Heatmap)</td><td><code class="inline">sns.heatmap(corr_matrix, annot=True, cmap="coolwarm", fmt=".2f")</code></td></tr>
-                    </tbody>
-                </table>
-            </div>
-            <div class="code-wrap">
-                <div class="code-bar"><span>python • matplotlib & seaborn</span><button class="copy-btn" onclick="copyCode(this)">Copy code</button></div>
-                <pre>import matplotlib.pyplot as plt
-import seaborn as sns
-
-fig, axes = plt.subplots(1, 2, figsize=(12, 4))
-
-# Biểu đồ phân phối
-sns.histplot(data=df, x="revenue", hue="region", kde=True, ax=axes[0])
-axes[0].set_title("Phân phối doanh thu theo khu vực")
-
-# Heatmap ma trận tương quan
-sns.heatmap(df.corr(numeric_only=True), annot=True, cmap="coolwarm", fmt=".2f", ax=axes[1])
-axes[1].set_title("Ma trận tương quan")
-
-plt.tight_layout()
-plt.show()</pre>
-            </div>
-        </section>
-
-        <!-- SECTION 7: SCIKIT-LEARN -->
-        <section id="sec7" class="section-card tilt-l">
-            <div class="section-header">
-                <span class="sec-num bg-sky">7</span>
-                <h2>Scikit-learn (Cơ bản cho DA & Đánh giá mô hình)</h2>
-                <span class="import-pill">from sklearn ...</span>
-            </div>
-            <p>Chuẩn mực cho Machine Learning cơ bản, tập trung vào <strong>khả năng tổng quát hóa và dự đoán</strong> theo quy trình: <em>Chia Train/Test → Huấn luyện → Đánh giá → Cross-Validation</em>.</p>
             <div class="code-wrap">
                 <div class="code-bar"><span>python • scikit-learn</span><button class="copy-btn" onclick="copyCode(this)">Copy code</button></div>
                 <pre>from sklearn.model_selection import train_test_split, cross_val_score
@@ -982,71 +1058,89 @@ from sklearn.metrics import (
     confusion_matrix, classification_report, roc_auc_score
 )
 
-# 1. Chia dữ liệu Train / Test (80/20)
+# 1. Chia biến đặc trưng và mục tiêu (80% train / 20% test)
+X = df[["ads", "price"]]
+y = df["sales"]
+y_cls = df["churn"]
+
 X_train, X_test, y_train, y_test = train_test_split(
     X, y, test_size=0.2, random_state=42
 )
 
-# 2. Hồi quy tuyến tính & đánh giá
+# 2. Hồi quy tuyến tính & đánh giá ngoài mẫu (out-of-sample)
 lin = LinearRegression().fit(X_train, y_train)
 y_pred = lin.predict(X_test)
 print("RMSE:", root_mean_squared_error(y_test, y_pred))
 print("MAE:", mean_absolute_error(y_test, y_pred))
 print("R2:", r2_score(y_test, y_pred))
 
-# 3. Hồi quy Logistic & đánh giá phân loại
-clf = LogisticRegression().fit(X_train, y_train_cls)
-y_cls_pred = clf.predict(X_test)
-y_proba = clf.predict_proba(X_test)[:, 1]
-print(confusion_matrix(y_test_cls, y_cls_pred))
-print(classification_report(y_test_cls, y_cls_pred))
-print("ROC-AUC:", roc_auc_score(y_test_cls, y_proba))
+# 3. Hồi quy Logistic & đánh giá phân loại (tách split riêng cho y_cls)
+X_tr_c, X_te_c, y_tr_c, y_te_c = train_test_split(
+    X, y_cls, test_size=0.2, random_state=42
+)
+clf = LogisticRegression().fit(X_tr_c, y_tr_c)
+y_cls_pred = clf.predict(X_te_c)
+y_proba = clf.predict_proba(X_te_c)[:, 1]
+print(confusion_matrix(y_te_c, y_cls_pred))
+print(classification_report(y_te_c, y_cls_pred))
+print("ROC-AUC:", roc_auc_score(y_te_c, y_proba))
 
-# 4. Cross-Validation (5-fold)
+# 4. Kiểm chứng chéo 5-fold (Cross-Validation)
 scores = cross_val_score(clf, X, y_cls, cv=5, scoring="roc_auc")
 print("Mean CV AUC:", scores.mean())
 
 # 5. Giảm chiều dữ liệu PCA (luôn chuẩn hóa trước khi chạy PCA)
 X_scaled = StandardScaler().fit_transform(X)
 pca = PCA(n_components=2).fit(X_scaled)
-print("Tỷ lệ phương sai giải thích:", pca.explained_variance_ratio_)</pre>
+print("Explained variance ratio:", pca.explained_variance_ratio_)</pre>
+            </div>
+
+            <div class="sticky-note sticky-yellow">
+                <span class="sticky-title">Luôn chuẩn hóa dữ liệu trước khi chạy PCA</span>
+                PCA tìm các hướng có phương sai lớn nhất. Nếu <code class="inline">ads</code> tính bằng hàng triệu còn <code class="inline">price</code> chỉ vài đơn vị, PCA chưa chuẩn hóa sẽ bỏ qua <code class="inline">price</code> chỉ vì thang đo nhỏ hơn. Luôn chạy <code class="inline">StandardScaler()</code> trước <code class="inline">PCA()</code>.
             </div>
         </section>
 
-        <!-- SECTION 8: QUICK SELECTOR -->
-        <section id="sec8" class="section-card tilt-r">
+        <!-- SECTION 6: PUTTING IT ALL TOGETHER -->
+        <section id="sec6" class="section-card tilt-r">
             <div class="section-header">
-                <span class="sec-num bg-coral">8</span>
-                <h2>Bảng chọn nhanh thư viện theo tình huống</h2>
+                <span class="sec-num bg-mint">6</span>
+                <h2>Tổng hợp quy trình & Bộ lọc nhanh thư viện</h2>
             </div>
 
             <div class="finder-bar">
                 <input type="text" id="libSearch" class="finder-input" placeholder="Tìm nhanh tác vụ (vd: ANOVA, VIF, missing, PCA, heatmap...)" oninput="filterLibTable()">
                 <button class="filter-tag active" onclick="setTag(this, '')">Tất cả</button>
+                <button class="filter-tag" onclick="setTag(this, 'DA')">DA / Trực quan</button>
                 <button class="filter-tag" onclick="setTag(this, 'NCKH')">NCKH</button>
-                <button class="filter-tag" onclick="setTag(this, 'ML')">ML & Dự báo</button>
+                <button class="filter-tag" onclick="setTag(this, 'ML')">ML & Dự đoán</button>
             </div>
 
             <div class="table-wrap">
                 <table id="libTable">
                     <thead>
-                        <tr><th>Bạn đang muốn làm gì?</th><th>Thư viện ưu tiên số 1</th></tr>
+                        <tr><th>Tác vụ trong quy trình</th><th>Thư viện ưu tiên</th></tr>
                     </thead>
                     <tbody>
-                        <tr data-tag="DA"><td>Làm sạch, gộp nhóm, tạo bảng chéo, xử lý missing values</td><td><span class="lib-badge">Pandas</span></td></tr>
-                        <tr data-tag="DA"><td>Tính toán mảng số học nhanh, mô phỏng ngẫu nhiên</td><td><span class="lib-badge">NumPy</span></td></tr>
-                        <tr data-tag="NCKH"><td>Chạy t-test, ANOVA, Chi-square, Shapiro-Wilk nhanh gọn</td><td><span class="lib-badge">SciPy (scipy.stats)</span></td></tr>
-                        <tr data-tag="NCKH"><td>Chạy OLS, Logit, ARIMA và cần bảng báo cáo kiểu NCKH (p-value, CI, VIF)</td><td><span class="lib-badge">Statsmodels</span></td></tr>
-                        <tr data-tag="NCKH"><td>Tính Cronbach's Alpha, Effect Size, Power Analysis, Post-hoc nhanh</td><td><span class="lib-badge">Pingouin</span></td></tr>
-                        <tr data-tag="DA"><td>Vẽ biểu đồ phân phối, Q-Q plot, Regression plot, Heatmap</td><td><span class="lib-badge">Matplotlib & Seaborn</span></td></tr>
-                        <tr data-tag="ML"><td>Chia Train/Test, đánh giá dự đoán, PCA, k-fold Cross-Validation</td><td><span class="lib-badge">Scikit-learn</span></td></tr>
+                        <tr data-tag="DA"><td>Tính toán mảng số học nhanh & mô phỏng ngẫu nhiên</td><td><span class="lib-badge">NumPy</span></td></tr>
+                        <tr data-tag="DA"><td>Làm sạch bảng, xử lý giá trị thiếu, gom nhóm, bảng chéo</td><td><span class="lib-badge">Pandas</span></td></tr>
+                        <tr data-tag="DA"><td>Vẽ phân phối, Q-Q plot, đường hồi quy, heatmap</td><td><span class="lib-badge">Matplotlib & Seaborn</span></td></tr>
+                        <tr data-tag="NCKH"><td>Chạy nhanh t-test, ANOVA, Chi-square, Shapiro-Wilk</td><td><span class="lib-badge">SciPy (scipy.stats)</span></td></tr>
+                        <tr data-tag="NCKH"><td>Cronbach's Alpha, effect sizes, power analysis, bảng post-hoc</td><td><span class="lib-badge">Pingouin</span></td></tr>
+                        <tr data-tag="NCKH"><td>OLS, Logit, ARIMA chuẩn học thuật kèm p-value, CI, VIF, Durbin-Watson</td><td><span class="lib-badge">Statsmodels</span></td></tr>
+                        <tr data-tag="ML"><td>Chia Train/Test, đánh giá dự đoán, PCA, k-fold cross-validation</td><td><span class="lib-badge">Scikit-learn</span></td></tr>
                     </tbody>
                 </table>
+            </div>
+
+            <div class="sticky-note sticky-sky" style="margin-top:20px;">
+                <span class="sticky-title">Ghi chú nguồn & phạm vi</span>
+                Bộ dữ liệu thương mại điện tử (<code class="inline">sales_data.csv</code>) và 4 câu khảo sát (<code class="inline">Q1</code>–<code class="inline">Q4</code>) là ví dụ giả định xuyên suốt để kết nối các đoạn mã Python. Trong mục Scikit-learn (5.2), phần chia train/test cho bài toán phân loại (<code class="inline">X_tr_c, X_te_c, y_tr_c, y_te_c</code>) được tách riêng khỏi hồi quy để biến dự đoán và nhãn thực tế khớp chính xác.
             </div>
         </section>
 
         <nav class="chapter-footer-nav" aria-label="Điều hướng chương">
-            <a class="nav-card" href="Chapter7-thongkenangcao.html"><span class="label">← Chương trước</span><strong>Chapter 07: Thống Kê Nâng Cao cho NCKH &amp; Phân Tích Chuyên Sâu</strong></a>
+            <a class="nav-card" href="chapter-7-advanced-statistics-scrapbook.html"><span class="label">← Chương trước</span><strong>Chapter 07: Thống Kê Nâng Cao Cho NCKH &amp; Phân Tích Chuyên Sâu</strong></a>
             <a class="nav-card right" href="../index.html"><span class="label">Hoàn tất 8 chương 🎉</span><strong>Xem tiến độ tại trang chủ →</strong></a>
         </nav>
     </main>

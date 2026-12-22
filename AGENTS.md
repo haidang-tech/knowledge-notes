@@ -61,12 +61,12 @@ D:\knowledge-notes\
 └── Statistic\                          # Thống kê — Statistics (8 chương)
     ├── Chapter1-kienthucnentang.html
     ├── Chapter2-Thongkemota.html
-    ├── Chapter3-xacsuatvaphanphoixacsuat.html
-    ├── Chapter4-Thongkesuydien.html
+    ├── chapter-3-probability-distributions-scrapbook.html
+    ├── chapter-4-inferential-statistics-scrapbook.html
     ├── Chapter5-cacphepkiemdinh.html
-    ├── Chapter6-Phantichtuongquan.html
-    ├── Chapter7-thongkenangcao.html
-    └── Chapter8-Thuvienvacongcu.html
+    ├── chapter-6-correlation-and-regression-scrapbook.html
+    ├── chapter-7-advanced-statistics-scrapbook.html
+    └── chapter-8-practical-tools-and-libraries-da-python-scrapbook.html
 ```
 
 **Không có** `index.html` riêng trong 6 thư mục con. Mọi nút "Trang chủ / Mục lục" của chapter đều trỏ `../index.html`.
@@ -133,10 +133,10 @@ IT-PM dùng **cùng pattern với DW-DM** (đã đồng nhất chrome vào cuố
 
 Statistic dùng **cùng pattern với IT-PM/DW-DM** (đã đồng nhất chrome ở cuối mỗi file):
 
-- Tên file giữ nguyên kiểu `ChapterN-...html` (không đổi tên).
+- Tên file: ch1, ch2, ch5 giữ kiểu cũ (`ChapterN-...html`), ch3, ch4, ch6, ch7, ch8 dùng kiểu mới (`chapter-N-...-scrapbook.html`) — không đổi tên để tránh hỏng link.
 - Ribbon: `<nav class="ribbon">` > `.ribbon-inner` > `.ribbon-left` (`.back-home` + `.ribbon-brand` có `.dot-badge`) / `.ribbon-right` (`.nav-mini` + `.done-toggle#doneToggleLabel` > `input#chapterDoneChk` + `span#chapterDoneText`), thanh scroll progress `.scroll-progress-wrap` > `#scrollProgressBar`.
 - Class khi đã đọc: `.checked`. Body: `<body data-chapter-id="chN">`.
-- TOC: `<nav class="toc-bar">` ngoài `<main>`, `.toc-inner` > `.toc-pill` + scroll-spy `.active`. Section id `#sec1`… giữ theo từng file: ch1 `sec1`–`sec7`, ch2 `sec1`–`sec7`, ch3 `sec1`–`sec9`, ch4 `sec1`–`sec8`, ch5 `sec1`–`sec8`, ch6 `sec1`–`sec10`, ch7 `sec1`–`sec7`, ch8 `sec1`–`sec8`.
+- TOC: `<nav class="toc-bar">` ngoài `<main>`, `.toc-inner` > `.toc-pill` + scroll-spy `.active`. Section id `#sec1`… giữ theo từng file: ch1 `sec1`–`sec7`, ch2 `sec1`–`sec7`, ch3 `sec1`–`sec7`, ch4 `sec1`–`sec7`, ch5 `sec1`–`sec8`, ch6 `sec1`–`sec6`, ch7 `sec1`–`sec8`, ch8 `sec1`–`sec6` (ch3, ch4, ch6, ch7, ch8 còn có pill `#overview` trỏ tới hero).
 - Footer nav: `.nav-card` nền `var(--butter, #fff3b0)`; `.nav-card.right` nền `var(--ch-color)`, chữ `var(--ch-color-dark)`. Credit: `<footer class="footer-note">` ngoài `<main>` (sau nút `.to-top#toTopBtn`).
 - CSS chrome là block `/* ===== Unified chapter chrome (Statistics) ===== */` ở cuối `<style>`, kết thúc bằng block `:root` override: `--ch-color`, `--ch-color-dark`, `--ch-tape`, `--accent-dot`. CSS cũ (`.toc-ribbon`, `.toc-chip`, `.toc-inner` cũ…) còn sót lại nhưng **không còn element nào dùng** — vô hại.
 - JS chrome là IIFE `initStatChrome()` thêm cuối `<script>`: done toggle + scroll progress + `.to-top` + `--ribbon-h` + scroll-spy `.toc-pill`.
@@ -315,6 +315,6 @@ Các bộ khác:
 - `DW-DM` có thêm nút nổi `.to-top#toTopBtn` (hiện khi cuộn > 360px) và ribbon brand có `.dot-badge` màu chương.
 - `index.html` có CSS `.sp-item[data-subject="rm"] .sp-fill { background: #b07cc6; }`, `.sp-item[data-subject="itpm"] .sp-fill { background: #d9825c; }`, `.sp-item[data-subject="stat"] .sp-fill { background: #8a6fd0; }` và `.subject-progress` dùng 6 cột.
 - `IT-PM`: 9 file giữ tên gốc (không đổi tên để tránh hỏng link); đã đồng nhất chrome (ribbon + toc-bar + done toggle + scroll progress + `.to-top` + footer 2 card + `footer.footer-note`); Tiêu đề chương 1–2 vẫn tiếng Việt trong `<title>` (`Chapter 01: Tổng quan về Quản trị dự án — IT-PM Study Scrapbook`). Ch3/4 có `.sources-box` là `<div>` trong `<main>` (không phải `<footer>`). CSS cũ không dùng (`.toc-ribbon`, `.progress-track`, `#progress-bar-wrap`) vẫn còn — vô hại.
-- `Statistic`: 8 file giữ tên gốc `ChapterN-...html`; đã đồng nhất chrome (ribbon + toc-bar + done toggle + scroll progress + `.to-top` + footer 2 card + `footer.footer-note`), `<title>` dạng `Chapter 0N: … — Statistics Study Scrapbook`, section id `#sec1`…, storage key `scrapbook_statistics_8ch_progress_v1`. CSS cũ không dùng (`.toc-ribbon`, `.toc-chip`, `.toc-inner` cũ, `.footer-note` div) vẫn còn — vô hại.
+- `Statistic`: 8 file (tên gốc giữ nguyên, gồm 5 file kiểu mới `chapter-N-...-scrapbook.html`); đã đồng nhất chrome (ribbon + toc-bar + done toggle + scroll progress + `.to-top` + footer 2 card + `footer.footer-note`), `<title>` dạng `Chapter 0N: … — Statistics Study Scrapbook`, section id `#sec1`…, storage key `scrapbook_statistics_8ch_progress_v1`. Ch1, ch2, ch5 có lab-card; ch3, ch4, ch6 không có lab; ch7, ch8 có bảng lọc nhanh (`#methodTable`, `#libTable`). CSS cũ không dùng (`.toc-ribbon`, `.toc-chip`, `.toc-inner` cũ, `.footer-note` div) vẫn còn — vô hại.
 - Mỗi chapter là file tự chứa hoàn chỉnh (~1.240–1.670 dòng; DA ch7 ~2.780 dòng; IT-PM các chương ~560–2.800 dòng; Statistic ~1.100–1.460 dòng); khi sửa nên dùng tìm chuỗi chính xác (edit theo pattern) thay vì viết lại toàn file.
 - Các thay đổi đã hoàn tất gần đây (đừng làm ngược lại): bỏ `./` ở link chapter nội bộ; thêm `id="top"` cho `<main>` mọi chapter; chuẩn hóa `<head>` cả 41 chapter + doctype hoa; đồng bộ footer 6 bộ thành 2 card màu (bỏ card giữa); DW-DM chuyển TOC sang sticky pill bar `.toc-pill` giống DT kèm scroll-spy; DW-DM thêm `#chapterDoneText` và `footer.footer-note`; thêm bộ IT-PM (9 chương) vào hub, index và chuẩn hóa chrome đồng nhất; IT-PM dùng `scrapbook_itpm_9ch_progress_v1`; thêm bộ Statistic (8 chương) vào hub, index, chuẩn hóa chrome đồng nhất, dùng `scrapbook_statistics_8ch_progress_v1`.
