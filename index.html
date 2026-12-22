@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Study Scrapbook — 5 Môn học • 33 Chapters</title>
+    <title>Study Scrapbook — 6 Môn học • 41 Chapters</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -213,7 +213,7 @@
 
       .subject-progress {
         display: grid;
-        grid-template-columns: repeat(5, minmax(0, 1fr));
+        grid-template-columns: repeat(6, minmax(0, 1fr));
         gap: 0.85rem;
         max-width: 980px;
         margin: 0 auto 1.4rem;
@@ -271,6 +271,9 @@
       }
       .sp-item[data-subject="itpm"] .sp-fill {
         background: #d9825c;
+      }
+      .sp-item[data-subject="stat"] .sp-fill {
+        background: #8a6fd0;
       }
 
       .controls {
@@ -632,15 +635,15 @@
       <div class="ribbon-inner">
         <div class="ribbon-brand">
           <span class="dot-badge" aria-hidden="true"></span>
-          <span>Study Scrapbook • 5 Môn</span>
+          <span>Study Scrapbook • 6 Môn</span>
         </div>
         <div class="progress-wrap">
-          <span id="progressText">Đã xem 0 / 33 chapters</span>
+          <span id="progressText">Đã xem 0 / 41 chapters</span>
           <div
             class="progress-track"
             role="progressbar"
             aria-valuemin="0"
-            aria-valuemax="33"
+            aria-valuemax="41"
             aria-valuenow="0"
             id="progressBar"
           >
@@ -652,7 +655,7 @@
 
     <main class="container">
       <header class="hero">
-        <span class="hero-tag">Sổ tay học tập • 5 môn học • 33 Chapters</span>
+        <span class="hero-tag">Sổ tay học tập • 6 môn học • 41 Chapters</span>
         <h1>Study Scrapbook</h1>
 
         <div class="subject-progress" aria-label="Tiến độ theo môn">
@@ -693,6 +696,13 @@
             </div>
             <div class="sp-bar"><div class="sp-fill" id="spFill-itpm"></div></div>
           </div>
+          <div class="sp-item" data-subject="stat">
+            <div class="sp-top">
+              <span class="sp-name">Thống kê • Statistics</span
+              ><span id="spCount-stat">0 / 8</span>
+            </div>
+            <div class="sp-bar"><div class="sp-fill" id="spFill-stat"></div></div>
+          </div>
         </div>
 
         <div class="controls">
@@ -721,7 +731,7 @@
 
           <div class="filter-row" role="group" aria-label="Lọc chapters">
             <button class="filter-btn active" data-filter="all" type="button">
-              Tất cả (33)
+              Tất cả (41)
             </button>
             <button class="filter-btn" data-filter="dwdm" type="button">
               DW &amp; DM (7)
@@ -738,6 +748,9 @@
             <button class="filter-btn" data-filter="itpm" type="button">
               IT-PM (9)
             </button>
+            <button class="filter-btn" data-filter="stat" type="button">
+              Thống kê (8)
+            </button>
             <button class="filter-btn" data-filter="todo" type="button">
               Chưa đọc
             </button>
@@ -748,12 +761,12 @@
         </div>
       </header>
 
-      <div class="divider">Danh sách 33 chương học</div>
+      <div class="divider">Danh sách 41 chương học</div>
 
       <section
         id="chapterGrid"
         class="grid"
-        aria-label="Danh sách 33 chapters"
+        aria-label="Danh sách 41 chapters"
       ></section>
       <div id="emptyState" class="empty-state">
         Không tìm thấy chapter nào khớp với bộ lọc hiện tại.
@@ -771,7 +784,7 @@
     <footer>
       Study Scrapbook • MIS3009 — Kho và Khai phá Dữ liệu (DUE) • Chuyển đổi số
       • Phân tích dữ liệu bằng Python • Phương pháp nghiên cứu khoa học (RMD3001)
-      • IT-PM — Quản trị dự án CNTT • GitHub Pages
+      • IT-PM — Quản trị dự án CNTT • Thống kê — Statistics • GitHub Pages
     </footer>
 
     <script>
@@ -781,6 +794,7 @@
         da: "scrapbook_da_python_7ch_progress_v1",
         rm: "scrapbook_research_method_5ch_progress_v1",
         itpm: "scrapbook_itpm_9ch_progress_v1",
+        stat: "scrapbook_statistics_8ch_progress_v1",
       };
 
       const SUBJECTS = {
@@ -789,6 +803,7 @@
         da: { label: "Python for Data Analysis", total: 7 },
         rm: { label: "RMD3001 • Research Method", total: 5 },
         itpm: { label: "IT-PM • Project Management", total: 9 },
+        stat: { label: "Thống kê • Statistics", total: 8 },
       };
 
       const chapters = [
@@ -1295,6 +1310,128 @@
           tilt: "-1deg",
           tapeTilt: "-2.5deg",
         },
+
+        // ---------- Statistics (Thống kê) ----------
+        {
+          id: "ch1",
+          subject: "stat",
+          number: "Chapter 01",
+          partLabel: "STAT • Ch 1",
+          title: "Kiến Thức Nền Tảng Về Thống Kê",
+          description:
+            "Quần thể vs. mẫu, tham số vs. thống kê, các phương pháp chọn mẫu, sai số chọn mẫu & đo lường, loại biến số, 4 thang đo Stevens và các thiết kế nghiên cứu.",
+          lab: "Lab: Systematic Sampling • Standard Error • 2×2 Design Explorer",
+          href: "./Statistic/Chapter1-kienthucnentang.html",
+          color: "#d8f3dc",
+          tapeColor: "#fef0b3",
+          tilt: "-1deg",
+          tapeTilt: "-2.6deg",
+        },
+        {
+          id: "ch2",
+          subject: "stat",
+          number: "Chapter 02",
+          partLabel: "STAT • Ch 2",
+          title: "Thống Kê Mô Tả (Descriptive Statistics)",
+          description:
+            "Đo xu hướng trung tâm, độ phân tán, đo vị trí (quartile, percentile), hình dáng phân phối (skewness, kurtosis), phát hiện ngoại lai, cross-tabulation và trực quan hóa dữ liệu.",
+          lab: "Lab: Descriptive Stats & Outlier Calculator (1.5 × IQR)",
+          href: "./Statistic/Chapter2-Thongkemota.html",
+          color: "#d6ecfa",
+          tapeColor: "#ffd6d6",
+          tilt: "0.9deg",
+          tapeTilt: "2.2deg",
+        },
+        {
+          id: "ch3",
+          subject: "stat",
+          number: "Chapter 03",
+          partLabel: "STAT • Ch 3",
+          title: "Xác Suất & Phân Phối Xác Suất",
+          description:
+            "Lý thuyết xác suất cơ bản, xác suất có điều kiện & Bayes, biến ngẫu nhiên, PMF/PDF/CDF/PPF, kỳ vọng – phương sai – hiệp phương sai, phân phối rời rạc/liên tục, LLN và CLT.",
+          lab: "Lab: Bayes Base-rate Calculator",
+          href: "./Statistic/Chapter3-xacsuatvaphanphoixacsuat.html",
+          color: "#e9e0f5",
+          tapeColor: "#d8f3dc",
+          tilt: "-0.8deg",
+          tapeTilt: "-2deg",
+        },
+        {
+          id: "ch4",
+          subject: "stat",
+          number: "Chapter 04",
+          partLabel: "STAT • Ch 4",
+          title: "Thống Kê Suy Diễn (Inferential Statistics)",
+          description:
+            "Ước lượng điểm & khoảng tin cậy, độ tin cậy và biên độ sai số, tính cỡ mẫu, khung kiểm định giả thuyết, sai lầm loại I/II & power, effect size, kiểm định 1 đuôi/2 đuôi và giả định.",
+          lab: "Lab: Cochran Sample Size + FPC + Dự phòng",
+          href: "./Statistic/Chapter4-Thongkesuydien.html",
+          color: "#fff3b0",
+          tapeColor: "#d6ecfa",
+          tilt: "1deg",
+          tapeTilt: "2.4deg",
+        },
+        {
+          id: "ch5",
+          subject: "stat",
+          number: "Chapter 05",
+          partLabel: "STAT • Ch 5",
+          title: "Hệ Thống Các Phép Kiểm Định Giả Thuyết (Hypothesis Tests)",
+          description:
+            "Chọn đúng kiểm định cho 1 mẫu, 2 nhóm độc lập/bắt cặp, ANOVA & phi tham số, kiểm định biến phân loại, tỉ lệ, A/B Testing và bảng cheat sheet tra cứu nhanh.",
+          lab: "Lab: A/B Testing Sample Size (MDE)",
+          href: "./Statistic/Chapter5-cacphepkiemdinh.html",
+          color: "#ffddd2",
+          tapeColor: "#e9e0f5",
+          tilt: "-0.9deg",
+          tapeTilt: "-2.4deg",
+        },
+        {
+          id: "ch6",
+          subject: "stat",
+          number: "Chapter 06",
+          partLabel: "STAT • Ch 6",
+          title: "Phân Tích Tương Quan & Hồi Quy (Correlation & Regression)",
+          description:
+            "Covariance, hệ số tương quan, tương quan riêng phần, tương quan vs. nhân quả, hồi quy đơn/đa biến, OLS & giả định Gauss–Markov, hồi quy logistic và Confusion Matrix.",
+          lab: "Lab: Confusion Matrix Metrics",
+          href: "./Statistic/Chapter6-Phantichtuongquan.html",
+          color: "#e3f0d7",
+          tapeColor: "#fff3b0",
+          tilt: "0.8deg",
+          tapeTilt: "2deg",
+        },
+        {
+          id: "ch7",
+          subject: "stat",
+          number: "Chapter 07",
+          partLabel: "STAT • Ch 7",
+          title: "Thống Kê Nâng Cao cho NCKH & Phân Tích Chuyên Sâu",
+          description:
+            "Cronbach's Alpha, EFA & CFA, PCA, phân tích chuỗi thời gian, resampling (bootstrap/permutation), thống kê Bayes và suy luận nhân quả (DiD) cho nghiên cứu chuyên sâu.",
+          lab: "Lab: Difference-in-Differences Calculator",
+          href: "./Statistic/Chapter7-thongkenangcao.html",
+          color: "#fde2e4",
+          tapeColor: "#d6ecfa",
+          tilt: "-1deg",
+          tapeTilt: "-2.3deg",
+        },
+        {
+          id: "ch8",
+          subject: "stat",
+          number: "Chapter 08",
+          partLabel: "STAT • Ch 8",
+          title: "Công Cụ & Thư Viện Thực Hành (DA with Python)",
+          description:
+            "Bộ thư viện Python thực chiến: NumPy, Pandas, SciPy, Statsmodels, Pingouin, Matplotlib & Seaborn, Scikit-learn cùng bảng chọn nhanh thư viện theo tình huống.",
+          lab: "Lab: Library Filter & Search",
+          href: "./Statistic/Chapter8-Thuvienvacongcu.html",
+          color: "#e0e7ff",
+          tapeColor: "#fef0b3",
+          tilt: "0.9deg",
+          tapeTilt: "2.5deg",
+        },
       ];
 
       const grid = document.getElementById("chapterGrid");
@@ -1312,6 +1449,7 @@
         da: loadProgress("da"),
         rm: loadProgress("rm"),
         itpm: loadProgress("itpm"),
+        stat: loadProgress("stat"),
       };
 
       function loadProgress(subject) {
@@ -1367,6 +1505,7 @@
           if (currentFilter === "da" && ch.subject !== "da") return false;
           if (currentFilter === "rm" && ch.subject !== "rm") return false;
           if (currentFilter === "itpm" && ch.subject !== "itpm") return false;
+          if (currentFilter === "stat" && ch.subject !== "stat") return false;
           if (!keyword) return true;
           return (
             ch.number.toLowerCase().includes(keyword) ||

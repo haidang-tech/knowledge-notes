@@ -1,6 +1,6 @@
-# 📚 Study Scrapbook — 5 Môn học · 33 Chapters
+# 📚 Study Scrapbook — 6 Môn học · 41 Chapters
 
-Sổ tay học tập dạng **scrapbook** cho **năm môn học**, được viết hoàn toàn bằng **HTML/CSS/JavaScript thuần**. Mỗi chương là một trang HTML tự chứa, trình bày bài giảng tiếng Việt, sơ đồ SVG nội tuyến, ví dụ code (Python cho môn DA), quiz tự chấm và các **Interactive Lab** chạy ngay trên trình duyệt — không cần build, không cần cài đặt, không phụ thuộc framework.
+Sổ tay học tập dạng **scrapbook** cho **sáu môn học**, được viết hoàn toàn bằng **HTML/CSS/JavaScript thuần**. Mỗi chương là một trang HTML tự chứa, trình bày bài giảng tiếng Việt, sơ đồ SVG nội tuyến, ví dụ code (Python cho môn DA), quiz tự chấm và các **Interactive Lab** chạy ngay trên trình duyệt — không cần build, không cần cài đặt, không phụ thuộc framework.
 
 > Mở `index.html` là bắt đầu học. Tiến độ được lưu tự động trong `localStorage` của trình duyệt.
 
@@ -8,10 +8,10 @@ Sổ tay học tập dạng **scrapbook** cho **năm môn học**, được vi�
 
 ## ✨ Tính năng
 
-- **Hub 33 chương / 5 môn** với thẻ polaroid, washi tape và hiệu ứng nghiêng giấy thủ công.
+- **Hub 41 chương / 6 môn** với thẻ polaroid, washi tape và hiệu ứng nghiêng giấy thủ công.
 - **Tìm kiếm tức thời** theo tên chương, mô tả, lab hoặc tên file.
-- **8 bộ lọc**: Tất cả, DW & DM, Chuyển đổi số, Python DA, Research Method, IT-PM, Chưa đọc, Đã đọc.
-- **Theo dõi tiến độ** theo từng môn (5 thanh riêng) và tổng tiến độ 33 chương.
+- **9 bộ lọc**: Tất cả, DW & DM, Chuyển đổi số, Python DA, Research Method, IT-PM, Thống kê, Chưa đọc, Đã đọc.
+- **Theo dõi tiến độ** theo từng môn (6 thanh riêng) và tổng tiến độ 41 chương.
 - **Nội dung phong phú**: lý thuyết có cấu trúc, bảng so sánh, sơ đồ SVG, code Python / ví dụ thực tế, mẹo ghi nhớ.
 - **60+ Interactive Lab / checklist tương tác** và các quiz tự chấm giúp kiểm tra hiểu bài ngay tại chỗ.
 - **Responsive** cho desktop, tablet và mobile; có thanh tiến độ cuộn trang, điều hướng chương trước/sau.
@@ -47,7 +47,7 @@ Sau đó mở `http://localhost:8000`.
 
 ```text
 knowledge-notes/
-├── index.html                 # Hub duy nhất: 33 chương, tìm kiếm, lọc, tiến độ
+├── index.html                 # Hub duy nhất: 41 chương, tìm kiếm, lọc, tiến độ
 ├── README.md                  # File này
 ├── AGENTS.md                  # Quy ước chi tiết cho người/agent chỉnh sửa dự án
 ├── DW-DM/                     # MIS3009 — Kho & Khai phá dữ liệu (7 chương)
@@ -78,16 +78,25 @@ knowledge-notes/
 │   ├── chapter-3-citation-methods.html
 │   ├── chapter-4-literature-review.html
 │   └── chapter-5-scale-development-and-questionnaire-design.html
-└── IT-PM/                     # IT-PM — Project Management for IT (9 chương)
-    ├── chapter_1_overview_of_project_management_scrapbook.html
-    ├── chapter_2_software_development_methodologies_scrapbook.html
-    ├── chapter_3-scrum-framework-2017-scrapbook.html
-    ├── chapter_4-project-scope-management-scrapbook.html
-    ├── chapter_5_project_time_management.html
-    ├── chapter_6_project_cost_management.html
-    ├── chapter_7_project_quality_management.html
-    ├── chapter_8_project_risk_management.html
-    └── chapter_9_project_configuration_management_scrapbook.html
+├── IT-PM/                     # IT-PM — Project Management for IT (9 chương)
+│   ├── chapter_1_overview_of_project_management_scrapbook.html
+│   ├── chapter_2_software_development_methodologies_scrapbook.html
+│   ├── chapter_3-scrum-framework-2017-scrapbook.html
+│   ├── chapter_4-project-scope-management-scrapbook.html
+│   ├── chapter_5_project_time_management.html
+│   ├── chapter_6_project_cost_management.html
+│   ├── chapter_7_project_quality_management.html
+│   ├── chapter_8_project_risk_management.html
+│   └── chapter_9_project_configuration_management_scrapbook.html
+└── Statistic/                 # Thống kê — Statistics (8 chương)
+    ├── Chapter1-kienthucnentang.html
+    ├── Chapter2-Thongkemota.html
+    ├── Chapter3-xacsuatvaphanphoixacsuat.html
+    ├── Chapter4-Thongkesuydien.html
+    ├── Chapter5-cacphepkiemdinh.html
+    ├── Chapter6-Phantichtuongquan.html
+    ├── Chapter7-thongkenangcao.html
+    └── Chapter8-Thuvienvacongcu.html
 ```
 
 Không có `index.html` riêng trong từng thư mục môn: mọi nút "Trang chủ" đều quay về `../index.html`.
@@ -154,6 +163,19 @@ Không có `index.html` riêng trong từng thư mục môn: mọi nút "Trang c
 | 08 | [Project Risk Management](IT-PM/chapter_8_project_risk_management.html) | Risk fundamentals, 7 quy trình quản lý rủi ro, Agile & công cụ | Probability-Impact Matrix, EMV, Reserve, Monte Carlo |
 | 09 | [Project Configuration Management](IT-PM/chapter_9_project_configuration_management_scrapbook.html) | Khái niệm cấu hình & baselines, SCM process & CMP, 5 thực hành SCM, auditing, GitOps, DORA & AI | SemVer & Conventional Commit Builder |
 
+### Thống kê — Statistics
+
+| # | Chương | Nội dung chính | Lab |
+|---|---|---|---|
+| 01 | [Kiến Thức Nền Tảng Về Thống Kê](Statistic/Chapter1-kienthucnentang.html) | Population vs. Sample, Parameter vs. Statistic, sampling methods, bias & error, variable types, 4 thang đo Stevens, research designs | Systematic Sampling, Standard Error, 2×2 Design Explorer |
+| 02 | [Thống Kê Mô Tả](Statistic/Chapter2-Thongkemota.html) | Central tendency, dispersion, position, distribution shape, outliers, cross-tabulation, visualization | Descriptive Stats & Outlier Calculator (1.5 × IQR) |
+| 03 | [Xác Suất & Phân Phối Xác Suất](Statistic/Chapter3-xacsuatvaphanphoixacsuat.html) | Probability basics, conditional probability & Bayes, random variables, PMF/PDF/CDF/PPF, expectation/variance/covariance, discrete & continuous distributions, LLN, CLT | Bayes Base-rate Calculator |
+| 04 | [Thống Kê Suy Diễn](Statistic/Chapter4-Thongkesuydien.html) | Point & interval estimation, confidence level & margin of error, sample size, hypothesis testing framework, Type I/II errors & power, effect size, one/two-tailed tests, assumptions | Cochran Sample Size + FPC + Dự phòng |
+| 05 | [Hệ Thống Các Phép Kiểm Định Giả Thuyết](Statistic/Chapter5-cacphepkiemdinh.html) | One-sample tests, independent & paired groups, ANOVA & non-parametric, categorical tests, proportions, A/B testing, cheat sheet | A/B Testing Sample Size (MDE) |
+| 06 | [Phân Tích Tương Quan & Hồi Quy](Statistic/Chapter6-Phantichtuongquan.html) | Covariance, correlation coefficients, partial correlation, correlation vs. causation, linear regression, OLS & assumptions, logistic regression, confusion matrix | Confusion Matrix Metrics |
+| 07 | [Thống Kê Nâng Cao cho NCKH & Phân Tích Chuyên Sâu](Statistic/Chapter7-thongkenangcao.html) | Cronbach's Alpha, EFA & CFA, PCA, time series, resampling, Bayesian statistics, causal inference (DiD) | Difference-in-Differences Calculator |
+| 08 | [Công Cụ & Thư Viện Thực Hành (DA with Python)](Statistic/Chapter8-Thuvienvacongcu.html) | NumPy, Pandas, SciPy, Statsmodels, Pingouin, Matplotlib & Seaborn, Scikit-learn, bảng chọn nhanh thư viện | Library Filter & Search |
+
 ---
 
 ## 🧪 Interactive Lab hoạt động thế nào?
@@ -167,6 +189,7 @@ Mỗi lab là một khối HTML + CSS + JavaScript thuần, không gọi API, kh
 | DA-with-Python | `.lab-card` + `.lab-title` | `🧪 Interactive Lab N` | `.loc` vs `.iloc` Explorer, One-Way ANOVA |
 | Research-method | `.lab-card` + `.lab-badge` / `.lab-title` | `Interactive Lab`, `Mini-Lab`, `Self-Audit`… | APA Citation Builder, PRISMA Funnel, Scale Sandbox |
 | IT-PM | `.lab-card`, `.lab-panel`, `.lab` | `🧪 Interactive Lab…` | Triple Constraint Simulator, NPV/COCOMO/EVM, SemVer Builder |
+| Statistics | `.lab-card` | `Interactive Lab` / `Interactive Explorer` | Systematic Sampling, Standard Error, Bayes Calculator |
 
 Ngoài ra DA-with-Python còn dùng `.quiz-box` với các nút `.quiz-opt`; đáp án đúng/sai và giải thích được xử lý bởi hàm `answerQuiz()` trong từng trang. Một số checklist trong Research-method tự lưu trạng thái riêng qua key `rmd3001_chk_<data-store-key>`.
 
@@ -174,7 +197,7 @@ Ngoài ra DA-with-Python còn dùng `.quiz-box` với các nút `.quiz-opt`; đ�
 
 ## 💾 Tiến độ học tập
 
-Mỗi môn lưu một object JSON dạng `{ "ch1": true, "ch2": false, ... }` dưới năm key riêng:
+Mỗi môn lưu một object JSON dạng `{ "ch1": true, "ch2": false, ... }` dưới sáu key riêng:
 
 | Môn | Key `localStorage` |
 |---|---|
@@ -183,13 +206,14 @@ Mỗi môn lưu một object JSON dạng `{ "ch1": true, "ch2": false, ... }` d�
 | Python DA | `scrapbook_da_python_7ch_progress_v1` |
 | Research Method | `scrapbook_research_method_5ch_progress_v1` |
 | IT-PM | `scrapbook_itpm_9ch_progress_v1` |
+| Statistics | `scrapbook_statistics_8ch_progress_v1` |
 
 - Trang chương ghi trạng thái khi tick "Đánh dấu đã đọc".
-- `index.html` đọc cả năm key để vẽ thanh tiến độ tổng (33 chương) và từng môn.
-- **Không đổi tên năm key này**, nếu không người học sẽ mất tiến độ đã tích.
+- `index.html` đọc cả sáu key để vẽ thanh tiến độ tổng (41 chương) và từng môn.
+- **Không đổi tên sáu key này**, nếu không người học sẽ mất tiến độ đã tích.
 - Chuyển đổi số có thêm key phụ cho checkbox mục tiêu: `STORAGE_KEY + "_goals_" + CHAPTER_ID + "_" + goal`.
 
-Muốn đặt lại tiến độ: mở DevTools → Application → Local Storage và xóa năm key trên.
+Muốn đặt lại tiến độ: mở DevTools → Application → Local Storage và xóa sáu key trên.
 
 ---
 
@@ -212,7 +236,7 @@ Muốn đặt lại tiến độ: mở DevTools → Application → Local Storag
 - Thẻ chương kiểu **polaroid** xoay nhẹ (`--tilt`), dán bằng **washi tape** (`--tape-tilt`, `--tape-color`).
 - Mỗi môn có bảng màu riêng (mint, butter, coral, sky, lavender, peach, sage).
 - Tiêu đề dùng font viết tay **Patrick Hand**; nội dung dùng **Be Vietnam Pro**; code dùng **JetBrains Mono** / **IBM Plex Mono**.
-- Năm bộ có CSS/JS nội bộ khác nhau (tên class ribbon, footer, checkbox…) nhưng thống nhất ở các class dùng chung như `.nav-mini`, `.done-toggle`; tất cả dùng chung `.chapter-footer-nav` + `.nav-card`.
+- Sáu bộ có CSS/JS nội bộ khác nhau (tên class ribbon, footer, checkbox…) nhưng thống nhất ở các class dùng chung như `.nav-mini`, `.done-toggle`; tất cả dùng chung `.chapter-footer-nav` + `.nav-card`.
 
 ---
 
@@ -225,6 +249,7 @@ Muốn đặt lại tiến độ: mở DevTools → Application → Local Storag
    - `Chapter 0N: <Tên chương> — Python for Data Analysis Scrapbook`
    - `Chapter 0N: <Tên chương> — Research Method Scrapbook`
    - `Chapter 0N: <Tên chương> — IT-PM Study Scrapbook`
+   - `Chapter 0N: <Tên chương> — Statistics Study Scrapbook`
 3. **Khai báo chương** trong mảng `chapters` của `index.html` với đủ trường: `id`, `subject`, `number`, `partLabel`, `title`, `description`, `lab`, `href`, `color`, `tapeColor`, `tilt`, `tapeTilt`.
 4. **Đồng bộ số liệu** trong `index.html`:
    - Nhãn filter ("Tất cả (N)", số của từng môn).
@@ -241,9 +266,9 @@ Chi tiết đầy đủ về quy ước, cấu trúc từng bộ và checklist k
 ## ✅ Kiểm tra nhanh trước khi commit
 
 - Mọi `href` nội bộ trỏ tới file tồn tại.
-- Không còn `href="./index.html"` hoặc `href="index.html"` thiếu `../` trong năm thư mục môn.
+- Không còn `href="./index.html"` hoặc `href="index.html"` thiếu `../` trong sáu thư mục môn.
 - Mọi `<script>` parse được (có thể kiểm tra bằng `new vm.Script(...)` trong Node).
-- `index.html`: `chapters.length === 33`, đúng 7/5/7/5/9 theo môn, `id` không trùng trong cùng môn, `href` không trùng.
+- `index.html`: `chapters.length === 41`, đúng 7/5/7/5/9/8 theo môn, `id` không trùng trong cùng môn, `href` không trùng.
 - Mở thử một chương ở desktop và mobile: ribbon, tiến độ cuộn, checkbox "đã đọc", lab và quiz vẫn hoạt động.
 
 ---

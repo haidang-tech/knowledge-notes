@@ -1,0 +1,1454 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 01: Kiến Thức Nền Tảng Về Thống Kê — Statistics Study Scrapbook</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Patrick+Hand&display=swap" rel="stylesheet" />
+  <style>
+
+:root {
+    --bg-paper: #fbf8f1;
+    --dot-color: #dfd8c8;
+    --ink: #2b2b2b;
+    --ink-soft: #524e47;
+    --card-bg: #fffdf8;
+    --mint: #d8f3dc;
+    --mint-border: #74c69d;
+    --butter: #fff3b0;
+    --butter-border: #e9c46a;
+    --coral: #ffddd2;
+    --coral-border: #e29578;
+    --sky: #d6ecfa;
+    --sky-border: #72b4e0;
+    --lavender: #e9e0f5;
+    --lavender-border: #a68fd6;
+    --shadow: 0 6px 18px rgba(43, 43, 43, 0.08);
+    --shadow-hover: 0 12px 26px rgba(43, 43, 43, 0.13);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bg-paper);
+    background-image: radial-gradient(var(--dot-color) 1.25px, transparent 1.25px);
+    background-size: 24px 24px;
+    color: var(--ink);
+    line-height: 1.65;
+    padding-bottom: 80px;
+}
+
+h1, h2, h3, .handwritten {
+    font-family: 'Patrick Hand', cursive;
+    letter-spacing: 0.3px;
+}
+
+/* Sticky TOC Ribbon */
+.toc-ribbon {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(251, 248, 241, 0.94);
+    backdrop-filter: blur(8px);
+    border-bottom: 2px dashed #c8beaa;
+    padding: 10px 16px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+}
+
+.toc-inner {
+    max-width: 1040px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    justify-content: center;
+}
+
+.toc-chip {
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--ink);
+    background: #fff;
+    border: 1.5px solid #d5ccb8;
+    border-radius: 999px;
+    padding: 5px 12px;
+    transition: all 0.2s ease;
+}
+
+.toc-chip:hover {
+    background: var(--butter);
+    border-color: var(--butter-border);
+    transform: translateY(-2px);
+}
+
+/* Container */
+.container {
+    max-width: 1020px;
+    margin: 0 auto;
+    padding: 32px 20px 0;
+}
+
+/* Hero Header */
+.hero {
+    position: relative;
+    background: var(--card-bg);
+    border: 2px solid #e0d8c5;
+    border-radius: 12px;
+    padding: 40px 32px 34px;
+    margin-bottom: 42px;
+    box-shadow: var(--shadow);
+    text-align: center;
+    transform: rotate(-0.5deg);
+    transition: transform 0.3s ease;
+}
+
+.hero:hover {
+    transform: rotate(0deg);
+}
+
+.washi-tape {
+    position: absolute;
+    height: 28px;
+    width: 115px;
+    opacity: 0.85;
+    z-index: 2;
+    border-left: 2px dashed rgba(255,255,255,0.6);
+    border-right: 2px dashed rgba(255,255,255,0.6);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+}
+
+.tape-top-left {
+    top: -13px;
+    left: 28px;
+    background: rgba(255, 221, 210, 0.88);
+    transform: rotate(-6deg);
+}
+
+.tape-top-right {
+    top: -12px;
+    right: 28px;
+    background: rgba(214, 236, 250, 0.88);
+    transform: rotate(5deg);
+}
+
+.tape-center {
+    top: -14px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-1.5deg);
+    background: rgba(255, 243, 176, 0.9);
+    width: 140px;
+}
+
+.badge {
+    display: inline-block;
+    background: var(--lavender);
+    border: 1.5px solid var(--lavender-border);
+    color: #3d2c63;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+}
+
+.hero h1 {
+    font-size: clamp(2.1rem, 4.5vw, 3.2rem);
+    color: var(--ink);
+    line-height: 1.15;
+    margin-bottom: 14px;
+}
+
+.hero p {
+    max-width: 780px;
+    margin: 0 auto;
+    font-size: 1.05rem;
+    color: var(--ink-soft);
+}
+
+/* Section Cards */
+.section-card {
+    position: relative;
+    background: var(--card-bg);
+    border: 1.5px solid #dfd6c3;
+    border-radius: 14px;
+    padding: 32px 28px;
+    margin-bottom: 38px;
+    box-shadow: var(--shadow);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.section-card:hover {
+    box-shadow: var(--shadow-hover);
+}
+
+.tilt-l { transform: rotate(-0.4deg); }
+.tilt-r { transform: rotate(0.4deg); }
+.section-card:hover { transform: rotate(0deg); }
+
+.section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+    padding-bottom: 10px;
+    border-bottom: 2px dashed #e2dac9;
+}
+
+.sec-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    font-family: 'Patrick Hand', cursive;
+    font-size: 1.5rem;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+.bg-mint { background: var(--mint); border: 2px solid var(--mint-border); }
+.bg-butter { background: var(--butter); border: 2px solid var(--butter-border); }
+.bg-coral { background: var(--coral); border: 2px solid var(--coral-border); }
+.bg-sky { background: var(--sky); border: 2px solid var(--sky-border); }
+.bg-lavender { background: var(--lavender); border: 2px solid var(--lavender-border); }
+
+.section-header h2 {
+    font-size: 1.9rem;
+    line-height: 1.2;
+}
+
+/* Sticky Notes & Callouts */
+.sticky-note {
+    position: relative;
+    padding: 16px 20px;
+    border-radius: 6px;
+    margin: 18px 0;
+    box-shadow: 3px 4px 10px rgba(0,0,0,0.06);
+    font-size: 0.96rem;
+}
+
+.sticky-yellow {
+    background: #fff8c4;
+    border-left: 5px solid var(--butter-border);
+}
+
+.sticky-mint {
+    background: #e6f7ea;
+    border-left: 5px solid var(--mint-border);
+}
+
+.sticky-coral {
+    background: #ffe8e0;
+    border-left: 5px solid var(--coral-border);
+}
+
+.sticky-sky {
+    background: #e4f2fc;
+    border-left: 5px solid var(--sky-border);
+}
+
+.sticky-title {
+    font-family: 'Patrick Hand', cursive;
+    font-size: 1.25rem;
+    font-weight: 700;
+    display: block;
+    margin-bottom: 4px;
+    color: var(--ink);
+}
+
+/* Grid layouts */
+.grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 18px;
+    margin: 16px 0;
+}
+
+.polaroid-box {
+    background: #fff;
+    border: 1.5px solid #e2dac9;
+    border-radius: 8px;
+    padding: 18px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+}
+
+.polaroid-box h3 {
+    font-size: 1.45rem;
+    margin-bottom: 8px;
+    color: var(--ink);
+}
+
+/* Tables styled as ruled notebook */
+.table-wrap {
+    overflow-x: auto;
+    margin: 18px 0;
+    border-radius: 10px;
+    border: 1.5px solid #d9d0bd;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fffdf9;
+    font-size: 0.94rem;
+}
+
+th {
+    background: #f2ead8;
+    color: var(--ink);
+    font-weight: 700;
+    text-align: left;
+    padding: 12px 14px;
+    border-bottom: 2px solid #d5c9b0;
+}
+
+td {
+    padding: 11px 14px;
+    border-bottom: 1px dashed #e2dac9;
+    vertical-align: top;
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+tr:hover td {
+    background: #fcf8ee;
+}
+
+.center { text-align: center; }
+
+/* Term highlighting */
+.term {
+    font-weight: 700;
+    color: #1f4e79;
+    background: rgba(214, 236, 250, 0.45);
+    padding: 1px 5px;
+    border-radius: 4px;
+}
+
+.symbol {
+    font-family: 'Georgia', serif;
+    font-style: italic;
+    font-weight: 700;
+    background: #f4efe4;
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-size: 0.98rem;
+}
+
+/* Sampling method accordion / cards */
+.method-card {
+    background: #fff;
+    border: 1.5px solid #dfd6c3;
+    border-radius: 10px;
+    margin-bottom: 14px;
+    overflow: hidden;
+}
+
+.method-card summary {
+    cursor: pointer;
+    padding: 14px 18px;
+    font-weight: 700;
+    font-size: 1.02rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #faf5ea;
+    list-style: none;
+}
+
+.method-card summary::-webkit-details-marker {
+    display: none;
+}
+
+.method-tag {
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+}
+
+.tag-prob { background: var(--mint); color: #1b4332; border: 1px solid var(--mint-border); }
+.tag-nonprob { background: var(--coral); color: #7f2b1d; border: 1px solid var(--coral-border); }
+
+.method-body {
+    padding: 14px 18px 16px;
+    border-top: 1px dashed #e0d7c5;
+}
+
+.method-body ul {
+    margin-left: 18px;
+    margin-top: 8px;
+}
+
+.method-body li {
+    margin-bottom: 6px;
+}
+
+/* SVG diagram wrapper */
+.diagram-box {
+    background: #fff;
+    border: 1.5px dashed #cfc5b0;
+    border-radius: 12px;
+    padding: 18px;
+    margin: 18px 0;
+    text-align: center;
+    overflow-x: auto;
+}
+
+.diagram-caption {
+    font-family: 'Patrick Hand', cursive;
+    font-size: 1.15rem;
+    color: var(--ink-soft);
+    margin-top: 8px;
+}
+
+/* Interactive Lab */
+.lab-card {
+    background: linear-gradient(135deg, #f3f9f5 0%, #fffdf5 100%);
+    border: 2px solid var(--mint-border);
+    border-radius: 14px;
+    padding: 22px;
+    margin-top: 20px;
+    box-shadow: 0 5px 14px rgba(116, 198, 157, 0.16);
+}
+
+.lab-card h3 {
+    font-size: 1.55rem;
+    margin-bottom: 8px;
+    color: #1b4332;
+}
+
+.lab-controls {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin: 16px 0;
+}
+
+.control-group label {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.control-group input[type="range"] {
+    width: 100%;
+    accent-color: #2d6a4f;
+}
+
+.control-group input[type="number"] {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1.5px solid #b7e4c7;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 0.95rem;
+}
+
+.lab-results {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 12px;
+    margin-top: 14px;
+}
+
+.result-pill {
+    background: #fff;
+    border: 1.5px solid #b7e4c7;
+    border-radius: 10px;
+    padding: 12px;
+    text-align: center;
+}
+
+.result-pill .label {
+    font-size: 0.8rem;
+    color: var(--ink-soft);
+    display: block;
+}
+
+.result-pill .value {
+    font-family: 'Patrick Hand', cursive;
+    font-size: 1.7rem;
+    font-weight: 700;
+    color: #1b4332;
+}
+
+/* Quick Quiz / Matrix buttons */
+.quiz-btn {
+    background: #fff;
+    border: 1.5px solid #d5ccb8;
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-family: inherit;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.quiz-btn.active {
+    background: var(--sky);
+    border-color: var(--sky-border);
+    color: #13405c;
+}
+
+.matrix-output {
+    margin-top: 14px;
+    padding: 14px 18px;
+    background: #fff;
+    border-radius: 10px;
+    border: 1.5px solid var(--lavender-border);
+}
+
+ul.clean-list {
+    margin-left: 20px;
+    margin-top: 8px;
+}
+
+ul.clean-list li {
+    margin-bottom: 6px;
+}
+
+.footer-note {
+    text-align: center;
+    font-family: 'Patrick Hand', cursive;
+    font-size: 1.25rem;
+    color: var(--ink-soft);
+    margin-top: 40px;
+}
+
+@media (max-width: 640px) {
+    .section-card { padding: 22px 18px; }
+    .hero { padding: 30px 18px; }
+    .toc-chip { font-size: 0.78rem; padding: 4px 9px; }
+}
+
+/* ===== Unified chapter chrome (Statistics) ===== */
+.ribbon {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(251, 248, 241, 0.95);
+  backdrop-filter: blur(8px);
+  border-bottom: 1.5px dashed #d5cab8;
+  padding: 0.5rem 1rem;
+}
+.ribbon-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+.ribbon-left { display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap; }
+.back-home {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1rem;
+  text-decoration: none;
+  color: var(--ink, #2b2b2b);
+  background: var(--butter, #fff3b0);
+  border: 1px solid #e2cc6f;
+  padding: 0.18rem 0.7rem;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.back-home:hover { transform: translateY(-1px); box-shadow: 0 3px 6px rgba(0, 0, 0, 0.08); }
+.ribbon-brand {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.15rem;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--ink, #2b2b2b);
+}
+.ribbon-brand .dot-badge {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent-dot, #3f9c6d);
+  display: inline-block;
+  box-shadow: inset -1.5px -1.5px 0 rgba(0, 0, 0, 0.18);
+}
+.ribbon-right { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+.nav-mini {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 0.95rem;
+  text-decoration: none;
+  color: var(--ink-soft, #5a554c);
+  background: var(--card-bg, #fffdf9);
+  border: 1px solid #ddd5c4;
+  padding: 0.16rem 0.6rem;
+  border-radius: 999px;
+  transition: all 0.18s ease;
+  white-space: nowrap;
+}
+.nav-mini:hover { color: var(--ink, #2b2b2b); border-color: var(--ink, #2b2b2b); }
+.done-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink-soft, #5a554c);
+  cursor: pointer;
+  background: var(--card-bg, #fffdf9);
+  border: 1px solid #ddd5c4;
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  user-select: none;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.done-toggle.checked {
+  background: var(--ch-color, #d8f3dc);
+  border-color: var(--ch-color-dark, #1f6b4a);
+  color: var(--ch-color-dark, #1f6b4a);
+}
+.done-toggle input { accent-color: var(--accent-dot, #3f9c6d); cursor: pointer; }
+.scroll-progress-wrap {
+  position: absolute;
+  left: 0;
+  bottom: -1.5px;
+  width: 100%;
+  height: 3px;
+  background: transparent;
+  pointer-events: none;
+}
+.scroll-progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #7ec8a0, #5b9bd5, #d9825c);
+  transition: width 0.08s linear;
+}
+
+.toc-bar {
+  position: sticky;
+  top: var(--ribbon-h, 52px);
+  z-index: 90;
+  background: rgba(255, 253, 249, 0.92);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid rgba(221, 213, 196, 0.75);
+}
+.toc-bar .toc-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0.42rem 1.2rem;
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  gap: 0.38rem;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  white-space: nowrap;
+}
+.toc-pill {
+  flex-shrink: 0;
+  text-decoration: none;
+  font-family: "Be Vietnam Pro", system-ui, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-soft, #5a554c);
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  transition: all 0.18s;
+  white-space: nowrap;
+}
+.toc-pill:hover { color: var(--ink, #2b2b2b); background: #f4efe6; }
+.toc-pill.active {
+  color: var(--ink, #2b2b2b);
+  background: var(--ch-color, #fef0b3);
+  border-color: rgba(43, 43, 43, 0.16);
+}
+
+section[id] { scroll-margin-top: 120px; }
+
+/* Bottom chapter nav (2 colored cards) */
+.chapter-footer-nav {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-top: 2.2rem;
+  padding-top: 1.4rem;
+  border-top: 1.5px dashed #ddd5c4;
+}
+.nav-card {
+  text-decoration: none;
+  color: var(--ink, #2b2b2b);
+  background: var(--butter, #fff3b0);
+  border: 1.5px solid #e2cc6f;
+  border-radius: 8px;
+  padding: 0.85rem 1.1rem;
+  box-shadow: 0 4px 12px rgba(43, 39, 32, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+.nav-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 22px rgba(43, 39, 32, 0.13);
+  border-color: rgba(43, 43, 43, 0.35);
+}
+.nav-card.right {
+  text-align: right;
+  background: var(--ch-color, #d8f3dc);
+  border-color: rgba(43, 43, 43, 0.18);
+  color: var(--ch-color-dark, #1f6b4a);
+}
+.nav-card .label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--ink-soft, #5a554c);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.nav-card strong {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.2rem;
+  font-weight: 400;
+  margin-top: 0.1rem;
+}
+
+footer.footer-note {
+  text-align: center;
+  padding: 1.4rem 1rem 2rem;
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.02rem;
+  color: var(--ink-soft, #5a554c);
+  border-top: 1.5px dashed #ddd5c4;
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+.to-top {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1.5px solid #c7ba9f;
+  background: var(--butter, #fff3b0);
+  color: var(--ink, #2b2b2b);
+  font-size: 1.15rem;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(43, 39, 32, 0.08);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+  z-index: 95;
+}
+.to-top.show { opacity: 1; pointer-events: auto; }
+.to-top:hover { transform: translateY(-3px); }
+
+@media (max-width: 640px) {
+  .chapter-footer-nav { grid-template-columns: 1fr; }
+  .nav-card.right { text-align: left; }
+  .ribbon { padding: 0.45rem 0.7rem; }
+  .toc-bar .toc-inner { padding: 0.4rem 0.7rem; }
+}
+
+@media print {
+  .ribbon, .toc-bar, .to-top, .chapter-footer-nav { display: none !important; }
+}
+
+/* Statistics chapter accent override */
+:root {
+  --ch-color: #d8f3dc;
+  --ch-color-dark: #1f6b4a;
+  --ch-tape: #fef0b3;
+  --accent-dot: #3f9c6d;
+}
+
+  </style>
+</head>
+<body data-chapter-id="ch1">
+
+    <nav class="ribbon" aria-label="Điều hướng chương học">
+        <div class="ribbon-inner">
+            <div class="ribbon-left">
+                <a class="back-home" href="../index.html">← Mục lục</a>
+                <div class="ribbon-brand">
+                    <span class="dot-badge" aria-hidden="true"></span>
+                    <span>Chapter 01 • Kiến Thức Nền Tảng Về Thống Kê</span>
+                </div>
+            </div>
+            <div class="ribbon-right">
+                <a class="nav-mini" href="Chapter2-Thongkemota.html">Ch 02 →</a>
+                <label class="done-toggle" id="doneToggleLabel">
+                    <input type="checkbox" id="chapterDoneChk" />
+                    <span id="chapterDoneText">Đánh dấu đã đọc</span>
+                </label>
+            </div>
+        </div>
+        <div class="scroll-progress-wrap"><div class="scroll-progress-bar" id="scrollProgressBar"></div></div>
+    </nav>
+
+    <nav class="toc-bar" aria-label="Mục lục nhanh chương">
+        <div class="toc-inner">
+            <a class="toc-pill" href="#sec1">1. Population vs. Sample</a>
+            <a class="toc-pill" href="#sec2">2. Parameter vs. Statistic</a>
+            <a class="toc-pill" href="#sec3">3. Sampling Methods</a>
+            <a class="toc-pill" href="#sec4">4. Bias & Error</a>
+            <a class="toc-pill" href="#sec5">5. Variable Types</a>
+            <a class="toc-pill" href="#sec6">6. Stevens Scales</a>
+            <a class="toc-pill" href="#sec7">7. Research Designs</a>
+        </div>
+    </nav>
+
+    <main class="container" id="top">
+
+        <!-- HERO -->
+        <header class="hero">
+            <div class="washi-tape tape-top-left"></div>
+            <div class="washi-tape tape-top-right"></div>
+            <span class="badge">Scrapbook Study Guide • Việt hóa giữ thuật ngữ</span>
+            <h1>Kiến Thức Nền Tảng Về Thống Kê</h1>
+            <p>Bảy nhóm khái niệm dưới đây tạo thành bộ khung hoàn chỉnh của một nghiên cứu thống kê: xác định đối tượng cần hiểu, chọn đúng con số cần ước lượng, lấy dữ liệu mà không làm méo thực tế, nhận diện bản chất từng biến số, và cuối cùng là chọn thiết kế đủ sức trả lời câu hỏi nghiên cứu.</p>
+        </header>
+
+        <!-- SECTION 1 -->
+        <section id="sec1" class="section-card tilt-l">
+            <div class="washi-tape tape-center"></div>
+            <div class="section-header">
+                <span class="sec-num bg-mint">1</span>
+                <h2>Quần thể (Population) vs. Mẫu (Sample)</h2>
+            </div>
+
+            <div class="grid-2">
+                <div class="polaroid-box">
+                    <h3>Quần thể <span class="symbol">N</span></h3>
+                    <p>Toàn bộ tập hợp các cá thể, đối tượng hoặc sự kiện có cùng đặc tính mà bạn muốn rút ra kết luận. Quần thể có thể hữu hạn (tất cả sinh viên đang theo học tại một trường đại học) hoặc gần như vô hạn (toàn bộ các giao dịch mua hàng trực tuyến sẽ diễn ra).</p>
+                </div>
+                <div class="polaroid-box">
+                    <h3>Mẫu <span class="symbol">n</span></h3>
+                    <p>Một tập hợp con được rút ra từ quần thể để trực tiếp thu thập dữ liệu và phân tích, từ đó <strong>suy diễn ngược</strong> về cả quần thể.</p>
+                </div>
+            </div>
+
+            <div class="sticky-note sticky-yellow">
+                <span class="sticky-title">Hình dung trực quan: Nồi nước dùng</span>
+                Hãy xem quần thể như một <strong>nồi nước dùng</strong>. Bạn không cần và không thể uống hết cả nồi mới biết mặn hay nhạt. Mẫu chính là <strong>một thìa</strong> bạn múc lên nếm thử. Điều kiện bắt buộc là phải khuấy đều trước khi múc để đảm bảo <span class="term">tính đại diện (representativeness)</span>; nếu chỉ hớt lớp nước trên mặt, kết luận về cả nồi sẽ sai.
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Tiêu chí</th>
+                            <th>Quần thể (Population)</th>
+                            <th>Mẫu (Sample)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Ký hiệu kích thước</strong></td>
+                            <td><span class="symbol">N</span></td>
+                            <td><span class="symbol">n</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Mục tiêu</strong></td>
+                            <td>Đối tượng đích cần hiểu và kết luận</td>
+                            <td>Nguồn dữ liệu thực tế dùng để quan sát</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Chi phí & tính khả thi</strong></td>
+                            <td>Rất tốn kém, chậm, đôi khi bất khả thi (kiểm định phá hủy như đo tuổi thọ pin)</td>
+                            <td>Nhanh, tiết kiệm chi phí, khả thi trong thực tế</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Vai trò</strong></td>
+                            <td>Là nơi chứa "sự thật" cần ước lượng</td>
+                            <td>Là cơ sở để tính toán và kiểm định giả thuyết</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- SECTION 2 -->
+        <section id="sec2" class="section-card tilt-r">
+            <div class="section-header">
+                <span class="sec-num bg-sky">2</span>
+                <h2>Tham số (Parameter) vs. Thống kê (Statistic)</h2>
+            </div>
+
+            <ul class="clean-list">
+                <li><strong><span class="term">Parameter</span> (Tham số):</strong> Con số tóm tắt một đặc trưng của <strong>quần thể</strong>. Về bản chất, tham số là giá trị <strong>cố định nhưng thường chưa biết</strong>, vì ta hiếm khi đo được toàn bộ quần thể.</li>
+                <li><strong><span class="term">Statistic</span> (Thống kê):</strong> Con số tóm tắt một đặc trưng tính được từ <strong>mẫu</strong>. Giá trị này <strong>biết rõ nhưng có tính biến thiên</strong>: cứ mỗi lần bốc một mẫu mới, con số bạn tính được sẽ dao động khác đi (<span class="term">sampling variability</span> — biến thiên chọn mẫu).</li>
+            </ul>
+
+            <div class="sticky-note sticky-sky">
+                <span class="sticky-title">Mẹo nhớ nhanh</span>
+                <strong>P</strong>opulation đi với <strong>P</strong>arameter (thường ký hiệu bằng chữ cái Hy Lạp); <strong>S</strong>ample đi với <strong>S</strong>tatistic (thường ký hiệu bằng chữ cái Latinh hoặc có dấu mũ).
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Đại lượng</th>
+                            <th class="center">Tham số (Quần thể)</th>
+                            <th class="center">Thống kê (Mẫu)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Trung bình (Mean)</td><td class="center"><span class="symbol">μ</span></td><td class="center"><span class="symbol">x̄</span></td></tr>
+                        <tr><td>Phương sai (Variance)</td><td class="center"><span class="symbol">σ²</span></td><td class="center"><span class="symbol">s²</span></td></tr>
+                        <tr><td>Độ lệch chuẩn (Standard Deviation)</td><td class="center"><span class="symbol">σ</span></td><td class="center"><span class="symbol">s</span></td></tr>
+                        <tr><td>Tỷ lệ (Proportion)</td><td class="center"><span class="symbol">p</span></td><td class="center"><span class="symbol">p̂</span></td></tr>
+                        <tr><td>Hệ số tương quan (Correlation)</td><td class="center"><span class="symbol">ρ</span></td><td class="center"><span class="symbol">r</span></td></tr>
+                        <tr><td>Hệ số góc hồi quy (Slope)</td><td class="center"><span class="symbol">β₁</span></td><td class="center"><span class="symbol">b₁</span></td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="sticky-note sticky-mint">
+                <span class="sticky-title">Cốt lõi của Inferential Statistics</span>
+                Thống kê suy diễn nằm gọn trong một câu: dùng <strong>Statistic</strong> đã biết (như <span class="symbol">x̄, p̂</span>) để ước lượng và kiểm định <strong>Parameter</strong> chưa biết (như <span class="symbol">μ, p</span>).
+            </div>
+        </section>
+
+        <!-- SECTION 3 -->
+        <section id="sec3" class="section-card tilt-l">
+            <div class="section-header">
+                <span class="sec-num bg-coral">3</span>
+                <h2>Các phương pháp chọn mẫu (Sampling Methods)</h2>
+            </div>
+
+            <p style="margin-bottom: 14px;">Để đánh giá chất lượng mẫu, thống kê chia làm hai họ lớn: <strong>chọn mẫu xác suất</strong> (mọi đối tượng có xác suất được chọn xác định và lớn hơn 0, cho phép ước lượng sai số bằng toán học) và <strong>chọn mẫu phi xác suất</strong> (dựa vào sự thuận tiện hoặc chủ quan).</p>
+
+            <details class="method-card" open>
+                <summary>
+                    <span>3.1. Chọn mẫu ngẫu nhiên đơn giản (Simple Random Sampling — SRS)</span>
+                    <span class="method-tag tag-prob">Xác suất</span>
+                </summary>
+                <div class="method-body">
+                    <p>Mọi cá thể đều có cơ hội được chọn ngang nhau, và mọi tổ hợp cỡ <span class="symbol">n</span> đều có xác suất xuất hiện bằng nhau.</p>
+                    <ul>
+                        <li><strong>Trực quan:</strong> Ghi tên toàn bộ <span class="symbol">N</span> người lên giấy, bỏ vào thùng, trộn kỹ và bốc ngẫu nhiên <span class="symbol">n</span> phiếu (trong thực tế dùng bộ sinh số ngẫu nhiên trên danh sách đầy đủ — <strong>khung chọn mẫu</strong>).</li>
+                        <li><strong>Lưu ý:</strong> Chuẩn mực về mặt lý thuyết vì loại bỏ được ý muốn chủ quan, nhưng khó triển khai nếu quần thể lớn hoặc không có sẵn danh sách đầy đủ.</li>
+                    </ul>
+                </div>
+            </details>
+
+            <details class="method-card">
+                <summary>
+                    <span>3.2. Chọn mẫu phân tầng (Stratified Sampling)</span>
+                    <span class="method-tag tag-prob">Xác suất</span>
+                </summary>
+                <div class="method-body">
+                    <p>Chia quần thể thành các nhóm con (<span class="term">tầng / strata</span>) sao cho bên trong mỗi tầng <strong>đồng nhất</strong>, giữa các tầng <strong>khác biệt nhau</strong> (ví dụ: theo năm học, nhóm tuổi, mức thu nhập). Sau đó chọn ngẫu nhiên đơn giản <strong>bên trong từng tầng</strong>, thường theo đúng tỷ lệ quy mô tầng.</p>
+                    <ul>
+                        <li><strong>Trực quan:</strong> Một tô bún bò gồm nước, bún, thịt và rau. Thay vì múc cầu may rồi trúng toàn bún, bạn chia riêng từng thành phần và đảm bảo khẩu phần nào cũng có đủ tỷ lệ của từng loại.</li>
+                        <li><strong>Lưu ý:</strong> Giúp giảm phương sai ước lượng và đảm bảo các nhóm quy mô nhỏ không bị rơi rụng khỏi mẫu.</li>
+                    </ul>
+                </div>
+            </details>
+
+            <details class="method-card">
+                <summary>
+                    <span>3.3. Chọn mẫu cụm (Cluster Sampling)</span>
+                    <span class="method-tag tag-prob">Xác suất</span>
+                </summary>
+                <div class="method-body">
+                    <p>Chia quần thể thành các cụm tự nhiên (<span class="term">clusters</span>), thường theo vị trí địa lý hoặc đơn vị hành chính (phường/xã, trường học, lớp học), sao cho mỗi cụm có độ <strong>đa dạng bên trong</strong> gần giống một phiên bản thu nhỏ của quần thể. Tiếp theo, chọn ngẫu nhiên <strong>một số cụm</strong> rồi điều tra toàn bộ (một giai đoạn) hoặc lấy mẫu tiếp trong các cụm đã chọn (đa giai đoạn).</p>
+                    <ul>
+                        <li><strong>Trực quan:</strong> Thay vì đi khảo sát rải rác ở cả 50 lớp học trong trường, bạn bốc ngẫu nhiên 5 lớp rồi khảo sát tất cả sinh viên trong 5 lớp đó.</li>
+                        <li><strong>Phân biệt nhanh Phân tầng vs. Cụm:</strong> Phân tầng lấy mẫu ở <strong>tất cả các tầng</strong> (vì các tầng khác nhau); Cụm chỉ chọn <strong>một vài cụm</strong> để đi khảo sát (nhằm giảm chi phí di chuyển và tổ chức).</li>
+                    </ul>
+                </div>
+            </details>
+
+            <details class="method-card">
+                <summary>
+                    <span>3.4. Chọn mẫu hệ thống (Systematic Sampling)</span>
+                    <span class="method-tag tag-prob">Xác suất</span>
+                </summary>
+                <div class="method-body">
+                    <p>Đánh số danh sách quần thể từ <span class="symbol">1</span> đến <span class="symbol">N</span>, xác định bước nhảy <span class="symbol">k = ⌊N/n⌋</span>, chọn <strong>ngẫu nhiên</strong> vị trí bắt đầu <span class="symbol">r</span> trong khoảng <span class="symbol">[1, k]</span>, rồi lần lượt chọn <span class="symbol">r, r+k, r+2k, ...</span></p>
+                    <ul>
+                        <li><strong>Trực quan:</strong> Kiểm định chai nước trên dây chuyền sản xuất: bốc ngẫu nhiên chai đầu tiên (giả sử chai thứ 4), sau đó cứ cách 10 chai lại nhặt một chai (chai số 4, 14, 24, ...).</li>
+                        <li><strong>Rủi ro cần tránh:</strong> <span class="term">Tính chu kỳ (periodicity)</span>. Nếu danh sách sắp xếp lặp lại đúng theo chu kỳ <span class="symbol">k</span> (ví dụ: dữ liệu bán hàng xếp theo tuần với <span class="symbol">k = 7</span> khiến bạn chỉ chọn toàn ngày Chủ nhật), mẫu sẽ bị lệch nghiêm trọng.</li>
+                    </ul>
+                </div>
+            </details>
+
+            <details class="method-card">
+                <summary>
+                    <span>3.5. Chọn mẫu thuận tiện (Convenience Sampling)</span>
+                    <span class="method-tag tag-nonprob">Phi xác suất</span>
+                </summary>
+                <div class="method-body">
+                    <p>Thu thập dữ liệu từ bất kỳ ai dễ tiếp cận, ở gần hoặc sẵn lòng trả lời nhất.</p>
+                    <ul>
+                        <li><strong>Trực quan:</strong> Đứng trước sảnh phát phiếu cho người đi qua, hoặc gửi biểu mẫu Google Form vào nhóm bạn thân.</li>
+                        <li><strong>Lưu ý:</strong> Rất nhanh và ít tốn kém, phù hợp cho khảo sát thử (<span class="term">pilot study</span>) hoặc nghiên cứu thăm dò ban đầu; tuy nhiên, kết quả không đảm bảo tính đại diện để suy diễn ra toàn bộ quần thể.</li>
+                    </ul>
+                </div>
+            </details>
+
+            <!-- Interactive Lab: Systematic Sampling Calculator -->
+            <div class="lab-card">
+                <h3>Interactive Lab: Máy tính bước nhảy Systematic Sampling (k = ⌊N/n⌋)</h3>
+                <p style="font-size:0.93rem; color:var(--ink-soft);">Nhập kích thước quần thể <strong>N</strong> và cỡ mẫu mong muốn <strong>n</strong> để xem bước nhảy <span class="symbol">k</span> và các vị trí mẫu đầu tiên.</p>
+                <div class="lab-controls">
+                    <div class="control-group">
+                        <label for="popN">Kích thước quần thể (N)</label>
+                        <input type="number" id="popN" value="1000" min="10" max="100000" oninput="calcSystematic()">
+                    </div>
+                    <div class="control-group">
+                        <label for="sampN">Cỡ mẫu (n)</label>
+                        <input type="number" id="sampN" value="50" min="2" max="10000" oninput="calcSystematic()">
+                    </div>
+                    <div class="control-group">
+                        <label for="startR">Điểm bắt đầu ngẫu nhiên (r ∈ [1, k])</label>
+                        <input type="number" id="startR" value="4" min="1" oninput="calcSystematic()">
+                    </div>
+                </div>
+                <div class="lab-results">
+                    <div class="result-pill">
+                        <span class="label">Bước nhảy (k = ⌊N/n⌋)</span>
+                        <span class="value" id="outK">20</span>
+                    </div>
+                    <div class="result-pill" style="grid-column: span 2;">
+                        <span class="label">5 quan sát đầu tiên được chọn (r, r+k, r+2k...)</span>
+                        <span class="value" id="outSeq" style="font-size:1.35rem;">4, 24, 44, 64, 84</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4 -->
+        <section id="sec4" class="section-card tilt-r">
+            <div class="section-header">
+                <span class="sec-num bg-butter">4</span>
+                <h2>Sai số chọn mẫu (Sampling Bias) & Sai số đo lường (Measurement Error)</h2>
+            </div>
+
+            <div class="grid-2">
+                <div class="polaroid-box">
+                    <h3>Random Sampling Error</h3>
+                    <p>Khoảng chênh lệch tự nhiên giữa <span class="symbol">x̄</span> và <span class="symbol">μ</span> đơn giản vì bạn chỉ quan sát một phần quần thể. Đây không phải lỗi thiết kế và <strong>giảm dần khi tăng cỡ mẫu n</strong> (tỷ lệ nghịch với <span class="symbol">√n</span>).</p>
+                </div>
+                <div class="polaroid-box">
+                    <h3>Sampling Bias</h3>
+                    <p>Lỗi <strong>có hệ thống</strong> trong khâu lấy mẫu khiến một số nhóm đối tượng có khả năng được chọn cao hơn hoặc thấp hơn hẳn thực tế. Dù có tăng cỡ mẫu lên gấp nhiều lần, kết quả vẫn lệch về một phía.</p>
+                </div>
+            </div>
+
+            <p style="margin-top: 12px;">Nhìn vào ví dụ phương pháp thuận tiện: giả sử quần thể có đầy đủ các nhóm màu vàng, cam, đỏ, xanh lá, xanh dương, tím và xám; nhưng khi chỉ lấy hai hàng dưới cùng gần nhất để tạo mẫu, toàn bộ nhóm màu vàng và cam biến mất khỏi mẫu. Đây chính là <span class="term">Undercoverage bias</span> (thiên lệch do thiếu bao phủ). Ngoài ra còn ba dạng phổ biến khác:</p>
+            <ul class="clean-list">
+                <li><strong><span class="term">Non-response bias</span> (Thiên lệch không phản hồi):</strong> Nhóm được chọn nhưng từ chối trả lời có đặc điểm khác hẳn nhóm chịu trả lời.</li>
+                <li><strong><span class="term">Voluntary response bias</span> (Thiên lệch tự chọn):</strong> Chỉ những người có cảm xúc cực đoan (rất hài lòng hoặc rất bực tức) mới chủ động để lại đánh giá trực tuyến.</li>
+                <li><strong><span class="term">Survivorship bias</span> (Thiên lệch kẻ sống sót):</strong> Chỉ phân tích những doanh nghiệp hoặc sản phẩm còn tồn tại mà quên mất những trường hợp đã rút lui khỏi thị trường.</li>
+            </ul>
+
+            <div class="sticky-note sticky-coral">
+                <span class="sticky-title">Measurement Error (Sai số đo lường)</span>
+                Khoảng chênh lệch giữa <strong>giá trị thực</strong> của đối tượng và <strong>giá trị được ghi nhận</strong> trong bộ dữ liệu. Ngay cả khi chọn mẫu ngẫu nhiên hoàn hảo, dữ liệu vẫn sai lệch nếu thước đo lỗi: một chiếc cân lệch sẵn <span class="symbol">+2 kg</span> (lỗi hệ thống), câu hỏi khảo sát mang tính dẫn dắt (<span class="term">leading question</span>), người trả lời ngại khai thật thu nhập, hoặc lỗi nhập liệu.
+            </div>
+
+            <div class="sticky-note sticky-yellow">
+                <span class="sticky-title">Quy tắc cốt lõi của thống kê</span>
+                Tăng cỡ mẫu <span class="symbol">n</span> chỉ làm giảm nhiễu ngẫu nhiên (tăng độ chụm / <span class="term">precision</span>), <strong>hoàn toàn không chữa được thiên lệch</strong> (độ chuẩn xác / <span class="term">accuracy</span>) từ chọn mẫu sai hay công cụ đo sai.
+            </div>
+
+            <!-- Interactive Lab: Precision vs Sample Size -->
+            <div class="lab-card">
+                <h3>Interactive Lab: Ảnh hưởng của cỡ mẫu n lên Sai số ngẫu nhiên (∝ 1/√n)</h3>
+                <p style="font-size:0.93rem; color:var(--ink-soft);">Kéo thanh trượt để thấy tốc độ giảm sai số ngẫu nhiên khi tăng cỡ mẫu <span class="symbol">n</span> (giả sử độ lệch chuẩn quần thể <span class="symbol">σ = 10</span>).</p>
+                <div class="lab-controls">
+                    <div class="control-group" style="grid-column: span 2;">
+                        <label for="sliderN">Cỡ mẫu hiện tại: <strong id="lblN">100</strong> quan sát</label>
+                        <input type="range" id="sliderN" min="4" max="1600" step="4" value="100" oninput="updateSE()">
+                    </div>
+                </div>
+                <div class="lab-results">
+                    <div class="result-pill">
+                        <span class="label">Hệ số √n</span>
+                        <span class="value" id="outSqrtN">10.00</span>
+                    </div>
+                    <div class="result-pill">
+                        <span class="label">Standard Error (σ / √n)</span>
+                        <span class="value" id="outSE">1.00</span>
+                    </div>
+                    <div class="result-pill">
+                        <span class="label">Mức giảm sai số so với n=4</span>
+                        <span class="value" id="outReduce">80%</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5 -->
+        <section id="sec5" class="section-card tilt-l">
+            <div class="section-header">
+                <span class="sec-num bg-lavender">5</span>
+                <h2>Các loại biến số (Variable Types)</h2>
+            </div>
+
+            <p>Biến số (<span class="term">variable</span>) là đặc tính có thể nhận các giá trị khác nhau giữa các quan sát. Ta phân chia theo cấu trúc cây gồm 2 nhánh chính, 4 loại con:</p>
+
+            <!-- Hand-sketched style Inline SVG Tree -->
+            <div class="diagram-box">
+                <svg viewBox="0 0 760 230" width="100%" style="max-width:740px; height:auto;">
+                    <!-- Lines -->
+                    <path d="M380,45 L200,95 M380,45 L560,95" stroke="#8a7f6c" stroke-width="2.5" stroke-dasharray="6,4" fill="none"/>
+                    <path d="M200,135 L105,175 M200,135 L295,175" stroke="#8a7f6c" stroke-width="2" fill="none"/>
+                    <path d="M560,135 L465,175 M560,135 L655,175" stroke="#8a7f6c" stroke-width="2" fill="none"/>
+                    <!-- Root -->
+                    <rect x="295" y="10" width="170" height="36" rx="10" fill="#fff3b0" stroke="#e9c46a" stroke-width="2"/>
+                    <text x="380" y="33" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-weight="700" font-size="14" fill="#2b2b2b">Biến số (Variable)</text>
+                    <!-- Branch 1 -->
+                    <rect x="95" y="95" width="210" height="40" rx="10" fill="#ffddd2" stroke="#e29578" stroke-width="2"/>
+                    <text x="200" y="120" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-weight="700" font-size="13" fill="#2b2b2b">Định tính (Qualitative)</text>
+                    <!-- Branch 2 -->
+                    <rect x="455" y="95" width="210" height="40" rx="10" fill="#d6ecfa" stroke="#72b4e0" stroke-width="2"/>
+                    <text x="560" y="120" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-weight="700" font-size="13" fill="#2b2b2b">Định lượng (Quantitative)</text>
+                    <!-- Leaves -->
+                    <rect x="20" y="175" width="170" height="42" rx="8" fill="#fff" stroke="#e29578" stroke-width="1.8"/>
+                    <text x="105" y="194" text-anchor="middle" font-weight="700" font-size="12.5" fill="#2b2b2b">Nominal</text>
+                    <text x="105" y="210" text-anchor="middle" font-size="11" fill="#555">(Danh nghĩa)</text>
+
+                    <rect x="210" y="175" width="170" height="42" rx="8" fill="#fff" stroke="#e29578" stroke-width="1.8"/>
+                    <text x="295" y="194" text-anchor="middle" font-weight="700" font-size="12.5" fill="#2b2b2b">Ordinal</text>
+                    <text x="295" y="210" text-anchor="middle" font-size="11" fill="#555">(Thứ bậc)</text>
+
+                    <rect x="380" y="175" width="170" height="42" rx="8" fill="#fff" stroke="#72b4e0" stroke-width="1.8"/>
+                    <text x="465" y="194" text-anchor="middle" font-weight="700" font-size="12.5" fill="#2b2b2b">Discrete</text>
+                    <text x="465" y="210" text-anchor="middle" font-size="11" fill="#555">(Rời rạc — đếm)</text>
+
+                    <rect x="570" y="175" width="170" height="42" rx="8" fill="#fff" stroke="#72b4e0" stroke-width="1.8"/>
+                    <text x="655" y="194" text-anchor="middle" font-weight="700" font-size="12.5" fill="#2b2b2b">Continuous</text>
+                    <text x="655" y="210" text-anchor="middle" font-size="11" fill="#555">(Liên tục — đo)</text>
+                </svg>
+                <div class="diagram-caption">Cây phân loại biến số trong nghiên cứu thống kê</div>
+            </div>
+
+            <div class="grid-2">
+                <div class="polaroid-box">
+                    <h3>5.1. Qualitative / Categorical</h3>
+                    <p>Mô tả phẩm chất, nhãn phân loại hoặc trạng thái; <strong>không có ý nghĩa thực hiện các phép toán số học</strong> (kể cả khi được mã hóa thành số như 1, 2, 3 trong bảng dữ liệu).</p>
+                    <ul class="clean-list">
+                        <li><strong>Nominal (Danh nghĩa):</strong> Các nhãn ngang hàng, không sắp xếp cao–thấp. Ví dụ: phương thức thanh toán (COD, ví điện tử, thẻ), giới tính, tỉnh/thành phố, phân loại ngành hàng.</li>
+                        <li><strong>Ordinal (Thứ bậc):</strong> Có <strong>thứ tự tự nhiên rõ ràng</strong>, nhưng khoảng cách giữa hai bậc liền kề không đo được chính xác hoặc không bằng nhau. Ví dụ: mức độ hài lòng (Không hài lòng, Bình thường, Hài lòng), trình độ học vấn, hạng thành viên (Bạc, Vàng, Kim cương).</li>
+                    </ul>
+                </div>
+                <div class="polaroid-box">
+                    <h3>5.2. Quantitative / Numerical</h3>
+                    <p>Phản ánh độ lớn thực sự bằng con số; có thể cộng, trừ và tính các đại lượng như trung bình hay độ lệch chuẩn.</p>
+                    <ul class="clean-list">
+                        <li><strong>Discrete (Rời rạc):</strong> Giá trị đứng tách rời nhau, sinh ra từ hành động <strong>đếm (counting)</strong>. Ví dụ: số đơn hàng trong ngày, số lượng đánh giá khách hàng, số lỗi hệ thống.</li>
+                        <li><strong>Continuous (Liên tục):</strong> Nhận <strong>bất kỳ giá trị nào</strong> trong một khoảng liên tục (gồm cả số thập phân), sinh ra từ hành động <strong>đo lường (measuring)</strong>. Ví dụ: thời gian phản hồi trang web (1.42 giây), chiều cao, khối lượng, tỷ lệ chuyển đổi (0.0438).</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="sticky-note sticky-coral">
+                <span class="sticky-title">Cảnh giác với "số giả"</span>
+                Mã sinh viên, số điện thoại, số CCCD hay mã bưu điện đều viết bằng chữ số, nhưng chúng là <strong>biến định tính danh nghĩa (Nominal)</strong> — việc lấy trung bình cộng hai mã sinh viên là vô nghĩa.
+            </div>
+        </section>
+
+        <!-- SECTION 6 -->
+        <section id="sec6" class="section-card tilt-r">
+            <div class="section-header">
+                <span class="sec-num bg-mint">6</span>
+                <h2>Bốn thang đo của Stevens (Measurement Scales)</h2>
+            </div>
+
+            <p>Hệ thống bốn thang đo (từ bậc thông tin thấp nhất đến cao nhất) quyết định trực tiếp bạn <strong>được phép dùng công thức thống kê nào</strong> trên biến dữ liệu đó. Về bản chất, đây là cấu trúc <strong>lũy tiến</strong>: mỗi thang đo bậc cao kế thừa toàn bộ tính chất của các thang đo bậc thấp hơn và mở khóa thêm đúng <strong>một quyền năng toán học</strong> mới.</p>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Thang đo</th>
+                            <th>Tính chất bổ sung</th>
+                            <th>Phép toán hợp lệ</th>
+                            <th class="center">Có số 0 tuyệt đối?</th>
+                            <th>Thống kê đặc trưng</th>
+                            <th>Ví dụ</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Nominal</strong><br>(Định danh)</td>
+                            <td>Phân biệt bằng / khác</td>
+                            <td><span class="symbol">=, ≠</span></td>
+                            <td class="center">Không</td>
+                            <td>Tần suất, %, Mode</td>
+                            <td>Khu vực sinh sống, kênh bán hàng</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Ordinal</strong><br>(Thứ tự)</td>
+                            <td>Sắp xếp thứ tự cao / thấp</td>
+                            <td><span class="symbol">=, ≠, &lt;, &gt;</span></td>
+                            <td class="center">Không</td>
+                            <td>Median, Phân vị, IQR, Spearman</td>
+                            <td>Mức độ hài lòng, xếp loại học lực</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Interval</strong><br>(Khoảng)</td>
+                            <td>Khoảng cách giữa các đơn vị <strong>bằng nhau</strong></td>
+                            <td>Cộng, trừ (<span class="symbol">+, −</span>)</td>
+                            <td class="center"><strong>Không</strong><br>(0 là quy ước)</td>
+                            <td>Mean, SD, Pearson, Hồi quy tuyến tính</td>
+                            <td>Nhiệt độ (°C, °F), năm dương lịch, điểm IQ</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Ratio</strong><br>(Tỉ lệ)</td>
+                            <td>Tồn tại <strong>điểm 0 tuyệt đối</strong> (không có gì)</td>
+                            <td>Nhân, chia (<span class="symbol">×, ÷</span>) và tính tỷ số</td>
+                            <td class="center"><strong>Có</strong></td>
+                            <td>Toàn bộ phép toán (kể cả CV, trung bình nhân)</td>
+                            <td>Doanh thu, giá bán, thời gian, tuổi, nhiệt độ Kelvin</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="sticky-note sticky-yellow">
+                <span class="sticky-title">Điểm dễ nhầm nhất: Interval vs. Ratio</span>
+                Hãy thử nói <em>"gấp đôi"</em>. Với nhiệt độ C (<strong>Interval</strong>), 20°C <strong>không</strong> nóng gấp đôi 10°C vì mốc 0°C chỉ là điểm nước đóng băng theo quy ước, không phải trạng thái "không có nhiệt lượng". Ngược lại, doanh thu (200 nghìn đồng vs. 100 nghìn đồng — <strong>Ratio</strong>) hoàn toàn gấp đôi nhau vì 0 đồng có nghĩa là không bán được gì. Lưu ý thêm trên phần mềm SPSS: hai thang đo Interval và Ratio được gộp chung vào nhóm <code>Scale</code>, đi cùng <code>Nominal</code> và <code>Ordinal</code>.
+            </div>
+        </section>
+
+        <!-- SECTION 7 -->
+        <section id="sec7" class="section-card tilt-l">
+            <div class="section-header">
+                <span class="sec-num bg-sky">7</span>
+                <h2>Thiết kế nghiên cứu trong NCKH (Research Designs)</h2>
+            </div>
+
+            <p style="margin-bottom:14px;">Một thiết kế nghiên cứu hoàn chỉnh luôn được định vị trên <strong>hai trục độc lập</strong>: mức độ can thiệp của người nghiên cứu và cách thu thập theo thời gian.</p>
+
+            <div class="grid-2">
+                <div class="polaroid-box">
+                    <h3>7.1. Trục can thiệp</h3>
+                    <ul class="clean-list">
+                        <li><strong>Experimental (Thực nghiệm):</strong> Chủ động tác động vào biến độc lập và phân bổ ngẫu nhiên vào <span class="term">treatment group</span> và <span class="term">control group</span>. Ví dụ: A/B Testing mã giảm giá 15% trên sàn TMĐT. Là chuẩn mực cao nhất để kết luận <strong>quan hệ nhân quả (causation)</strong> nhờ kiểm soát <span class="term">confounding variables</span>.</li>
+                        <li><strong>Observational (Quan sát):</strong> Chỉ đứng ngoài thu thập và đo lường những gì diễn ra tự nhiên (ví dụ: thu thập dữ liệu lịch sử Flash Sale, rating và tỷ lệ chuyển đổi gian hàng skincare tại Việt Nam). Chỉ dừng ở <strong>tương quan (association)</strong> thông thường; muốn tiến gần tới nhân quả phải dùng thêm Difference-in-Differences, biến công cụ IV, hay dữ liệu bảng kiểm soát hiệu ứng cố định.</li>
+                    </ul>
+                </div>
+                <div class="polaroid-box">
+                    <h3>7.2. Trục thời gian</h3>
+                    <ul class="clean-list">
+                        <li><strong>Cross-sectional (Cắt ngang):</strong> Giống như <strong>chụp một tấm ảnh</strong> tại đúng một thời điểm (<span class="symbol">T₁</span>). Nhanh, chi phí thấp, phổ biến trong khảo sát học thuật; nhưng khó xác lập trình tự "cái nào xảy ra trước".</li>
+                        <li><strong>Longitudinal (Chiều dọc):</strong> Giống như <strong>quay một đoạn phim</strong> qua nhiều mốc (<span class="symbol">T₁, T₂, T₃, T₄</span>). Theo dõi lặp lại cùng một đối tượng qua thời gian (ví dụ: dữ liệu cùng danh sách gian hàng skincare mỗi tuần trong một quý). Bền vững hơn khi bàn về nhân quả nhưng tốn kém và dễ gặp <span class="term">attrition bias</span> (hao hụt đối tượng theo dõi).</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Khía cạnh</th>
+                            <th>Experimental</th>
+                            <th>Observational</th>
+                            <th>Cross-sectional</th>
+                            <th>Longitudinal</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Đặc điểm cốt lõi</strong></td>
+                            <td>Chủ động can thiệp và phân nhóm</td>
+                            <td>Đo lường hiện trạng tự nhiên</td>
+                            <td>Một mốc thời gian (<span class="symbol">T₁</span>)</td>
+                            <td>Nhiều mốc thời gian (<span class="symbol">T₁ → Tₖ</span>)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Ví dụ ẩn dụ</strong></td>
+                            <td>Phép thử trong phòng lab</td>
+                            <td>Nhà quan sát ghi chép nhật ký</td>
+                            <td>Bức ảnh chụp nhanh</td>
+                            <td>Thước phim theo dòng thời gian</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Khả năng suy nhân quả</strong></td>
+                            <td>Cao nhất</td>
+                            <td>Thấp hơn (cần cẩn trọng biến nhiễu)</td>
+                            <td>Hạn chế (không rõ trước–sau)</td>
+                            <td>Tốt hơn nhờ thấy thứ tự thời gian</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Chi phí / Nguồn lực</strong></td>
+                            <td>Thường cao, ràng buộc đạo đức hoặc kỹ thuật</td>
+                            <td>Thấp đến trung bình</td>
+                            <td>Nhanh, rẻ</td>
+                            <td>Tốn kém, dễ rơi rụng mẫu</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Interactive 2x2 Matrix Explorer -->
+            <div class="lab-card" style="background: linear-gradient(135deg, #f5f2fc 0%, #fffdf8 100%); border-color: var(--lavender-border);">
+                <h3 style="color:#3d2c63;">Interactive Explorer: Tổ hợp 2×2 Thiết kế nghiên cứu</h3>
+                <p style="font-size:0.93rem; color:var(--ink-soft); margin-bottom:10px;">Chọn một kết hợp trên 2 trục để xem ví dụ thực tế tương ứng:</p>
+                <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                    <button class="quiz-btn active" onclick="showDesign('obs-cross', this)">Observational + Cross-sectional</button>
+                    <button class="quiz-btn" onclick="showDesign('obs-long', this)">Observational + Longitudinal</button>
+                    <button class="quiz-btn" onclick="showDesign('exp-long', this)">Experimental + Longitudinal</button>
+                </div>
+                <div class="matrix-output" id="matrixOut">
+                    <strong>Khảo sát Google Form phát một lần:</strong> Thu thập thông tin tự nhiên từ nhiều người dùng tại một thời điểm duy nhất (không can thiệp, không theo dõi lặp lại).
+                </div>
+            </div>
+        </section>
+
+        <nav class="chapter-footer-nav" aria-label="Điều hướng chương">
+            <a class="nav-card" href="../index.html"><span class="label">← Bắt đầu</span><strong>Về trang chủ mục lục</strong></a>
+            <a class="nav-card right" href="Chapter2-Thongkemota.html"><span class="label">Chương tiếp theo →</span><strong>Chapter 02: Thống Kê Mô Tả (Descriptive Statistics)</strong></a>
+        </nav>
+    </main>
+
+    <button class="to-top" id="toTopBtn" type="button" title="Lên đầu trang" aria-label="Lên đầu trang">↑</button>
+
+    <footer class="footer-note">
+        Statistics — Scrapbook Study Guide • Việt hóa giữ thuật ngữ chuyên ngành
+    </footer>
+
+    <script>
+        function calcSystematic() {
+            const N = parseInt(document.getElementById('popN').value) || 0;
+            const n = parseInt(document.getElementById('sampN').value) || 1;
+            const k = Math.max(1, Math.floor(N / n));
+            let r = parseInt(document.getElementById('startR').value) || 1;
+            if (r < 1) r = 1;
+            if (r > k) r = k;
+            document.getElementById('outK').textContent = k;
+            const seq = [];
+            for (let i = 0; i < 5; i++) {
+                const val = r + i * k;
+                if (val <= N) seq.push(val);
+            }
+            document.getElementById('outSeq').textContent = seq.length ? seq.join(', ') : '—';
+        }
+
+        function updateSE() {
+            const n = parseInt(document.getElementById('sliderN').value);
+            const sigma = 10;
+            const sqrtN = Math.sqrt(n);
+            const se = sigma / sqrtN;
+            const baseSE = sigma / Math.sqrt(4);
+            const reduction = ((baseSE - se) / baseSE) * 100;
+            document.getElementById('lblN').textContent = n;
+            document.getElementById('outSqrtN').textContent = sqrtN.toFixed(2);
+            document.getElementById('outSE').textContent = se.toFixed(2);
+            document.getElementById('outReduce').textContent = Math.max(0, reduction).toFixed(0) + '%';
+        }
+
+        function showDesign(key, btn) {
+            document.querySelectorAll('.quiz-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            const out = document.getElementById('matrixOut');
+            if (key === 'obs-cross') {
+                out.innerHTML = '<strong>Khảo sát Google Form phát một lần:</strong> Thu thập thông tin tự nhiên từ nhiều người dùng tại một thời điểm duy nhất (không can thiệp, không theo dõi lặp lại).';
+            } else if (key === 'obs-long') {
+                out.innerHTML = '<strong>Dữ liệu bảng (Panel Data):</strong> Theo dõi dữ liệu của cùng một nhóm doanh nghiệp hoặc gian hàng skincare qua nhiều tuần/nhiều năm mà không can thiệp vào chính sách của họ.';
+            } else {
+                out.innerHTML = '<strong>A/B Testing dài hạn:</strong> Chia ngẫu nhiên người dùng vào nhóm nhận ưu đãi và nhóm đối chứng, sau đó đo lường hiệu quả giữ chân khách hàng liên tục suốt 4 tuần.';
+            }
+        }
+
+        calcSystematic();
+        updateSE();
+
+        (function () {
+            const STAT_STORAGE_KEY = "scrapbook_statistics_8ch_progress_v1";
+            function loadProgress() {
+                try { return JSON.parse(localStorage.getItem(STAT_STORAGE_KEY) || "{}"); }
+                catch { return {}; }
+            }
+            function saveProgress(obj) {
+                try { localStorage.setItem(STAT_STORAGE_KEY, JSON.stringify(obj)); }
+                catch {}
+            }
+            function initStatChrome() {
+                const chk = document.getElementById("chapterDoneChk");
+                const lbl = document.getElementById("doneToggleLabel");
+                const chId = document.body.dataset.chapterId;
+                if (chk && chId) {
+                    const syncUI = (val) => {
+                        chk.checked = val;
+                        if (lbl) lbl.classList.toggle("checked", val);
+                        const txt = document.getElementById("chapterDoneText");
+                        if (txt) txt.textContent = val ? "Đã đọc xong" : "Đánh dấu đã đọc";
+                    };
+                    syncUI(Boolean(loadProgress()[chId]));
+                    chk.addEventListener("change", (e) => {
+                        const s = loadProgress();
+                        s[chId] = e.target.checked;
+                        saveProgress(s);
+                        syncUI(e.target.checked);
+                    });
+                }
+                const bar = document.getElementById("scrollProgressBar");
+                const topBtn = document.getElementById("toTopBtn");
+                const onScroll = () => {
+                    const doc = document.documentElement;
+                    const max = doc.scrollHeight - doc.clientHeight;
+                    const pct = max > 0 ? (window.scrollY / max) * 100 : 0;
+                    if (bar) bar.style.width = Math.min(100, Math.max(0, pct)) + "%";
+                    if (topBtn) topBtn.classList.toggle("show", window.scrollY > 360);
+                };
+                window.addEventListener("scroll", onScroll, { passive: true });
+                onScroll();
+                if (topBtn) topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+                const ribbon = document.querySelector(".ribbon");
+                if (ribbon) {
+                    const setH = () => document.documentElement.style.setProperty("--ribbon-h", ribbon.offsetHeight + "px");
+                    setH();
+                    window.addEventListener("resize", setH);
+                }
+                const pills = Array.from(document.querySelectorAll(".toc-pill"));
+                const sections = pills.map((p) => document.querySelector(p.getAttribute("href"))).filter(Boolean);
+                if ("IntersectionObserver" in window && sections.length) {
+                    const io = new IntersectionObserver((entries) => {
+                        const visible = entries.filter((e) => e.isIntersecting)
+                            .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+                        if (!visible.length) return;
+                        const id = "#" + visible[0].target.id;
+                        pills.forEach((p) => p.classList.toggle("active", p.getAttribute("href") === id));
+                    }, { rootMargin: "-130px 0px -65% 0px", threshold: 0.01 });
+                    sections.forEach((s) => io.observe(s));
+                }
+            }
+            if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initStatChrome);
+            else initStatChrome();
+        })();
+
+    </script>
+</body>
+</html>
